@@ -2053,6 +2053,8 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .dpop-r .kp-n.ok{color:var(--ok)}.dpop-r .kp-n.late{color:var(--late)}
 .kpi.haspop:nth-child(n+3) .dpop{left:auto;right:0;transform-origin:top right}
 .dstat:hover .dpop,.dstat:focus-within .dpop,.dstat.popon .dpop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1);pointer-events:auto}
+.dpop-f{border-top:1px solid var(--line);margin-top:4px;padding:8px 8px 4px;font-size:.8rem;color:var(--mute);line-height:1.45}.dpop-f b{color:var(--ink)}.dpop-f small{font-size:.74rem}
+#slK .kpi.haspop{position:relative;cursor:default}
 .dpop-h{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;padding:6px 8px 4px}
 .dpop-l{max-height:290px;overflow:auto;display:grid}
 .dpop-r{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;font-size:.86rem;opacity:0}
@@ -3257,14 +3259,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.19-1795905715"></script>
+<script src="shim.js?v=2.20-1795907690"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.19',VERDATE='27 Kasım 2026';
+const VERSION='2.20',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.20',['Satışlar: dört kutunun üstüne gelince döküm açılır — Toplam satış ve Kâr müşteri müşteri, Satılan ürün kimden kaç adet, Ortalama satış nasıl hesaplandığı (toplam ÷ satış sayısı)']],
   ['2.19',['Sipariş penceresi biraz büyüdü (daha geniş, kareye yakın, yuvarlak köşeli)','Renk ve filament kartı: detaylar açıkken uzun renk / seri adları kutudan taşmaz; dar ekranda toplam üste geçer']],
   ['2.18',['Renk ve filament kartı: Kurumsal Set / parça arasında geçerken toplam gram sayarak değişir, çubuklar sırayla dolar, renk şeridi ve satırlar süzülerek gelir; Maliyet sekmesi açılınca da aynı']],
   ['2.17',['Yumuşak geçişler: bir sayfaya geçince bölümler sırayla süzülerek gelir','Siparişler’de Ufuk · Takvim · Pano arasında geçerken içerik seçtiğin yöne kayar, yükseklik yumuşakça değişir; takvim günleri, pano kartları ve liste satırları sırayla belirir','Özet satırı gizlenirken yumuşakça kapanır']],
@@ -7552,11 +7555,21 @@ function renderSales(){
   const rows=all.filter(r=>r.d>=R.lo&&r.d<=R.hi),prev=R.plo?all.filter(r=>r.d>=R.plo&&r.d<=R.phi):null;
   const agg=rs=>{const rev=rs.reduce((a,r)=>a+r.amt,0),kn=rs.filter(r=>r.cost!=null),pr=kn.reduce((a,r)=>a+r.amt-r.cost,0),un=rs.reduce((a,r)=>a+r.qty,0);return{rev,pr,kn:kn.length,n:rs.length,un,avg:rs.length?rev/rs.length:0}};
   const A=agg(rows),P=prev?agg(prev):null,dl=(a,b)=>P?delta(a,b):'<span class="pill flat">—</span>';
+  const byC=new Map();rows.forEach(r=>{const k=r.cust||'Müşterisiz';const e=byC.get(k)||{k,rev:0,pr:0,cost:0,unk:0,un:0,n:0,items:new Set()};e.rev+=r.amt;e.n++;e.un+=r.qty;e.items.add(r.item);if(r.cost!=null){e.pr+=r.amt-r.cost;e.cost+=r.cost}else e.unk++;byC.set(k,e)});
+  const CL=[...byC.values()];
+  const PR=(h,L,v,sm,cls,foot)=>`<div class="dpop" role="tooltip"><div class="dpop-h">${h}</div><div class="dpop-l">${L.length?L.map((x,i)=>`<div class="dpop-r" style="--i:${i}"><span><b>${esc(x.k)}</b><small>${sm(x)}</small></span><b class="kp-n${cls?' '+cls(x):''}">${v(x)}</b></div>`).join(''):'<div class="dpop-r" style="--i:0"><span><small>Bu dönemde satış yok</small></span></div>'}</div>${foot?`<div class="dpop-f">${foot}</div>`:''}</div>`;
+  const pct=(a,b)=>b>0?`%${nf.format(Math.round(a/b*100))}`:'';
+  const itm=x=>esc([...x.items].slice(0,2).join(', '))+(x.items.size>2?'…':'');
+  const popRev=PR('Toplam satışı oluşturan',CL.sort((a,b)=>b.rev-a.rev),x=>tl(x.rev),x=>`${itm(x)} · ${x.n} ödeme · ${pct(x.rev,A.rev)}`,null,A.rev?`Toplam <b>${tl(A.rev)}</b> · ${CL.length} müşteri`:'');
+  const popPr=PR('Kârı oluşturan',CL.slice().sort((a,b)=>b.pr-a.pr),x=>x.unk===x.n?'—':`${x.pr<0?'−':''}${tl(Math.abs(x.pr))}`,x=>x.unk===x.n?'maliyet girilmemiş, kâra katılmadı':`satış ${tl(x.rev-(x.unk?0:0))} − maliyet ${tl(x.cost)}${x.unk?` · ${x.unk} ödemede maliyet yok`:''}`,x=>x.unk===x.n?'':x.pr<0?'late':'ok',A.n?`Kâr = satış − maliyet · ${A.kn}/${A.n} ödemede maliyet var`:'');
+  const popUn=PR('Satılan ürünü oluşturan',CL.slice().sort((a,b)=>b.un-a.un),x=>`${nf.format(x.un)} adet`,x=>`${itm(x)} · ${pct(x.un,A.un)}`,null,A.un?`Siparişlerde ürün, ödemesi tamamlanınca sayılır`:'');
+  const popAvg=`<div class="dpop" role="tooltip"><div class="dpop-h">Ortalama satış nasıl hesaplanıyor?</div><div class="dpop-l">${rows.length?rows.slice().sort((a,b)=>a.d<b.d?-1:1).map((r,i)=>`<div class="dpop-r" style="--i:${i}"><span><b>${esc(r.cust||'Müşterisiz')}</b><small>${fmtDay(r.d)} · ${esc(r.src==='order'?`${r.kind||'Ödeme'} · ${r.item}`:r.item)}</small></span><b class="kp-n">${tl(r.amt)}</b></div>`).join(''):'<div class="dpop-r" style="--i:0"><span><small>Bu dönemde satış yok</small></span></div>'}</div>${rows.length?`<div class="dpop-f">${tl(A.rev)} ÷ ${A.n} satış = <b>${tl(A.avg)}</b><br><small>Kâr değil; bir satışta ortalama ne kadar para girdiği. Sipariş ödemeleri (kapora, son ödeme) ayrı satış sayılır.</small></div>`:''}</div>`;
+  const I='<span class="kpi-i" aria-hidden="true">ⓘ</span>';
   $('slK').innerHTML=`
-    <div class="kpi blue"><div class="kpi-h">Toplam satış</div><div class="kpi-b"><div class="kpi-v">${tl(A.rev)}</div><div class="kpi-f">${dl(A.rev,P&&P.rev)}<span>${R.pl||'tüm zamanlar'}</span></div></div></div>
-    <div class="kpi green"><div class="kpi-h">Kâr</div><div class="kpi-b"><div class="kpi-v">${A.pr<0?'−':''}${tl(Math.abs(A.pr))}</div><div class="kpi-f">${dl(A.pr,P&&P.pr)}<span>${A.n&&A.kn<A.n?`${A.kn}/${A.n} satışta maliyet var`:R.pl||'satış − maliyet'}</span></div></div></div>
-    <div class="kpi orange"><div class="kpi-h">Satılan ürün</div><div class="kpi-b"><div class="kpi-v">${nf.format(A.un)}</div><div class="kpi-f">${dl(A.un,P&&P.un)}<span>${A.n} satışta</span></div></div></div>
-    <div class="kpi yellow"><div class="kpi-h">Ortalama satış</div><div class="kpi-b"><div class="kpi-v">${tl(A.avg)}</div><div class="kpi-f">${dl(A.avg,P&&P.avg)}<span>satış başına</span></div></div></div>`;
+    <div class="kpi blue haspop" tabindex="0"><div class="kpi-h">Toplam satış ${I}</div><div class="kpi-b"><div class="kpi-v">${tl(A.rev)}</div><div class="kpi-f">${dl(A.rev,P&&P.rev)}<span>${R.pl||'tüm zamanlar'}</span></div></div>${popRev}</div>
+    <div class="kpi green haspop" tabindex="0"><div class="kpi-h">Kâr ${I}</div><div class="kpi-b"><div class="kpi-v">${A.pr<0?'−':''}${tl(Math.abs(A.pr))}</div><div class="kpi-f">${dl(A.pr,P&&P.pr)}<span>${A.n&&A.kn<A.n?`${A.kn}/${A.n} satışta maliyet var`:R.pl||'satış − maliyet'}</span></div></div>${popPr}</div>
+    <div class="kpi orange haspop" tabindex="0"><div class="kpi-h">Satılan ürün ${I}</div><div class="kpi-b"><div class="kpi-v">${nf.format(A.un)}</div><div class="kpi-f">${dl(A.un,P&&P.un)}<span>${A.n} satışta</span></div></div>${popUn}</div>
+    <div class="kpi yellow haspop" tabindex="0"><div class="kpi-h">Ortalama satış ${I}</div><div class="kpi-b"><div class="kpi-v">${tl(A.avg)}</div><div class="kpi-f">${dl(A.avg,P&&P.avg)}<span>satış başına</span></div></div>${popAvg}</div>`;
   if(anim){const k=$('slK');k.classList.remove('swap');void k.offsetWidth;k.classList.add('swap')}
   // Grafik
   const bk=R.bk.map(b=>{const rs=rows.filter(r=>r.d>=b.lo&&r.d<=b.hi);const g=agg(rs);return{...b,rev:g.rev,pr:g.pr,n:g.n,cur:t>=b.lo&&t<=b.hi}});
@@ -7808,6 +7821,7 @@ function renderDepotChart(){
       <div class="dch-v">${fmtG(r.g)}<small>%${Math.round(r.g/tot*100)}</small></div></div>`;
   }).join('')+'<div class="dtip" id="dTip" hidden></div>';
 }
+$('slK').addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const t=e.target.closest('.kpi.haspop');if(!t||e.target.closest('.dpop'))return;const on=!t.classList.contains('popon');$('slK').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');else t.blur()});
 $('kpis').addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const t=e.target.closest('.kpi.haspop');if(!t||e.target.closest('.dpop'))return;const on=!t.classList.contains('popon');$('kpis').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');else t.blur()});
 document.addEventListener('click',e=>{if(!e.target.closest('#kpis'))document.querySelectorAll('#kpis .popon').forEach(x=>x.classList.remove('popon'))});
 $('dStats').addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const t=e.target.closest('.dstat');if(!t||e.target.closest('.dpop'))return;const on=!t.classList.contains('popon');$('dStats').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');else t.blur()});
