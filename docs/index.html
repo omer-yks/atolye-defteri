@@ -2050,7 +2050,7 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .pc-day .dpop{left:auto;right:0;transform-origin:top right}
 .pc-more{justify-self:start;font-size:.84rem}
 @media (max-width:640px){.pc-top{grid-template-columns:1fr}.pc-day{grid-template-columns:76px minmax(0,1fr) auto;gap:8px}}
-.dpop-r .kp-n.ok{color:var(--ok)}.dpop-r .kp-n.late{color:var(--late)}
+.dpop-r .kp-n.mute{color:var(--mute);font-weight:600}.dpop-r .kp-n.ok{color:var(--ok)}.dpop-r .kp-n.late{color:var(--late)}
 .kpi.haspop:nth-child(n+3) .dpop{left:auto;right:0;transform-origin:top right}
 .dstat:hover .dpop,.dstat:focus-within .dpop,.dstat.popon .dpop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1);pointer-events:auto}
 .dpop-f{border-top:1px solid var(--line);margin-top:4px;padding:8px 8px 4px;font-size:.8rem;color:var(--mute);line-height:1.45}.dpop-f b{color:var(--ink)}.dpop-f small{font-size:.74rem}
@@ -3259,14 +3259,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.21-1795907858"></script>
+<script src="shim.js?v=2.22-1795908034"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.21',VERDATE='27 Kasım 2026';
+const VERSION='2.22',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.22',['Ana sayfa > Masraflar dökümü: en altta “Diğer masraflar” — dönemdeki bütün masraf kayıtları tarihleriyle (filament alımı dahil, ör. 2.000 ₺)']],
   ['2.21',['Ana sayfa: dört kutunun hepsinde döküm (kazanç müşteri müşteri, alınan siparişler, masraflar, net kâr)','Masraflar artık satılan ürünlerin maliyetini içerir (Satışlar’daki kâr hesabıyla aynı): ürün maliyeti + fire + diğer masraflar; baskı maliyeti iki kez sayılmaz']],
   ['2.20',['Satışlar: dört kutunun üstüne gelince döküm açılır — Toplam satış ve Kâr müşteri müşteri, Satılan ürün kimden kaç adet, Ortalama satış nasıl hesaplandığı (toplam ÷ satış sayısı)']],
   ['2.19',['Sipariş penceresi biraz büyüdü (daha geniş, kareye yakın, yuvarlak köşeli)','Renk ve filament kartı: detaylar açıkken uzun renk / seri adları kutudan taşmaz; dar ekranda toplam üste geçer']],
@@ -6946,12 +6947,11 @@ function costPop(lo,hi,F){
   const CC=C.filter(x=>x.cost>0||x.unk);
   if(CC.length){h+=`<div class="dpop-h">Satılan ürünlerin maliyeti · ${tl(F.gM)}</div>`;CC.sort((a,b)=>b.cost-a.cost).forEach(x=>{h+=row(esc(x.k),x.unk===x.n?'maliyet girilmemiş':`${itm(x)}${x.unk?` · ${x.unk} ödemede maliyet yok`:''}`,x.unk===x.n?'—':tl(x.cost))})}
   if(F.fM>0.5){const fg=ps.reduce((a,p)=>a+prFire(p),0);h+=`<div class="dpop-h">Hatalı baskı (fire)</div>`+row('Bozulan baskılar',`${fmtG(fg)} filament`,`<span class="late">${tl(F.fM)}</span>`)}
-  const oth=ex.filter(e=>(e.cat||'Diğer')!=='Filament'),cm=new Map();oth.forEach(e=>{const k=e.cat||'Diğer',y=cm.get(k)||{k,a:0,n:0};y.a+=+e.amt||0;y.n++;cm.set(k,y)});
-  if(cm.size){h+=`<div class="dpop-h">Diğer masraflar · ${tl(F.xM)}</div>`;[...cm.values()].sort((a,b)=>b.a-a.a).forEach(y=>{h+=row(esc(y.k),`${y.n} kayıt`,tl(y.a))})}
-  const fb=ex.filter(e=>(e.cat||'')==='Filament').reduce((a,e)=>a+(+e.amt||0),0);
+  const exs=ex.slice().sort((a,b)=>a.date<b.date?1:-1),fb=ex.filter(e=>(e.cat||'')==='Filament').reduce((a,e)=>a+(+e.amt||0),0);
+  if(exs.length){h+=`<div class="dpop-h">Diğer masraflar · ${tl(F.xM+fb)}</div>`;exs.slice(0,12).forEach(e=>{const fil=(e.cat||'')==='Filament';h+=row(esc(e.item||e.desc||e.cat||'Masraf'),`${fmtDay(e.date)} · ${esc(fil?'Filament alımı':e.cat||'Diğer')}${fil?' · stoğa girdi':''}`,tl(+e.amt||0),fil?'mute':'')});if(exs.length>12)h+=row(`+${exs.length-12} kayıt daha`,'','')}
   let foot='';
-  if(F.pM>0.5)foot+=`Bu dönemde basılanların maliyeti ${tl(F.pM)}; ürün satılınca yukarıdaki ürün maliyetine yansır, iki kez sayılmaz.`;
-  if(fb>0)foot+=`${foot?'<br>':''}Filament alımı ${tl(fb)} stoğa girdi; kullanıldıkça maliyete yansır.`;
+  if(F.pM>0.5)foot+=`Bu dönemde basılanların maliyeti ${tl(F.pM)}; ürün satılınca ürün maliyetine yansır, iki kez sayılmaz.`;
+  if(fb>0)foot+=`${foot?'<br>':''}Filament alımı ${tl(fb)} stoğa girdi; kullanılan filament ürün maliyetinin içinde olduğu için toplama ayrıca eklenmedi.`;
   if(!h)h=`<div class="dpop-r" style="--i:0"><span><small>Bu dönemde satış maliyeti ya da masraf yok.</small></span></div>`;
   return `<div class="dpop" role="tooltip"><div class="dpop-l">${h}</div><div class="dpop-f">Masraf = ürün maliyeti ${tl(F.gM)}${F.fM>0.5?` + fire ${tl(F.fM)}`:''}${F.xM>0.5?` + diğer ${tl(F.xM)}`:''} = <b>${tl(F.cM)}</b>${foot?`<br><small>${foot}</small>`:''}</div></div>`;
 }
