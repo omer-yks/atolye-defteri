@@ -1443,6 +1443,96 @@ table:has(.exb){min-width:560px}
 @media (max-width:640px){.cdstats{grid-template-columns:1fr 1fr}#dCust{width:100vw}}
 /* Siparişler */
 .orstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 16px;scrollbar-width:thin}
+.ob-sw{margin-right:6px}
+.obw{display:grid;gap:14px}
+.or-lh{margin:10px 2px -4px;font-family:var(--f-display);font-weight:600;font-size:1.15rem}
+.ob-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-radius:20px;padding:18px 22px;color:#fff;background:linear-gradient(135deg,#2A2550,#4B3BEF);box-shadow:0 10px 30px rgba(60,45,200,.18)}
+.ob-hl{flex:1;min-width:260px;display:grid;gap:4px}.ob-l1{font-size:1.3rem;font-weight:800;line-height:1.3}.ob-l2{font-size:.98rem;opacity:.9}
+.hl-g{color:#9FF0C2}.hl-y{color:#FFD58A}.hl-r{color:#FFB4B7}
+.ob-hr{display:grid;gap:4px;text-align:right;font-size:.86rem}.ob-hr b{font-size:1.2rem}.ob-hw{color:#FFB4B7;font-weight:700}
+.ob-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media (max-width:1050px){.ob-grid{grid-template-columns:1fr}}
+.ob-main{background:var(--surface);border-radius:20px;padding:16px;min-width:0}
+.ob-main.in{animation:fadeUp .35s both}
+.ob-empty{padding:30px;text-align:center;color:var(--mute)}
+/* Ufuk */
+.ob-uf{position:relative;height:270px;margin:4px 6px}
+.ob-zones{position:absolute;left:0;right:0;top:8px;height:212px}
+.ob-zones i{position:absolute;top:0;bottom:0}.ob-zones .zr{background:color-mix(in srgb,var(--late) 10%,var(--surface));border-radius:12px 0 0 12px}.ob-zones .zy{background:color-mix(in srgb,#F5A524 12%,var(--surface))}.ob-zones .zn{background:var(--soft);border-radius:0 12px 12px 0}
+.ob-zones span{position:absolute;top:8px;transform:translateX(-50%);font-size:.64rem;font-weight:800;letter-spacing:.08em;color:var(--mute)}
+.ob-zones span:first-of-type{color:var(--late)}.ob-zones span:nth-of-type(2){color:#B26A00}
+.ob-tk{position:absolute;top:8px;height:212px;width:1px;background:var(--line)}
+.ob-tl{position:absolute;top:232px;transform:translateX(-50%);font-size:.7rem;font-weight:700;color:var(--mute);white-space:nowrap}
+.ob-bars{position:absolute;left:0;right:0;top:176px;height:30px}
+.ob-pb{position:absolute;height:12px;border-radius:7px;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 45%,transparent) 0 6px,color-mix(in srgb,var(--c) 25%,transparent) 6px 12px)}
+.ob-pb span{position:absolute;bottom:14px;left:0;font-size:.68rem;font-weight:700;color:var(--c);white-space:nowrap}
+.ob-pin{position:absolute;left:var(--x);top:calc(30px + var(--row) * 50px);width:0;display:grid;justify-items:start;cursor:pointer;z-index:2}
+.ob-pin>.ob-pc{transform:translateX(var(--ax));justify-self:start}.ob-pin>.ob-stem{margin-left:-1px}.ob-pin>.ob-dot{margin-left:-5.5px}
+.ob-pb.rt span{left:auto;right:0}
+.ob-pin:hover{z-index:4}
+.ob-pc{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:13px;padding:6px 11px 6px 7px;white-space:nowrap;box-shadow:0 6px 18px rgba(20,30,50,.12);border:1.5px solid var(--zc);transition:transform .2s,box-shadow .2s}
+.ob-pin:hover .ob-pc{transform:translateX(var(--ax)) translateY(-2px);box-shadow:0 10px 24px rgba(20,30,50,.18)}
+.ob-pc b{font-size:.84rem;display:block}.ob-pc small{display:block;font-size:.7rem;color:var(--mute)}
+.ob-stem{width:2px;height:calc(184px - var(--row) * 50px - 40px);background:var(--zc);opacity:.6}
+.ob-dot{width:11px;height:11px;border-radius:50%;background:var(--zc);box-shadow:0 0 0 3px var(--surface)}
+.ob-pin.z-r{--zc:var(--late)}.ob-pin.z-y{--zc:#E8941A}.ob-pin.z-n{--zc:#9AA2B0}.ob-pin.z-g{--zc:#2FAE66}
+.ob-uf.anim .ob-pin{animation:obDrop .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*90ms + 120ms)}
+.ob-uf.anim .ob-pb{animation:obGrow .7s cubic-bezier(.2,.9,.3,1) both .3s;transform-origin:left}
+@keyframes obDrop{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@keyframes obGrow{from{transform:scaleX(0)}to{transform:none}}
+.ob-ring{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--c) var(--p),var(--line) 0);display:grid;place-items:center;flex:none}.ob-ring>i{width:16px;height:16px;border-radius:50%;background:var(--surface)}
+/* Takvim */
+.ob-ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ob-ch b{font-size:1.02rem;margin-right:4px}
+.ob-nb{border:0;background:var(--soft);width:30px;height:30px;border-radius:9px;font-size:1.1rem;font-weight:700;color:var(--ink)}
+.ob-lg{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:.74rem;color:var(--mute)}.ob-lg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:-4px}.ob-lg i.pay{background:#F5C77A}.ob-lg i.bar{background:repeating-linear-gradient(45deg,#B9B2FF 0 3px,#DCD8FF 3px 6px)}
+.ob-cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ob-wd{padding:6px 8px;font-size:.7rem;font-weight:800;color:var(--mute);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ob-cd{min-height:84px;padding:5px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;min-width:0}
+.ob-cd.wk{background:color-mix(in srgb,var(--soft) 55%,var(--surface))}.ob-cd.out .ob-cn{opacity:.35}
+.ob-cn{font-size:.76rem;font-weight:700;color:var(--mute)}
+.ob-cd.today .ob-cn{background:var(--accent);color:#fff;border-radius:99px;padding:0 7px;align-self:flex-start}
+.ob-ev{font-size:.7rem;font-weight:700;border-radius:6px;padding:2px 6px;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ob-ev.pay{background:color-mix(in srgb,#F5A524 18%,var(--surface));color:#A86200;cursor:default}
+.ob-ev.td{background:var(--soft);color:var(--ink);font-weight:600;cursor:default}
+.ob-pr{display:flex;gap:2px;margin-top:auto}.ob-pr i{flex:1;height:4px;border-radius:99px;opacity:.55}
+/* Pano */
+.ob-ul{display:grid;margin-top:8px;border-top:1px solid var(--line)}
+.ob-ur{display:grid;grid-template-columns:62px minmax(0,1fr) 150px 110px;gap:14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:10px;transition:background .2s}
+.ob-ur:hover{background:var(--soft)}.ob-ur:last-child{border-bottom:0}
+.ob-un{display:grid;line-height:1}.ob-un b{font-size:1.35rem}.ob-un small{font-size:.68rem;font-weight:700}
+.ob-um{display:grid;min-width:0}.ob-um b{font-size:.92rem}.ob-um small{font-size:.76rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-ur .ob-kb i{background:var(--c)}
+.ob-up{text-align:right;font-size:.9rem;white-space:nowrap}.ob-up small{display:block;font-size:.72rem;color:#C2681D}.ob-up small.ok2{color:var(--ok)}
+@media (max-width:640px){.ob-ur{grid-template-columns:52px minmax(0,1fr) 90px}.ob-ur .ob-kb{display:none}}
+.ob-kt b:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.ob-kt b+b{white-space:nowrap}
+.ob-kbw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.ob-kbw{grid-template-columns:1fr 1fr}}
+.ob-col{background:var(--soft);border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start;min-height:240px}
+.ob-colh{display:flex;align-items:center;gap:7px;font-size:.88rem}.ob-colh i{width:9px;height:9px;border-radius:50%}.ob-colh span{margin-left:auto;font-weight:700;color:var(--mute)}
+.ob-kc{background:var(--surface);border-radius:13px;padding:10px 11px;display:grid;gap:6px;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 14px rgba(20,30,50,.04);border-left:3px solid var(--c,#C2C8D2);transition:transform .2s,box-shadow .2s}
+.ob-kc:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,30,50,.1)}
+.ob-kt{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}.ob-kc small{font-size:.76rem;color:var(--mute)}
+.ob-kb{height:5px;border-radius:99px;background:var(--soft);overflow:hidden}.ob-kb i{display:block;height:100%;background:var(--c);border-radius:99px}
+.ob-kf{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.ob-dl{width:100%;justify-content:center;min-height:34px;font-size:.82rem;margin-top:2px}
+.ob-kc.dn{opacity:.8}.ob-kempty{border:1.5px dashed var(--line-2);border-radius:12px;padding:16px;text-align:center;font-size:.8rem;color:var(--mute)}
+.ob-main[data-ov="kb"] .ob-kc{animation:fadeUp .3s both}
+/* Yapılacaklar */
+.ob-side{background:var(--surface);border-radius:20px;padding:16px;display:grid;gap:4px;align-content:start}
+.ob-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.ob-sh b{font-size:1.02rem}
+.ob-sl{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 0 2px}
+.ob-td{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);transition:opacity .28s,transform .28s}
+.ob-td.gone{opacity:0;transform:translateX(12px)}
+.ob-ck{width:20px;height:20px;border-radius:7px;border:1.8px solid var(--line-2);background:transparent;flex:none;margin-top:1px;transition:background .15s,border-color .15s}
+.ob-ck:hover{border-color:var(--accent);background:var(--accent-soft)}
+.ob-td.gone .ob-ck{background:var(--accent);border-color:var(--accent)}
+.ob-tt{flex:1;min-width:0;display:grid;line-height:1.3}.ob-tt b{font-size:.88rem;font-weight:600}.ob-tt small{font-size:.74rem;color:var(--mute)}
+.ob-tt[data-oid],.ob-tt[data-obgo]{cursor:pointer}.ob-tt[data-oid]:hover b,.ob-tt[data-obgo]:hover b{color:var(--accent)}
+.ob-none{margin:4px 2px;font-size:.84rem;color:var(--mute)}
+.ob-more{justify-self:start;font-size:.8rem;margin-top:4px}
+.ob-add{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:10px}
+.ob-add input{border:1.5px dashed var(--line-2);border-radius:10px;padding:9px 10px;background:transparent;font:inherit;font-size:.86rem;min-width:0;color:var(--ink)}
+.ob-add input:focus{border-style:solid;border-color:var(--accent);outline:0}
+.ob-add input[type=date]{width:130px;font-size:.78rem}
 .dcell{flex:1 0 58px;min-width:58px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 4px 9px;display:grid;justify-items:center;gap:2px;transition:border-color .2s,background-color .2s,transform .2s}
 .dcell:hover{transform:translateY(-2px);border-color:var(--line-2)}
 .dcell small{font-size:.7rem;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
@@ -2443,8 +2533,10 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     <section class="page" id="pg-orders" hidden aria-labelledby="orTitle">
       <header class="head">
         <div><p class="date" id="orAcc"></p><h1 id="orTitle">Siparişler</h1></div>
-        <div class="actions"><button type="button" class="btn primary" id="orAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Sipariş</button></div>
+        <div class="actions"><div class="period seg ob-sw" id="orView" role="tablist" aria-label="Görünüm"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-ov="ufuk" aria-selected="true">Ufuk</button><button type="button" role="tab" data-ov="cal" aria-selected="false">Takvim</button><button type="button" role="tab" data-ov="kb" aria-selected="false">Pano</button></div><button type="button" class="btn primary" id="orAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Sipariş</button></div>
       </header>
+      <div class="obw" id="orBoard"></div>
+      <h2 class="or-lh">Tüm siparişler</h2>
       <div class="overview">
         <div class="period seg" id="orSt" role="tablist" aria-label="Sipariş durumu">
           <span class="seg-ind" aria-hidden="true"></span>
@@ -2453,8 +2545,8 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
           <button type="button" role="tab" data-ost="all" aria-selected="false">Tümü</button>
         </div>
       </div>
-      <div class="dstats" id="orK"></div>
-      <section class="box" aria-labelledby="orCalT">
+      <div class="dstats" id="orK" hidden></div>
+      <section class="box" aria-labelledby="orCalT" hidden>
         <div class="box-h"><h2 id="orCalT">Teslim takvimi</h2><span class="note">önümüzdeki 14 gün · bir güne dokun, o günün siparişleri kalsın</span></div>
         <div class="orstrip" id="orCal"></div>
         <div class="orfilter" id="orFil" hidden></div>
@@ -3155,8 +3247,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.14',VERDATE='27 Kasım 2026';
+const VERSION='2.15',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.15',['Siparişler sayfası yenilendi: üstte tek cümlelik özet (bu hafta ne var, sıradaki baskıya en geç ne zaman başlanmalı, tahsilat, eksik filament)','Üç görünüm, tek tuşla: Ufuk (teslimler acil / yaklaşıyor / rahat bölgelerinde, baskı pencereleri), Takvim (Notion gibi ay görünümü; teslim, tahsilat, baskı günleri ve tarihli yapılacaklar), Pano (Baskı bekliyor · Üretimde · Teslime hazır · Teslim edildi); seçim hatırlanır','Yanında Yapılacaklar: uygulama siparişlerden işleri kendisi önerir (teslim, tahsilat, baskıya başla, filament al); kendi notlarını ekleyip işaretlersin (asistandaki listeyle aynı)']],
   ['2.14',['Renk ve filament kartı: seri adları kendi sütununda hizalı','Sağ üstte “Detayları göster / gizle”: gizliyken yalnızca renkler ve çubuklar görünür; seçim hatırlanır']],
   ['2.13',['Renk ve filament kartı: renk satırları hizalı; bütün çubuklar aynı uzunlukta, ad ve eksik miktarı alt alta aynı hizada']],
   ['2.12',['Renk ve filament kartı: Kurumsal Set, Kalemlik, Logo, Telefon Standı tek satırda yan yana']],
@@ -7231,10 +7324,114 @@ function ocard(o,t,i){
     <div class="oc-acts"><span class="price">${isFree(o.cust)?`<small style="display:block;font-size:.7rem;color:var(--mute);font-weight:500">maliyet</small>${tl(freeCostOfOrder(o))}`:+o.price?tl(o.price):''}</span>${u!=='done'?`<button type="button" class="btn${ordReady(o)?' primary':''}" data-odel="${o.id}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Teslim edildi</button>`:''}</div>
   </div>`;
 }
+/* ---------- Siparişler panosu: Ufuk · Takvim · Pano + Yapılacaklar ---------- */
+let OV='ufuk',OVM=0,OBANIM=true,OBMORE=false;try{const v=localStorage.getItem('ad-ov');if(['ufuk','cal','kb'].includes(v))OV=v}catch(e){}
+const OBC=['#4B3BEF','#E8865B','#2F80ED','#2FAE66','#B07CE8','#D94F8A','#C9A23F'];
+const obDd=n=>n==null?'tarihsiz':n<0?`${-n} gün gecikti`:n===0?'bugün':n===1?'yarın':`${n} gün sonra`;
+function obData(t,open){
+  return [...open].sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:0).map((o,i)=>{const q=PQ[o.id]||{hrs:0,rest:0,target:0,cum:0},pg=prodProgress(o),n=o.due?diffDays(o.due,t):null,price=isFree(o.cust)?0:(+o.price||0),owe=Math.max(0,price-paidOf(o));
+    const sb=o.due&&q.rest>0&&q.hrs>0?addDays(o.due,-Math.ceil(q.cum/DAYH)):null,pct=pg.target?Math.min(100,pg.done/pg.target*100):0;
+    return{o,q,pg,n,owe,price,sb,pct,ready:pg.target>0&&pg.done>=pg.target,started:pg.done>0,col:OBC[i%OBC.length],name:o.cust||'Müşterisiz'}});
+}
+function obShort(open){
+  const st=stockMap(),need=new Map();
+  open.forEach(o=>{let cov={};try{cov=orderCovered(o)}catch(e){}[...orderNeeds(o).values()].forEach(r=>{const left=Math.max(0,r.need-(cov[r.gk]||0));if(left<=0.5)return;const e=need.get(r.gk)||{...r,left:0};e.left+=left;need.set(r.gk,e)})});
+  return [...need.values()].map(r=>({...r,short:Math.max(0,r.left-groupStock(r.gk,st))})).filter(r=>r.short>0.5);
+}
+function obSugg(t,data,short){
+  const L=[];
+  data.forEach(d=>{const c=d.name;
+    if(d.ready)L.push({key:'dlv:'+d.o.id,pri:d.n==null?99:d.n,text:`Teslim et · ${c}`,sub:`${d.o.due?`${fmtDay(d.o.due)} ${WD[D(d.o.due).getDay()]} · `:''}üretim bitti, hazır`,oid:d.o.id,tag:d.n!=null&&d.n<=3?['late',obDd(d.n)]:d.n!=null?['',obDd(d.n)]:null});
+    if(d.owe>0.5&&(d.ready||(d.n!=null&&d.n<=7)))L.push({key:`pay:${d.o.id}:${Math.round(d.owe)}`,pri:(d.n==null?99:d.n)+0.1,text:`Tahsil et · ${c} · ${tl(d.owe)}`,sub:d.ready?'teslimde alınacak':'teslim yaklaşıyor, henüz ödeme yok',oid:d.o.id,tag:['today','ödeme']});
+    if(d.q.rest>0&&d.sb){const sl=diffDays(d.sb,t);if(sl<=10)L.push({key:'prt:'+d.o.id+(d.started?':g':''),pri:sl,text:`${d.started?'Baskıya devam':'Baskıya başla'} · ${c}`,sub:`${hm(d.q.hrs)} baskı · ${sl<0?`başlama günü ${-sl} gün geçti`:sl===0?'bugün başlamalısın':`en geç ${fmtDay(d.sb)} başla`}`,oid:d.o.id,tag:sl<=0?['late',sl<0?'geç kaldı':'bugün']:sl<=3?['today',`${sl} gün`]:null})}
+  });
+  if(short.length){const tot=short.reduce((a,r)=>a+r.short,0);L.push({key:'buy:'+Math.round(tot/10),pri:2.5,text:`${fmtG(tot)} filament al`,sub:short.map(r=>`${r.col} ${famForC(r.bn,r.sn)} ${fmtG(r.short)}`).join(' · '),go:'#depot',tag:['late','eksik']})}
+  const dis=new Set(todos().filter(x=>x.auto).map(x=>x.auto));
+  return L.filter(x=>!dis.has(x.key)).sort((a,b)=>a.pri-b.pri);
+}
+function obHead(t,data,short){
+  const late=data.filter(d=>d.n!=null&&d.n<0),wk=data.filter(d=>d.n!=null&&d.n>=0&&d.n<=7).sort((a,b)=>a.n-b.n);
+  let l1;
+  if(late.length)l1=`<span class="hl-r">${late.length} sipariş gecikti</span>: ${esc(late.map(d=>d.name).slice(0,3).join(', '))}.`;
+  else if(wk.length===1){const f=wk[0];l1=`Bu hafta <span class="hl-g">1 teslim</span> var: ${esc(f.name)}, <span class="hl-y">${obDd(f.n)}</span>${f.ready?', hazır':''}.`}
+  else if(wk.length)l1=`Bu hafta <span class="hl-g">${wk.length} teslim</span> var · ilki ${esc(wk[0].name)}, <span class="hl-y">${obDd(wk[0].n)}</span>.`;
+  else l1=data.length?'Bu hafta teslim yok. <span class="hl-g">Rahat bir hafta.</span>':'Bekleyen sipariş yok. <span class="hl-g">Yeni iş alabilirsin.</span>';
+  const nx=data.filter(d=>d.q.rest>0&&d.sb).sort((a,b)=>a.sb<b.sb?-1:1)[0];
+  const l2=nx?`Sıradaki iş ${esc(nx.name)}: ${diffDays(nx.sb,t)<=0?'<b class="hl-y">bugün</b> baskıya başlamalısın':`en geç <b class="hl-y">${fmtDay(nx.sb)}</b> baskıya başlamalısın`}.`:data.some(d=>d.q.rest>0)?'Bekleyen baskıların süresi bilinmiyor; kütüphanede ürünlere süre gir.':data.length?'Bütün baskılar bitti.':'';
+  const owe=data.reduce((a,d)=>a+d.owe,0),sh=short.reduce((a,r)=>a+r.short,0);
+  return `<div class="ob-head"><div class="ob-hl"><div class="ob-l1">${l1}</div>${l2?`<div class="ob-l2">${l2}</div>`:''}</div><div class="ob-hr">${owe>0.5?`<span><b>${tl(owe)}</b> tahsil edilecek</span>`:'<span>✓ tahsilat yok</span>'}${sh>0.5?`<span class="ob-hw">${fmtG(sh)} filament eksik</span>`:'<span>filament yeterli</span>'}</div></div>`;
+}
+function obRing(p,c){return `<i class="ob-ring" style="--p:${p}%;--c:${c}"><i></i></i>`}
+function obUfuk(t,data,anim){
+  const it=data.filter(d=>d.o.due);
+  if(!it.length)return '<div class="ob-empty">Teslim tarihi olan bekleyen sipariş yok.</div>';
+  const maxD=Math.max(60,...it.map(d=>d.n));
+  const X=n=>n<0?3:n<=30?7+n/30*55:62+Math.log(n/30)/Math.log(maxD/30)*35;
+  const zone=n=>n<0?'r':n<=3?'r':n<=14?'y':'n';
+  const ticks=[[0,'Bugün'],[3,'+3 gün'],[7,'1 hafta'],[14,'2 hafta'],[30,'1 ay'],...(maxD>=60?[[60,'2 ay']]:[]),...(maxD>90?[[maxD,`${Math.round(maxD/30)} ay`]]:[])];
+  const rows=[-99,-99,-99];
+  const pins=it.sort((a,b)=>a.n-b.n).map((d,i)=>{const x=X(d.n);let r=rows.findIndex(v=>x-v>17);if(r<0)r=rows.indexOf(Math.min(...rows));rows[r]=x;const z=d.ready?'g':zone(d.n);
+    return `<div class="ob-pin z-${z}" style="--x:${x}%;--row:${r};--i:${i};--ax:${x<12?'-12%':x>86?'-88%':'-50%'}" data-oid="${d.o.id}" tabindex="0" role="button" aria-label="${esc(d.name)}: ${obDd(d.n)}"><div class="ob-pc">${obRing(d.ready?100:d.pct,d.ready?'#2FAE66':d.col)}<span><b>${esc(d.name)}</b><small>${d.n<0?obDd(d.n):`${d.n} gün`} · ${d.ready?'hazır ✓':`${nf.format(d.pg.done)}/${nf.format(d.pg.target)}`}</small></span></div><i class="ob-stem"></i><i class="ob-dot"></i></div>`}).join('');
+  const bars=it.filter(d=>d.sb&&d.q.rest>0).map((d,bi)=>{const a=diffDays(d.sb,t),b=a+Math.max(1,Math.ceil(d.q.hrs/DAYH)),l=X(Math.max(a,-1)),w=Math.max(1.5,X(b)-l);return `<div class="ob-pb${l>55?' rt':''}" style="left:${l}%;width:${w}%;--c:${d.col};top:${10-(bi%2)*30}px" title="${esc(d.name)} baskısı"><span>${esc(d.name)} baskısı · ${a<=0?'şimdi':`en geç ${fmtDay(d.sb)} başla`}</span></div>`}).join('');
+  return `<div class="ob-uf${anim?' anim':''}"><div class="ob-zones"><i class="zr" style="left:0;width:${X(3)}%"></i><i class="zy" style="left:${X(3)}%;width:${X(14)-X(3)}%"></i><i class="zn" style="left:${X(14)}%;right:0"></i><span style="left:${X(1.5)}%">ACİL</span><span style="left:${(X(3)+X(14))/2}%">YAKLAŞIYOR</span><span style="left:${(X(14)+100)/2}%">RAHAT</span></div>
+    ${ticks.map(([n,l])=>`<i class="ob-tk" style="left:${X(n)}%"></i><span class="ob-tl" style="left:${X(n)}%">${l}</span>`).join('')}
+    <div class="ob-bars">${bars}</div>${pins}</div>
+    <div class="ob-ul">${data.map((d,i)=>`<div class="ob-ur" data-oid="${d.o.id}" role="button" tabindex="0" style="--i:${i}"><span class="ob-un" style="color:${d.n==null?'var(--mute)':d.n<=3?'var(--late)':d.n<=14?'#B26A00':'var(--mute)'}"><b>${d.n==null?'—':d.n<0?-d.n:d.n}</b><small>${d.n==null?'tarihsiz':d.n<0?'gün gecikti':d.n===0?'bugün':'gün'}</small></span><span class="ob-um"><b>${esc(d.name)}</b><small>${d.ready?'teslime hazır':d.q.rest>0&&d.sb?`${hm(d.q.hrs)} baskı · en geç ${fmtDay(d.sb)} başla`:`${nf.format(d.pg.done)}/${nf.format(d.pg.target)} üretildi`}</small></span><span class="ob-kb"><i style="width:${d.ready?100:Math.max(d.pct,1)}%;--c:${d.ready?'#2FAE66':d.col}"></i></span><b class="ob-up">${d.price?tl(d.price):''}${d.owe>0.5?'<small>ödenmedi</small>':d.price?'<small class="ok2">ödendi</small>':''}</b></div>`).join('')}</div>`;
+}
+function obCal(t,data){
+  const t0=D(t),start=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-((t0.getDay()+6)%7)+OVM*35),endD=new Date(start);endD.setDate(start.getDate()+34);
+  const dueBy={},prt={},tds={};
+  data.forEach(d=>{if(d.o.due)(dueBy[d.o.due]=dueBy[d.o.due]||[]).push(d);if(d.sb&&d.q.rest>0){const n=Math.max(1,Math.ceil(d.q.hrs/DAYH));for(let k=0;k<n;k++){const day=addDays(d.sb,k);(prt[day]=prt[day]||[]).push(d)}}});
+  todoOpen().filter(x=>x.due).forEach(x=>{(tds[x.due]=tds[x.due]||[]).push(x)});
+  let cells='';for(let k=0;k<35;k++){const dt=new Date(start);dt.setDate(start.getDate()+k);const ds=iso(dt),inM=ds>=t,wk=dt.getDay()===0||dt.getDay()===6;
+    const ev=(dueBy[ds]||[]).map(d=>`<div class="ob-ev" style="--c:${d.ready?'#2FAE66':d.col}" data-oid="${d.o.id}" role="button" tabindex="0">● ${esc(d.name)} · teslim</div>${d.owe>0.5?`<div class="ob-ev pay">₺ ${tl(d.owe)} tahsil</div>`:''}`).join('')
+      +(tds[ds]||[]).map(x=>`<div class="ob-ev td">☐ ${esc(x.text)}</div>`).join('')
+      +((prt[ds]||[]).length?`<div class="ob-pr">${prt[ds].map(d=>`<i style="background:${d.col}" title="${esc(d.name)} baskısı"></i>`).join('')}</div>`:'');
+    cells+=`<div class="ob-cd${inM?'':' out'}${wk?' wk':''}${ds===t?' today':''}"><span class="ob-cn">${dt.getDate()===1||k===0?`${dt.getDate()} ${MON[dt.getMonth()]}`:dt.getDate()}</span>${ev}</div>`}
+  return `<div class="ob-cal"><div class="ob-ch"><b>${OVM?'':'Önümüzdeki 5 hafta · '}${start.getDate()} ${MON[start.getMonth()]} – ${endD.getDate()} ${MON[endD.getMonth()]}</b><button type="button" class="ob-nb" data-ovm="-1" aria-label="Önceki ay">‹</button><button type="button" class="ob-nb" data-ovm="1" aria-label="Sonraki ay">›</button>${OVM?'<button type="button" class="lnk" data-ovm="0">Bugün</button>':''}<span class="ob-lg"><i style="background:var(--accent)"></i>teslim <i class="pay"></i>tahsilat <i class="bar"></i>baskı günü</span></div>
+    <div class="ob-cg">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(x=>`<div class="ob-wd">${x}</div>`).join('')}${cells}</div></div>`;
+}
+function obKb(t,data,done){
+  const card=d=>`<div class="ob-kc" data-oid="${d.o.id}" tabindex="0" role="button" style="--c:${d.col}"><div class="ob-kt"><b>${esc(d.name)}</b>${d.price?`<b>${tl(d.price)}</b>`:''}</div><small>${esc(Array.isArray(d.o.lines)&&d.o.lines.length>1?`${d.o.lines.length} ürün`:`${d.o.item||'Ürün'}${+d.o.qty>1?` ×${nf.format(d.o.qty)}`:''}`)}${d.q.rest>0&&d.q.hrs?` · ${hm(d.q.hrs)} baskı`:''}</small><span class="ob-kb"><i style="width:${d.ready?100:Math.max(d.pct,1)}%"></i></span><div class="ob-kf">${d.o.due?`<span class="chip ${d.n<0||d.n<=3?'late':d.n<=14?'today':''}">${d.n<0?obDd(d.n):d.n===0?'bugün':`${d.n} gün`}</span>`:'<span class="chip">tarihsiz</span>'}${d.owe>0.5?`<span class="chip today">${tl(d.owe)} alınacak</span>`:d.price?'<span class="chip ok">ödendi</span>':''}${d.ready?`<button type="button" class="btn primary ob-dl" data-obdel="${d.o.id}">✓ Teslim edildi</button>`:''}</div></div>`;
+  const cols=[['Baskı bekliyor','#9AA2B0',data.filter(d=>!d.started&&!d.ready)],['Üretimde','var(--accent)',data.filter(d=>d.started&&!d.ready)],['Teslime hazır','#2FAE66',data.filter(d=>d.ready)]];
+  const dn=done.filter(o=>o.doneAt&&diffDays(t,o.doneAt)<=21).sort((a,b)=>a.doneAt<b.doneAt?1:-1).slice(0,6);
+  return `<div class="ob-kbw">${cols.map(([h,c,L])=>`<div class="ob-col"><div class="ob-colh"><i style="background:${c}"></i><b>${h}</b><span>${L.length}</span></div>${L.length?L.map(card).join(''):'<div class="ob-kempty">Boş</div>'}</div>`).join('')}
+    <div class="ob-col dn"><div class="ob-colh"><i style="background:#C2C8D2"></i><b>Teslim edildi</b><span>${dn.length}</span></div>${dn.length?dn.map(o=>`<div class="ob-kc dn" data-oid="${o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(o.cust||'Müşterisiz')}</b></div><small>${esc(o.item||'')}</small><div class="ob-kf"><span class="chip ok">✓ ${fmtDay(o.doneAt)}</span>${!isFree(o.cust)&&(+o.price||0)-paidOf(o)>0.5?`<span class="chip today">${tl((+o.price||0)-paidOf(o))} alınacak</span>`:''}</div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`;
+}
+function obSide(t,sugg){
+  const man=todoOpen(),N=OBMORE?sugg.length:Math.min(3,sugg.length);
+  const row=(x,auto)=>`<div class="ob-td${auto?'':' man'}" data-obk="${esc(auto?'a:'+x.key:'t:'+x.id)}"><button type="button" class="ob-ck" data-obck aria-label="Yapıldı"></button><span class="ob-tt"${x.oid?` data-oid="${x.oid}" role="button" tabindex="0"`:x.go?` data-obgo="${x.go}" role="button" tabindex="0"`:''}><b>${esc(x.text)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span>${x.tag?`<span class="chip ${x.tag[0]}">${esc(x.tag[1])}</span>`:auto?'':(x.due?todoDue(x.due):'')}</div>`;
+  return `<aside class="ob-side"><div class="ob-sh"><b>Yapılacaklar</b><span class="chip">${sugg.length+man.length}</span></div>
+    <div class="ob-sl">Şimdi · uygulamanın önerdikleri</div>${sugg.length?sugg.slice(0,N).map(x=>row(x,true)).join('')+(sugg.length>3?`<button type="button" class="lnk ob-more" data-obmore>${OBMORE?'Daha az göster':`+${sugg.length-3} öneri daha`}</button>`:''):'<p class="ob-none">✓ Şu an önerilecek iş yok.</p>'}
+    <div class="ob-sl">Benim notlarım</div>${man.length?man.slice(0,8).map(x=>row(x,false)).join(''):'<p class="ob-none">Henüz not yok.</p>'}
+    <div class="ob-add"><input id="obIn" data-nodirty placeholder="＋ Yapılacak ekle…" aria-label="Yapılacak ekle"><input id="obDue" type="date" data-nodirty aria-label="Tarih (isteğe bağlı)"></div></aside>`;
+}
+function renderBoard(t,open,done,anim){
+  const box=$('orBoard');if(!box)return;
+  const data=obData(t,open),short=obShort(open),sugg=obSugg(t,data,short);
+  const v=OV==='cal'?obCal(t,data):OV==='kb'?obKb(t,data,done):obUfuk(t,data,anim);
+  const keepIn=$('obIn')&&document.activeElement===$('obIn')?$('obIn').value:null;
+  box.innerHTML=obHead(t,data,short)+`<div class="ob-grid"><div class="ob-main${anim?' in':''}" data-ov="${OV}">${v}</div>${obSide(t,sugg)}</div>`;
+  if(keepIn!=null){$('obIn').value=keepIn;$('obIn').focus()}
+  $('orView').querySelectorAll('[data-ov]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ov===OV));placeInd($('orView'));
+}
+$('orView').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b||b.dataset.ov===OV)return;OV=b.dataset.ov;try{localStorage.setItem('ad-ov',OV)}catch(er){}OBANIM=true;renderOrders()});
+$('orBoard').addEventListener('click',e=>{
+  const nb=e.target.closest('[data-ovm]');if(nb){OVM=nb.dataset.ovm==='0'?0:OVM+(+nb.dataset.ovm);renderOrders();return}
+  if(e.target.closest('[data-obmore]')){OBMORE=!OBMORE;renderOrders();return}
+  const go=e.target.closest('[data-obgo]');if(go){location.hash=go.dataset.obgo;return}
+  const dl=e.target.closest('[data-obdel]');if(dl){e.stopPropagation();const o=S.orders.find(x=>x.id===dl.dataset.obdel);if(o){openOrder(o);$('oDeliverBtn').click()}return}
+  const ck=e.target.closest('[data-obck]');if(ck){e.stopPropagation();const r=ck.closest('[data-obk]'),k=r.dataset.obk;r.classList.add('gone');
+    setTimeout(()=>{if(k.startsWith('t:')){const x=S.notes.find(n=>n.id===k.slice(2));if(x)put('notes',{...x,done:true,doneAt:Date.now()})}
+      else{const tx=r.querySelector('.ob-tt b').textContent;put('notes',{id:`${ACC}_todo_${uid()}`,acc:ACC,kind:'todo',text:tx,done:true,doneAt:Date.now(),t:Date.now(),auto:k.slice(2)})}
+      toast('✓ Yapıldı');try{renderTodo()}catch(er){}renderOrders()},REDUCE()?0:280);return}
+});
+$('orBoard').addEventListener('keydown',e=>{if((e.target.id==='obIn'||e.target.id==='obDue')&&e.key==='Enter'){e.preventDefault();if(todoAdd($('obIn').value,$('obDue').value)){$('obIn').value='';try{renderTodo()}catch(er){}renderOrders();toast('Eklendi');setTimeout(()=>{const i=$('obIn');if(i)i.focus()},0)}}});
 function renderOrders(){
   const t=todayISO(),anim=ORANIM&&!REDUCE();ORANIM=false;
   const all=mine('orders'),open=all.filter(o=>o.status!=='done'),done=all.filter(o=>o.status==='done');
   buildPQ(open);
+  try{renderBoard(t,open,done,OBANIM&&!REDUCE())}catch(er){console.error(er)}OBANIM=false;
   $('orSt').querySelectorAll('[data-ost]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.ost===ORST);const c={open:open.length,done:done.length,all:all.length}[b.dataset.ost];b.textContent=b.textContent.replace(/\s*\(\d+\)$/,'')+` (${c})`});placeInd($('orSt'));
   const late=open.filter(o=>o.due&&o.due<t),tod=open.filter(o=>o.due===t),wk=open.filter(o=>o.due&&o.due>t&&o.due<=addDays(t,7));
   const mo=open.filter(o=>!isFree(o.cust)),val=mo.reduce((a,o)=>a+(+o.price||0),0),owe=mo.reduce((a,o)=>a+Math.max(0,(+o.price||0)-paidOf(o)),0);
