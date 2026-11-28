@@ -3254,14 +3254,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.17-1795892577"></script>
+<script src="shim.js?v=2.18-1795905215"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.17',VERDATE='27 Kasım 2026';
+const VERSION='2.18',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.18',['Renk ve filament kartı: Kurumsal Set / parça arasında geçerken toplam gram sayarak değişir, çubuklar sırayla dolar, renk şeridi ve satırlar süzülerek gelir; Maliyet sekmesi açılınca da aynı']],
   ['2.17',['Yumuşak geçişler: bir sayfaya geçince bölümler sırayla süzülerek gelir','Siparişler’de Ufuk · Takvim · Pano arasında geçerken içerik seçtiğin yöne kayar, yükseklik yumuşakça değişir; takvim günleri, pano kartları ve liste satırları sırayla belirir','Özet satırı gizlenirken yumuşakça kapanır']],
   ['2.16',['Siparişler: üstteki “Özet” satırı gizlenebilir; sağ üstteki “Özet” düğmesiyle ya da satırın ✕ işaretiyle; seçim hatırlanır']],
   ['2.15',['Siparişler sayfası yenilendi: üstte tek cümlelik özet (bu hafta ne var, sıradaki baskıya en geç ne zaman başlanmalı, tahsilat, eksik filament)','Üç görünüm, tek tuşla: Ufuk (teslimler acil / yaklaşıyor / rahat bölgelerinde, baskı pencereleri), Takvim (Notion gibi ay görünümü; teslim, tahsilat, baskı günleri ve tarihli yapılacaklar), Pano (Baskı bekliyor · Üretimde · Teslime hazır · Teslim edildi); seçim hatırlanır','Yanında Yapılacaklar: uygulama siparişlerden işleri kendisi önerir (teslim, tahsilat, baskıya başla, filament al); kendi notlarını ekleyip işaretlersin (asistandaki listeyle aynı)']],
@@ -4534,9 +4535,20 @@ function mtopHTML(k,i,j,pt,l){
   return `<button type="button" class="mtop empty" ${at} aria-label="${esc(pt.name)} ${j+1}. renk: filament seçilmedi"><i class="mspool"></i><span class="ft"><b>Filament seç</b><small>seçmek için dokun</small></span>${chev}</button>`;
 }
 /* Sipariş > Maliyet: tek özet kartı (set ya da parça seçilir) + istenen parçaların düzenleyicisi */
-const MST={};let MCFRESH=true,MDET=false;try{MDET=localStorage.getItem('ad-mdet')==='1'}catch(e){}
+const MST={};let MCSW=false,MCFRESH=true,MDET=false;try{MDET=localStorage.getItem('ad-mdet')==='1'}catch(e){}
 function mstOf(){const key=editOrder&&editOrder.id||'new';if(!MST[key])MST[key]={sel:'set',show:new Set()};return MST[key]}
 const EYE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A9.8 9.8 0 0112 5c5 0 9 4.5 10 7-.4 1-1.2 2.4-2.4 3.6M6.6 6.6C4.4 8 3 10.2 2 12c1 2.5 5 7 10 7 1.6 0 3.1-.4 4.4-1.1"/></svg>';
+function mcAnim(cw,fromG,sw){
+  if(REDUCE())return;const card=cw.querySelector('.mcard');if(!card)return;
+  const kg=card.querySelector('.mcd-kg'),to=kg?+kg.dataset.g:0,from=fromG==null?0:fromG;
+  const show=g=>g>=1000?`${nf.format(Math.round(g/10)/100)} <small>kg</small>`:`${nf.format(Math.round(g))} <small>g</small>`;
+  if(kg&&Math.abs(to-from)>0.5){const t0=performance.now(),dur=750;kg.innerHTML=show(from);const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);kg.innerHTML=show(from+(to-from)*e);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  card.querySelectorAll('.mcd-bar b').forEach((b,i)=>{const w=b.dataset.w+'%';b.style.transition='none';b.style.width='0%';b.offsetWidth;setTimeout(()=>{b.style.transition='width .8s cubic-bezier(.2,.9,.3,1)';b.style.width=w},120+i*90)});
+  const mx=card.querySelector('.mcd-mix');if(mx)try{mx.animate([{transform:'scaleX(0)',opacity:.3},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,.9,.3,1)',transformOrigin:'left'})}catch(e){}
+  card.querySelectorAll('.mcd-sw,.mcd-v,.mcd-f,.mcd-x').forEach((el,i)=>{try{el.animate([{opacity:0,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:340,delay:100+Math.floor(i/ (card.classList.contains('det')?4:1))*90,easing:'ease-out',fill:'backwards'})}catch(e){}});
+  card.querySelectorAll('.mcd-w,.mcd-m,.mcd-ok').forEach((el,i)=>{try{el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:320,delay:60+i*70,easing:'ease-out',fill:'backwards'})}catch(e){}});
+  if(sw){const sel=card.querySelector('.mch.sel>button');if(sel)try{sel.animate([{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'none'}],{duration:320,easing:'ease-out'})}catch(e){}}
+}
 function mixCardHTML(setRows,q,plog,recNow){
   const M=MIX.o,st=mstOf(),k='o';
   const ls=mixLineStock(k,q,plog,[],recNow);
@@ -4558,7 +4570,7 @@ function mixCardHTML(setRows,q,plog,recNow){
   const dist=rows.length?`<div class="mcd-rows"><button type="button" class="mcd-tg" data-mdet aria-expanded="${MDET}">${MDET?'Detayları gizle ▴':'Detayları göster ▾'}</button>${rows.map(r=>{const w=r.need?Math.min(100,r.ready/r.need*100):0,ms=r.need-r.ready;return `<div class="mcd-r"><i class="mcd-sw" style="background:${r.hx}"></i><span class="mcd-bar"><b data-w="${w.toFixed(1)}" class="${w>=99.5?'ok':''}" style="width:${w.toFixed(1)}%"></b></span><span class="mcd-v">${esc(r.col)}</span><span class="mcd-f">${esc(r.fam||'')}</span><span class="mcd-x">${ms>0.5?`<b class="ms">${fmtG(ms)} eksik</b>`:`<b class="ok">✓ ${fmtG(r.need)}</b>`}</span></div>`}).join('')}</div>`:'<div class="mcd-rows"><span class="mcd-v" style="opacity:.8">Renk seçilince dağılım burada görünür</span></div>';
   const who=esc(st.sel==='set'||!multi?(multi?setName:cur.name):short(cur.name)),cn=st.sel==='set'||!multi?(multi?q:(parts[0]?parts[0].cnt:q)):((parts.find(x=>x.pid===st.sel)||{}).cnt||q);
   return `<div class="phero mcard${MDET?' det':''}" data-phk="mixc:${esc(editOrder&&editOrder.id||'new')}" data-pct="${pct}">
-    <div class="mcd-top"><div class="mcd-l"><span class="mcd-kg">${(cur.need>=1000?nf.format(Math.round(cur.need/10)/100):nf.format(Math.round(cur.need)))} <small>${cur.need>=1000?'kg':'g'}</small></span><span class="mcd-w">${multi&&st.sel==='set'?`${nf.format(cn)} ${who}`:`${who} · ${nf.format(cn)} adet`}</span>${noSel?'':miss>0.5?`<span class="mcd-m">${fmtG(miss)} eksik</span>`:'<span class="mcd-ok">✓ hepsi depoda</span>'}</div>${dist}</div>
+    <div class="mcd-top"><div class="mcd-l"><span class="mcd-kg" data-g="${r2(cur.need)}">${(cur.need>=1000?nf.format(Math.round(cur.need/10)/100):nf.format(Math.round(cur.need)))} <small>${cur.need>=1000?'kg':'g'}</small></span><span class="mcd-w">${multi&&st.sel==='set'?`${nf.format(cn)} ${who}`:`${who} · ${nf.format(cn)} adet`}</span>${noSel?'':miss>0.5?`<span class="mcd-m">${fmtG(miss)} eksik</span>`:'<span class="mcd-ok">✓ hepsi depoda</span>'}</div>${dist}</div>
     ${chips}</div>`;
 }
 function renderMix(k){
@@ -4683,7 +4695,7 @@ function mixTotals(k){
       :'<span class="k">Renk seçince bu siparişte ne kadar filament kullanılacağı, depoda ne olduğu ve ne alman gerektiği burada görünür.</span>')
       +(miss?'<span class="k">Rengi seçilmemiş satırlar hesaba katılmaz.</span>':'');
     BOK=shortRows.map(r=>({col:r.col,bn:r.bn,sn:r.sn,short:r.short}));
-    {const cw=box.querySelector('[data-mcard]');if(cw){cw.innerHTML=mixCardHTML(rows,q,plog,recNow);prodAnimate(cw,'mixc:'+(editOrder&&editOrder.id||'new'),{fresh:MCFRESH});MCFRESH=false}}
+    {const cw=box.querySelector('[data-mcard]');if(cw){const g0=(cw.querySelector('.mcd-kg')||{}).dataset;const prevG=g0&&g0.g!=null?+g0.g:null;cw.innerHTML=mixCardHTML(rows,q,plog,recNow);if(MCSW||MCFRESH)mcAnim(cw,MCFRESH?0:prevG,MCSW);else prodAnimate(cw,'mixc:'+(editOrder&&editOrder.id||'new'),{});MCFRESH=false;MCSW=false}}
     return;
   }
   box.querySelector('[data-mtot]').innerHTML=(uses.length?`<span class="k">${k==='o'&&plog.length?'Teslimde depodan düşecek (üretilenler zaten düştü)':'Depodan düşecek'}</span>`+uses.map(u=>{const own=k==='s'||(rec&&rec.status==='done')?prev.filter(x=>x.c===u.c).reduce((a,x)=>a+(+x.g||0),0):0,left=(st[u.c]||0)+own-u.g,c=invGet(u.c);
@@ -4763,7 +4775,7 @@ function fcalcBuy(k){
     if(k==='o'&&e.target.closest('[data-gocost]')){OTAB='cost';paintOTab();return}
     if(k==='o'){const st=mstOf();
       if(e.target.closest('[data-mdet]')){MDET=!MDET;try{localStorage.setItem('ad-mdet',MDET?'1':'0')}catch(er){}const c=box.querySelector('.mcard'),b=box.querySelector('[data-mdet]');if(c)c.classList.toggle('det',MDET);if(b){b.setAttribute('aria-expanded',MDET);b.textContent=MDET?'Detayları gizle ▴':'Detayları göster ▾'}return}
-      const ms=e.target.closest('[data-msel]');if(ms){if(st.sel!==ms.dataset.msel){st.sel=ms.dataset.msel;mixTotals('o')}return}
+      const ms=e.target.closest('[data-msel]');if(ms){if(st.sel!==ms.dataset.msel){st.sel=ms.dataset.msel;MCSW=true;mixTotals('o')}return}
       const sh=e.target.closest('[data-mshow]');if(sh){const id=sh.dataset.mshow,M=MIX.o;let first=null;
         if(id==='set'){const all=M.parts.every(p=>st.show.has(p.pid));if(all)st.show.clear();else{M.parts.forEach(p=>st.show.add(p.pid));first=M.parts[0]&&M.parts[0].pid}}
         else if(st.show.has(id))st.show.delete(id);else{st.show.add(id);first=id}
