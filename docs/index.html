@@ -1462,6 +1462,10 @@ table:has(.exb){min-width:560px}
 @media (max-width:1050px){.ob-grid{grid-template-columns:1fr}}
 .ob-main{background:var(--surface);border-radius:20px;padding:16px;min-width:0}
 .ob-main.in{animation:fadeUp .35s both}
+.ob-main.in[data-dir="1"]{animation:obInR .42s cubic-bezier(.2,.9,.3,1) both}.ob-main.in[data-dir="-1"]{animation:obInL .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes obInR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes obInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.ob-main[data-ov="kb"] .ob-kc{animation:none}
 .ob-empty{padding:30px;text-align:center;color:var(--mute)}
 /* Ufuk */
 .ob-uf{position:relative;height:270px;margin:4px 6px}
@@ -1523,7 +1527,6 @@ table:has(.exb){min-width:560px}
 .ob-kb{height:5px;border-radius:99px;background:var(--soft);overflow:hidden}.ob-kb i{display:block;height:100%;background:var(--c);border-radius:99px}
 .ob-kf{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.ob-dl{width:100%;justify-content:center;min-height:34px;font-size:.82rem;margin-top:2px}
 .ob-kc.dn{opacity:.8}.ob-kempty{border:1.5px dashed var(--line-2);border-radius:12px;padding:16px;text-align:center;font-size:.8rem;color:var(--mute)}
-.ob-main[data-ov="kb"] .ob-kc{animation:fadeUp .3s both}
 /* Yapılacaklar */
 .ob-side{background:var(--surface);border-radius:20px;padding:16px;display:grid;gap:4px;align-content:start}
 .ob-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.ob-sh b{font-size:1.02rem}
@@ -3251,14 +3254,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.16-1795892378"></script>
+<script src="shim.js?v=2.17-1795892577"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.16',VERDATE='27 Kasım 2026';
+const VERSION='2.17',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.17',['Yumuşak geçişler: bir sayfaya geçince bölümler sırayla süzülerek gelir','Siparişler’de Ufuk · Takvim · Pano arasında geçerken içerik seçtiğin yöne kayar, yükseklik yumuşakça değişir; takvim günleri, pano kartları ve liste satırları sırayla belirir','Özet satırı gizlenirken yumuşakça kapanır']],
   ['2.16',['Siparişler: üstteki “Özet” satırı gizlenebilir; sağ üstteki “Özet” düğmesiyle ya da satırın ✕ işaretiyle; seçim hatırlanır']],
   ['2.15',['Siparişler sayfası yenilendi: üstte tek cümlelik özet (bu hafta ne var, sıradaki baskıya en geç ne zaman başlanmalı, tahsilat, eksik filament)','Üç görünüm, tek tuşla: Ufuk (teslimler acil / yaklaşıyor / rahat bölgelerinde, baskı pencereleri), Takvim (Notion gibi ay görünümü; teslim, tahsilat, baskı günleri ve tarihli yapılacaklar), Pano (Baskı bekliyor · Üretimde · Teslime hazır · Teslim edildi); seçim hatırlanır','Yanında Yapılacaklar: uygulama siparişlerden işleri kendisi önerir (teslim, tahsilat, baskıya başla, filament al); kendi notlarını ekleyip işaretlersin (asistandaki listeyle aynı)']],
   ['2.14',['Renk ve filament kartı: seri adları kendi sütununda hizalı','Sağ üstte “Detayları göster / gizle”: gizliyken yalnızca renkler ve çubuklar görünür; seçim hatırlanır']],
@@ -7336,7 +7340,7 @@ function ocard(o,t,i){
   </div>`;
 }
 /* ---------- Siparişler panosu: Ufuk · Takvim · Pano + Yapılacaklar ---------- */
-let OV='ufuk',OVM=0,OBANIM=true,OBMORE=false,OBHEAD=true;try{OBHEAD=localStorage.getItem('ad-obhead')!=='0'}catch(e){}try{const v=localStorage.getItem('ad-ov');if(['ufuk','cal','kb'].includes(v))OV=v}catch(e){}
+let OV='ufuk',OVM=0,OBANIM=true,OBDIR=0,OBMORE=false,OBHEAD=true;try{OBHEAD=localStorage.getItem('ad-obhead')!=='0'}catch(e){}try{const v=localStorage.getItem('ad-ov');if(['ufuk','cal','kb'].includes(v))OV=v}catch(e){}
 const OBC=['#4B3BEF','#E8865B','#2F80ED','#2FAE66','#B07CE8','#D94F8A','#C9A23F'];
 const obDd=n=>n==null?'tarihsiz':n<0?`${-n} gün gecikti`:n===0?'bugün':n===1?'yarın':`${n} gün sonra`;
 function obData(t,open){
@@ -7422,17 +7426,25 @@ function renderBoard(t,open,done,anim){
   const data=obData(t,open),short=obShort(open),sugg=obSugg(t,data,short);
   const v=OV==='cal'?obCal(t,data):OV==='kb'?obKb(t,data,done):obUfuk(t,data,anim);
   const keepIn=$('obIn')&&document.activeElement===$('obIn')?$('obIn').value:null;
+  const om=box.querySelector('.ob-main'),h0=anim&&OBDIR&&om?om.offsetHeight:0;
   const tg=$('orHeadTg');if(tg)tg.setAttribute('aria-pressed',OBHEAD);
-  box.innerHTML=(OBHEAD?obHead(t,data,short):'')+`<div class="ob-grid"><div class="ob-main${anim?' in':''}" data-ov="${OV}">${v}</div>${obSide(t,sugg)}</div>`;
+  box.innerHTML=(OBHEAD?obHead(t,data,short):'')+`<div class="ob-grid"><div class="ob-main${anim?' in':''}${anim&&!OBDIR?' first':''}" data-ov="${OV}" data-dir="${OBDIR}">${v}</div>${obSide(t,sugg)}</div>`;
   if(keepIn!=null){$('obIn').value=keepIn;$('obIn').focus()}
   $('orView').querySelectorAll('[data-ov]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ov===OV));placeInd($('orView'));
+  if(anim){const m=box.querySelector('.ob-main');
+    if(h0&&m){const h1=m.offsetHeight;if(Math.abs(h1-h0)>4)try{m.animate([{height:h0+'px',overflow:'hidden'},{height:h1+'px',overflow:'hidden'}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'})}catch(e){}}
+    const items=m?m.querySelectorAll(OV==='cal'?'.ob-cd':OV==='kb'?'.ob-col,.ob-kc':'.ob-ur'):[];
+    items.forEach((el,i)=>{try{el.animate([{opacity:0,transform:OV==='kb'?'translateY(10px)':'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,delay:Math.min(i,24)*(OV==='cal'?12:45)+80,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'})}catch(e){}});
+    if(!OBDIR)box.querySelectorAll('.ob-td').forEach((el,i)=>{try{el.animate([{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:340,delay:200+i*45,easing:'ease-out',fill:'backwards'})}catch(e){}});
+  }
+  OBDIR=0;
 }
 const obSetHead=v=>{OBHEAD=v;try{localStorage.setItem('ad-obhead',v?'1':'0')}catch(er){}renderOrders();if(v&&!REDUCE()){const h=$('orBoard').querySelector('.ob-head');if(h)h.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}};
-$('orHeadTg').addEventListener('click',()=>obSetHead(!OBHEAD));
-$('orView').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b||b.dataset.ov===OV)return;OV=b.dataset.ov;try{localStorage.setItem('ad-ov',OV)}catch(er){}OBANIM=true;renderOrders()});
+$('orHeadTg').addEventListener('click',()=>{if(OBHEAD){const h=$('orBoard').querySelector('[data-obhide]');if(h){h.click();return}}obSetHead(!OBHEAD)});
+$('orView').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b||b.dataset.ov===OV)return;const ord=['ufuk','cal','kb'];OBDIR=ord.indexOf(b.dataset.ov)>ord.indexOf(OV)?1:-1;OV=b.dataset.ov;try{localStorage.setItem('ad-ov',OV)}catch(er){}OBANIM=true;renderOrders()});
 $('orBoard').addEventListener('click',e=>{
   const nb=e.target.closest('[data-ovm]');if(nb){OVM=nb.dataset.ovm==='0'?0:OVM+(+nb.dataset.ovm);renderOrders();return}
-  if(e.target.closest('[data-obhide]')){obSetHead(false);return}
+  if(e.target.closest('[data-obhide]')){const h=$('orBoard').querySelector('.ob-head');if(h&&!REDUCE()){h.animate([{opacity:1,transform:'none',maxHeight:h.offsetHeight+'px'},{opacity:0,transform:'translateY(-8px)',maxHeight:'0px',paddingTop:0,paddingBottom:0}],{duration:260,easing:'ease-in'}).onfinish=()=>obSetHead(false)}else obSetHead(false);return}
   if(e.target.closest('[data-obmore]')){OBMORE=!OBMORE;renderOrders();return}
   const go=e.target.closest('[data-obgo]');if(go){location.hash=go.dataset.obgo;return}
   const dl=e.target.closest('[data-obdel]');if(dl){e.stopPropagation();const o=S.orders.find(x=>x.id===dl.dataset.obdel);if(o){openOrder(o);$('oDeliverBtn').click()}return}
@@ -8951,13 +8963,17 @@ function route(){
   if(h==='calc'){h='home';setTimeout(()=>openCalc(),50)}
   PAGE=PAGES.some(p=>p[0]===h)?h:'home';
   if(PAGE==='sales')SLANIM=true;
-  if(PAGE==='orders')ORANIM=true;
+  if(PAGE==='orders'){ORANIM=true;OBANIM=true}
   if(PAGE==='customers')CUANIM=true;
   if(PAGE==='expenses')EXANIM=true;
   if(PAGE==='prints')PRANIM=true;
   if(PAGE==='history'){HSANIM=true;if(!HIST.jobs||Date.now()-HIST.at>60000)setTimeout(()=>histLoad(),0);if(Date.now()-SBP.at>30000)setTimeout(()=>sbPull(),0)}
   if(PAGE==='depot')DCANIM=true;
-  render();closeMenu();window.scrollTo(0,0);
+  render();closeMenu();window.scrollTo(0,0);pageIn();
+}
+function pageIn(){
+  if(REDUCE())return;const pg=document.querySelector('.page:not([hidden])');if(!pg)return;
+  [...pg.children].filter(c=>!c.hidden&&c.offsetParent!==null).slice(0,12).forEach((c,i)=>{try{c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:460,delay:i*60,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'})}catch(e){}});
 }
 window.addEventListener('hashchange',route);
 
