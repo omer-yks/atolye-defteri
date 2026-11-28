@@ -962,6 +962,8 @@ details.pk-sub .pk-ptile{background:var(--soft)}
 .lpk-ck{color:var(--accent);font-weight:800}
 .lpk-e{padding:12px;font-size:.88rem;font-weight:600}.lpk-e small{display:block;font-weight:400;color:var(--mute);margin-top:4px}
 .due-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.due-h .o-urg{margin:0;padding:0;font-size:.8rem}.due-h .o-urg span{font-weight:700}
+.fstale{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#F5A524 14%,var(--surface));border:1px solid color-mix(in srgb,#F5A524 40%,transparent);animation:fadeUp .3s both}
+.fstale span{flex:1;min-width:220px;display:grid;gap:2px}.fstale b{font-size:.9rem}.fstale small{font-size:.78rem;color:var(--mute)}
 .mtot{border-top:0;padding-top:0;gap:10px}
 .mtot .fsec,.fsec{--sc:var(--accent);display:grid;gap:10px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--sc) 6%,var(--soft));border:1px solid color-mix(in srgb,var(--sc) 18%,transparent);animation:fadeUp .35s both}
 .fsec.s2{--sc:var(--ok)}.fsec.s3{--sc:var(--late)}.fsec.s3.none{--sc:var(--ok)}
@@ -3267,14 +3269,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.23-1795908225"></script>
+<script src="shim.js?v=2.24-1795908729"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.23',VERDATE='27 Kasım 2026';
+const VERSION='2.24',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.24',['Sipariş: üretimi girilmiş bir parçanın rengini değiştirince uyarı çıkar (üretilenler eski renkle kayıtlı); “Üretim kayıtlarını yeni renklere çevir” ile kullanılacak / depoda olan / alınacak filament ve depo yeni renge göre güncellenir']],
   ['2.23',['Masraflar dökümü sadeleşti: “Diğer masraflar” türe göre tek satır (ör. Filament alımı 6.000 ₺); dokununca Masraflar sayfasında o türün kayıtları açılır','“Filament alımını dahil et” anahtarı: açınca filament alımları Masraflar toplamına katılır; seçim hatırlanır']],
   ['2.22',['Ana sayfa > Masraflar dökümü: en altta “Diğer masraflar” — dönemdeki bütün masraf kayıtları tarihleriyle (filament alımı dahil, ör. 2.000 ₺)']],
   ['2.21',['Ana sayfa: dört kutunun hepsinde döküm (kazanç müşteri müşteri, alınan siparişler, masraflar, net kâr)','Masraflar artık satılan ürünlerin maliyetini içerir (Satışlar’daki kâr hesabıyla aynı): ürün maliyeti + fire + diğer masraflar; baskı maliyeti iki kez sayılmaz']],
@@ -4703,7 +4706,9 @@ function mixTotals(k){
     const shortRows=rows.filter(r=>r.short>0.5),nm=r=>`<span class="n"><b>${esc(famForC(r.bn,r.sn)+' '+r.col)}</b><small>${esc(r.bn)}</small></span>`;
     const qtxt=oMulti()?'bu sipariş için toplam':`${nf.format(q)} ${esc(($('oItem').value||'adet').trim())} için toplam`;
     const totN=rows.reduce((a,r)=>a+r.need,0),totS=shortRows.reduce((a,r)=>a+r.short,0),nm2=r=>`<span class="n"><b>${esc(famForC(r.bn,r.sn)+' '+r.col)}</b><small>${esc(r.bn)}</small></span>`;
-    box.querySelector('[data-mtot]').innerHTML=(rows.length?`
+    const stale=[];try{if(plog.length)M.parts.forEach(pt=>{const oks=plog.filter(l=>l.ok&&l.part===pt.pid&&(l.uses||[]).length);if(!oks.length)return;const cur=new Set(pt.lines.map(lineCid).filter(Boolean).map(gkeyCid)),old=new Set();oks.forEach(l=>l.uses.forEach(u=>u.c&&old.add(gkeyCid(u.c))));const same=cur.size===old.size&&[...cur].every(x=>old.has(x));if(!same)stale.push({pt,n:oks.reduce((a,l)=>a+l.n,0),old:[...new Set(oks.flatMap(l=>l.uses.map(u=>{const c=invGet(u.c);return c?c.name:''})).filter(Boolean))]})})}catch(er){}
+    const staleH=stale.length?`<div class="fstale"><span><b>Renk değişti ama üretilenler eski renkle kayıtlı</b>${stale.map(x=>`<small>${esc(x.pt.name)}: ${nf.format(x.n)} adet ${esc(x.old.join(', '))} ile üretildi</small>`).join('')}<small>Aşağıdaki hesap, üretilmiş adetler için eski rengi kullanıyor.</small></span><button type="button" class="btn primary" data-orelog>Üretim kayıtlarını yeni renklere çevir</button></div>`:'';
+    box.querySelector('[data-mtot]').innerHTML=staleH+(rows.length?`
       <div class="fsec s1"><div class="fsec-h"><span class="no">1</span><span class="tt"><b>Bu siparişte kullanılacak filament</b><small>${qtxt}</small></span><span class="sum">${fmtG(totN)}</span></div>
         <div class="flist">${rows.map((r,i)=>`<div class="ftr" style="--i:${i}">${swatch(r.col)}${nm2(r)}<b class="v">${fmtG(r.need)}</b></div>`).join('')}</div></div>
       <div class="fsec s2"><div class="fsec-h"><span class="no">2</span><span class="tt"><b>Depoda olan</b><small>bu sipariş için hazır olan</small></span></div>
@@ -4796,6 +4801,10 @@ function fcalcBuy(k){
     const pk=e.target.closest('[data-pick]');if(pk){const [kk,i,j]=pk.dataset.pick.split(':');mixPick(kk,+i,+j);return}
     if(e.target.closest('[data-fcalc]')){FCALC[k]=!FCALC[k];mixTotals(k);return}
     if(k==='o'&&e.target.closest('[data-gocost]')){OTAB='cost';paintOTab();return}
+    if(k==='o'&&e.target.closest('[data-orelog]')){const rec=editOrder&&S.orders.find(x=>x.id===editOrder.id);if(!rec)return;const parts=MIX.o.parts;let n=0;
+      saveProd(pr=>{pr.log=pr.log.map(l=>{if(!l.ok)return l;const pt=parts.find(x=>x.pid===l.part);if(!pt)return l;n++;return{...l,uses:splitUses(pt.lines.map(x=>({c:lineCid(x),g:r2((+x.g||0)*l.n)})).filter(u=>u.c&&u.g>0))}})});
+      const cur=S.orders.find(x=>x.id===editOrder.id);if(cur){editOrder={...cur,mix:parts.map(x=>({...x,lines:x.lines.map(y=>({...y}))}))};put('orders',editOrder)}
+      mixTotals('o');toast(`✓ ${n} üretim kaydı yeni renklere çevrildi · depo güncellendi`);return}
     if(k==='o'){const st=mstOf();
       if(e.target.closest('[data-mdet]')){MDET=!MDET;try{localStorage.setItem('ad-mdet',MDET?'1':'0')}catch(er){}const c=box.querySelector('.mcard'),b=box.querySelector('[data-mdet]');if(c)c.classList.toggle('det',MDET);if(b){b.setAttribute('aria-expanded',MDET);b.textContent=MDET?'Detayları gizle ▴':'Detayları göster ▾'}return}
       const ms=e.target.closest('[data-msel]');if(ms){if(st.sel!==ms.dataset.msel){st.sel=ms.dataset.msel;MCSW=true;mixTotals('o')}return}
