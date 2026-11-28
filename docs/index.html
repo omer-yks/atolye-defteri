@@ -2282,6 +2282,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 .deliver label{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--ink)}
 .deliver input{width:18px;height:18px;accent-color:var(--ok)}
 .err{grid-column:1 / -1;color:var(--late);font-size:.85rem;margin:0}
+.toast .t-undo{margin-left:12px;border:0;background:rgba(255,255,255,.16);color:inherit;font:inherit;font-weight:800;border-radius:8px;padding:4px 10px;cursor:pointer}.toast .t-undo:hover{background:rgba(255,255,255,.28)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--char);color:var(--on-char);padding:10px 16px;border-radius:12px;font-weight:600;font-size:.9rem;z-index:50;max-width:calc(100% - 32px)}
 
 /* ---------- Dar ekran ---------- */
@@ -3269,14 +3270,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.25-1795909087"></script>
+<script src="shim.js?v=2.26-1795910104"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.25',VERDATE='27 Kasım 2026';
+const VERSION='2.26',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.26',['Üretim kaydı silme: ✕’e tek dokunuş yeter; kayıt hemen silinir, alttaki “Geri al” ile 6 saniye içinde geri getirilir (sipariş ve müşteri penceresi)']],
   ['2.25',['Ana sayfa > Masraflar: üretim maliyeti üretildiği gün yazılır (Üretim sekmesinde 1 kalemlik girersen bugünün masrafında görünür); teslimde üretimi girilmemiş adetler teslim günü; doğrudan satışlar satış günü','Hatalı baskılar üretildiği gün fire olarak yazılır']],
   ['2.24',['Sipariş: üretimi girilmiş bir parçanın rengini değiştirince uyarı çıkar (üretilenler eski renkle kayıtlı); “Üretim kayıtlarını yeni renklere çevir” ile kullanılacak / depoda olan / alınacak filament ve depo yeni renge göre güncellenir']],
   ['2.23',['Masraflar dökümü sadeleşti: “Diğer masraflar” türe göre tek satır (ör. Filament alımı 6.000 ₺); dokununca Masraflar sayfasında o türün kayıtları açılır','“Filament alımını dahil et” anahtarı: açınca filament alımları Masraflar toplamına katılır; seçim hatırlanır']],
@@ -4303,8 +4305,9 @@ $('oProd').addEventListener('click',e=>{
     saveProd(pr=>{pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:false,uses,g,note:$('pfW').value.trim()})});
     PFAIL=null;renderProd();toast(lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi');return}
   const d=e.target.closest('[data-plogdel]');
-  if(d){if(!d.classList.contains('arm')){d.classList.add('arm');toast('Silmek için tekrar dokun');setTimeout(()=>d.classList.remove('arm'),3000);return}
-    const id=d.dataset.plogdel;saveProd(pr=>{pr.log=pr.log.filter(l=>l.id!==id)});renderProd();toast('Kayıt silindi')}
+  if(d){const id=d.dataset.plogdel,o=S.orders.find(x=>x.id===editOrder.id)||editOrder,old=((o.prod&&o.prod.log)||[]).find(l=>l.id===id);if(!old)return;
+    const row=d.closest('.plog-r');const go=()=>{saveProd(pr=>{pr.log=pr.log.filter(l=>l.id!==id)});renderProd(null,{});toastUndo(`${old.name||'Kayıt'} · ${old.ok?'+':''}${nf.format(old.n)} adet silindi`,()=>{saveProd(pr=>{if(!pr.log.some(l=>l.id===id))pr.log.push(old)});renderProd(null,{});toast('Geri alındı')})};
+    if(row&&!REDUCE()){row.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(16px)'}],{duration:220,easing:'ease-in'}).onfinish=go}else go()}
 });
 $('oProd').addEventListener('change',e=>{const k=e.target.dataset.pn;if(k){const n=Math.max(1,Math.round(num(e.target.value)||1));e.target.value=n}});
 function readOrder(){
@@ -7265,8 +7268,8 @@ function cpClick(e){
     const lines=(p.lines||[]).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0),uses=lines.length?lines.map(l=>({c:l.c,g:r2(g*(sum?(+l.g||0)/sum:1/lines.length))})):[];
     cpSave(oid,pr=>pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:false,uses,g,note:$('cpfW').value.trim()}));CPFAIL=null;cpRefresh();toast(lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi');return true}
   const ld=e.target.closest('[data-cplogdel]');
-  if(ld){if(!ld.classList.contains('arm')){ld.classList.add('arm');toast('Silmek için tekrar dokun');setTimeout(()=>ld.classList.remove('arm'),3000);return true}
-    const [oid,lid]=ld.dataset.cplogdel.split('|');cpSave(oid,pr=>{pr.log=pr.log.filter(l=>l.id!==lid)});cpRefresh();toast('Kayıt silindi');return true}
+  if(ld){const [oid,lid]=ld.dataset.cplogdel.split('|'),o=S.orders.find(x=>x.id===oid),old=o&&((o.prod&&o.prod.log)||[]).find(l=>l.id===lid);if(!old)return true;
+    cpSave(oid,pr=>{pr.log=pr.log.filter(l=>l.id!==lid)});cpRefresh({});toastUndo(`${old.name||'Kayıt'} · ${old.ok?'+':''}${nf.format(old.n)} adet silindi`,()=>{cpSave(oid,pr=>{if(!pr.log.some(l=>l.id===lid))pr.log.push(old)});cpRefresh({});toast('Geri alındı')});return true}
   const q=e.target.closest('[data-cdpq]');if(q){$('cdPA').value=inStr(q.dataset.cdpq);$('cdPA').focus();return true}
   const cy2=e.target.closest('[data-cdpcy]');if(cy2){const {o}=cdCurItem();if(!o)return true;const pays=(o.pays||[]).map(x=>({...x})),p=pays[+cy2.dataset.cdpcy];if(!p)return true;const ord=['n','h','k'];p.m=ord[(ord.indexOf(p.m)+1)%3];put('orders',{...o,pays});cpRefresh({});toast(`Ödeme şekli: ${PAYM[p.m]}`);return true}
   const cpa=e.target.closest('[data-cdpadd]');if(cpa){const {o}=cdCurItem();if(!o)return true;const m=PAYM[cpa.dataset.cdpadd]?cpa.dataset.cdpadd:'n',raw=$('cdPA').value.trim(),a=num(raw);
@@ -9056,7 +9059,10 @@ function pageIn(){
 window.addEventListener('hashchange',route);
 
 let toastT=null;
-function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
+function toast(m){const t=toastHome();t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
+function toastHome(){const t=$('toast'),d=[...document.querySelectorAll('dialog[open]')].pop();const host=d||document.body;if(t.parentNode!==host)host.appendChild(t);return t}
+function toastUndo(m,undo){const t=toastHome();t.innerHTML=`<span>${esc(m)}</span><button type="button" class="t-undo">Geri al</button>`;t.hidden=false;clearTimeout(toastT);
+  const b=t.querySelector('.t-undo');b.onclick=()=>{clearTimeout(toastT);t.hidden=true;undo()};toastT=setTimeout(()=>t.hidden=true,6000)}
 
 /* Ürün seçici: tarayıcının düz listesi yerine resimli, gruplu, aranabilir seçici */
 const LPK={inp:null,el:null,i:-1,L:[]};
