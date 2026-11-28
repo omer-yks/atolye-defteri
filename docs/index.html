@@ -344,7 +344,7 @@ td.amt.in{color:var(--up)}td.amt.out{color:var(--down)}
 dialog{border:0;border-radius:20px;padding:0;overflow:auto;max-height:calc(100dvh - 32px);width:min(520px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(10,20,40,.28)}
 dialog::backdrop{background:var(--shade)}
 #dSale{--dc1:#4B3CF0;--dc2:#93A8F6;--dt:#FFFFFF}
-#dOrder{--dc1:#EB7444;--dc2:#F8B996;--dt:#FFFFFF}
+#dOrder{--dc1:#EB7444;--dc2:#F8B996;--dt:#FFFFFF;width:min(680px,calc(100vw - 32px));min-height:min(640px,calc(100dvh - 32px));border-radius:26px}
 #dExp{--dc1:#EFB000;--dc2:#FFE58F;--dt:#2A2106;width:min(600px,calc(100vw - 32px))}
 #dSup{--dc1:#E39A0B;--dc2:#FFD98A;--dt:#2A2106;width:min(860px,calc(100vw - 32px))}
 #dSup .deco .edge,#dSup .deco .trace{transform:translateX(-70px)}
@@ -691,7 +691,10 @@ dialog[open] .dlg-b>*:nth-child(n+7){animation-delay:.4s}
 .mcd-m{font-size:.86rem;font-weight:700;color:#FFB4B7}.mcd-ok{font-size:.86rem;font-weight:700;color:#9FF0C2}
 .mcd-rows{display:grid;grid-template-columns:18px minmax(50px,1fr);gap:9px 10px;align-items:center;min-width:0;font-size:.82rem}
 .mcd-r{display:contents}
-.mcard.det .mcd-rows{grid-template-columns:18px minmax(40px,1fr) auto auto auto}
+.mcard.det .mcd-rows{grid-template-columns:18px minmax(28px,1fr) minmax(0,max-content) minmax(0,max-content) max-content}
+.mcard.det .mcd-v,.mcard.det .mcd-f{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mcd-top>*{min-width:0}
+@container (max-width:600px){.mcard.det .mcd-top{grid-template-columns:1fr;gap:12px}.mcard.det .mcd-l{grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px}.mcard.det .mcd-kg{grid-row:span 2}}
 .mcd-v,.mcd-f,.mcd-x{display:none}.mcard.det .mcd-v,.mcard.det .mcd-f,.mcard.det .mcd-x{display:block;animation:fadeUp .25s both}
 .mcd-f{white-space:nowrap;opacity:.7;font-size:.78rem}
 .mcd-tg{grid-column:1 / -1;justify-self:end;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:4px 11px;font-size:.74rem;font-weight:700;margin-bottom:2px;transition:background .2s}
@@ -3254,14 +3257,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.18-1795905215"></script>
+<script src="shim.js?v=2.19-1795905715"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.18',VERDATE='27 Kasım 2026';
+const VERSION='2.19',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.19',['Sipariş penceresi biraz büyüdü (daha geniş, kareye yakın, yuvarlak köşeli)','Renk ve filament kartı: detaylar açıkken uzun renk / seri adları kutudan taşmaz; dar ekranda toplam üste geçer']],
   ['2.18',['Renk ve filament kartı: Kurumsal Set / parça arasında geçerken toplam gram sayarak değişir, çubuklar sırayla dolar, renk şeridi ve satırlar süzülerek gelir; Maliyet sekmesi açılınca da aynı']],
   ['2.17',['Yumuşak geçişler: bir sayfaya geçince bölümler sırayla süzülerek gelir','Siparişler’de Ufuk · Takvim · Pano arasında geçerken içerik seçtiğin yöne kayar, yükseklik yumuşakça değişir; takvim günleri, pano kartları ve liste satırları sırayla belirir','Özet satırı gizlenirken yumuşakça kapanır']],
   ['2.16',['Siparişler: üstteki “Özet” satırı gizlenebilir; sağ üstteki “Özet” düğmesiyle ya da satırın ✕ işaretiyle; seçim hatırlanır']],
