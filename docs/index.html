@@ -2053,6 +2053,14 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .dpop-r .kp-n.mute{color:var(--mute);font-weight:600}.dpop-r .kp-n.ok{color:var(--ok)}.dpop-r .kp-n.late{color:var(--late)}
 .kpi.haspop:nth-child(n+3) .dpop{left:auto;right:0;transform-origin:top right}
 .dstat:hover .dpop,.dstat:focus-within .dpop,.dstat.popon .dpop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1);pointer-events:auto}
+.dpop-hx{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.xfil{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.74rem;font-weight:700;color:var(--ink);cursor:pointer}
+.xfil input{position:absolute;opacity:0;pointer-events:none}
+.xfil i{width:28px;height:16px;border-radius:99px;background:var(--line-2);position:relative;transition:background .2s;flex:none}
+.xfil i:after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.xfil input:checked+i{background:var(--accent)}.xfil input:checked+i:after{transform:translateX(12px)}
+.xfil input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+.dpop-r.go{cursor:pointer}.dpop-r.go small{transition:color .2s}.dpop-r.go:hover small{color:var(--accent)}
 .dpop-f{border-top:1px solid var(--line);margin-top:4px;padding:8px 8px 4px;font-size:.8rem;color:var(--mute);line-height:1.45}.dpop-f b{color:var(--ink)}.dpop-f small{font-size:.74rem}
 #slK .kpi.haspop{position:relative;cursor:default}
 .dpop-h{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;padding:6px 8px 4px}
@@ -3259,14 +3267,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.22-1795908034"></script>
+<script src="shim.js?v=2.23-1795908225"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.22',VERDATE='27 Kasım 2026';
+const VERSION='2.23',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.23',['Masraflar dökümü sadeleşti: “Diğer masraflar” türe göre tek satır (ör. Filament alımı 6.000 ₺); dokununca Masraflar sayfasında o türün kayıtları açılır','“Filament alımını dahil et” anahtarı: açınca filament alımları Masraflar toplamına katılır; seçim hatırlanır']],
   ['2.22',['Ana sayfa > Masraflar dökümü: en altta “Diğer masraflar” — dönemdeki bütün masraf kayıtları tarihleriyle (filament alımı dahil, ör. 2.000 ₺)']],
   ['2.21',['Ana sayfa: dört kutunun hepsinde döküm (kazanç müşteri müşteri, alınan siparişler, masraflar, net kâr)','Masraflar artık satılan ürünlerin maliyetini içerir (Satışlar’daki kâr hesabıyla aynı): ürün maliyeti + fire + diğer masraflar; baskı maliyeti iki kez sayılmaz']],
   ['2.20',['Satışlar: dört kutunun üstüne gelince döküm açılır — Toplam satış ve Kâr müşteri müşteri, Satılan ürün kimden kaç adet, Ortalama satış nasıl hesaplandığı (toplam ÷ satış sayısı)']],
@@ -3552,6 +3561,7 @@ function ranges(p,t){
 function isFree(n){const k=lc(n||'');return !!k&&mine('customers').some(c=>c.free&&lc(c.name)===k)}
 const moneyOrders=()=>mine('orders').filter(o=>!isFree(o.cust)),moneySales=()=>mine('sales').filter(x=>!isFree(x.cust));
 function freeCostOfOrder(o){const c=orderCost(o);return c?c.cost:0}
+let XFIL=false;try{XFIL=localStorage.getItem('ad-xfil')==='1'}catch(e){}
 function figures(){
   const t=todayISO(),[RC,RP]=ranges(KPER,t);
   const allOrders=mine('orders'),orders=moneyOrders(),sales=moneySales(),exps=mine('expenses');
@@ -3565,12 +3575,12 @@ function figures(){
   const pM=pcOn(inM),pP=pcOn(inP);
   const SR=saleRowsAll(),cogs=f=>SR.filter(r=>f(r.d)&&r.cost!=null).reduce((a,r)=>a+r.cost,0),fireOn=f=>prs.filter(p=>f(p.date)).reduce((a,p)=>a+prCostOf(p)*prFireFrac(p),0);
   const gM=cogs(inM),gP=cogs(inP),fM=fireOn(inM),fP=fireOn(inP),xM=eM-filOn(inM),xP=eP-filOn(inP);
-  const cM=gM+fM+xM,cP=gP+fP+xP;
+  const bM=filOn(inM),bP=filOn(inP),cM=gM+fM+xM+(XFIL?bM:0),cP=gP+fP+xP+(XFIL?bP:0);
   const oM=orders.filter(o=>inM(o.created)).length,oP=orders.filter(o=>inP(o.created)).length;
   const owed=orders.map(o=>({o,rest:(+o.price||0)-paidOf(o)})).filter(x=>x.rest>0.009).sort((a,b)=>(a.o.due||'9999')<(b.o.due||'9999')?-1:1);
   return{t,orders,allOrders,sales,exps,pending,
     dueToday:pending.filter(o=>o.due===t),late:pending.filter(o=>o.due&&o.due<t),
-    salesToday:saleOn(d=>d===t),sM,sP,eM,eP,pM,pP,gM,fM,xM,cM,cP,RC,SR,oM,oP,nM:sM-cM,nP:sP-cP,owed};
+    salesToday:saleOn(d=>d===t),sM,sP,eM,eP,pM,pP,gM,fM,xM,bM,cM,cP,RC,SR,oM,oP,nM:sM-cM,nP:sP-cP,owed};
 }
 function delta(cur,prev){
   if(KPER==='all'&&PAGE==='home')return '<span class="pill flat">—</span>';
@@ -6947,13 +6957,15 @@ function costPop(lo,hi,F){
   const CC=C.filter(x=>x.cost>0||x.unk);
   if(CC.length){h+=`<div class="dpop-h">Satılan ürünlerin maliyeti · ${tl(F.gM)}</div>`;CC.sort((a,b)=>b.cost-a.cost).forEach(x=>{h+=row(esc(x.k),x.unk===x.n?'maliyet girilmemiş':`${itm(x)}${x.unk?` · ${x.unk} ödemede maliyet yok`:''}`,x.unk===x.n?'—':tl(x.cost))})}
   if(F.fM>0.5){const fg=ps.reduce((a,p)=>a+prFire(p),0);h+=`<div class="dpop-h">Hatalı baskı (fire)</div>`+row('Bozulan baskılar',`${fmtG(fg)} filament`,`<span class="late">${tl(F.fM)}</span>`)}
-  const exs=ex.slice().sort((a,b)=>a.date<b.date?1:-1),fb=ex.filter(e=>(e.cat||'')==='Filament').reduce((a,e)=>a+(+e.amt||0),0);
-  if(exs.length){h+=`<div class="dpop-h">Diğer masraflar · ${tl(F.xM+fb)}</div>`;exs.slice(0,12).forEach(e=>{const fil=(e.cat||'')==='Filament';h+=row(esc(e.item||e.desc||e.cat||'Masraf'),`${fmtDay(e.date)} · ${esc(fil?'Filament alımı':e.cat||'Diğer')}${fil?' · stoğa girdi':''}`,tl(+e.amt||0),fil?'mute':'')});if(exs.length>12)h+=row(`+${exs.length-12} kayıt daha`,'','')}
+  const fb=F.bM,cm=new Map();ex.forEach(e=>{const fil=(e.cat||'')==='Filament',k=fil?'Filament alımı':(e.cat||'Diğer'),y=cm.get(k)||{k,a:0,n:0,cat:e.cat||'Diğer',fil};y.a+=+e.amt||0;y.n++;cm.set(k,y)});
+  if(cm.size){h+=`<div class="dpop-h dpop-hx"><span>Diğer masraflar · ${tl(F.xM+(XFIL?fb:0))}</span>${fb>0?`<label class="xfil" title="Filament alımlarını Masraflar toplamına kat"><input type="checkbox" data-xfil${XFIL?' checked':''}><i></i><span>Filament alımını dahil et</span></label>`:''}</div>`;
+    [...cm.values()].sort((a,b)=>b.a-a.a).forEach(y=>{h+=`<div class="dpop-r go" style="--i:${i++}" data-xgo="${esc(y.cat)}" role="button" tabindex="0"><span><b>${esc(y.k)}</b><small>${y.n} kayıt${y.fil&&!XFIL?' · toplama katılmadı':''} · ayrıntı için dokun ›</small></span><b class="kp-n${y.fil&&!XFIL?' mute':''}">${tl(y.a)}</b></div>`})}
   let foot='';
-  if(F.pM>0.5)foot+=`Bu dönemde basılanların maliyeti ${tl(F.pM)}; ürün satılınca ürün maliyetine yansır, iki kez sayılmaz.`;
-  if(fb>0)foot+=`${foot?'<br>':''}Filament alımı ${tl(fb)} stoğa girdi; kullanılan filament ürün maliyetinin içinde olduğu için toplama ayrıca eklenmedi.`;
+  if(F.pM>0.5)foot+=`Bu dönemde basılanların maliyeti ${tl(F.pM)}; ürün satılınca ürün maliyetine yansır.`;
+  if(fb>0&&!XFIL)foot+=`${foot?'<br>':''}Filament alımı ${tl(fb)} stoğa girdi; kullanılan filament ürün maliyetinde olduğu için toplama eklenmedi.`;
+  if(fb>0&&XFIL)foot+=`${foot?'<br>':''}Filament alımı da dahil; kullanılan filament ürün maliyetinde de olduğu için bir kısmı iki kez sayılır.`;
   if(!h)h=`<div class="dpop-r" style="--i:0"><span><small>Bu dönemde satış maliyeti ya da masraf yok.</small></span></div>`;
-  return `<div class="dpop" role="tooltip"><div class="dpop-l">${h}</div><div class="dpop-f">Masraf = ürün maliyeti ${tl(F.gM)}${F.fM>0.5?` + fire ${tl(F.fM)}`:''}${F.xM>0.5?` + diğer ${tl(F.xM)}`:''} = <b>${tl(F.cM)}</b>${foot?`<br><small>${foot}</small>`:''}</div></div>`;
+  return `<div class="dpop" role="tooltip"><div class="dpop-l">${h}</div><div class="dpop-f">Masraf = ürün maliyeti ${tl(F.gM)}${F.fM>0.5?` + fire ${tl(F.fM)}`:''}${F.xM>0.5?` + diğer ${tl(F.xM)}`:''}${XFIL&&F.bM>0.5?` + filament alımı ${tl(F.bM)}`:''} = <b>${tl(F.cM)}</b>${foot?`<br><small>${foot}</small>`:''}</div></div>`;
 }
 function homePops(F){
   const [lo,hi]=F.RC,{rows,C}=hpRows(F,lo,hi);let i=0;
@@ -7831,6 +7843,9 @@ function renderDepotChart(){
   }).join('')+'<div class="dtip" id="dTip" hidden></div>';
 }
 $('slK').addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const t=e.target.closest('.kpi.haspop');if(!t||e.target.closest('.dpop'))return;const on=!t.classList.contains('popon');$('slK').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');else t.blur()});
+$('kpis').addEventListener('change',e=>{if(!e.target.matches('[data-xfil]'))return;XFIL=e.target.checked;try{localStorage.setItem('ad-xfil',XFIL?'1':'0')}catch(er){}const k=e.target.closest('.kpi');render();const n=$('kpis').querySelector('.kpi.cpop');if(n){n.classList.add('popon');const v=n.querySelector('.kpi-v');if(v&&!REDUCE())v.animate([{transform:'scale(1.06)',color:'var(--accent)'},{transform:'none'}],{duration:450,easing:'ease-out'});setTimeout(()=>document.addEventListener('mousemove',function f(ev){if(!ev.target.closest('.kpi.cpop')){n.classList.remove('popon');document.removeEventListener('mousemove',f)}}),50)}toast(XFIL?'Filament alımı masraflara katıldı':'Filament alımı masraflardan çıkarıldı')});
+$('kpis').addEventListener('click',e=>{const g=e.target.closest('[data-xgo]');if(!g)return;e.stopPropagation();EXCAT=g.dataset.xgo;EXP={today:'week',week:'week',month:'month',year:'year',all:'all'}[KPER]||'month';EXANIM=true;location.hash='#expenses'});
+$('kpis').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-xgo]'))e.target.click()});
 $('kpis').addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const t=e.target.closest('.kpi.haspop');if(!t||e.target.closest('.dpop'))return;const on=!t.classList.contains('popon');$('kpis').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');else t.blur()});
 document.addEventListener('click',e=>{if(!e.target.closest('#kpis'))document.querySelectorAll('#kpis .popon').forEach(x=>x.classList.remove('popon'))});
 $('dStats').addEventListener('click',e=>{if(!matchMedia('(hover:none)').matches)return;const t=e.target.closest('.dstat');if(!t||e.target.closest('.dpop'))return;const on=!t.classList.contains('popon');$('dStats').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');else t.blur()});
