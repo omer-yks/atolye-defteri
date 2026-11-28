@@ -1443,6 +1443,14 @@ table:has(.exb){min-width:560px}
 @media (max-width:640px){.cdstats{grid-template-columns:1fr 1fr}#dCust{width:100vw}}
 /* Siparişler */
 .orstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 16px;scrollbar-width:thin}
+.ob-tg{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:9px 13px;font-weight:700;font-size:.86rem;background:var(--soft);color:var(--mute);margin-right:6px;transition:background .2s,color .2s}
+.ob-tg .ic{width:16px;height:16px}.ob-tg[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}.ob-tg:hover{color:var(--ink)}
+.ob-head{position:relative}
+.ob-hx{position:absolute;top:10px;right:12px;width:26px;height:26px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:.8rem;opacity:0;transition:opacity .2s,background .2s}
+.ob-head:hover .ob-hx,.ob-hx:focus-visible{opacity:1}.ob-hx:hover{background:rgba(255,255,255,.25)}
+@media (hover:none){.ob-hx{opacity:.8}}
+.ob-ht{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.ob-hr{padding-right:26px}
 .ob-sw{margin-right:6px}
 .obw{display:grid;gap:14px}
 .or-lh{margin:10px 2px -4px;font-family:var(--f-display);font-weight:600;font-size:1.15rem}
@@ -2533,7 +2541,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     <section class="page" id="pg-orders" hidden aria-labelledby="orTitle">
       <header class="head">
         <div><p class="date" id="orAcc"></p><h1 id="orTitle">Siparişler</h1></div>
-        <div class="actions"><div class="period seg ob-sw" id="orView" role="tablist" aria-label="Görünüm"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-ov="ufuk" aria-selected="true">Ufuk</button><button type="button" role="tab" data-ov="cal" aria-selected="false">Takvim</button><button type="button" role="tab" data-ov="kb" aria-selected="false">Pano</button></div><button type="button" class="btn primary" id="orAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Sipariş</button></div>
+        <div class="actions"><button type="button" class="ob-tg" id="orHeadTg" aria-pressed="true" title="Özet satırını göster ya da gizle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Özet</button><div class="period seg ob-sw" id="orView" role="tablist" aria-label="Görünüm"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-ov="ufuk" aria-selected="true">Ufuk</button><button type="button" role="tab" data-ov="cal" aria-selected="false">Takvim</button><button type="button" role="tab" data-ov="kb" aria-selected="false">Pano</button></div><button type="button" class="btn primary" id="orAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Sipariş</button></div>
       </header>
       <div class="obw" id="orBoard"></div>
       <h2 class="or-lh">Tüm siparişler</h2>
@@ -3247,8 +3255,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.15',VERDATE='27 Kasım 2026';
+const VERSION='2.16',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.16',['Siparişler: üstteki “Özet” satırı gizlenebilir; sağ üstteki “Özet” düğmesiyle ya da satırın ✕ işaretiyle; seçim hatırlanır']],
   ['2.15',['Siparişler sayfası yenilendi: üstte tek cümlelik özet (bu hafta ne var, sıradaki baskıya en geç ne zaman başlanmalı, tahsilat, eksik filament)','Üç görünüm, tek tuşla: Ufuk (teslimler acil / yaklaşıyor / rahat bölgelerinde, baskı pencereleri), Takvim (Notion gibi ay görünümü; teslim, tahsilat, baskı günleri ve tarihli yapılacaklar), Pano (Baskı bekliyor · Üretimde · Teslime hazır · Teslim edildi); seçim hatırlanır','Yanında Yapılacaklar: uygulama siparişlerden işleri kendisi önerir (teslim, tahsilat, baskıya başla, filament al); kendi notlarını ekleyip işaretlersin (asistandaki listeyle aynı)']],
   ['2.14',['Renk ve filament kartı: seri adları kendi sütununda hizalı','Sağ üstte “Detayları göster / gizle”: gizliyken yalnızca renkler ve çubuklar görünür; seçim hatırlanır']],
   ['2.13',['Renk ve filament kartı: renk satırları hizalı; bütün çubuklar aynı uzunlukta, ad ve eksik miktarı alt alta aynı hizada']],
@@ -7325,7 +7334,7 @@ function ocard(o,t,i){
   </div>`;
 }
 /* ---------- Siparişler panosu: Ufuk · Takvim · Pano + Yapılacaklar ---------- */
-let OV='ufuk',OVM=0,OBANIM=true,OBMORE=false;try{const v=localStorage.getItem('ad-ov');if(['ufuk','cal','kb'].includes(v))OV=v}catch(e){}
+let OV='ufuk',OVM=0,OBANIM=true,OBMORE=false,OBHEAD=true;try{OBHEAD=localStorage.getItem('ad-obhead')!=='0'}catch(e){}try{const v=localStorage.getItem('ad-ov');if(['ufuk','cal','kb'].includes(v))OV=v}catch(e){}
 const OBC=['#4B3BEF','#E8865B','#2F80ED','#2FAE66','#B07CE8','#D94F8A','#C9A23F'];
 const obDd=n=>n==null?'tarihsiz':n<0?`${-n} gün gecikti`:n===0?'bugün':n===1?'yarın':`${n} gün sonra`;
 function obData(t,open){
@@ -7359,7 +7368,7 @@ function obHead(t,data,short){
   const nx=data.filter(d=>d.q.rest>0&&d.sb).sort((a,b)=>a.sb<b.sb?-1:1)[0];
   const l2=nx?`Sıradaki iş ${esc(nx.name)}: ${diffDays(nx.sb,t)<=0?'<b class="hl-y">bugün</b> baskıya başlamalısın':`en geç <b class="hl-y">${fmtDay(nx.sb)}</b> baskıya başlamalısın`}.`:data.some(d=>d.q.rest>0)?'Bekleyen baskıların süresi bilinmiyor; kütüphanede ürünlere süre gir.':data.length?'Bütün baskılar bitti.':'';
   const owe=data.reduce((a,d)=>a+d.owe,0),sh=short.reduce((a,r)=>a+r.short,0);
-  return `<div class="ob-head"><div class="ob-hl"><div class="ob-l1">${l1}</div>${l2?`<div class="ob-l2">${l2}</div>`:''}</div><div class="ob-hr">${owe>0.5?`<span><b>${tl(owe)}</b> tahsil edilecek</span>`:'<span>✓ tahsilat yok</span>'}${sh>0.5?`<span class="ob-hw">${fmtG(sh)} filament eksik</span>`:'<span>filament yeterli</span>'}</div></div>`;
+  return `<div class="ob-head"><button type="button" class="ob-hx" data-obhide title="Özeti gizle" aria-label="Özeti gizle">✕</button><div class="ob-hl"><span class="ob-ht">Özet</span><div class="ob-l1">${l1}</div>${l2?`<div class="ob-l2">${l2}</div>`:''}</div><div class="ob-hr">${owe>0.5?`<span><b>${tl(owe)}</b> tahsil edilecek</span>`:'<span>✓ tahsilat yok</span>'}${sh>0.5?`<span class="ob-hw">${fmtG(sh)} filament eksik</span>`:'<span>filament yeterli</span>'}</div></div>`;
 }
 function obRing(p,c){return `<i class="ob-ring" style="--p:${p}%;--c:${c}"><i></i></i>`}
 function obUfuk(t,data,anim){
@@ -7411,13 +7420,17 @@ function renderBoard(t,open,done,anim){
   const data=obData(t,open),short=obShort(open),sugg=obSugg(t,data,short);
   const v=OV==='cal'?obCal(t,data):OV==='kb'?obKb(t,data,done):obUfuk(t,data,anim);
   const keepIn=$('obIn')&&document.activeElement===$('obIn')?$('obIn').value:null;
-  box.innerHTML=obHead(t,data,short)+`<div class="ob-grid"><div class="ob-main${anim?' in':''}" data-ov="${OV}">${v}</div>${obSide(t,sugg)}</div>`;
+  const tg=$('orHeadTg');if(tg)tg.setAttribute('aria-pressed',OBHEAD);
+  box.innerHTML=(OBHEAD?obHead(t,data,short):'')+`<div class="ob-grid"><div class="ob-main${anim?' in':''}" data-ov="${OV}">${v}</div>${obSide(t,sugg)}</div>`;
   if(keepIn!=null){$('obIn').value=keepIn;$('obIn').focus()}
   $('orView').querySelectorAll('[data-ov]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ov===OV));placeInd($('orView'));
 }
+const obSetHead=v=>{OBHEAD=v;try{localStorage.setItem('ad-obhead',v?'1':'0')}catch(er){}renderOrders();if(v&&!REDUCE()){const h=$('orBoard').querySelector('.ob-head');if(h)h.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}};
+$('orHeadTg').addEventListener('click',()=>obSetHead(!OBHEAD));
 $('orView').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b||b.dataset.ov===OV)return;OV=b.dataset.ov;try{localStorage.setItem('ad-ov',OV)}catch(er){}OBANIM=true;renderOrders()});
 $('orBoard').addEventListener('click',e=>{
   const nb=e.target.closest('[data-ovm]');if(nb){OVM=nb.dataset.ovm==='0'?0:OVM+(+nb.dataset.ovm);renderOrders();return}
+  if(e.target.closest('[data-obhide]')){obSetHead(false);return}
   if(e.target.closest('[data-obmore]')){OBMORE=!OBMORE;renderOrders();return}
   const go=e.target.closest('[data-obgo]');if(go){location.hash=go.dataset.obgo;return}
   const dl=e.target.closest('[data-obdel]');if(dl){e.stopPropagation();const o=S.orders.find(x=>x.id===dl.dataset.obdel);if(o){openOrder(o);$('oDeliverBtn').click()}return}
