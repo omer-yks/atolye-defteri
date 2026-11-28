@@ -3259,14 +3259,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.20-1795907690"></script>
+<script src="shim.js?v=2.21-1795907858"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.20',VERDATE='27 Kasım 2026';
+const VERSION='2.21',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.21',['Ana sayfa: dört kutunun hepsinde döküm (kazanç müşteri müşteri, alınan siparişler, masraflar, net kâr)','Masraflar artık satılan ürünlerin maliyetini içerir (Satışlar’daki kâr hesabıyla aynı): ürün maliyeti + fire + diğer masraflar; baskı maliyeti iki kez sayılmaz']],
   ['2.20',['Satışlar: dört kutunun üstüne gelince döküm açılır — Toplam satış ve Kâr müşteri müşteri, Satılan ürün kimden kaç adet, Ortalama satış nasıl hesaplandığı (toplam ÷ satış sayısı)']],
   ['2.19',['Sipariş penceresi biraz büyüdü (daha geniş, kareye yakın, yuvarlak köşeli)','Renk ve filament kartı: detaylar açıkken uzun renk / seri adları kutudan taşmaz; dar ekranda toplam üste geçer']],
   ['2.18',['Renk ve filament kartı: Kurumsal Set / parça arasında geçerken toplam gram sayarak değişir, çubuklar sırayla dolar, renk şeridi ve satırlar süzülerek gelir; Maliyet sekmesi açılınca da aynı']],
@@ -3560,12 +3561,15 @@ function figures(){
   const inM=d=>!!d&&d>=RC[0]&&d<=RC[1],inP=d=>!!RP&&!!d&&d>=RP[0]&&d<=RP[1];
   const sM=saleOn(inM),sP=saleOn(inP),eM=expOn(inM),eP=expOn(inP);
   const prs=mine('prints').filter(p=>!p.run),pcOn=f=>prs.filter(p=>f(p.date)).reduce((a,p)=>a+prCostOf(p),0),filOn=f=>exps.filter(e=>f(e.date)&&(e.cat||'')==='Filament').reduce((a,e)=>a+(+e.amt||0),0);
-  const pM=pcOn(inM),pP=pcOn(inP),cM=eM-filOn(inM)+pM,cP=eP-filOn(inP)+pP;
+  const pM=pcOn(inM),pP=pcOn(inP);
+  const SR=saleRowsAll(),cogs=f=>SR.filter(r=>f(r.d)&&r.cost!=null).reduce((a,r)=>a+r.cost,0),fireOn=f=>prs.filter(p=>f(p.date)).reduce((a,p)=>a+prCostOf(p)*prFireFrac(p),0);
+  const gM=cogs(inM),gP=cogs(inP),fM=fireOn(inM),fP=fireOn(inP),xM=eM-filOn(inM),xP=eP-filOn(inP);
+  const cM=gM+fM+xM,cP=gP+fP+xP;
   const oM=orders.filter(o=>inM(o.created)).length,oP=orders.filter(o=>inP(o.created)).length;
   const owed=orders.map(o=>({o,rest:(+o.price||0)-paidOf(o)})).filter(x=>x.rest>0.009).sort((a,b)=>(a.o.due||'9999')<(b.o.due||'9999')?-1:1);
   return{t,orders,allOrders,sales,exps,pending,
     dueToday:pending.filter(o=>o.due===t),late:pending.filter(o=>o.due&&o.due<t),
-    salesToday:saleOn(d=>d===t),sM,sP,eM,eP,pM,pP,cM,cP,RC,oM,oP,nM:sM-cM,nP:sP-cP,owed};
+    salesToday:saleOn(d=>d===t),sM,sP,eM,eP,pM,pP,gM,fM,xM,cM,cP,RC,SR,oM,oP,nM:sM-cM,nP:sP-cP,owed};
 }
 function delta(cur,prev){
   if(KPER==='all'&&PAGE==='home')return '<span class="pill flat">—</span>';
@@ -3657,11 +3661,12 @@ function renderHome(){
   sub.push(`<span>Bugünkü satış <b>${tl(F.salesToday)}</b></span>`);
   $('hSub').innerHTML=sub.join('');
 
+  const HP=homePops(F),I='<span class="kpi-i" aria-hidden="true">ⓘ</span>';
   $('kpis').innerHTML=`
-    <div class="kpi blue"><div class="kpi-h" title="Kasaya giren para: satışlar ve siparişlerden alınan ödemeler">Toplam kazanç</div><div class="kpi-b"><div class="kpi-v">${tl(F.sM)}</div><div class="kpi-f">${delta(F.sM,F.sP)}<span>${KPERS[KPER][1]}</span></div></div></div>
-    <div class="kpi orange"><div class="kpi-h">Siparişler</div><div class="kpi-b"><div class="kpi-v">${F.oM}</div><div class="kpi-f">${delta(F.oM,F.oP)}<span>${KPERS[KPER][0]} alınan</span></div></div></div>
-    <div class="kpi yellow haspop cpop" tabindex="0" aria-label="Masraflar ${tl(F.cM)}. Döküm için dokun"><div class="kpi-h" title="Baskı maliyeti (filament, elektrik, yıpranma) + diğer masraflar">Masraflar <span class="kpi-i" aria-hidden="true">ⓘ</span></div><div class="kpi-b"><div class="kpi-v">${tl(F.cM)}</div><div class="kpi-f">${delta(F.cM,F.cP).replace('pill up','pill X').replace('pill down','pill up').replace('pill X','pill down')}<span>${F.pM>0.009?`baskı ${tl(F.pM)} dahil`:KPERS[KPER][1]}</span></div></div>${costPop(F.RC[0],F.RC[1])}</div>
-    <div class="kpi green"><div class="kpi-h">Net kâr</div><div class="kpi-b"><div class="kpi-v">${F.nM<0?'−':''}${tl(Math.abs(F.nM))}</div><div class="kpi-f">${delta(F.nM,F.nP)}<span>kazanç − masraf</span></div></div></div>`;
+    <div class="kpi blue haspop" tabindex="0"><div class="kpi-h">Toplam kazanç ${I}</div><div class="kpi-b"><div class="kpi-v">${tl(F.sM)}</div><div class="kpi-f">${delta(F.sM,F.sP)}<span>${KPERS[KPER][1]}</span></div></div>${HP.rev}</div>
+    <div class="kpi orange haspop" tabindex="0"><div class="kpi-h">Siparişler ${I}</div><div class="kpi-b"><div class="kpi-v">${F.oM}</div><div class="kpi-f">${delta(F.oM,F.oP)}<span>${KPERS[KPER][0]} alınan</span></div></div>${HP.ord}</div>
+    <div class="kpi yellow haspop cpop" tabindex="0" aria-label="Masraflar ${tl(F.cM)}. Döküm için dokun"><div class="kpi-h">Masraflar ${I}</div><div class="kpi-b"><div class="kpi-v">${tl(F.cM)}</div><div class="kpi-f">${delta(F.cM,F.cP).replace('pill up','pill X').replace('pill down','pill up').replace('pill X','pill down')}<span>${F.gM>0.009?`ürün maliyeti ${tl(F.gM)} dahil`:KPERS[KPER][1]}</span></div></div>${costPop(F.RC[0],F.RC[1],F)}</div>
+    <div class="kpi green haspop" tabindex="0"><div class="kpi-h">Net kâr ${I}</div><div class="kpi-b"><div class="kpi-v">${F.nM<0?'−':''}${tl(Math.abs(F.nM))}</div><div class="kpi-f">${delta(F.nM,F.nP)}<span>kazanç − masraf</span></div></div>${HP.net}</div>`;
   paintPeriod();
 
   renderToday(F);renderDayAct(F);try{renderShort()}catch(e){}
@@ -6932,31 +6937,35 @@ function prCostParts(p){
 }
 function prCostOf(p){const c=prCostParts(p);return c.fil+c.el+c.wm+c.lab}
 /* Ana sayfa “Masraflar” kartının dökümü: baskı maliyeti neye gitti + diğer masraflar */
-function costPop(lo,hi){
-  const ps=mine('prints').filter(p=>!p.run&&p.date>=lo&&p.date<=hi),ex=mine('expenses').filter(e=>e.date>=lo&&e.date<=hi);
-  const P=ps.map(p=>({p,...prCostParts(p)})).map(x=>({...x,c:x.fil+x.el+x.wm+x.lab})),sm=k=>P.reduce((a,x)=>a+x[k],0);
-  const tot=sm('c'),g=ps.reduce((a,p)=>a+(+p.grams||0),0),sec=ps.reduce((a,p)=>a+(+p.sec||0),0);
+function hpRows(F,lo,hi){const rows=F.SR.filter(r=>r.d>=lo&&r.d<=hi),m=new Map();rows.forEach(r=>{const k=r.cust||'Müşterisiz',e=m.get(k)||{k,rev:0,cost:0,unk:0,n:0,items:new Set()};e.rev+=r.amt;e.n++;e.items.add(r.item);if(r.cost!=null)e.cost+=r.cost;else e.unk++;m.set(k,e)});return{rows,C:[...m.values()]}}
+function costPop(lo,hi,F){
+  F=F||figures();const {C}=hpRows(F,lo,hi),ps=mine('prints').filter(p=>!p.run&&p.date>=lo&&p.date<=hi),ex=mine('expenses').filter(e=>e.date>=lo&&e.date<=hi);
   let i=0;const row=(b,smt,v,cls)=>`<div class="dpop-r" style="--i:${i++}"><span><b>${b}</b>${smt?`<small>${smt}</small>`:''}</span><b class="kp-n${cls?' '+cls:''}">${v}</b></div>`;
-  const sub=v=>`<span style="font-weight:500;color:var(--mute)">${v}</span>`;
-  const what=L=>{const m=new Map();L.forEach(x=>{const k=(x.p.partName||x.p.name||'Baskı').trim(),y=m.get(lc(k))||{k,u:0};y.u+=prGood(x.p);m.set(lc(k),y)});const A=[...m.values()].sort((a,b)=>b.u-a.u);return A.slice(0,3).map(y=>`${nf.format(y.u)} ${y.k}`).join(' · ')+(A.length>3?` · +${A.length-3} çeşit`:'')};
+  const itm=x=>esc([...x.items].slice(0,2).join(', '))+(x.items.size>2?'…':'');
   let h='';
-  if(P.length){
-    const parts=[['filament',sm('fil')],['elektrik',sm('el')],['yıpranma',sm('wm')],['işçilik',sm('lab')]].filter(x=>x[1]>=0.5);
-    h+=`<div class="dpop-h">Baskı maliyeti</div>`+row(`${ps.length} baskı · ${fmtG(g)}`,parts.map(x=>`${x[0]} ${tl(Math.round(x[1]))}`).join(' · '),tl(tot));
-    const og=new Map();P.filter(x=>x.p.orderId).forEach(x=>{const y=og.get(x.p.orderId)||{L:[],c:0,g:0};y.L.push(x);y.c+=x.c;y.g+=+x.p.grams||0;og.set(x.p.orderId,y)});
-    if(og.size){h+=`<div class="dpop-h">Sipariş için basılanlar</div>`;[...og.entries()].sort((a,b)=>b[1].c-a[1].c).forEach(([oid,y])=>{const o=S.orders.find(z=>z.id===oid);h+=row(esc(o?(o.cust||'Müşterisiz'):'Silinmiş sipariş'),esc(what(y.L))+` · ${fmtG(y.g)}`,tl(y.c))})}
-    const N=P.filter(x=>!x.p.orderId);
-    if(N.length){const ng=new Map();N.forEach(x=>{const k=(x.p.partName||x.p.name||'Baskı').trim(),y=ng.get(lc(k))||{k,u:0,c:0,g:0};y.u+=prGood(x.p);y.c+=x.c;y.g+=+x.p.grams||0;ng.set(lc(k),y)});
-      h+=`<div class="dpop-h">Siparişsiz basılanlar</div>`;[...ng.values()].sort((a,b)=>b.c-a.c).forEach(y=>{h+=row(esc(y.k),`${nf.format(y.u)} adet · ${fmtG(y.g)}`,tl(y.c))})}
-    const fg=ps.reduce((a,p)=>a+prFire(p),0),fc=P.reduce((a,x)=>a+x.c*prFireFrac(x.p),0);
-    if(fg>0.5)h+=`<div class="dpop-h">Fire</div>`+row('Hatalı çıkanlar',`${fmtG(fg)} · yukarıdaki toplamın içinde`,`<span class="late">${tl(fc)}</span>`);
-  }
+  const CC=C.filter(x=>x.cost>0||x.unk);
+  if(CC.length){h+=`<div class="dpop-h">Satılan ürünlerin maliyeti · ${tl(F.gM)}</div>`;CC.sort((a,b)=>b.cost-a.cost).forEach(x=>{h+=row(esc(x.k),x.unk===x.n?'maliyet girilmemiş':`${itm(x)}${x.unk?` · ${x.unk} ödemede maliyet yok`:''}`,x.unk===x.n?'—':tl(x.cost))})}
+  if(F.fM>0.5){const fg=ps.reduce((a,p)=>a+prFire(p),0);h+=`<div class="dpop-h">Hatalı baskı (fire)</div>`+row('Bozulan baskılar',`${fmtG(fg)} filament`,`<span class="late">${tl(F.fM)}</span>`)}
   const oth=ex.filter(e=>(e.cat||'Diğer')!=='Filament'),cm=new Map();oth.forEach(e=>{const k=e.cat||'Diğer',y=cm.get(k)||{k,a:0,n:0};y.a+=+e.amt||0;y.n++;cm.set(k,y)});
-  if(cm.size){h+=`<div class="dpop-h">Diğer masraflar</div>`;[...cm.values()].sort((a,b)=>b.a-a.a).forEach(y=>{h+=row(esc(y.k),`${y.n} kayıt`,tl(y.a))})}
+  if(cm.size){h+=`<div class="dpop-h">Diğer masraflar · ${tl(F.xM)}</div>`;[...cm.values()].sort((a,b)=>b.a-a.a).forEach(y=>{h+=row(esc(y.k),`${y.n} kayıt`,tl(y.a))})}
   const fb=ex.filter(e=>(e.cat||'')==='Filament').reduce((a,e)=>a+(+e.amt||0),0);
-  if(fb>0)h+=`<div class="dpop-h">Filament alımı</div>`+row(tl(fb),'Stoğa girdi; kullanıldıkça baskı maliyetine yansır, burada ayrıca sayılmaz.','');
-  if(!h)h=`<div class="dpop-r" style="--i:0"><span><small>Bu dönemde baskı ya da masraf yok.</small></span></div>`;
-  return `<div class="dpop" role="tooltip"><div class="dpop-l">${h}</div></div>`;
+  let foot='';
+  if(F.pM>0.5)foot+=`Bu dönemde basılanların maliyeti ${tl(F.pM)}; ürün satılınca yukarıdaki ürün maliyetine yansır, iki kez sayılmaz.`;
+  if(fb>0)foot+=`${foot?'<br>':''}Filament alımı ${tl(fb)} stoğa girdi; kullanıldıkça maliyete yansır.`;
+  if(!h)h=`<div class="dpop-r" style="--i:0"><span><small>Bu dönemde satış maliyeti ya da masraf yok.</small></span></div>`;
+  return `<div class="dpop" role="tooltip"><div class="dpop-l">${h}</div><div class="dpop-f">Masraf = ürün maliyeti ${tl(F.gM)}${F.fM>0.5?` + fire ${tl(F.fM)}`:''}${F.xM>0.5?` + diğer ${tl(F.xM)}`:''} = <b>${tl(F.cM)}</b>${foot?`<br><small>${foot}</small>`:''}</div></div>`;
+}
+function homePops(F){
+  const [lo,hi]=F.RC,{rows,C}=hpRows(F,lo,hi);let i=0;
+  const row=(b,smt,v,cls)=>`<div class="dpop-r" style="--i:${i++}"><span><b>${b}</b>${smt?`<small>${smt}</small>`:''}</span><b class="kp-n${cls?' '+cls:''}">${v}</b></div>`;
+  const itm=x=>esc([...x.items].slice(0,2).join(', '))+(x.items.size>2?'…':'');
+  const pct=(a,b)=>b>0?` · %${nf.format(Math.round(a/b*100))}`:'';
+  const W=(h,body,foot)=>`<div class="dpop" role="tooltip"><div class="dpop-h">${h}</div><div class="dpop-l">${body||'<div class="dpop-r" style="--i:0"><span><small>Bu dönemde kayıt yok</small></span></div>'}</div>${foot?`<div class="dpop-f">${foot}</div>`:''}</div>`;
+  i=0;const rev=W('Kazancı oluşturan',C.slice().sort((a,b)=>b.rev-a.rev).map(x=>row(esc(x.k),`${itm(x)} · ${x.n} ödeme${pct(x.rev,F.sM)}`,tl(x.rev))).join(''),rows.length?`Kasaya giren para: satışlar + sipariş ödemeleri · ${C.length} müşteri`:'');
+  const os=F.orders.filter(o=>o.created>=lo&&o.created<=hi).sort((a,b)=>a.created<b.created?1:-1);
+  i=0;const ord=W(`Bu dönemde alınan siparişler`,os.map(o=>row(esc(o.cust||'Müşterisiz'),`${fmtDay(o.created)} · ${esc(Array.isArray(o.lines)&&o.lines.length>1?`${o.lines.length} ürün`:`${o.item||'Ürün'}${+o.qty>1?` ×${nf.format(o.qty)}`:''}`)} · ${o.status==='done'?'teslim edildi':'bekliyor'}`,+o.price?tl(o.price):'',o.status==='done'?'ok':'')).join(''),os.length?`Toplam tutar ${tl(os.reduce((a,o)=>a+(+o.price||0),0))}`:'');
+  i=0;const net=W('Net kârı oluşturan',C.slice().sort((a,b)=>(b.rev-b.cost)-(a.rev-a.cost)).map(x=>row(esc(x.k),x.unk===x.n?'maliyet girilmemiş; tamamı kâr sayıldı':`satış ${tl(x.rev)} − maliyet ${tl(x.cost)}`,`${x.rev-x.cost<0?'−':''}${tl(Math.abs(x.rev-x.cost))}`,x.rev-x.cost<0?'late':'ok')).join('')+(F.fM>0.5?row('Hatalı baskı (fire)','',`−${tl(F.fM)}`,'late'):'')+(F.xM>0.5?row('Diğer masraflar','','−'+tl(F.xM),'late'):''),`Kazanç ${tl(F.sM)} − masraf ${tl(F.cM)} = <b>${F.nM<0?'−':''}${tl(Math.abs(F.nM))}</b>`);
+  return{rev,ord,net};
 }
 let PCALL=false;
 function pcPop(ps,title){
