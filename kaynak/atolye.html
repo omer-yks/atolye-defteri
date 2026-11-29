@@ -3299,8 +3299,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.37',VERDATE='29 Kasım 2026';
+const VERSION='2.38',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.38',['Hesaplayıcı: adet 1’den fazlaysa maliyet, fiyat ve kâr girilen adet için gösterilir (ör. 30 set); 1 adetlik/setlik değerler altta küçük satırda.']],
   ['2.37',['Parça parça maliyet kutusunun sağ altında “Detay”: ürünü Hesaplayıcı’da açar (Kurumsal Set gibi gruplar grup görünümüyle); kapatınca siparişe dönülür.']],
   ['2.36',['“Baskılar’a ekle” düğmesinin üstüne gelince yanında “Hatalı baskı olarak ekle” açılır: seçilen adetler Baskılar’a hatalı baskı olarak, Üretim’e de hatalı olarak yazılır.','Baskılar grafiğinde satışa bağlı baskılar (ör. Pamidor) “Siparişsiz” yerine müşterinin adıyla görünür.']],
   ['2.35',['“Baskılar’a ekle” düğmesine basınca parçayı ve kaç adet ekleneceğini sen seçersin (varsayılan: o parçanın Baskılar’da olmayan adedi). Bir kaydın yalnızca bir kısmı eklenirse kayıt ikiye bölünür, toplam değişmez.']],
@@ -5196,13 +5197,14 @@ function groupTotals(){
 }
 function renderGroupSum(){
   const T=groupTotals(),q=Math.max(1,Math.round(num($('cQty').value)||1)),realM=T.cost>0?Math.round(T.profit/T.cost*100):0;
-  $('cSum').innerHTML=`<div class="cbox"><h4>1 set</h4>${T.rows.map(r=>`<div class="crow"><span>${esc(r.pt.p.name)}${r.pt.q>1?` ×${nf.format(r.pt.q)}`:''}<small>${fmtG(r.g*r.pt.q)}${r.hrs?' · '+hm(r.hrs*r.pt.q):''}</small></span><b>${tl(r.cost*r.pt.q)}</b></div>`).join('')}</div>
+  const Q=nf.format(q),m=q>1;
+  $('cSum').innerHTML=`<div class="cbox"><h4>${m?`${Q} set`:'1 set'}</h4>${T.rows.map(r=>{const n=r.pt.q*q;return `<div class="crow"><span>${esc(r.pt.p.name)}${n>1?` ×${nf.format(n)}`:''}<small>${fmtG(r.g*n)}${r.hrs?' · '+hm(r.hrs*n):''}${m?` · 1 adet ${tl(r.cost)}`:''}</small></span><b>${tl(r.cost*n)}</b></div>`}).join('')}</div>
     <div class="cres">
-      <div class="crow"><span>Set maliyeti<small>1 set</small></span><b>${tl(T.cost)}</b></div>
-      <div class="crow"><span>Set fiyatı<small>${num(CGRP.own)>0?'senin fiyatın':'ürünlerin fiyat toplamı'}${CGRP.off.length?` · ${CGRP.off.length} ürün çıkarıldı`:''}</small></span><b>${tl(T.price)}</b></div>
+      <div class="crow"><span>${m?'Toplam maliyet':'Set maliyeti'}<small>${m?`${Q} set · set başı ${tl(T.cost)}`:'1 set'}</small></span><b>${tl(T.cost*q)}</b></div>
+      <div class="crow"><span>${m?'Toplam fiyat':'Set fiyatı'}<small>${m?`set başı ${tl(T.price)} · `:''}${num(CGRP.own)>0?'senin fiyatın':'ürünlerin fiyat toplamı'}${CGRP.off.length?` · ${CGRP.off.length} ürün çıkarıldı`:''}</small></span><b>${tl(T.price*q)}</b></div>
       <hr>
-      <div class="cprofit"><span>Kâr (1 set)${T.cost>0?`<br>maliyet üzerine %${realM}`:''}</span><b class="${T.profit<0?'neg':'pos'}">${T.profit<0?'−':''}${tl(Math.abs(T.profit))}</b></div>
-      ${q>1?`<div class="ctot">${q} set: maliyet ${tl(T.cost*q)} · satış ${tl(T.price*q)} · kâr ${tl(T.profit*q)}</div>`:''}
+      <div class="cprofit"><span>Kâr (${m?`${Q} set`:'1 set'})${T.cost>0?`<br>maliyet üzerine %${realM}`:''}</span><b class="${T.profit<0?'neg':'pos'}">${T.profit<0?'−':''}${tl(Math.abs(T.profit*q))}</b></div>
+      ${m?`<div class="ctot">1 set: maliyet ${tl(T.cost)} · fiyat ${tl(T.price)} · kâr ${tl(T.profit)}</div>`:''}
     </div>`;
 }
 function saveGroup(){
@@ -5306,12 +5308,13 @@ function calcNow(){
       ${row(`Hata payı (%${v.fail})`,v.parts.fail,'filament üzerinden')}
     </div>
     <div class="cres">
-      <div class="crow"><span>Net maliyet<small>1 adet</small></span><b>${tl(v.cost)}</b></div>
-      <div class="crow"><span>Önerilen fiyat<small>%${nf.format(v.margin)} kâr ile</small></span><b>${tl(v.suggest)}</b></div>
-      ${v.own>0?`<div class="crow"><span>Senin fiyatın</span><b>${tl(v.own)}</b></div>`:''}
+      ${(()=>{const q=Math.max(1,+v.qty||1),m=q>1,Q=nf.format(q);return `
+      <div class="crow"><span>${m?'Toplam maliyet':'Net maliyet'}<small>${m?`${Q} adet · adet başı ${tl(v.cost)}`:'1 adet'}</small></span><b>${tl(v.cost*q)}</b></div>
+      <div class="crow"><span>Önerilen fiyat<small>%${nf.format(v.margin)} kâr ile${m?` · adet başı ${tl(v.suggest)}`:''}</small></span><b>${tl(v.suggest*q)}</b></div>
+      ${v.own>0?`<div class="crow"><span>Senin fiyatın${m?`<small>adet başı ${tl(v.own)}</small>`:''}</span><b>${tl(v.own*q)}</b></div>`:''}
       <hr>
-      <div class="cprofit"><span>Kâr (1 adet)${v.cost>0?`<br>maliyet üzerine %${realM}`:''}</span><b class="${v.profit<0?'neg':'pos'}">${v.profit<0?'−':''}${tl(Math.abs(v.profit))}</b></div>
-      ${v.qty>1?`<div class="ctot">${v.qty} adet: maliyet ${tl(v.cost*v.qty)} · satış ${tl(v.price*v.qty)} · kâr ${tl(v.profit*v.qty)}</div>`:''}
+      <div class="cprofit"><span>Kâr (${m?`${Q} adet`:'1 adet'})${v.cost>0?`<br>maliyet üzerine %${realM}`:''}</span><b class="${v.profit<0?'neg':'pos'}">${v.profit<0?'−':''}${tl(Math.abs(v.profit*q))}</b></div>
+      ${m?`<div class="ctot">1 adet: maliyet ${tl(v.cost)} · fiyat ${tl(v.price)} · kâr ${tl(v.profit)}</div>`:''}`})()}
     </div>`;
 }
 $('fCalc').addEventListener('input',e=>{if(e.target.id==='cName')return;calcNow()});
