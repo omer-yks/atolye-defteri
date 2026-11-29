@@ -3272,14 +3272,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.31-1795915335"></script>
+<script src="shim.js?v=2.32-1795917679"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.31',VERDATE='29 Kasım 2026';
+const VERSION='2.32',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.32',['Bir kerelik: Pamidor Resturant’ın satışı da Baskılar’a eklendi (satış tarihiyle, kartta müşteri adı). Filamenti ve maliyeti satışta zaten yazıldığı için depoya ve ana sayfa masrafına etki etmez.']],
   ['2.31',['Bir kerelik: teslim edilmiş bütün siparişler Baskılar’a eklendi; tarihleri siparişin teslim günü, kartta müşterinin adı görünür. Ana sayfa masrafına ve depoya eklenmez (maliyet zaten teslimde yazılıyor).']],
   ['2.30',['Üretimde “Başarılı” ya da “Hatalı” ile girilen kayıt Baskılar’a da kendiliğinden eklenir: bitmiş baskı olarak (süre beklemeden), sağlamsa başarılı, hatalıysa hatalı. Filament yalnızca bir kez düşer.','Üretimden silinen kayıt Baskılar’dan da silinir; Baskılar’da düzeltilen baskı Üretim’e yansır.']],
   ['2.29',['Üretimden silinen kayıt Baskılar’dan da kendiliğinden siliniyor; “Geri al” ikisini birlikte geri getiriyor.','Müşteri penceresinde “+ Satış” düğmesi kaldırıldı; altta yalnızca “+ Sipariş” ve “Kaydet” var.']],
@@ -3553,6 +3554,7 @@ async function connect(){
         S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));if(!snap.metadata.fromCache){LOADED[c]=true;if(c==='settings')setTimeout(()=>{try{if(PRN.st)phLast(PRN.st)}catch(e){}},0)}
         saveLocal();render();
         if(LOADED.orders&&LOADED.prints&&LOADED.settings)setTimeout(histPrintsOnce,0);
+        if(LOADED.sales&&LOADED.prints&&LOADED.settings)setTimeout(histSalesOnce,0);
         if(!snap.metadata.fromCache&&SYNC!=='err')setSync('on');
       },()=>setSync('err'));
     });
@@ -3598,7 +3600,7 @@ function figures(){
   const sM=saleOn(inM),sP=saleOn(inP),eM=expOn(inM),eP=expOn(inP);
   const prs=mine('prints').filter(p=>!p.run),pcOn=f=>prs.filter(p=>f(p.date)).reduce((a,p)=>a+prCostOf(p),0),filOn=f=>exps.filter(e=>f(e.date)&&(e.cat||'')==='Filament').reduce((a,e)=>a+(+e.amt||0),0);
   const pM=pcOn(inM),pP=pcOn(inP);
-  const SR=saleRowsAll(),PE=prodEvents(),cogs=f=>SR.filter(r=>r.src==='sale'&&f(r.d)&&r.cost!=null).reduce((a,r)=>a+r.cost,0)+PE.filter(e=>!e.fire&&f(e.d)).reduce((a,e)=>a+e.cost,0),fireOn=f=>prs.filter(p=>!p.orderId&&f(p.date)).reduce((a,p)=>a+prCostOf(p)*prFireFrac(p),0)+PE.filter(e=>e.fire&&f(e.d)).reduce((a,e)=>a+e.cost,0);
+  const SR=saleRowsAll(),PE=prodEvents(),cogs=f=>SR.filter(r=>r.src==='sale'&&f(r.d)&&r.cost!=null).reduce((a,r)=>a+r.cost,0)+PE.filter(e=>!e.fire&&f(e.d)).reduce((a,e)=>a+e.cost,0),fireOn=f=>prs.filter(p=>!p.orderId&&!p.saleId&&f(p.date)).reduce((a,p)=>a+prCostOf(p)*prFireFrac(p),0)+PE.filter(e=>e.fire&&f(e.d)).reduce((a,e)=>a+e.cost,0);
   const gM=cogs(inM),gP=cogs(inP),fM=fireOn(inM),fP=fireOn(inP),xM=eM-filOn(inM),xP=eP-filOn(inP);
   const bM=filOn(inM),bP=filOn(inP),cM=gM+fM+xM+(XFIL?bM:0),cP=gP+fP+xP+(XFIL?bP:0);
   const oM=orders.filter(o=>inM(o.created)).length,oP=orders.filter(o=>inP(o.created)).length;
@@ -4212,6 +4214,26 @@ function histPrintsOnce(){
     const f={id:FLAG,acc:'_',at:new Date().toISOString(),n:out.length};S.settings.push(f);write({col:'settings',id:FLAG,data:{acc:'_',at:f.at,n:out.length}});
     saveLocal();render();if(out.length)toast(`Teslim edilmiş ${new Set(out.map(r=>r.orderId)).size} sipariş Baskılar’a eklendi (${out.length} baskı, teslim tarihleriyle)`);
   }catch(e){HISTRUN=false;console.error(e)}
+}
+/* Tek seferlik: Pamidor'un satışları da Baskılar'a, satış tarihiyle. Satışın filamenti satışta düşüyor, maliyeti satışta yazılıyor; bu baskılar ikisine de dokunmaz (saleId). */
+let HISTSRUN=false;
+function histSalesOnce(){
+  if(HISTSRUN||!ROOT)return;const FLAG='once-histprints-pamidor';if(S.settings.some(x=>x.id===FLAG))return;HISTSRUN=true;
+  try{
+    const have=new Set(S.prints.map(p=>p.id)),out=[];
+    S.sales.filter(x=>lc(x.cust||'').includes('pamidor')).forEach(x=>{
+      const d=validDate(x.date)||todayISO();let parts=[];try{parts=prodPartsOf({item:x.item,qty:+x.qty||1,mix:x.mix})}catch(e){}
+      parts.forEach(pt=>{
+        const id=`h_s_${x.id}_${pt.pid}`,n=Math.round(+pt.target||0);if(have.has(id)||n<=0)return;
+        const fil=(pt.lines||[]).filter(l=>+l.g>0).map(l=>({hex:'',type:'',cname:l.want&&l.want.col||'',c:lineCid(l)||'',g:r2((+l.g)*n)}));
+        let h=0;try{h=partHrs(pt.pid,{item:x.item})||0}catch(e){}
+        out.push({id,acc:x.acc||ACC,name:pt.pid==='_'?(x.item||pt.name||'Ürün'):(pt.name||x.item||'Ürün'),partName:pt.name||x.item||'',file:'',plate:null,sec:Math.round(h*n*3600),grams:r2(fil.reduce((a,f)=>a+f.g,0)),fil,thumb:'',src:'gecmis',hist:true,
+          saleId:x.id,cust:x.cust||'',date:d,ok:true,good:n,bad:0,fireG:0,orderId:'',part:pt.pid,n,logId:'',logId2:'',note:'Satış',t:Date.now(),run:false,start:null,doneAt:Date.now()})});
+    });
+    out.forEach(r=>{S.prints.push(r);const data={...r};delete data.id;write({col:'prints',id:r.id,data})});
+    const at=new Date().toISOString();S.settings.push({id:FLAG,acc:'_',at,n:out.length});write({col:'settings',id:FLAG,data:{acc:'_',at,n:out.length}});
+    saveLocal();render();if(out.length)toast(`Pamidor’un satışı Baskılar’a eklendi (${out.length} baskı, satış tarihiyle)`);
+  }catch(e){HISTSRUN=false;console.error(e)}
 }
 function logDelMsg(P,l){const n=P.olds.reduce((a,x)=>a+(+x.n||0),0);return `${l.name||'Kayıt'} · ${P.pr?nf.format(n):(l.ok?'+':'')+nf.format(l.n)} adet silindi${P.pr?' · Baskılar’dan da silindi':''}`}
 function saveProd(mut){
@@ -5516,6 +5538,7 @@ $('fPrint').addEventListener('submit',e=>{
   else if(rec.ok){rec.bad=bv;rec.good=rec.n-bv;rec.fireG=bv?r2(rec.grams*bv/rec.n):0}
   else{rec.good=bv;rec.bad=0;rec.fireG=0}
   if(old&&old.hist){rec.hist=true;rec.logId=''}
+  if(old&&old.saleId){rec.saleId=old.saleId;rec.cust=old.cust||''}
   const PL=linked&&!run&&!rec.hist?prLogs(rec,'Baskılar'):null;
   put('prints',rec);
   if(run){
@@ -5731,7 +5754,7 @@ ${KP('u')}</div>
     return `<section class="prday"><div class="prday-h"><h3>${d===t?'Bugün':d===addDays(t,-1)?'Dün':new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(D(d))}</h3><span>${ps.length} baskı · ${hrs(ds)} · ${fmtG(dg)}</span><i></i></div>
       ${ps.map(p=>{const o=p.orderId&&S.orders.find(x=>x.id===p.orderId);return `<div class="prc${p.ok===false?' bad':prBad(p)?' part':''}" data-pr="${p.id}" tabindex="0" role="button" style="--i:${i++}">
         <div class="pthumb">${libThumbFor(p)}</div>
-        <div class="prc-m"><div class="prc-t"><b>${esc(p.name)}${!o&&(p.n||1)>1?` ×${nf.format(p.n)}`:''}</b>${p.ok===false?`<span class="chip late">Başarısız${prGood(p)?` · ${prGood(p)} sağlam`:''}</span>`:prBad(p)?`<span class="chip late">${nf.format(prBad(p))} hatalı</span>`:''}${o?`<span class="chip link">${esc(o.cust||'Müşterisiz')} · ${esc(p.partName||o.item||'')} ×${nf.format(p.n||1)}</span>`:p.orderId?'<span class="chip">sipariş silinmiş</span>':''}</div>
+        <div class="prc-m"><div class="prc-t"><b>${esc(p.name)}${!o&&!p.saleId&&(p.n||1)>1?` ×${nf.format(p.n)}`:''}</b>${p.ok===false?`<span class="chip late">Başarısız${prGood(p)?` · ${prGood(p)} sağlam`:''}</span>`:prBad(p)?`<span class="chip late">${nf.format(prBad(p))} hatalı</span>`:''}${o?`<span class="chip link">${esc(o.cust||'Müşterisiz')} · ${esc(p.partName||o.item||'')} ×${nf.format(p.n||1)}</span>`:p.saleId?`<span class="chip link">${esc(p.cust||'Müşterisiz')} · ${esc(p.partName||'')} ×${nf.format(p.n||1)}</span>`:p.orderId?'<span class="chip">sipariş silinmiş</span>':''}</div>
           <div class="prc-f"><span>${hrs(p.sec||0)}</span><span>${fmtG(p.grams||0)}${prFire(p)>0?` <em class="fire">· ${fmtG(prFire(p))} fire</em>`:''}</span>${(p.fil||[]).map(f=>{const c=f.c&&invGet(f.c);return `<span class="fc"><i style="background:${c?(nameHex(c.name)||f.hex||'#bbb'):(f.hex||'#ddd')}"></i>${c?esc(c.name):'renk seçilmedi'} ${nf.format(f.g)} g</span>`}).join('')}</div></div>
         <div class="prc-a"><span class="chip ${p.src==='shot'?'today':p.src==='file'||p.src==='bambu'||p.src==='printer'?'info':''}">${p.src==='shot'?'Ekran görüntüsü':p.src==='file'?'Bambu dosyası':p.src==='bambu'?'Bambu geçmişi':p.src==='printer'?'Yazıcı':p.src==='asistan'?'Asistan':p.src==='uretim'?'Üretim':p.src==='gecmis'?'Teslim edilen':'Elle'}</span><span class="acts"><button type="button" class="btn" data-prcopy="${p.id}" style="min-height:34px;padding:5px 10px;font-size:.82rem">Tekrar bas</button><button type="button" class="ibtn2" data-prlib="${p.id}" title="Kütüphaneye kaydet" aria-label="Kütüphaneye kaydet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></button></span></div>
       </div>`}).join('')}</section>`}).join('')
@@ -7906,7 +7929,7 @@ function deliveryUses(o){
 function usesOf(){
   const m={},add=u=>{if(u&&u.c&&+u.g>0)m[u.c]=(m[u.c]||0)+(+u.g)};
   mine('sales').forEach(x=>{if(x.deduct===false)return;add(x.use);(x.uses||[]).forEach(add)});
-  mine('prints').forEach(p=>{if(!p.orderId||p.run)(p.fil||[]).forEach(f=>add({c:f.c,g:f.g}))});
+  mine('prints').forEach(p=>{if((!p.orderId&&!p.saleId)||p.run)(p.fil||[]).forEach(f=>add({c:f.c,g:f.g}))});
   mine('orders').forEach(o=>{
     const act={},a=u=>{if(u&&u.c&&+u.g>0)act[u.c]=(act[u.c]||0)+(+u.g)};
     deliveryUses(o).forEach(a);((o.prod&&o.prod.log)||[]).forEach(l=>logUses(o,l).forEach(a));
@@ -8382,7 +8405,7 @@ function openColor(cid){
   invOf('move').filter(m=>m.color===cid).forEach(m=>{const n=m.grp?S.inv.filter(v=>v.grp===m.grp&&v.kind==='move').length:1;rows.push({d:m.date||'',g:+m.g,t:m.reason==='buy'?'Alındı':m.reason==='gift'?(SRCN[m.src]||'Ücretsiz eklendi'):'Düzeltme',s:[m.note,+m.price?tl(m.price):'',n>1?`${n} kalemlik toplu alış`:''].filter(Boolean).join(' · ')})});
   const usedIn=x=>[x.use,...(x.uses||[])].filter(u=>u&&u.c===cid).reduce((a,u)=>a+(+u.g||0),0);
   mine('sales').forEach(z=>{if(z.deduct===false)return;const g=usedIn(z);if(g)rows.push({d:z.date,g:-g,t:'Satış',s:`${z.item||''}${+z.qty>1?' × '+z.qty:''}`})});
-  mine('prints').forEach(p=>{if(p.orderId&&!p.run)return;const g=(p.fil||[]).filter(f=>f.c===cid).reduce((a,f)=>a+(+f.g||0),0);if(g)rows.push({d:p.date,g:-g,t:p.run?'Basılıyor':p.ok===false?'Hatalı baskı':'Baskı',s:p.name||''})});
+  mine('prints').forEach(p=>{if((p.orderId||p.saleId)&&!p.run)return;const g=(p.fil||[]).filter(f=>f.c===cid).reduce((a,f)=>a+(+f.g||0),0);if(g)rows.push({d:p.date,g:-g,t:p.run?'Basılıyor':p.ok===false?'Hatalı baskı':'Baskı',s:p.name||''})});
   mine('orders').forEach(o=>((o.prod&&o.prod.log)||[]).forEach(l=>{const g=logUses(o,l).filter(u=>u.c===cid).reduce((a,u)=>a+(+u.g||0),0);if(g)rows.push({d:l.d,g:-g,t:l.ok?'Üretim':'Hatalı baskı',s:`${o.cust||''} · ${l.name||o.item||''} · ${nf.format(l.n)} adet`})}));
   const delIn=o=>deliveryUses(o).filter(u=>u.c===cid).reduce((a,u)=>a+(+u.g||0),0);
   mine('orders').filter(o=>o.status==='done'&&delIn(o)).forEach(o=>rows.push({d:o.doneAt,g:-delIn(o),t:'Sipariş teslimi',s:`${o.cust||''} · ${o.item||''}`}));
