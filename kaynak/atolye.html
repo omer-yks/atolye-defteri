@@ -1429,7 +1429,15 @@ table:has(.exb){min-width:560px}
 .extree button.sm{flex-direction:row;align-items:center;gap:8px;padding:8px 12px}.extree button.sm b{font-size:1rem}
 .exnone{display:grid;justify-items:start;gap:10px;padding:6px 18px 22px}
 .exnone .ic{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
-.exnone b{font-size:1.05rem}.exnone .last{display:flex;gap:8px;align-items:center;max-width:100%;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:.86rem}.exnone .last span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exlast{width:min(100%,560px);background:var(--soft);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
+.exlast .hd{display:flex;align-items:baseline;gap:8px;font-size:.84rem}.exlast .hd .am{font-variant-numeric:tabular-nums;font-size:.95rem}
+.exlast .sm{font-weight:700;font-size:.98rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exlast .sm small{color:var(--mute);font-weight:500}
+.exlast .tg{justify-self:start;display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:2px 0;color:var(--accent);font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+.exlast .tg svg{transition:transform .3s cubic-bezier(.2,.9,.3,1)}.exlast .tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.exlast .dt{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px;animation:fadeUp .3s both}
+.exlast .lr{display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:.86rem;padding:4px 0}.exlast .lr:has(>span:only-child){grid-template-columns:1fr}
+.exlast .lr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exlast .lr small{color:var(--mute)}.exlast .lr .g{color:var(--mute);font-variant-numeric:tabular-nums}.exlast .lr b{font-variant-numeric:tabular-nums;text-align:right;min-width:70px}
+.exnone>b{font-size:1.05rem}.exnone .last{display:flex;gap:8px;align-items:center;max-width:100%;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:.86rem}.exnone .last span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .exnone .go{border:0;background:var(--accent);color:var(--on-accent,#fff);border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:.84rem;cursor:pointer}
 @media (max-width:640px){.exring{grid-template-columns:minmax(0,1fr)}.exring svg{justify-self:center}.extree{height:200px}}
 .exsw{display:inline-flex;gap:6px}.exsw button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 13px;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
@@ -3441,8 +3449,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.44',VERDATE='29 Kasım 2026';
+const VERSION='2.45',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.45',['Masraflar · boş dönemde “Son masraf” sadeleşti: tarih, tutar ve tek satır özet (ör. “Porima’dan 9 kg filament alımı”); “Detayları göster” ile hangi renkten ne kadar alındığı ve tutarı.']],
   ['2.44',['Masraflar · “Neye harcandı?”: grafik türü seçilebilir: Çubuk · Halka · Sütun (zaman içinde) · Alan haritası; Satın alım ve Baskı için. Boş dönemde uzun yazı yerine kısa bilgi, son masraf ve “daha geniş dönemi göster” düğmesi.']],
   ['2.43',['Masraflar yeniden tasarlandı: üstte mor bant (seçili dönemin toplamı, geçen döneme göre fark, günlük ortalama, dönem seçimi ve son 6 ayın çizgisi: satın alım + baskı maliyeti).','Altında Filament alımı · Diğer masraflar · Baskı maliyeti kartları (küçük çizgi, değişim, ↗ ile ayrıntı); “Neye harcandı?” çubukları (Satın alım / Baskı); Filament stoğu (depoda, değeri, kaç ay yeter, azalan renkler); mor başlıklı masraf listesi. Hızlı ekle kaldırıldı.']],
   ['2.42',['Masraflar: üstteki dönem seçici ve renkli kartlar geri geldi (Bugün eklendi): Toplam masraf · Filament alımı · Diğer masraflar · Baskı maliyeti; üstlerine gelince dökümü açılır.','“Neye harcandı?” içinde Satın alımlar / Baskı maliyeti seçimi (Halka · Sütun · Liste). Kutular renklendirildi; Eski/Yeni görünüm düğmesi kaldırıldı.']],
@@ -7423,6 +7432,18 @@ function exBarsHTML(bk,mxv,anim){const mx=niceMax(mxv),gap=bk.length>20?3:bk.len
     <div class="bars">${bk.map((b,i)=>`<div class="bcol${b.tot<=0?' zero':''}${b.cur?' cur':''}${i===0?' first':''}${i===bk.length-1?' last':''}" style="--h:${(b.tot/mx*100).toFixed(2)}%;--i:${i}" tabindex="0" aria-label="${esc(b.full)}: ${tl(b.tot)}"><div class="bar stack">${b.by.map(x=>`<i style="height:${(x.a/b.tot*100).toFixed(2)}%;background:${x.col}"></i>`).join('')}</div><div class="ctip"><b>${tl(b.tot)}</b><br>${esc(b.full)}${b.by.map(x=>`<span class="tl"><i style="background:${x.col}"></i>${esc(x.c)} ${tl(x.a)}</span>`).join('')}</div></div>`).join('')}</div></div>
     <div class="xl" style="--gap:${gap}px">${bk.map((b,i)=>`<span class="${b.cur?'cur':''}">${i%every===0||b.cur?esc(b.l):''}</span>`).join('')}</div>`}
 const PRC=[{k:'fil',c:'Filament (kullanılan)',col:'#8FA5F4',ic:'🧵'},{k:'el',c:'Elektrik',col:'#FFD36E',ic:'⚡'},{k:'wm',c:'Yazıcı aşınması ve bakım',col:'#F4A47D',ic:'🛠️'},{k:'lab',c:'İşçilik ve paketleme',col:'#8FE8AF',ic:'👐'}];
+/* Boş dönemde “Son masraf”: kısa özet + açılır ayrıntı (filament alımında renk renk) */
+let EXLAST=false;
+function trAbl(w){const t=String(w||'').trim();if(!t)return '';const v=[...lc(t)].reverse().find(c=>'aeıioöuü'.includes(c))||'a',back='aıou'.includes(v),hard='fçşhkpst'.includes(lc(t).slice(-1));return `${t}'${hard?'t':'d'}${back?'a':'e'}n`}
+function exLastHTML(e){
+  const ms=e.grp?S.inv.filter(m=>m.kind==='move'&&m.grp===e.grp):[];let sum,det='';
+  if(ms.length){const rows=ms.map(m=>{const c=invGet(m.color),sr=c&&invGet(c.series),br=sr&&invGet(sr.brand);return{m,c,br:br?br.name:'',nm:c?`${sr?sr.name+' ':''}${c.name}`:'Filament',g:+m.g||0,a:+m.price||0,cnt:(String(m.note||'').match(/^([\d.,]+)\s*makara/)||[])[1]||''}});
+    const G=rows.reduce((a,r)=>a+r.g,0),brs=[...new Set(rows.map(r=>r.br).filter(Boolean))];
+    sum=`🧵 ${brs.length===1?esc(trAbl(brs[0]))+' ':brs.length>1?`${brs.length} markadan `:''}${fmtG(G)} filament alımı <small>· ${rows.length} renk</small>`;
+    const ship=(+e.amt||0)-rows.reduce((a,r)=>a+r.a,0);
+    det=rows.sort((a,b)=>b.g-a.g).map(r=>`<div class="lr">${r.c?swatch(r.c.name):'<i class="swt"></i>'}<span>${esc(r.nm)}${r.cnt?` <small>× ${esc(r.cnt)}</small>`:''}</span><span class="g">${fmtG(r.g)}</span><b>${r.a?tl(r.a):'—'}</b></div>`).join('')+(ship>0.009?`<div class="lr"><i class="swt" style="background:var(--line)"></i><span>Kargo</span><span class="g"></span><b>${tl(ship)}</b></div>`:'');}
+  else{const ti=expTitle(e);sum=`${exIcon(e.cat)} ${esc(ti.t||e.cat)} <small>· ${esc(e.cat)}</small>`;const ex=[e.brand&&`Marka: ${esc(e.brand)}`,e.sup&&`Nereden: ${esc(e.sup)}`,+e.qty>1&&`Adet: ${nf.format(+e.qty)}`,e.desc&&esc(e.desc)].filter(Boolean);det=ex.map(x=>`<div class="lr"><span>${x}</span></div>`).join('')}
+  return `<div class="exlast"><div class="hd"><span class="m">Son masraf</span><b>${fmtDay(e.date)}</b><span class="sp" style="flex:1"></span><b class="am">${tl(e.amt)}</b></div><div class="sm">${sum}</div>${det?`<button type="button" class="tg" data-exlast aria-expanded="${EXLAST}">${EXLAST?'Detayları gizle':'Detayları göster'} <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dt"${EXLAST?'':' hidden'}>${det}</div>`:''}</div>`}
 function exPath(pts,close){if(!pts.length)return '';let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)},${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)},${p2[0]} ${p2[1]}`}return d}
 function exSpark(vals,col){const W=120,H=40,mx=Math.max(...vals,1),pts=vals.map((v,i)=>[+(i*(W/(vals.length-1||1))).toFixed(1),+(H-4-(v/mx)*(H-10)).toFixed(1)]);return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${exPath(pts)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/></svg>`}
 function renderEx2(X){
@@ -7474,7 +7495,7 @@ function renderEx2(X){
   const hint=`<span class="exhint" style="margin:2px 18px 14px;display:block">${BUY?(EXCAT?`Liste “${esc(EXCAT)}” ile süzülü · tekrar dokun, kaldır`:'bir türe dokun → aşağıdaki liste süzülür'):`Baskılar’daki kayıtlardan · masraf toplamına eklenmez · <button type="button" class="lnk" data-exgo2="print">Baskılar ›</button>`}</span>`;
   let body;
   if(!items.length){const lastE=all.slice().sort((a,b)=>a.date<b.date?1:-1)[0],nx=EXP==='day'?'week':EXP==='week'?'month':EXP==='month'?'q':EXP==='q'?'year':'all';
-    body=`<div class="exnone"><span class="ic">${BUY?'🛒':'🖨️'}</span><b>${EXPL[EXP]} ${BUY?'satın alım':'baskı'} yok</b>${BUY&&lastE?`<div class="last"><span class="m">Son masraf</span><b>${fmtDay(lastE.date)}</b><span>${esc(expTitle(lastE).t||lastE.cat)}</span><b>${tl(lastE.amt)}</b></div>`:''}${EXP!=='all'?`<button type="button" class="go" data-exp3="${nx}">${EXPL[nx]} göster</button>`:''}</div>`}
+    body=`<div class="exnone"><span class="ic">${BUY?'🛒':'🖨️'}</span><b>${EXPL[EXP]} ${BUY?'satın alım':'baskı'} yok</b>${BUY&&lastE?exLastHTML(lastE):''}${EXP!=='all'?`<button type="button" class="go" data-exp3="${nx}">${EXPL[nx]} göster</button>`:''}</div>`}
   else if(vw==='ring'){const C=2*Math.PI*70;let off=0;const segs=items.map(x=>{const L=x.a/T*C,g=items.length>1?Math.min(2.5,L/3):0,o=off;off+=L;return{...x,L:Math.max(0,L-g),o}});
     body=`<div class="exring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70" fill="none" stroke="var(--soft)" stroke-width="26"/><g transform="rotate(-90 100 100)">${segs.map(x=>`<circle class="sg" data-sg="${esc(x.c)}" cx="100" cy="100" r="70" fill="none" stroke="${x.col}" stroke-width="26" stroke-dasharray="${x.L} ${C}" stroke-dashoffset="${-x.o}" data-l="${x.L}" data-o="${-x.o}"/>`).join('')}</g><text x="100" y="96" text-anchor="middle" font-weight="800" font-size="22" fill="var(--ink)" style="font-family:var(--f-display)">${tlc(T)}</text><text x="100" y="117" text-anchor="middle" fill="var(--mute)" font-size="11">${BUY?`${items.length} tür`:`${pr.length} baskı`}</text></svg>
       <div class="exlg">${items.map(x=>`<button type="button" class="${BUY?'':'nob'}" ${attr(x)} data-lg="${esc(x.c)}"><i style="background:${x.col}"></i><span>${x.ic} ${esc(x.c)}</span><small>%${pc(x)}</small><b>${tl(x.a)}</b></button>`).join('')}</div></div>${hint}`}
@@ -7499,6 +7520,7 @@ function renderEx2(X){
 $('ex2').addEventListener('mouseover',e=>{const sv=$('exView').querySelector('.exring svg');if(!sv)return;const r=e.target.closest('.exlg [data-lg]');if(!r){sv.classList.remove('hov');return}sv.classList.add('hov');sv.querySelectorAll('circle.sg').forEach(c=>c.classList.toggle('on',c.dataset.sg===r.dataset.lg))});
 $('ex2').addEventListener('click',e=>{
   if(matchMedia('(hover:none)').matches){const t=e.target.closest('.exc.haspop');if(t&&!e.target.closest('.dpop,.exc-a')){const on=!t.classList.contains('popon');$('exCards').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');return}}
+  const lx=e.target.closest('[data-exlast]');if(lx){EXLAST=!EXLAST;lx.setAttribute('aria-expanded',EXLAST);lx.firstChild.textContent=EXLAST?'Detayları gizle ':'Detayları göster ';lx.nextElementSibling.hidden=!EXLAST;return}
   const pb=e.target.closest('[data-exp3]');if(pb){if(pb.dataset.exp3===EXP)return;EXP=pb.dataset.exp3;EXN=15;try{localStorage.setItem('ad-exp',EXP)}catch(er){}EXANIM=true;renderExpenses();return}
   const sb=e.target.closest('[data-exsrc]');if(sb){if(sb.dataset.exsrc===EXSRC)return;EXSRC=sb.dataset.exsrc;try{localStorage.setItem('ad-exsrc',EXSRC)}catch(er){}EXANIM=true;renderExpenses();return}
   const vb=e.target.closest('[data-exvw]');if(vb){if(vb.dataset.exvw===EXVW)return;EXVW=vb.dataset.exvw;try{localStorage.setItem('ad-exvw',EXVW)}catch(er){}EXANIM=true;renderExpenses();return}
