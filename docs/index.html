@@ -3272,14 +3272,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.32-1795917679"></script>
+<script src="shim.js?v=2.33-1795917771"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.32',VERDATE='29 Kasım 2026';
+const VERSION='2.33',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.33',['Baskılar > Yazıcı süresi: “baskı başı” yerine “adet başı” gösterilir (toplam süre ÷ basılan ürün adedi). Tek kayıtta 50 ürün olan geçmiş siparişlerde baskı başı süre yanıltıcıydı.']],
   ['2.32',['Bir kerelik: Pamidor Resturant’ın satışı da Baskılar’a eklendi (satış tarihiyle, kartta müşteri adı). Filamenti ve maliyeti satışta zaten yazıldığı için depoya ve ana sayfa masrafına etki etmez.']],
   ['2.31',['Bir kerelik: teslim edilmiş bütün siparişler Baskılar’a eklendi; tarihleri siparişin teslim günü, kartta müşterinin adı görünür. Ana sayfa masrafına ve depoya eklenmez (maliyet zaten teslimde yazılıyor).']],
   ['2.30',['Üretimde “Başarılı” ya da “Hatalı” ile girilen kayıt Baskılar’a da kendiliğinden eklenir: bitmiş baskı olarak (süre beklemeden), sağlamsa başarılı, hatalıysa hatalı. Filament yalnızca bir kez düşer.','Üretimden silinen kayıt Baskılar’dan da silinir; Baskılar’da düzeltilen baskı Üretim’e yansır.']],
@@ -5739,7 +5740,7 @@ function renderPrints(){
   $('prK').innerHTML=`
     <div class="kpi blue haspop" tabindex="0" aria-label="Basılan ürün: ${nf.format(A.u)}. Ürün dökümü için dokun"><div class="kpi-h">Basılan ürün <span class="kpi-i" aria-hidden="true">ⓘ</span></div><div class="kpi-b"><div class="kpi-v">${nf.format(A.u)}</div><div class="kpi-f">${dl(A.u,P&&P.u)}<span>${A.n} baskıda${R.pl?' · '+R.pl:''}</span></div></div>
 ${KP('u')}</div>
-    <div class="kpi orange haspop" tabindex="0"><div class="kpi-h">Yazıcı süresi <span class="kpi-i" aria-hidden="true">ⓘ</span></div><div class="kpi-b"><div class="kpi-v">${nf.format(Math.round(A.sec/360)/10)} sa</div><div class="kpi-f">${dl(A.sec,P&&P.sec)}<span>${A.n?`baskı başı ${hrs(A.sec/A.n)}`:'—'}</span></div></div>${KP('sec')}</div>
+    <div class="kpi orange haspop" tabindex="0"><div class="kpi-h">Yazıcı süresi <span class="kpi-i" aria-hidden="true">ⓘ</span></div><div class="kpi-b"><div class="kpi-v">${nf.format(Math.round(A.sec/360)/10)} sa</div><div class="kpi-f">${dl(A.sec,P&&P.sec)}<span>${A.tn?`adet başı ${hrs(A.sec/A.tn)}`:'—'}</span></div></div>${KP('sec')}</div>
     <div class="kpi yellow haspop" tabindex="0"><div class="kpi-h">Filament <span class="kpi-i" aria-hidden="true">ⓘ</span></div><div class="kpi-b"><div class="kpi-v">${fmtG(A.g)}</div><div class="kpi-f">${dl(A.g,P&&P.g)}<span>${badG?`${fmtG(badG)} fire`:'fire yok'}</span></div></div>${KP('g')}</div>
     <div class="kpi green haspop" tabindex="0"><div class="kpi-h">Başarı oranı <span class="kpi-i" aria-hidden="true">ⓘ</span></div><div class="kpi-b"><div class="kpi-v">${A.n?'%'+rate:'—'}</div><div class="kpi-f"><span>${A.badU?`${nf.format(A.badU)} hatalı ürün · ${A.bad} baskıda`:'hatalı ürün yok'}</span></div></div>${KP('ok')}</div>`;
   if(anim){const k=$('prK');k.classList.remove('swap');void k.offsetWidth;k.classList.add('swap')}
