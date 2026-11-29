@@ -1030,6 +1030,11 @@ details.pk-sub .pk-ptile{background:var(--soft)}
 .ph-seg i{min-width:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .ph-seg b{display:block;height:100%;border-radius:99px;background:#9FF0C2;transition:width .8s cubic-bezier(.2,.9,.3,1)}
 .ph-chips{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.ph-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ph-pr{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:11px;padding:7px 12px;font-weight:700;font-size:.82rem;transition:background .2s,border-color .2s,transform .2s}
+.ph-pr:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}.ph-pr:active{transform:scale(.97)}
+.ph-pr svg{width:15px;height:15px;flex:none}
+.ph-pr.ok{border-color:transparent;background:transparent;color:#9FF0C2;font-weight:600;cursor:default;padding-right:2px}
 .ph-chips button{position:relative;z-index:1;display:inline-flex;align-items:baseline;gap:6px;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:11px;padding:7px 11px;font-weight:600;font-size:.82rem;transition:color .3s,background .3s}
 .ph-chips button small{font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums}
 .ph-chips button:hover{background:rgba(255,255,255,.18)}
@@ -3276,8 +3281,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.33',VERDATE='29 Kasım 2026';
+const VERSION='2.34',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.34',['Üretim kartının sağ altında “N adedi Baskılar’a ekle” düğmesi: Baskılar’da karşılığı olmayan üretim kayıtlarını (ör. önceden girilenler) üretildiği günle bitmiş baskı olarak ekler; hepsi oradaysa “Hepsi Baskılar’da ✓” yazar. Geri alınabilir.']],
   ['2.33',['Baskılar > Yazıcı süresi: “baskı başı” yerine “adet başı” gösterilir (toplam süre ÷ basılan ürün adedi). Tek kayıtta 50 ürün olan geçmiş siparişlerde baskı başı süre yanıltıcıydı.']],
   ['2.32',['Bir kerelik: Pamidor Resturant’ın satışı da Baskılar’a eklendi (satış tarihiyle, kartta müşteri adı). Filamenti ve maliyeti satışta zaten yazıldığı için depoya ve ana sayfa masrafına etki etmez.']],
   ['2.31',['Bir kerelik: teslim edilmiş bütün siparişler Baskılar’a eklendi; tarihleri siparişin teslim günü, kartta müşterinin adı görünür. Ana sayfa masrafına ve depoya eklenmez (maliyet zaten teslimde yazılıyor).']],
@@ -4234,6 +4240,11 @@ function histSalesOnce(){
     saveLocal();render();if(out.length)toast(`Pamidor’un satışı Baskılar’a eklendi (${out.length} baskı, satış tarihiyle)`);
   }catch(e){HISTSRUN=false;console.error(e)}
 }
+/* Üretimde olup Baskılar'da karşılığı olmayan kayıtlar (2.30 öncesi girilenler gibi) */
+function prMissing(o){if(!o||!o.id)return null;const log=(o.prod&&o.prod.log)||[];if(!log.length)return null;
+  const ps=S.prints.filter(p=>p.orderId===o.id);if(ps.some(p=>p.hist))return {L:[],n:0};
+  const ids=new Set(),has=new Set(S.prints.map(p=>p.id));ps.forEach(p=>{if(p.logId)ids.add(p.logId);if(p.logId2)ids.add(p.logId2)});
+  const L=log.filter(l=>!(l.print&&has.has(l.print))&&!ids.has(l.id));return {L,n:L.reduce((a,l)=>a+(+l.n||0),0)}}
 function logDelMsg(P,l){const n=P.olds.reduce((a,x)=>a+(+x.n||0),0);return `${l.name||'Kayıt'} · ${P.pr?nf.format(n):(l.ok?'+':'')+nf.format(l.n)} adet silindi${P.pr?' · Baskılar’dan da silindi':''}`}
 function saveProd(mut){
   const o=S.orders.find(x=>x.id===editOrder.id)||editOrder;
@@ -4257,7 +4268,9 @@ function prodBlockHTML(c){
   const hero=`<div class="phero" data-phk="${esc(key)}" data-pct="${pct}">
     <div class="ph-t"><b class="ph-pct">%${pct}</b><span>${nf.format(D)} / ${nf.format(T)} adet üretildi<br>${c.daysTxt?c.daysTxt+' · ':''}${failTxt}</span></div>
     <div class="ph-seg">${parts.map(p=>{const w=c.locked?100:p.target?Math.min(100,doneOf(p.pid)/p.target*100):0;return `<i style="flex:${Math.max(1,p.target)}" title="${esc(p.name)}"><b data-w="${w.toFixed(1)}" style="width:${w.toFixed(1)}%"></b></i>`}).join('')}</div>
-    ${parts.length>1?`<div class="ph-chips" role="tablist" aria-label="Parça seç"><span class="ph-ind" aria-hidden="true"></span>${parts.map(p=>{const d=doneOf(p.pid),f=fullOf(p);return `<button type="button" role="tab" class="${f?'done':''}" data-${A.sel}="${esc(p.pid)}" aria-selected="${p.pid===sel.pid}"><span>${esc(short(p.name))}</span><small>${f?'✓':`${nf.format(Math.min(d,p.target))}/${nf.format(p.target)}`}</small></button>`}).join('')}</div>`:''}
+    ${(()=>{const ch=parts.length>1?`<div class="ph-chips" role="tablist" aria-label="Parça seç"><span class="ph-ind" aria-hidden="true"></span>${parts.map(p=>{const d=doneOf(p.pid),f=fullOf(p);return `<button type="button" role="tab" class="${f?'done':''}" data-${A.sel}="${esc(p.pid)}" aria-selected="${p.pid===sel.pid}"><span>${esc(short(p.name))}</span><small>${f?'✓':`${nf.format(Math.min(d,p.target))}/${nf.format(p.target)}`}</small></button>`}).join('')}</div>`:'',M=c.prMiss,ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>';
+      const bt=!M?'':M.n>0?`<button type="button" class="ph-pr" data-prsync="1" title="Baskılar’da olmayan üretim kayıtlarını bitmiş baskı olarak ekler">${ic}<span>${nf.format(M.n)} adedi Baskılar’a ekle</span></button>`:`<span class="ph-pr ok">${ic}<span>Hepsi Baskılar’da ✓</span></span>`;
+      return ch||bt?`<div class="ph-foot">${ch}${bt}</div>`:''})()}
     ${c.eta?`<div class="ph-eta">${c.eta}</div>`:''}
   </div>`;
   const p=sel,k=c.kOf(p.pid),d=doneOf(p.pid),rest=Math.max(0,p.target-d),f=fullOf(p);
@@ -4333,7 +4346,7 @@ function renderProd(pop,anim){
   const etaTxt=eta!=null?`Bu hızla ~${eta} günde biter${daysLeft!=null&&eta>daysLeft?' · <b>teslime yetişmeyebilir</b>':''}`:'';
   const pkey=o.id||'new';
   const cx0=anim&&anim.dir?prodCx($('oProd'),pkey):null;
-  $('oProd').innerHTML=prodBlockHTML({key:pkey,parts,doneOf,fails:fails.length,fn,fg,fc,daysTxt,eta:etaTxt,A:{sel:'psel',step:'pstep',n:'pn',ok:'pok',bad:'pbad'},kOf:pid=>pid,failOpen:p=>PFAIL&&PFAIL.pid===p.pid,failHTML})+`
+  $('oProd').innerHTML=prodBlockHTML({key:pkey,prMiss:prMissing(o),parts,doneOf,fails:fails.length,fn,fg,fc,daysTxt,eta:etaTxt,A:{sel:'psel',step:'pstep',n:'pn',ok:'pok',bad:'pbad'},kOf:pid=>pid,failOpen:p=>PFAIL&&PFAIL.pid===p.pid,failHTML})+`
     <div class="plog">${log.length?`<h4>Üretim kaydı</h4>${[...log].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,30).map(l=>`<div class="plog-r ${l.ok?'ok':'no'}"><span class="ic2">${l.ok?'✓':'✕'}</span><span>${esc(l.name||'')}<small>${l.d===t?'Bugün':fmtDay(l.d)}${l.note?' · '+esc(l.note):''}</small></span><span class="a">${(()=>{const g=logUses(o,l).reduce((a,u)=>a+(+u.g||0),0);return l.ok?`+${nf.format(l.n)} adet${g?` · ${fmtG(g)}`:''}`:`${nf.format(l.n)} adet · ${fmtG(g)}`})()}</span><button type="button" class="ldel" data-plogdel="${l.id}" aria-label="Kaydı sil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}`:'<p class="pnote">Henüz üretim kaydı yok. Tabla adedini ayarla, baskı çıkınca “Başarılı”ya bas; bozulursa “Hatalı”ya basıp harcanan filamenti yaz.</p>'}</div>
     <p class="pnote">Üretim kayıtları anında kaydedilir. Her baskının filamenti girdiğin anda depodan düşer. Teslimde sadece üretim kaydı girilmemiş adetler düşer.</p>`;
   $('oTabProg').textContent=T?`${nf.format(D)}/${nf.format(T)}`:'';
@@ -4342,6 +4355,11 @@ function renderProd(pop,anim){
 }
 function partOf(pid){const qty=oMulti()?1:(num($('oQty').value)||+editOrder.qty||1);const mp=MIX.o&&MIX.o.parts?resolveParts(MIX.o.parts):null;const ps=(mp?mp.map(p=>({...p,target:(+p.per||1)*qty})):prodPartsOf(editOrder,qty));return ps.find(p=>p.pid===pid)}
 $('oProd').addEventListener('click',e=>{
+  const sy=e.target.closest('[data-prsync]');
+  if(sy){const o=S.orders.find(x=>x.id===editOrder.id),M=prMissing(o);if(!M||!M.L.length)return;const map={},made=[];
+    M.L.forEach(l=>{const r=prodPrint(o,{...l});if(r){map[l.id]=r.id;made.push(r.id)}});
+    saveProd(pr=>{pr.log.forEach(l=>{if(map[l.id])l.print=map[l.id]})});renderProd(null,{});
+    toastUndo(`${nf.format(M.n)} adet Baskılar’a eklendi (${made.length} baskı, üretildiği günle)`,()=>{made.forEach(id=>remove('prints',id));saveProd(pr=>{pr.log.forEach(l=>{if(made.includes(l.print))delete l.print})});renderProd(null,{});toast('Geri alındı')});return}
   const ps=e.target.closest('[data-psel]');
   if(ps){const o=S.orders.find(x=>x.id===editOrder.id)||editOrder,key=o.id||'new',cur=PSEL[key],pid=ps.dataset.psel;if(pid===cur)return;const bs=[...ps.parentNode.querySelectorAll('[data-psel]')],dir=bs.findIndex(b=>b.dataset.psel===pid)>bs.findIndex(b=>b.dataset.psel===cur)?1:-1;PSEL[key]=pid;PMORE[key]=null;PFAIL=null;renderProd(null,{dir});return}
   const pm=e.target.closest('[data-pmore]');if(pm){const o=S.orders.find(x=>x.id===editOrder.id)||editOrder;PMORE[o.id||'new']=pm.dataset.pmore;renderProd(null,{dir:1});return}
