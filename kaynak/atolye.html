@@ -1456,6 +1456,8 @@ table:has(.exb){min-width:560px}
 @media (hover:none){.ob-hx{opacity:.8}}
 .ob-ht{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
 .ob-hr{padding-right:26px}
+.ocback{justify-self:start;margin:12px 20px -6px;font-size:.88rem}
+.sdet{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sdet .w{grid-column:1/-1}.sdet div{background:var(--surface);border-radius:12px;padding:9px 12px;display:grid}.sdet small{font-size:.74rem;color:var(--mute)}.sdet b{font-weight:700}
 .ob-sw{margin-right:6px}
 .obw{display:grid;gap:14px}
 .or-lh{margin:10px 2px -4px;font-family:var(--f-display);font-weight:600;font-size:1.15rem}
@@ -2694,7 +2696,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 <dialog id="dOrder" aria-labelledby="dOrderT">
   <form method="dialog" id="fOrder" novalidate>
     <div class="dlg-h"><div><h3 id="dOrderT">Yeni sipariş</h3><p id="dOrderTs">Müşteriyi, ürünü ve teslim tarihini yaz</p></div><button type="button" class="x" data-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="otabs" id="oTabs" hidden><div class="period seg" role="tablist" aria-label="Sipariş bölümleri"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-otab="cost" aria-selected="false">Maliyet</button><button type="button" role="tab" data-otab="info" aria-selected="true">Bilgiler</button><button type="button" role="tab" data-otab="prod" aria-selected="false">Üretim <span id="oTabProg" style="opacity:.7;font-weight:500"></span></button><button type="button" role="tab" data-otab="pay" aria-selected="false">Ödeme <span id="oTabPay" style="opacity:.7;font-weight:500"></span></button></div></div>
+    <button type="button" class="lnk ocback" id="oBackC" hidden>← Müşteri</button><div class="otabs" id="oTabs" hidden><div class="period seg" role="tablist" aria-label="Sipariş bölümleri"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-otab="cost" aria-selected="false">Maliyet</button><button type="button" role="tab" data-otab="info" aria-selected="true">Bilgiler</button><button type="button" role="tab" data-otab="prod" aria-selected="false">Üretim <span id="oTabProg" style="opacity:.7;font-weight:500"></span></button><button type="button" role="tab" data-otab="pay" aria-selected="false">Ödeme <span id="oTabPay" style="opacity:.7;font-weight:500"></span></button></div></div>
     <div class="dlg-b" id="oInfo">
       <div class="otl" id="oTL">
         <section class="tls" style="--c:var(--tl1)"><div class="tls-h"><b>Sipariş alındı</b><small id="oTlCr"></small></div>
@@ -3112,7 +3114,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 <dialog id="dCust" aria-labelledby="dCustT">
   <form method="dialog" id="fCust" novalidate>
     <div class="dlg-h"><div><h3 id="dCustT">Müşteri</h3><p id="dCustTs"></p></div><button type="button" class="x" data-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="otabs" id="cdTabs" hidden><div class="period seg" role="tablist" aria-label="Müşteri bölümleri"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-cdt="cost" aria-selected="false">Maliyet</button><button type="button" role="tab" data-cdt="prod" aria-selected="false">Üretim <span id="cdTProd" style="opacity:.7;font-weight:500"></span></button><button type="button" role="tab" data-cdt="pay" aria-selected="false">Ödeme <span id="cdTPay" style="opacity:.7;font-weight:500"></span></button></div></div>
+    <div class="otabs" id="cdTabs" hidden><div class="period seg" role="tablist" aria-label="Müşteri bölümleri"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-cdt="cost" aria-selected="false">Maliyet</button><button type="button" role="tab" data-cdt="det" aria-selected="false">Bilgiler</button><button type="button" role="tab" data-cdt="prod" aria-selected="false">Üretim <span id="cdTProd" style="opacity:.7;font-weight:500"></span></button><button type="button" role="tab" data-cdt="pay" aria-selected="false">Ödeme <span id="cdTPay" style="opacity:.7;font-weight:500"></span></button></div></div>
     <div class="dlg-b">
       <div class="cdtop" id="cdTop"></div>
       <div class="cdstats" id="cdStats"></div>
@@ -3274,8 +3276,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.26',VERDATE='27 Kasım 2026';
+const VERSION='2.27',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.27',['Müşteri penceresi: bir siparişin Maliyet / Bilgiler / Üretim / Ödeme’sine girince Siparişler’deki pencerenin aynısı açılır; üstteki “← Müşteri” ya da kapatınca müşteriye dönülür','Satışlarda da aynı görünüm: Bilgiler sekmesi, mor Üretim ve Ödeme kartları; ödeme şekli simgeye dokunarak seçilir']],
   ['2.26',['Üretim kaydı silme: ✕’e tek dokunuş yeter; kayıt hemen silinir, alttaki “Geri al” ile 6 saniye içinde geri getirilir (sipariş ve müşteri penceresi)']],
   ['2.25',['Ana sayfa > Masraflar: üretim maliyeti üretildiği gün yazılır (Üretim sekmesinde 1 kalemlik girersen bugünün masrafında görünür); teslimde üretimi girilmemiş adetler teslim günü; doğrudan satışlar satış günü','Hatalı baskılar üretildiği gün fire olarak yazılır']],
   ['2.24',['Sipariş: üretimi girilmiş bir parçanın rengini değiştirince uyarı çıkar (üretilenler eski renkle kayıtlı); “Üretim kayıtlarını yeni renklere çevir” ile kullanılacak / depoda olan / alınacak filament ve depo yeni renge göre güncellenir']],
@@ -3980,6 +3983,7 @@ function armDelete(btn,fn){
 function resetDel(id){const b=$(id);b.dataset.arm='';b.textContent='Sil'}
 let ORES=null,OINBUY=false;
 function openOrder(o){
+  OFROMC=null;try{$('oBackC').hidden=true}catch(e){}
   editOrder=o||null;ORES=null;OINBUY=!!(o&&o.inBuy);OBUYF=o&&o.buyFire!=null?+o.buyFire:10;
   $('dOrderT').textContent=o?'Siparişi düzenle':'Yeni sipariş';$('dOrderTs').textContent=o?'Bilgileri, ödemeyi ya da teslimi güncelle':'Müşteriyi, ürünü ve teslim tarihini yaz';
   $('oCust').value=o?o.cust||'':'';$('oUrgent').checked=!!(o&&o.urgent);
@@ -4136,7 +4140,7 @@ function payBlockHTML(c){
     ${rest>0.009?`<div class="pa-q"><button type="button" data-${A.q}="${r2(rest)}">Kalanın hepsi · ${tl(rest)}</button>${rest>=2?`<button type="button" data-${A.q}="${r2(rest/2)}">Yarısı · ${tl(rest/2)}</button>`:''}</div>`:''}
     <div class="pmb">${['n','h','k'].map(m=>`<button type="button" class="${m===LASTPM?'pri':''}" data-${A.add}="${m}">${PAYIC[m]}<span>${PAYM[m]} ile ekle</span></button>`).join('')}</div>
     <div class="f pay-n"><label for="${c.ids.n}">Not <small>(isteğe bağlı)</small></label><input id="${c.ids.n}" data-nodirty placeholder="ör. kaporayı eşi getirdi, dekont WhatsApp’ta"></div></div>`;
-  return hero+panel+list;
+  return hero+(c.noAdd?'':panel)+list.replace(/<button type="button" class="ldel"[^]*?<\/button>/g,c.noAdd?'':'$&');
 }
 function renderPay(anim,fresh,bump){
   const price=num($('oPrice').value)||0,paid=opaid(),rest=price-paid,t=todayISO(),done=editOrder&&editOrder.status==='done';
@@ -7170,9 +7174,23 @@ function cdOrdCard(o,t,i,free){
   return `<div class="cdord${done?' done':''}" data-cdo="${o.id}" style="--i:${i}" tabindex="0" role="button"><div class="cdord-h"><span class="t">${esc(ordTitle(o))}</span>${done?'<span class="chip ok">Teslim edildi</span>':o.due&&o.due<t?'<span class="chip late">Gecikti</span>':''}${pr&&!free?`<span class="p">${tl(pr)}</span>`:''}</div>
     <div class="cdord-g"><div><small>Sipariş alındı</small><b>${fmtLong(o.created)}</b></div><div><small>İstenen teslim</small><b>${o.due?fmtLong(o.due):'tarih yok'}</b>${dueSub?`<em>${dueSub}</em>`:''}</div><div><small>Üretim</small><b>${pg.target?`${nf.format(pg.done)} / ${nf.format(pg.target)}`:'—'}</b><em>parça</em></div><div><small>Ödeme</small><b style="${!free&&pr&&pd<pr-0.009?'color:var(--late)':''}">${pay}</b>${!free&&pr&&pd<pr-0.009?`<em>${tl(pr-pd)} kaldı</em>`:''}</div></div></div>`;
 }
+let OFROMC=null;
+function openOrderFromCust(oid,tab){const key=CUR&&CUR.key;$('dCust').close();openOrderById(oid);OFROMC=key;const b=$('oBackC');if(b&&key){b.hidden=false;b.textContent='← '+((CUR&&CUR.name)||'Müşteri')}
+  const T={cost:'cost',det:'info',prod:'prod',pay:'pay'}[tab]||'info';if(OTAB!==T){OTAB=T;paintOTab()}}
+$('oBackC').addEventListener('click',()=>{const k=OFROMC;if(!k)return;$('dOrder').close()});
+$('dOrder').addEventListener('close',()=>{const k=OFROMC;if(!k)return;OFROMC=null;$('oBackC').hidden=true;setTimeout(()=>{if(!document.querySelector('dialog[open]'))openCust(k)},60)});
+/* Satış: müşteri penceresindeki sekmeler sipariş penceresiyle aynı görünümde */
+function cdSaleDet(x){const t=todayISO();return `<div class="otl"><section class="tls" style="--c:var(--tl1)"><div class="tls-h"><b>Satış</b><span>${fmtLong(x.date)}</span></div><div class="sdet"><div><small>Müşteri</small><b>${esc(x.cust||'—')}</b></div><div><small>Tarih</small><b>${x.date===t?'bugün':fmtLong(x.date)}</b></div></div></section>
+  <section class="tls" style="--c:var(--tl2)"><div class="tls-h"><b>Ne satıldı</b><span class="chip">${nf.format(+x.qty||1)} adet</span></div><div class="sdet"><div class="w"><small>Ürün</small><b>${esc(x.item||'—')}</b></div></div></section>
+  <section class="tls" style="--c:var(--tl4)"><div class="tls-h"><b>Ödeme</b><span class="chip ok">✓ alındı</span></div><div class="sdet"><div><small>Satış tutarı</small><b>${tl(+x.amt||0)}</b></div><div><small>Maliyet</small><b>${+x.cost?tl(+x.cost):'—'}</b></div></div></section></div>
+  <button type="button" class="btn" data-cdedit="s:${x.id}" style="justify-self:start">✎ Satışı düzenle</button>`}
+function cdSaleProd(x){const parts=prodPartsOf(x).map(p=>({...p,target:(+p.per||1)*(+x.qty||1)}));return prodBlockHTML({key:'s:'+x.id,parts,doneOf:()=>0,locked:true,fails:0,fn:0,fg:0,fc:0,daysTxt:`satış ${fmtLong(x.date)}`,A:{sel:'cpsel'},kOf:p=>p,failOpen:()=>false,failHTML:()=>''}).replace('Sipariş teslim edildi','Satış anında hazır sayılır')}
+function cdSalePay(x){return payBlockHTML({key:'spay:'+x.id,price:+x.amt||0,pays:[{d:x.date,a:+x.amt||0,m:x.m}],doneAt:null,A:{add:'cdsadd',del:'cdsdel',q:'cdsq',cyc:'cdscy'},ids:{a:'cdSA2',d:'cdSD2',n:'cdSN2'},noAdd:true})+`<button type="button" class="btn" data-cdedit="s:${x.id}" style="justify-self:start">✎ Satış tutarını ya da tarihini düzenle</button>`}
 function cdPaint(){
   const box=$('cdTabs').querySelector('.seg');box.querySelectorAll('[data-cdt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cdt===CDTAB));placeInd(box);
   const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info);$('cdPane').hidden=info;
+  if(!info&&CUR){const L=cdItems(CUR);let it=L.find(x=>x.k===CDSEL);if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!CUR.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];if(it)CDSEL=it.k}
+    if(it&&it.o){const tb=CDTAB;CDTAB='info';openOrderFromCust(it.o.id,tb);return}}
   if(!info&&CUR){$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.remove('live');cdProdAnim({fresh:true})}
   $('cdStats').hidden=!CUR||!info;$('cdTop').hidden=!CUR||!info;
   if(info){$('cdOpen').hidden=!$('cdOpen').innerHTML;$('cdFav').hidden=!$('cdFav').innerHTML;$('cdHist').hidden=!$('cdHist').innerHTML}
@@ -7194,7 +7212,7 @@ function cdTabHTML(c){
   const L=cdItems(c);if(!L.length)return '<p class="help">Bu müşterinin henüz siparişi ya da satışı yok. Alttaki “+ Sipariş” ya da “+ Satış” ile ekleyebilirsin.</p>';
   let it=L.find(x=>x.k===CDSEL);
   if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!c.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];CDSEL=it.k}
-  const body=CDTAB==='cost'?cdCostView(it,c):CDTAB==='prod'?cdProdView(it,c):cdPayView(it,c);
+  const body=it.x?(CDTAB==='cost'?cdCostView(it,c):CDTAB==='det'?cdSaleDet(it.x):CDTAB==='prod'?cdSaleProd(it.x):cdSalePay(it.x)):'<p class="help">Sipariş, Siparişler’deki pencerede açılıyor…</p>';
   return cdSelHTML(L,it)+`<div class="cdview" data-cdk="${it.k}">${body}</div>`;
 }
 function cdCostView(it,c){
@@ -7240,14 +7258,14 @@ function cdPayView(it,c){
 }
 function cpSave(oid,mut){const o=S.orders.find(x=>x.id===oid);if(!o)return null;const prod=JSON.parse(JSON.stringify(o.prod||{log:[],step:{}}));if(!prod.log)prod.log=[];mut(prod);const rec={...o,prod};put('orders',rec);return rec}
 function cpRefresh(anim){if(!CUR)return;const c=custAll().find(x=>x.key===CUR.key);if(c)CUR=c;cdBadges(CUR);if(CDTAB!=='info'){const it=CDTAB==='prod'?cdCurItem():{},cx0=anim&&anim.dir&&it.o?prodCx($('cdPane'),it.o.id):null;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.toggle('live',!!anim&&!anim.fresh);cdProdAnim(anim,cx0)}}
-function cdProdAnim(anim,cx0){const it=cdCurItem();if(!it.o)return;if(CDTAB==='prod')prodAnimate($('cdPane'),it.o.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'cpay:'+it.o.id,{fresh:anim&&anim.fresh,bumpTxt:anim&&anim.bumpTxt})}
+function cdProdAnim(anim,cx0){const it=cdCurItem();if(it.x){if(CDTAB==='prod')prodAnimate($('cdPane'),'s:'+it.x.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'spay:'+it.x.id,{fresh:anim&&anim.fresh});return}if(!it.o)return;if(CDTAB==='prod')prodAnimate($('cdPane'),it.o.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'cpay:'+it.o.id,{fresh:anim&&anim.fresh,bumpTxt:anim&&anim.bumpTxt})}
 function cdBadges(c){const op=c.orders.filter(o=>o.status!=='done');let d=0,tt=0;op.forEach(o=>{const pg=prodProgress(S.orders.find(x=>x.id===o.id)||o);d+=pg.done;tt+=pg.target});$('cdTProd').textContent=tt?`${nf.format(d)}/${nf.format(tt)}`:'';$('cdTPay').textContent=c.free?'':c.owed>0.009?tl(c.owed):(c.orders.some(o=>+o.price>0)||c.sales.length?'✓':'')}
 function cpPart(k){const [oid,pid]=k.split('|'),o=S.orders.find(x=>x.id===oid);return{o,oid,pid,p:o&&prodPartsOf(o).find(x=>x.pid===pid)}}
 function cdCurItem(){const v=$('cdPane').querySelector('.cdview');const k=v&&v.dataset.cdk||'';return k.startsWith('o:')?{o:S.orders.find(x=>x.id===k.slice(2))}:k.startsWith('s:')?{x:S.sales.find(x=>x.id===k.slice(2))}:{}}
 function cpClick(e){
   const ed=e.target.closest('[data-cdedit]');if(ed){const k=ed.dataset.cdedit;$('dCust').close();if(k.startsWith('o:')){openOrderById(k.slice(2));setTimeout(()=>{const b=$('oTabs').querySelector('[data-otab="cost"]');if(b)b.click()},60)}else openSlRef(k);return true}
-  const sel=e.target.closest('[data-cdsel]');if(sel){CDSEL=sel.dataset.cdsel;CPFAIL=null;cpRefresh({fresh:true});return true}
-  const cs=e.target.closest('[data-cpsel]');if(cs){const it=cdCurItem();if(!it.o)return true;const key=it.o.id,cur=PSEL[key],pid=cs.dataset.cpsel;if(pid===cur)return true;const bs=[...cs.parentNode.querySelectorAll('[data-cpsel]')],dir=bs.findIndex(b=>b.dataset.cpsel===pid)>bs.findIndex(b=>b.dataset.cpsel===cur)?1:-1;PSEL[key]=pid;PMORE[key]=null;CPFAIL=null;cpRefresh({dir});return true}
+  const sel=e.target.closest('[data-cdsel]');if(sel){CDSEL=sel.dataset.cdsel;CPFAIL=null;if(CDSEL.startsWith('o:')){const tb=CDTAB;CDTAB='info';openOrderFromCust(CDSEL.slice(2),tb);return true}cpRefresh({fresh:true});return true}
+  const cs=e.target.closest('[data-cpsel]');if(cs){const it=cdCurItem();if(!it.o&&!it.x)return true;const key=it.o?it.o.id:'s:'+it.x.id,cur=PSEL[key],pid=cs.dataset.cpsel;if(pid===cur)return true;const bs=[...cs.parentNode.querySelectorAll('[data-cpsel]')],dir=bs.findIndex(b=>b.dataset.cpsel===pid)>bs.findIndex(b=>b.dataset.cpsel===cur)?1:-1;PSEL[key]=pid;PMORE[key]=null;CPFAIL=null;cpRefresh({dir});return true}
   const cm=e.target.closest('[data-pmore]');if(cm){const it=cdCurItem();if(it.o){PMORE[it.o.id]=cm.dataset.pmore;cpRefresh({dir:1})}return true}
   const cq=e.target.closest('[data-pqv]');if(cq){const inp=cq.closest('.pnew').querySelector('.step input');inp.value=cq.dataset.pqv;if(!REDUCE())inp.animate([{transform:'scale(1.25)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1.4)'});return true}
   const st=e.target.closest('[data-cps]');if(st){const inp=$('cdPane').querySelector(`[data-cpn="${CSS.escape(st.dataset.cps)}"]`);inp.value=Math.max(1,(num(inp.value)||1)+(+st.dataset.d));return true}
@@ -7269,6 +7287,7 @@ function cpClick(e){
   if(ld){const [oid,lid]=ld.dataset.cplogdel.split('|'),o=S.orders.find(x=>x.id===oid),old=o&&((o.prod&&o.prod.log)||[]).find(l=>l.id===lid);if(!old)return true;
     cpSave(oid,pr=>{pr.log=pr.log.filter(l=>l.id!==lid)});cpRefresh({});toastUndo(`${old.name||'Kayıt'} · ${old.ok?'+':''}${nf.format(old.n)} adet silindi`,()=>{cpSave(oid,pr=>{if(!pr.log.some(l=>l.id===lid))pr.log.push(old)});cpRefresh({});toast('Geri alındı')});return true}
   const q=e.target.closest('[data-cdpq]');if(q){$('cdPA').value=inStr(q.dataset.cdpq);$('cdPA').focus();return true}
+  const sc=e.target.closest('[data-cdscy]');if(sc){const {x}=cdCurItem();if(!x)return true;const ord=['n','h','k'],m=ord[(ord.indexOf(x.m)+1)%3];put('sales',{...x,m});cpRefresh({});toast(`Ödeme şekli: ${PAYM[m]}`);return true}
   const cy2=e.target.closest('[data-cdpcy]');if(cy2){const {o}=cdCurItem();if(!o)return true;const pays=(o.pays||[]).map(x=>({...x})),p=pays[+cy2.dataset.cdpcy];if(!p)return true;const ord=['n','h','k'];p.m=ord[(ord.indexOf(p.m)+1)%3];put('orders',{...o,pays});cpRefresh({});toast(`Ödeme şekli: ${PAYM[p.m]}`);return true}
   const cpa=e.target.closest('[data-cdpadd]');if(cpa){const {o}=cdCurItem();if(!o)return true;const m=PAYM[cpa.dataset.cdpadd]?cpa.dataset.cdpadd:'n',raw=$('cdPA').value.trim(),a=num(raw);
     if(!raw||isNaN(a)||a<=0){payWarn($('cdPA'),raw?'Tutar için sayı yaz, ör. 2000':'Tutarı girmediniz');return true}
@@ -7338,7 +7357,7 @@ $('dCust').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('
 $('dCust').addEventListener('click',e=>{
   if(CDTAB!=='info'&&cpClick(e))return;
   if(e.target.closest('[data-cdback]')){CDTAB='info';cdPaint();return}
-  const o=e.target.closest('[data-cdo]');if(o){$('dCust').close();openOrderById(o.dataset.cdo);return}
+  const o=e.target.closest('[data-cdo]');if(o){openOrderFromCust(o.dataset.cdo,'det');return}
   const r=e.target.closest('[data-cdr]');if(r){$('dCust').close();openSlRef(r.dataset.cdr)}
 });
 
