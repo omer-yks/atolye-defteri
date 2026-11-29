@@ -3130,7 +3130,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     </div>
     <div class="dlg-f">
       <div class="l" id="cdEditBtns"><button type="button" class="btn danger ghost" id="cdDel">Kartı sil</button></div>
-      <div class="r"><button type="button" class="btn" id="cdSale">+ Satış</button><button type="button" class="btn" id="cdOrder">+ Sipariş</button><button type="submit" class="btn primary">Kaydet</button></div>
+      <div class="r"><button type="button" class="btn" id="cdOrder">+ Sipariş</button><button type="submit" class="btn primary">Kaydet</button></div>
     </div>
   </form>
 </dialog>
@@ -3272,14 +3272,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.28-1795913584"></script>
+<script src="shim.js?v=2.29-1795913910"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.28',VERDATE='27 Kasım 2026';
+const VERSION='2.29',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.29',['Üretimden silinen kayıt Baskılar’dan da kendiliğinden siliniyor; “Geri al” ikisini birlikte geri getiriyor.','Müşteri penceresinde “+ Satış” düğmesi kaldırıldı; altta yalnızca “+ Sipariş” ve “Kaydet” var.']],
   ['2.28',['Müşteri > satış > Maliyet: “Parçaları ve filamenti düzenle” ayrı pencere açmaz; siparişteki Renk ve filament kartı ve parça düzenleyicisi yerinde açılır, değişiklikler kendiliğinden kaydedilir','Satış penceresinde de aynı Renk ve filament kartı']],
   ['2.27',['Müşteri penceresi: bir siparişin Maliyet / Bilgiler / Üretim / Ödeme’sine girince Siparişler’deki pencerenin aynısı açılır; üstteki “← Müşteri” ya da kapatınca müşteriye dönülür','Satışlarda da aynı görünüm: Bilgiler sekmesi, mor Üretim ve Ödeme kartları; ödeme şekli simgeye dokunarak seçilir']],
   ['2.26',['Üretim kaydı silme: ✕’e tek dokunuş yeter; kayıt hemen silinir, alttaki “Geri al” ile 6 saniye içinde geri getirilir (sipariş ve müşteri penceresi)']],
@@ -4176,6 +4177,11 @@ $('oPay').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pay
 $('oPayGo').addEventListener('click',()=>{OTAB='pay';paintOTab()});
 $('oPrice').addEventListener('input',paintPayTab);
 $('oTabs').addEventListener('click',e=>{const b=e.target.closest('[data-otab]');if(!b||b.dataset.otab===OTAB)return;OTAB=b.dataset.otab;PFAIL=null;paintOTab();if(OTAB==='prod')stagger($('oProd').children)});
+/* Üretim kaydı ↔ Baskılar: kayıt bir baskıdan geldiyse ikisini birlikte sil / geri getir */
+function logPrint(oid,l){if(!l)return null;return (S.prints||[]).find(p=>(l.print&&p.id===l.print)||(p.orderId===oid&&p.logId&&(p.logId===l.id||p.logId2===l.id)))||null}
+function logDelPlan(oid,log,l){const pr=logPrint(oid,l),ids=new Set([l.id]);if(pr){if(pr.logId)ids.add(pr.logId);if(pr.logId2)ids.add(pr.logId2);(log||[]).forEach(x=>{if(x.print===pr.id)ids.add(x.id)})}
+  return {pr:pr?JSON.parse(JSON.stringify(pr)):null,ids,olds:(log||[]).filter(x=>ids.has(x.id))}}
+function logDelMsg(P,l){const n=P.olds.reduce((a,x)=>a+(+x.n||0),0);return `${l.name||'Kayıt'} · ${P.pr?nf.format(n):(l.ok?'+':'')+nf.format(l.n)} adet silindi${P.pr?' · Baskılar’dan da silindi':''}`}
 function saveProd(mut){
   const o=S.orders.find(x=>x.id===editOrder.id)||editOrder;
   const prod=JSON.parse(JSON.stringify(o.prod||{log:[],step:{}}));if(!prod.log)prod.log=[];if(!prod.step)prod.step={};
@@ -4310,8 +4316,9 @@ $('oProd').addEventListener('click',e=>{
     saveProd(pr=>{pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:false,uses,g,note:$('pfW').value.trim()})});
     PFAIL=null;renderProd();toast(lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi');return}
   const d=e.target.closest('[data-plogdel]');
-  if(d){const id=d.dataset.plogdel,o=S.orders.find(x=>x.id===editOrder.id)||editOrder,old=((o.prod&&o.prod.log)||[]).find(l=>l.id===id);if(!old)return;
-    const row=d.closest('.plog-r');const go=()=>{saveProd(pr=>{pr.log=pr.log.filter(l=>l.id!==id)});renderProd(null,{});toastUndo(`${old.name||'Kayıt'} · ${old.ok?'+':''}${nf.format(old.n)} adet silindi`,()=>{saveProd(pr=>{if(!pr.log.some(l=>l.id===id))pr.log.push(old)});renderProd(null,{});toast('Geri alındı')})};
+  if(d){const id=d.dataset.plogdel,o=S.orders.find(x=>x.id===editOrder.id)||editOrder,LG=(o.prod&&o.prod.log)||[],old=LG.find(l=>l.id===id);if(!old)return;
+    const P=logDelPlan(o.id,LG,old);
+    const row=d.closest('.plog-r');const go=()=>{saveProd(pr=>{pr.log=pr.log.filter(l=>!P.ids.has(l.id))});if(P.pr)remove('prints',P.pr.id);renderProd(null,{});toastUndo(logDelMsg(P,old),()=>{saveProd(pr=>{P.olds.forEach(x=>{if(!pr.log.some(l=>l.id===x.id))pr.log.push(x)})});if(P.pr&&!S.prints.some(x=>x.id===P.pr.id))put('prints',P.pr);renderProd(null,{});toast('Geri alındı')})};
     if(row&&!REDUCE()){row.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(16px)'}],{duration:220,easing:'ease-in'}).onfinish=go}else go()}
 });
 $('oProd').addEventListener('change',e=>{const k=e.target.dataset.pn;if(k){const n=Math.max(1,Math.round(num(e.target.value)||1));e.target.value=n}});
@@ -7239,7 +7246,7 @@ function cdSelHTML(L,cur){
   return `<div class="cdsel" role="tablist" aria-label="Sipariş ya da satış seç">${L.map(it=>`<button type="button" data-cdsel="${it.k}" aria-pressed="${it.k===cur.k}"><b>${esc(it.t)}</b><span>${it.d?fmtDay(it.d):''} · ${it.st}</span></button>`).join('')}</div>`;
 }
 function cdTabHTML(c){
-  const L=cdItems(c);if(!L.length)return '<p class="help">Bu müşterinin henüz siparişi ya da satışı yok. Alttaki “+ Sipariş” ya da “+ Satış” ile ekleyebilirsin.</p>';
+  const L=cdItems(c);if(!L.length)return '<p class="help">Bu müşterinin henüz siparişi ya da satışı yok. Alttaki “+ Sipariş” ile ekleyebilirsin.</p>';
   let it=L.find(x=>x.k===CDSEL);
   if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!c.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];CDSEL=it.k}
   const body=it.x?(CDTAB==='cost'?cdCostView(it,c):CDTAB==='det'?cdSaleDet(it.x):CDTAB==='prod'?cdSaleProd(it.x):cdSalePay(it.x)):'<p class="help">Sipariş, Siparişler’deki pencerede açılıyor…</p>';
@@ -7314,8 +7321,9 @@ function cpClick(e){
     const lines=(p.lines||[]).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0),uses=lines.length?lines.map(l=>({c:l.c,g:r2(g*(sum?(+l.g||0)/sum:1/lines.length))})):[];
     cpSave(oid,pr=>pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:false,uses,g,note:$('cpfW').value.trim()}));CPFAIL=null;cpRefresh();toast(lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi');return true}
   const ld=e.target.closest('[data-cplogdel]');
-  if(ld){const [oid,lid]=ld.dataset.cplogdel.split('|'),o=S.orders.find(x=>x.id===oid),old=o&&((o.prod&&o.prod.log)||[]).find(l=>l.id===lid);if(!old)return true;
-    cpSave(oid,pr=>{pr.log=pr.log.filter(l=>l.id!==lid)});cpRefresh({});toastUndo(`${old.name||'Kayıt'} · ${old.ok?'+':''}${nf.format(old.n)} adet silindi`,()=>{cpSave(oid,pr=>{if(!pr.log.some(l=>l.id===lid))pr.log.push(old)});cpRefresh({});toast('Geri alındı')});return true}
+  if(ld){const [oid,lid]=ld.dataset.cplogdel.split('|'),o=S.orders.find(x=>x.id===oid),LG=(o&&o.prod&&o.prod.log)||[],old=LG.find(l=>l.id===lid);if(!old)return true;
+    const P=logDelPlan(oid,LG,old);
+    cpSave(oid,pr=>{pr.log=pr.log.filter(l=>!P.ids.has(l.id))});if(P.pr)remove('prints',P.pr.id);cpRefresh({});toastUndo(logDelMsg(P,old),()=>{cpSave(oid,pr=>{P.olds.forEach(x=>{if(!pr.log.some(l=>l.id===x.id))pr.log.push(x)})});if(P.pr&&!S.prints.some(x=>x.id===P.pr.id))put('prints',P.pr);cpRefresh({});toast('Geri alındı')});return true}
   const q=e.target.closest('[data-cdpq]');if(q){$('cdPA').value=inStr(q.dataset.cdpq);$('cdPA').focus();return true}
   const sc=e.target.closest('[data-cdscy]');if(sc){const {x}=cdCurItem();if(!x)return true;const ord=['n','h','k'],m=ord[(ord.indexOf(x.m)+1)%3];put('sales',{...x,m});cpRefresh({});toast(`Ödeme şekli: ${PAYM[m]}`);return true}
   const cy2=e.target.closest('[data-cdpcy]');if(cy2){const {o}=cdCurItem();if(!o)return true;const pays=(o.pays||[]).map(x=>({...x})),p=pays[+cy2.dataset.cdpcy];if(!p)return true;const ord=['n','h','k'];p.m=ord[(ord.indexOf(p.m)+1)%3];put('orders',{...o,pays});cpRefresh({});toast(`Ödeme şekli: ${PAYM[p.m]}`);return true}
@@ -7357,7 +7365,7 @@ function openCust(key){
     const rs=rows.filter(r=>r.ref.startsWith('s:'));$('cdHist').innerHTML=rs.length?`<h4>${c.free?'Satışlar · maliyet':'Satışlar'}</h4>${rs.slice(0,12).map(r=>`<div class="cdrow" data-cdr="${r.ref}"><span class="chip">${r.d===t?'Bugün':fmtDay(r.d)}</span><span class="w">${esc(r.w)}<small>${esc(r.s)}</small></span><span class="a">${tl(r.a)}</span></div>`).join('')}${rs.length>12?`<small style="color:var(--mute)">ve ${rs.length-12} satış daha</small>`:''}`:'';
   }else $('cdHist').innerHTML='';
   $('cdEditBtns').hidden=!(c&&c.prof);resetDel('cdDel');$('cdDel').textContent='Kartı sil';
-  $('cdSale').hidden=$('cdOrder').hidden=!c;
+  $('cdOrder').hidden=!c;
   CDTAB='info';CDSEL=null;CPFAIL=null;$('cdTabs').hidden=!c;
   if(c)cdBadges(c);
   $('dCust').showModal();cdPaint();if(!c)$('cdName').focus();
@@ -7379,7 +7387,6 @@ $('fCust').addEventListener('submit',e=>{
 });
 $('cdCopy').addEventListener('click',()=>{const v=$('cdPhone').value.trim();if(!v)return;try{navigator.clipboard.writeText(v).then(()=>toast('Numara kopyalandı'),()=>{$('cdPhone').select();toast('Numara seçildi, kopyalayabilirsin')})}catch(e){$('cdPhone').select()}});
 $('cdDel').addEventListener('click',e=>armDelete(e.currentTarget,()=>{if(CUR&&CUR.prof)remove('customers',CUR.prof.id);$('dCust').close();toast('Müşteri kartı silindi; satış ve siparişler duruyor')}));
-$('cdSale').addEventListener('click',()=>{const n=CUR&&CUR.name;$('dCust').close();openSale();$('sCust').value=n||'';saleOrdHint()});
 $('cdOrder').addEventListener('click',()=>{const n=CUR&&CUR.name;$('dCust').close();openOrder();$('oCust').value=n||'';$('oItem').focus()});
 $('cdTabs').addEventListener('click',e=>{const b=e.target.closest('[data-cdt]');if(!b)return;CPFAIL=null;CDTAB=b.dataset.cdt===CDTAB?'info':b.dataset.cdt;cdPaint();if(CDTAB!=='info')stagger($('cdPane').querySelectorAll('.cdrow'),60)});
 $('dCust').addEventListener('change',e=>{if(e.target.matches('[data-cdprice]'))cdPriceSave(e.target)});
