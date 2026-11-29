@@ -1376,6 +1376,63 @@ table:has(.exb){min-width:560px}
 .bar.stack i:last-child{border-radius:7px 7px 0 0!important}
 .ctip .tl{display:flex;align-items:center;gap:6px}
 .ctip .tl i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.ex2{display:grid;gap:16px}
+.ext{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ext button{position:relative;text-align:left;background:var(--surface);border:0;border-radius:16px;padding:13px 14px;color:var(--ink);font:inherit;cursor:pointer;min-width:0;box-shadow:0 1px 2px rgba(20,30,50,.04);transition:transform .4s cubic-bezier(.2,.9,.3,1.25),background .3s,color .3s,box-shadow .3s}
+.ext button:hover{transform:translateY(-1px)}
+.ext button small{display:block;color:var(--mute);font-weight:700;font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.ext button b{display:block;font-family:var(--f-display);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ext button em{display:block;font-style:normal;font-size:.72rem;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.ext em.up{color:var(--late)}.ext em.dn{color:var(--ok)}
+.ext button[aria-selected="true"]{background:var(--char);color:var(--on-char);transform:translateY(-3px);box-shadow:0 12px 24px rgba(20,25,40,.22)}
+.ext button[aria-selected="true"] small,.ext button[aria-selected="true"] em{color:color-mix(in srgb,var(--on-char) 62%,transparent)}
+.ext button[aria-selected="true"] em.up{color:color-mix(in srgb,#FF7A80 72%,var(--on-char))}.ext button[aria-selected="true"] em.dn{color:color-mix(in srgb,#5FD891 72%,var(--on-char))}
+.exmain{display:grid;grid-template-columns:330px minmax(0,1fr)}
+.exm-l{padding:18px 22px;border-right:1px solid var(--line);min-width:0}
+.exm-l .lb{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.exm-big{font-family:var(--f-display);font-size:2.6rem;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.exm-l .sub{color:var(--mute);font-size:.88rem}
+.exm-facts{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:9px;margin-top:16px}
+.exm-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.88rem}.exm-facts span{color:var(--mute);white-space:nowrap}.exm-facts b{white-space:nowrap;text-align:right}
+.exm-r{min-width:0}
+.exvw{display:inline-flex;background:var(--soft);border-radius:11px;padding:3px;gap:2px}
+.exvw button{border:0;background:transparent;border-radius:8px;padding:5px 11px;font:inherit;font-weight:700;font-size:.8rem;color:var(--mute);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.exvw button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(20,30,50,.12)}
+.exd{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:center;padding:0 18px 18px}
+.exd.only{grid-template-columns:minmax(0,1fr)}
+.exd svg{width:200px;height:200px;justify-self:center}
+.exd svg circle.sg{transition:stroke-dasharray .8s cubic-bezier(.2,.9,.3,1),stroke-dashoffset .8s cubic-bezier(.2,.9,.3,1),opacity .2s}
+.exd svg.hov circle.sg{opacity:.35}.exd svg.hov circle.sg.on{opacity:1}
+.excr{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(40px,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:11px;border:0;background:transparent;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:background .2s}
+.excr:hover{background:var(--soft)}.excr[aria-pressed="true"]{background:var(--accent-soft)}
+.excr .dt{width:11px;height:11px;border-radius:4px}
+.excr b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.excr small{display:block;color:var(--mute);font-size:.76rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.excr .tr{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,transparent);overflow:hidden}
+.excr .tr i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:exgrow .7s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.excr .am{display:flex;align-items:baseline;gap:5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.excr .am span{color:var(--mute);font-weight:600;font-size:.82rem}
+@keyframes exgrow{from{transform:scaleX(0)}to{transform:none}}
+.exhint{display:block;color:var(--mute);font-size:.78rem;margin:6px 10px 0}
+.exrow{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.exfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 18px}
+.exfg div{background:var(--soft);border-radius:14px;padding:12px;min-width:0}
+.exfg small{display:block;color:var(--mute);font-size:.76rem}.exfg b{display:block;font-family:var(--f-display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;margin:2px 0;white-space:nowrap}
+.exch{display:flex;flex-wrap:wrap;gap:7px;padding:12px 18px 18px}
+.exch button{border:0;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;padding:2px 9px}
+.chip.link2{background:var(--accent-soft);color:var(--accent)}
+.exqa{padding:0 18px 18px;display:grid;gap:10px}
+.exqc{display:flex;flex-wrap:wrap;gap:7px}
+.exqc button{border:0;background:var(--soft);border-radius:11px;padding:8px 11px;font:inherit;font-weight:700;font-size:.82rem;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.exqc button:active{transform:scale(.96)}
+.exqc button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.exqf{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px}
+.exqf input{border:0;background:var(--soft);border-radius:11px;padding:10px 12px;font:inherit;color:var(--ink);min-width:0;outline:none;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.exqf input:focus{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.exqn{font-size:.8rem;color:var(--mute)}.exqn button{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.exqr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.exqr>span{font-size:.78rem;color:var(--mute)}
+.exqr button{border:0;background:var(--soft);border-radius:99px;padding:4px 10px;font:inherit;font-size:.76rem;font-weight:700;color:var(--ink);cursor:pointer;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exqr button:hover{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:1000px){.ext{grid-template-columns:repeat(3,minmax(0,1fr))}.exmain,.exrow{grid-template-columns:minmax(0,1fr)}.exm-l{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.ext{grid-template-columns:repeat(2,minmax(0,1fr))}.exd{grid-template-columns:minmax(0,1fr)}.exfg{grid-template-columns:1fr 1fr}.exqf{grid-template-columns:1fr 1fr}.exqf .btn{grid-column:1 / -1}.excr{grid-template-columns:auto minmax(0,1fr) auto}.excr .tr{display:none}}
 .excat{display:inline-flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap}
 .excat i{width:9px;height:9px;border-radius:3px;flex:none}
 /* Müşteriler */
@@ -2529,9 +2586,17 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     <section class="page" id="pg-expenses" hidden aria-labelledby="exTitle">
       <header class="head">
         <div><p class="date" id="exAcc"></p><h1 id="exTitle">Masraflar</h1></div>
-        <div class="actions"><button type="button" class="btn" id="exSup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Malzeme listesi</button><button type="button" class="btn primary" id="exAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Masraf</button></div>
+        <div class="actions"><button type="button" class="btn" id="exSup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Malzeme listesi</button><button type="button" class="btn" id="exVT" title="Masraflar sayfasının eski / yeni görünümü">Eski görünüm</button><button type="button" class="btn primary" id="exAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Masraf</button></div>
       </header>
-      <div class="overview">
+      <div class="ex2" id="ex2" hidden>
+        <div class="ext" id="exTiles" role="tablist" aria-label="Masraf dönemi"></div>
+        <section class="box exmain" aria-label="Seçili dönemin masrafı">
+          <div class="exm-l" id="exSum"></div>
+          <div class="exm-r"><div class="box-h"><h2>Neye harcandı?</h2><div class="exvw" id="exVw" role="group" aria-label="Görünüm"><button type="button" data-exvw="ring">◔ Halka</button><button type="button" data-exvw="bars">▮▮ Sütun</button><button type="button" data-exvw="list">☰ Liste</button></div></div><div id="exView"></div></div>
+        </section>
+        <div class="exrow"><section class="box" id="exFilB" aria-label="Filament"></section><section class="box" id="exQA" aria-label="Hızlı masraf ekle"></section></div>
+      </div>
+      <div class="overview" data-exold>
         <div class="period seg" id="exPer" role="tablist" aria-label="Masraf dönemi">
           <span class="seg-ind" aria-hidden="true"></span>
           <button type="button" role="tab" data-exp="week" aria-selected="false">Bu hafta</button>
@@ -2541,16 +2606,16 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
           <button type="button" role="tab" data-exp="all" aria-selected="false">Tümü</button>
         </div>
       </div>
-      <div class="kpis" id="exK"></div>
-      <section class="box pcbox" aria-labelledby="exPcT">
+      <div class="kpis" id="exK" data-exold></div>
+      <section class="box pcbox" aria-labelledby="exPcT" data-exold>
         <div class="box-h"><h2 id="exPcT">Baskı maliyeti</h2><span class="note">filament + elektrik + yıpranma · masraf toplamına eklenmez</span></div>
         <div id="exPc"></div>
       </section>
-      <section class="box" aria-labelledby="exCatT">
+      <section class="box" aria-labelledby="exCatT" data-exold>
         <div class="box-h"><h2 id="exCatT">Nereye gitti?</h2><span class="note">bir türe dokun, liste ona göre süzülsün</span></div>
         <div id="exCats"></div>
       </section>
-      <section class="box" aria-labelledby="exChT">
+      <section class="box" aria-labelledby="exChT" data-exold>
         <div class="box-h"><h2 id="exChT">Masraf grafiği</h2><div class="leg" id="exLeg"></div></div>
         <div class="chartbox" id="exChart"></div>
       </section>
@@ -3296,14 +3361,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.40-1795920320"></script>
+<script src="shim.js?v=2.41-1795949464"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.40',VERDATE='29 Kasım 2026';
+const VERSION='2.41',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.41',['Masraflar yenilendi: üstte Bugün · Bu hafta · Bu ay · Son 3 ay · Bu yıl · Tümü kutucukları (hepsinin toplamı tek bakışta, dokununca o döneme geçer); seçili dönemin toplamı ve “Neye harcandı?” (Halka / Sütun / Liste); Filament kutusu (alınan, depoda kalan, kg fiyatı, biten renkler); Hızlı ekle (tür + tutar + not, sık girilenler tek dokunuşla). Baskı maliyeti bu sayfadan çıktı.','Beğenmezsen sağ üstteki “Eski görünüm” ile eski sayfaya dönebilirsin.']],
   ['2.40',['Hesaplayıcı’da Kurumsal Set gibi bir grup seçince Saatlik giderler ve Hata payı kaybolmaz; buradaki değerler setteki bütün ürünlere uygulanır, kaydedince ürünlere yazılır.']],
   ['2.39',['Hesaplayıcı (grup / Detay): tek üründeki gibi gider dökümü: filament (renk renk), elektrik, yazıcı aşınması, bakım, işçilik ve hata payı; girilen set adedi için.']],
   ['2.38',['Hesaplayıcı: adet 1’den fazlaysa maliyet, fiyat ve kâr girilen adet için gösterilir (ör. 30 set); 1 adetlik/setlik değerler altta küçük satırda.']],
@@ -7135,7 +7201,8 @@ paintBk();
 
 /* ---------- Masraflar ---------- */
 let EXP='month',EXCAT=null,EXN=15,EXANIM=false;
-try{const v=localStorage.getItem('ad-exp');if(['week','month','q','year','all'].includes(v))EXP=v}catch(e){}
+let EXV='new',EXVW='ring',EXQC=null;
+try{const v=localStorage.getItem('ad-exp');if(['day','week','month','q','year','all'].includes(v))EXP=v;const w=localStorage.getItem('ad-exv');if(w==='old')EXV='old';const z=localStorage.getItem('ad-exvw');if(['ring','bars','list'].includes(z))EXVW=z}catch(e){}
 const CATC={'Filament':'var(--k-blue)','Elektrik':'var(--k-yellow)','Kargo / Paket':'var(--k-orange)','Ekipman':'var(--k-green)','Diğer':'#C9B6F2'};
 const XCOL=['#9FD9E8','#F2B8C6','#C7E59B','#F5CBA7','#B8C4F0','#E7B8F0','#A8E6CF','#FFD3B6'];
 const catColor=c=>{if(CATC[c])return CATC[c];let h=0;for(const ch of lc(c))h=(h*31+ch.charCodeAt(0))>>>0;return XCOL[h%XCOL.length]};
@@ -7216,7 +7283,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#exPc'))document.que
 function renderExpenses(){
   const t=todayISO(),anim=EXANIM&&!REDUCE();EXANIM=false;
   const all=mine('expenses').map(e=>({...e,cat:e.cat||'Diğer',amt:+e.amt||0}));
-  const R=slRange(EXP,t,all.map(e=>({d:e.date})));
+  const NEW=EXV!=='old';if(!NEW&&EXP==='day')EXP='month';
+  $('ex2').hidden=!NEW;document.querySelectorAll('#pg-expenses [data-exold]').forEach(x=>x.hidden=NEW);$('exVT').textContent=NEW?'Eski görünüm':'Yeni görünüm';
+  const R=exRange(EXP,t,all);
   $('exPer').querySelectorAll('[data-exp]').forEach(b=>b.setAttribute('aria-selected',b.dataset.exp===EXP));placeInd($('exPer'));
   const rows=all.filter(e=>e.date>=R.lo&&e.date<=R.hi),prev=R.plo?all.filter(e=>e.date>=R.plo&&e.date<=R.phi):null;
   const sum=a=>a.reduce((x,e)=>x+e.amt,0),tot=sum(rows),ptot=prev?sum(prev):0;
@@ -7224,13 +7293,13 @@ function renderExpenses(){
   const rev=saleRowsAll().filter(r=>r.d>=R.lo&&r.d<=R.hi).reduce((a,r)=>a+r.amt,0);
   const endD=R.hi<t?R.hi:t,days=Math.max(1,diffDays(endD,R.lo)+1);
   const inv=h=>h.replace('pill up','pill X').replace('pill down','pill up').replace('pill X','pill down');
-  $('exK').innerHTML=`
+  if(!NEW){$('exK').innerHTML=`
     <div class="kpi yellow"><div class="kpi-h">Toplam masraf</div><div class="kpi-b"><div class="kpi-v">${tl(tot)}</div><div class="kpi-f">${prev?inv(delta(tot,ptot)):'<span class="pill flat">—</span>'}<span>${R.pl||'tüm zamanlar'}</span></div></div></div>
     <div class="kpi blue"><div class="kpi-h">En büyük kalem</div><div class="kpi-b"><div class="kpi-v" style="font-size:1.35rem">${cats[0]?esc(cats[0].c):'—'}</div><div class="kpi-f"><span>${cats[0]?`${tl(cats[0].a)} · toplamın %${Math.round(cats[0].a/tot*100)}`:'bu dönemde masraf yok'}</span></div></div></div>
     <div class="kpi orange"><div class="kpi-h">Satışa oranı</div><div class="kpi-b"><div class="kpi-v">${rev?'%'+Math.round(tot/rev*100):'—'}</div><div class="kpi-f"><span>${rev?`${tl(rev)} satışa karşı`:'bu dönemde satış yok'}</span></div></div></div>
     <div class="kpi green"><div class="kpi-h">Günlük ortalama</div><div class="kpi-b"><div class="kpi-v">${tl(tot/days)}</div><div class="kpi-f"><span>${days} gün üzerinden</span></div></div></div>`;
   if(anim){const k=$('exK');k.classList.remove('swap');void k.offsetWidth;k.classList.add('swap')}
-  try{renderPrCost(R,t,anim)}catch(e){$('exPc').innerHTML='<div class="empty">Baskı maliyeti hesaplanamadı.</div>'}
+  try{renderPrCost(R,t,anim)}catch(e){$('exPc').innerHTML='<div class="empty">Baskı maliyeti hesaplanamadı.</div>'}}
   // dağılım
   $('exCats').className=anim?'anim':'';
   $('exCats').innerHTML=cats.length?`<div class="catbar">${cats.map((c,i)=>`<i style="width:${(c.a/tot*100).toFixed(2)}%;background:${catColor(c.c)};--i:${i}" title="${esc(c.c)}"></i>`).join('')}</div>
@@ -7242,13 +7311,14 @@ function renderExpenses(){
   const bk=R.bk.map(b=>{const rs=rows.filter(e=>e.date>=b.lo&&e.date<=b.hi);const by=ac.map(c=>({c,a:sum(rs.filter(e=>e.cat===c))})).filter(x=>x.a>0);return{...b,tot:sum(rs),by,cur:t>=b.lo&&t<=b.hi}});
   const mx=niceMax(Math.max(...bk.map(b=>b.tot),0));
   const gap=bk.length>20?3:bk.length>10?6:10,every=bk.length>20?(window.innerWidth<640?7:3):bk.length>12&&window.innerWidth<640?2:1;
-  $('exChart').innerHTML=!all.length?'<div class="cempty">Masraf ekledikçe grafik burada oluşur.</div>':`<div class="chart${anim?' anim':''}" style="--gap:${gap}px">
+  const CH=!all.length?'<div class="cempty">Masraf ekledikçe grafik burada oluşur.</div>':`<div class="chart${anim?' anim':''}" style="--gap:${gap}px">
       ${[1,.5,0].map(f=>`<div class="gl${f===0?' base':''}" style="top:${(1-f)*100}%"><span>${f?tlc(mx*f):'0'}</span></div>`).join('')}
       <div class="bars">${bk.map((b,i)=>`<div class="bcol${b.tot<=0?' zero':''}${b.cur?' cur':''}${i===0?' first':''}${i===bk.length-1?' last':''}" style="--h:${(b.tot/mx*100).toFixed(2)}%;--i:${i}" tabindex="0" aria-label="${esc(b.full)}: ${tl(b.tot)}">
           <div class="bar stack">${b.by.map(x=>`<i style="height:${(x.a/b.tot*100).toFixed(2)}%;background:${catColor(x.c)}"></i>`).join('')}</div>
           <div class="ctip"><b>${tl(b.tot)}</b><br>${esc(b.full)}${b.by.map(x=>`<span class="tl"><i style="background:${catColor(x.c)}"></i>${esc(x.c)} ${tl(x.a)}</span>`).join('')}</div></div>`).join('')}</div>
     </div>
     <div class="xl" style="--gap:${gap}px">${bk.map((b,i)=>`<span class="${b.cur?'cur':''}">${i%every===0||b.cur?esc(b.l):''}</span>`).join('')}</div>`;
+  if(NEW)renderEx2({all,rows,prev,R,t,tot,ptot,cats,sum,CH,anim});else $('exChart').innerHTML=CH;
   // liste
   const q=lc($('exQ').value);
   let list=rows.filter(e=>(!EXCAT||e.cat===EXCAT)&&(!q||lc([e.desc,e.cat,e.item,e.brand,e.sup].join(' ')).includes(q))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1));
@@ -7265,6 +7335,84 @@ function renderExpenses(){
   $('exMore').hidden=list.length<=EXN;$('exMoreBtn').textContent=`Daha fazla göster (${list.length-EXN})`;
   if(anim)stagger($('exBody').children,200);
 }
+/* Masraflar · yeni görünüm (dönem kutucukları, dağılım, filament, hızlı ekle) */
+function exRange(p,t,all){if(p==='day'){const y=addDays(t,-1);return{lo:t,hi:t,plo:y,phi:y,pl:'düne göre',bk:[{lo:t,hi:t,l:'Bugün',full:'Bugün'}]}}return slRange(p,t,all.map(e=>({d:e.date})))}
+const EXPL={day:'Bugün',week:'Bu hafta',month:'Bu ay',q:'Son 3 ay',year:'Bu yıl',all:'Tümü'};
+const MONL=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function exIcon(c){const k=lc(c);return k.includes('filament')?'🧵':k.includes('elektrik')||k.includes('fatura')?'⚡':k.includes('kargo')||k.includes('paket')?'📦':k.includes('ekipman')?'🔧':k.includes('yağ')?'🛢️':k.includes('bakım')?'🧰':k.includes('malzeme')?'🧲':k.includes('kira')?'🏠':k.includes('reklam')?'📣':'🏷️'}
+function exPerLbl(p,t){if(p==='month')return MONL[+t.slice(5,7)-1]+' masrafı';if(p==='year')return t.slice(0,4)+' masrafı';return {day:'Bugünkü masraf',week:'Bu haftaki masraf',q:'Son 3 ay masrafı',all:'Toplam masraf'}[p]}
+function renderEx2(X){
+  const {all,rows,prev,R,t,tot,ptot,cats,sum,CH,anim}=X,sumIn=(lo,hi)=>sum(all.filter(e=>e.date>=lo&&e.date<=hi));
+  // dönem kutucukları
+  const first=all.length?all.map(e=>e.date).sort()[0]:t,arrow=(a,b)=>a>b?'↑':a<b?'↓':'';
+  $('exTiles').innerHTML=['day','week','month','q','year','all'].map(k=>{const r=exRange(k,t,all),v=sumIn(r.lo,r.hi),pv=r.plo?sumIn(r.plo,r.phi):null;let sub='',cls='';
+    if(k==='day'){const n=all.filter(e=>e.date===t).length;sub=n?`${n} kayıt`:'masraf yok'}
+    else if(k==='week'){sub=v||pv?`${arrow(v,pv)} geçen hafta ${tl(pv)}`:'masraf yok';cls=v>pv?'up':v<pv?'dn':''}
+    else if(k==='month'){const pm=MONL[(+t.slice(5,7)+10)%12];sub=pv>0?`${arrow(v,pv)} %${Math.round(Math.abs(v-pv)/pv*100)} · ${pm.slice(0,3)} ${tl(Math.round(pv))}`:v?`${pm}: masraf yok`:'masraf yok';cls=v>pv?'up':v<pv?'dn':''}
+    else if(k==='q')sub=`ayda ort. ${tl(Math.round(v/3))}`;
+    else if(k==='year')sub=`ayda ort. ${tl(Math.round(v/Math.max(1,+t.slice(5,7))))}`;
+    else sub=all.length?`ilk kayıt ${MONL[+first.slice(5,7)-1]} ${first.slice(0,4)}`:'henüz masraf yok';
+    const lab=k==='month'?`Bu ay · ${MONL[+t.slice(5,7)-1]}`:k==='year'?`Bu yıl · ${t.slice(0,4)}`:EXPL[k];
+    return `<button type="button" role="tab" data-exp2="${k}" aria-selected="${EXP===k}"><small>${lab}</small><b>${tl(v)}</b><em class="${cls}">${sub}</em></button>`}).join('');
+  // sol özet
+  const byDay=new Map();rows.forEach(e=>byDay.set(e.date,(byDay.get(e.date)||0)+e.amt));const bd=[...byDay.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const endD=R.hi<t?R.hi:t,days=Math.max(1,diffDays(endD,R.lo)+1),df=tot-ptot;
+  $('exSum').innerHTML=`<div class="lb">${exPerLbl(EXP,t)}</div><div class="exm-big" data-to="${tot}">${tl(tot)}</div><div class="sub">${rows.length} kayıt${EXP!=='day'&&rows.length?` · günde ort. ${tl(Math.round(tot/days))}`:''}</div>
+    <div class="exm-facts"><div><span>En büyük kalem</span><b>${cats[0]?`${esc(cats[0].c)} · ${tl(cats[0].a)}`:'—'}</b></div>${EXP!=='day'?`<div><span>En çok harcanan gün</span><b>${bd?`${fmtDay(bd[0])} · ${tl(bd[1])}`:'—'}</b></div>`:''}
+    ${prev?`<div><span>${R.pl.replace(' göre','').replace(/^./,m=>m.toUpperCase())} göre</span><b class="${df>0?'late':df<0?'ok':''}" style="color:var(--${df>0?'late':df<0?'ok':'mute'})">${df>0?'+':df<0?'−':'±'}${tl(Math.abs(df))}</b></div>`:''}</div>`;
+  // görünüm
+  document.querySelectorAll('#exVw [data-exvw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.exvw===EXVW));
+  const vw=EXP==='day'&&EXVW==='bars'?'ring':EXVW;
+  const rowsH=cats.map((c,i)=>`<button type="button" class="excr" data-excat="${esc(c.c)}" aria-pressed="${EXCAT===c.c}" style="--i:${i}"><span class="dt" style="background:${catColor(c.c)}"></span><b>${exIcon(c.c)} ${esc(c.c)}<small>${c.n} kayıt${(()=>{const ds=[...new Set(rows.filter(e=>e.cat===c.c).map(e=>expTitle(e).t).filter(Boolean))];return ds.length?' · '+esc(ds.slice(0,2).join(', '))+(ds.length>2?'…':''):''})()}</small></b><span class="tr"><i style="width:${(c.a/tot*100).toFixed(1)}%;background:${catColor(c.c)}"></i></span><span class="am">${tl(c.a)}<span>%${Math.round(c.a/tot*100)}</span></span></button>`).join('');
+  const hint=`<span class="exhint">${EXCAT?`Liste “${esc(EXCAT)}” ile süzülü · tekrar dokun, kaldır`:'bir türe dokun → aşağıdaki liste ona göre süzülür'}</span>`;
+  if(!cats.length)$('exView').innerHTML=`<div class="empty" style="padding:24px 18px">${EXPL[EXP]} masraf yok.</div>`;
+  else if(vw==='bars')$('exView').innerHTML=`<div class="chartbox">${CH}</div><div class="exd only" style="padding-top:0">${hint}</div>`;
+  else if(vw==='list')$('exView').innerHTML=`<div class="exd only"><div>${rowsH}${hint}</div></div>`;
+  else{const C=2*Math.PI*70;let off=0;const segs=cats.map(c=>{const L=c.a/tot*C,g=cats.length>1?Math.min(2,L/3):0,o=off;off+=L;return{c:c.c,L:Math.max(0,L-g),o}});
+    $('exView').innerHTML=`<div class="exd"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70" fill="none" stroke="var(--soft)" stroke-width="28"/><g transform="rotate(-90 100 100)">${segs.map(x=>`<circle class="sg" data-sg="${esc(x.c)}" cx="100" cy="100" r="70" fill="none" stroke="${catColor(x.c)}" stroke-width="28" stroke-dasharray="${anim?`0 ${C}`:`${x.L} ${C}`}" stroke-dashoffset="${anim?0:-x.o}" data-l="${x.L}" data-o="${-x.o}"/>`).join('')}</g><text x="100" y="97" text-anchor="middle" font-weight="800" font-size="21" fill="var(--ink)" style="font-family:var(--f-display)">${tlc(tot)}</text><text x="100" y="117" text-anchor="middle" fill="var(--mute)" font-size="11">${cats.length} tür</text></svg><div>${rowsH}${hint}</div></div>`;
+    if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>$('exView').querySelectorAll('circle.sg').forEach(c=>{c.setAttribute('stroke-dasharray',`${c.dataset.l} ${C}`);c.setAttribute('stroke-dashoffset',c.dataset.o)})))}
+  // filament
+  const moves=invOf('move'),buys=moves.filter(m=>m.reason==='buy'&&m.date>=R.lo&&m.date<=R.hi),pb=R.plo?moves.filter(m=>m.reason==='buy'&&m.date>=R.plo&&m.date<=R.phi):[];
+  const fexp=sum(rows.filter(e=>e.cat==='Filament')),bg=buys.reduce((a,m)=>a+(+m.g||0),0),bp=buys.reduce((a,m)=>a+(+m.price||0),0),pg=pb.reduce((a,m)=>a+(+m.g||0),0),pp=pb.reduce((a,m)=>a+(+m.price||0),0);
+  const st=stockMap(),cols=invOf('color');let sg=0,sv=0;const low=[];
+  cols.forEach(c=>{const g=st[c.id]||0;if(g>0){sg+=g;sv+=g/1000*(colorKg(c.id)||0)}if(moves.some(m=>m.color===c.id&&m.reason==='buy')){if(g<=1)low.push({c,t:'bitti',g:0});else if(g<300)low.push({c,t:'az',g})}});
+  const kgp=bg?bp/bg*1000:0,kgpp=pg?pp/pg*1000:0;
+  $('exFilB').innerHTML=`<div class="box-h"><h2>🧵 Filament</h2><span class="note">alım = masraf · depodaki = elindeki</span></div>
+    <div class="exfg"><div><small>${EXPL[EXP]} alınan</small><b>${tl(fexp||bp)}</b><small>${bg?`${fmtG(bg)}`:'alım yok'}</small></div><div><small>Depoda kalan</small><b>${fmtG(sg)}</b><small>${sv?`≈ ${tl(sv)} değerinde`:'—'}</small></div><div><small>Ortalama kg fiyatı</small><b>${kgp?tl(kgp):'—'}</b><small style="${kgp&&kgpp?`color:var(--${kgp>kgpp?'late':'ok'})`:''}">${kgpp?`önceki dönem ${tl(kgpp)}`:'bu dönemde alıma göre'}</small></div></div>
+    <div class="exch">${low.slice(0,4).map(x=>`<span class="chip ${x.t==='bitti'?'late':'today'}">${esc(filName(x.c.id)||x.c.name)} ${x.t==='bitti'?'bitti':fmtG(x.g)+' kaldı'}</span>`).join('')}${low.length>4?`<span class="chip">+${low.length-4}</span>`:''}<button type="button" class="chip link2" data-exsup>Malzeme listesi ›</button><button type="button" class="chip link2" data-exinv>Malzeme aldım ›</button></div>`;
+  // hızlı ekle
+  const CL=allCats();if(!EXQC||!CL.includes(EXQC))EXQC=CL.includes('Diğer')?CL[0]:CL[0];
+  const freq=new Map();all.filter(e=>!e.grp).forEach(e=>{const ti=expTitle(e).t||'';if(!ti)return;const k=e.cat+'|'+lc(ti)+'|'+e.amt,x=freq.get(k)||{e,n:0,d:''};x.n++;if(e.date>x.d){x.d=e.date;x.e=e}freq.set(k,x)});
+  const rep=[...freq.values()].sort((a,b)=>b.n-a.n||(a.d<b.d?1:-1)).slice(0,4);
+  const keep=$('exQA').querySelector('[data-exqamt]'),ka=keep?keep.value:'',kn=keep?$('exQA').querySelector('[data-exqnote]').value:'',kf=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#exQA')?document.activeElement.dataset:null;
+  $('exQA').innerHTML=`<div class="box-h"><h2>Hızlı ekle</h2><span class="note">tarih: bugün · ayrıntı için “+ Masraf”</span></div>
+    <div class="exqa"><div class="exqc">${CL.map(c=>`<button type="button" data-exqc="${esc(c)}" aria-pressed="${c===EXQC}">${exIcon(c)} ${esc(c)}</button>`).join('')}</div>
+    <div class="exqf"><input data-exqamt inputmode="decimal" placeholder="Tutar ₺" aria-label="Tutar" value="${esc(ka)}"><input data-exqnote placeholder="Ne aldın? · ör. makine yağı" aria-label="Not" value="${esc(kn)}"><button type="button" class="btn primary" data-exqadd>Ekle</button></div>
+    ${EXQC==='Filament'?`<div class="exqn">Rulo alıp depoya da işlemek için <button type="button" data-exinv>Malzeme aldım</button> kullan.</div>`:''}
+    ${rep.length?`<div class="exqr"><span>Tekrar:</span>${rep.map((x,i)=>`<button type="button" data-exrep="${i}" title="${esc(x.e.cat)} · bugün tekrar ekle">↺ ${esc(expTitle(x.e).t)} ${tl(x.e.amt)}</button>`).join('')}</div>`:''}</div>`;
+  $('exQA')._rep=rep;
+  if(kf){const f=kf.exqamt!=null?'[data-exqamt]':kf.exqnote!=null?'[data-exqnote]':null;if(f){const el=$('exQA').querySelector(f);el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
+  if(anim){stagger($('exTiles').children,0)}
+}
+function exQuickAdd(){const box=$('exQA'),a=num(box.querySelector('[data-exqamt]').value),n=box.querySelector('[data-exqnote]').value.trim();
+  if(isNaN(a)||!(a>0)){toast('Tutarı yaz, ör. 90');box.querySelector('[data-exqamt]').focus();return}
+  const id=uid();put('expenses',{id,acc:ACC,cat:EXQC||'Diğer',item:n,brand:'',qty:1,sup:'',desc:'',amt:r2(a),date:todayISO()});
+  box.querySelector('[data-exqamt]').value='';box.querySelector('[data-exqnote]').value='';renderExpenses();
+  toastUndo(`${EXQC} · ${tl(a)} eklendi`,()=>{remove('expenses',id);toast('Geri alındı')})}
+$('ex2').addEventListener('click',e=>{
+  const tb=e.target.closest('[data-exp2]');if(tb){if(tb.dataset.exp2===EXP)return;EXP=tb.dataset.exp2;EXN=15;try{localStorage.setItem('ad-exp',EXP)}catch(er){}EXANIM=true;renderExpenses();return}
+  const vb=e.target.closest('[data-exvw]');if(vb){if(vb.dataset.exvw===EXVW)return;EXVW=vb.dataset.exvw;try{localStorage.setItem('ad-exvw',EXVW)}catch(er){}EXANIM=true;renderExpenses();return}
+  const cb=e.target.closest('[data-excat]');if(cb){EXCAT=EXCAT===cb.dataset.excat?null:cb.dataset.excat;EXN=15;renderExpenses();stagger($('exBody').children);return}
+  if(e.target.closest('[data-exsup]')){openSup(null);return}
+  if(e.target.closest('[data-exinv]')){openInv();return}
+  const qc=e.target.closest('[data-exqc]');if(qc){EXQC=qc.dataset.exqc;renderExpenses();$('exQA').querySelector('[data-exqamt]').focus();return}
+  if(e.target.closest('[data-exqadd]')){exQuickAdd();return}
+  const rp=e.target.closest('[data-exrep]');if(rp){const x=($('exQA')._rep||[])[+rp.dataset.exrep];if(!x)return;const s0=x.e,id=uid();put('expenses',{id,acc:ACC,cat:s0.cat,item:s0.item||'',brand:s0.brand||'',qty:s0.qty||1,sup:s0.sup||'',desc:s0.desc||'',amt:s0.amt,date:todayISO()});toastUndo(`${expTitle(s0).t} · ${tl(s0.amt)} bugüne eklendi`,()=>{remove('expenses',id);toast('Geri alındı')});return}
+});
+$('ex2').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.exqf input')){e.preventDefault();exQuickAdd()}});
+$('ex2').addEventListener('mouseover',e=>{const r=e.target.closest('.excr');const sv=$('exView').querySelector('svg');if(!sv)return;if(!r){sv.classList.remove('hov');return}sv.classList.add('hov');sv.querySelectorAll('circle.sg').forEach(c=>c.classList.toggle('on',c.dataset.sg===r.dataset.excat))});
+$('ex2').addEventListener('mouseleave',()=>{const sv=$('exView').querySelector('svg');if(sv)sv.classList.remove('hov')},true);
+$('exVT').addEventListener('click',()=>{EXV=EXV==='old'?'new':'old';try{localStorage.setItem('ad-exv',EXV)}catch(er){}EXANIM=true;renderExpenses();toast(EXV==='old'?'Eski görünüm · “Yeni görünüm” ile geri dönebilirsin':'Yeni görünüm')});
 $('exPer').addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b||b.dataset.exp===EXP)return;EXP=b.dataset.exp;EXN=15;try{localStorage.setItem('ad-exp',EXP)}catch(er){}EXANIM=true;renderExpenses()});
 $('exCats').addEventListener('click',e=>{const b=e.target.closest('[data-excat]');if(!b)return;EXCAT=EXCAT===b.dataset.excat?null:b.dataset.excat;EXN=15;renderExpenses();stagger($('exBody').children)});
 $('exFil').addEventListener('click',e=>{if(e.target.id==='exFilClear'){EXCAT=null;renderExpenses()}});
