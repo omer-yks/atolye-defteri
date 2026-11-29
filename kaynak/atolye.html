@@ -3276,8 +3276,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.27',VERDATE='27 Kasım 2026';
+const VERSION='2.28',VERDATE='27 Kasım 2026';
 const CHANGES=[
+  ['2.28',['Müşteri > satış > Maliyet: “Parçaları ve filamenti düzenle” ayrı pencere açmaz; siparişteki Renk ve filament kartı ve parça düzenleyicisi yerinde açılır, değişiklikler kendiliğinden kaydedilir','Satış penceresinde de aynı Renk ve filament kartı']],
   ['2.27',['Müşteri penceresi: bir siparişin Maliyet / Bilgiler / Üretim / Ödeme’sine girince Siparişler’deki pencerenin aynısı açılır; üstteki “← Müşteri” ya da kapatınca müşteriye dönülür','Satışlarda da aynı görünüm: Bilgiler sekmesi, mor Üretim ve Ödeme kartları; ödeme şekli simgeye dokunarak seçilir']],
   ['2.26',['Üretim kaydı silme: ✕’e tek dokunuş yeter; kayıt hemen silinir, alttaki “Geri al” ile 6 saniye içinde geri getirilir (sipariş ve müşteri penceresi)']],
   ['2.25',['Ana sayfa > Masraflar: üretim maliyeti üretildiği gün yazılır (Üretim sekmesinde 1 kalemlik girersen bugünün masrafında görünür); teslimde üretimi girilmemiş adetler teslim günü; doğrudan satışlar satış günü','Hatalı baskılar üretildiği gün fire olarak yazılır']],
@@ -4388,6 +4389,7 @@ $('oDeliverOk').addEventListener('click',()=>{
 $('oDel').addEventListener('click',e=>armDelete(e.currentTarget,()=>{remove('orders',editOrder.id);$('dOrder').close();toast('Sipariş silindi')}));
 
 function openSale(s){
+  smixHome();
   editSale=s||null;
   $('dSaleT').textContent=s?'Satışı düzenle':'Yeni satış';$('dSaleTs').textContent=s?'Tutarı ya da bilgileri değiştir':'Sattığın ürünü ve tutarı kaydet';
   $('sItem').value=s?s.item||'':'';$('sCust').value=s?s.cust||'':'';$('sQty').value=s?s.qty||1:1;
@@ -4579,7 +4581,7 @@ function mtopHTML(k,i,j,pt,l){
 }
 /* Sipariş > Maliyet: tek özet kartı (set ya da parça seçilir) + istenen parçaların düzenleyicisi */
 const MST={};let MCSW=false,MCFRESH=true,MDET=false;try{MDET=localStorage.getItem('ad-mdet')==='1'}catch(e){}
-function mstOf(){const key=editOrder&&editOrder.id||'new';if(!MST[key])MST[key]={sel:'set',show:new Set()};return MST[key]}
+function mstOf(k){const key=k==='s'?'s:'+(editSale&&editSale.id||'new'):(editOrder&&editOrder.id||'new');if(!MST[key])MST[key]={sel:'set',show:new Set()};return MST[key]}
 const EYE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A9.8 9.8 0 0112 5c5 0 9 4.5 10 7-.4 1-1.2 2.4-2.4 3.6M6.6 6.6C4.4 8 3 10.2 2 12c1 2.5 5 7 10 7 1.6 0 3.1-.4 4.4-1.1"/></svg>';
 function mcAnim(cw,fromG,sw){
   if(REDUCE())return;const card=cw.querySelector('.mcard');if(!card)return;
@@ -4592,8 +4594,8 @@ function mcAnim(cw,fromG,sw){
   card.querySelectorAll('.mcd-w,.mcd-m,.mcd-ok').forEach((el,i)=>{try{el.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:320,delay:60+i*70,easing:'ease-out',fill:'backwards'})}catch(e){}});
   if(sw){const sel=card.querySelector('.mch.sel>button');if(sel)try{sel.animate([{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'none'}],{duration:320,easing:'ease-out'})}catch(e){}}
 }
-function mixCardHTML(setRows,q,plog,recNow){
-  const M=MIX.o,st=mstOf(),k='o';
+function mixCardHTML(setRows,q,plog,recNow,k){
+  k=k||'o';const M=MIX[k],st=mstOf(k);
   const ls=mixLineStock(k,q,plog,[],recNow);
   const parts=M.parts.map((pt,i)=>{const cnt=(+pt.per||1)*q,rows=pt.lines.map((l,j)=>{const r=ls[i+':'+j]||{},g=+l.g||0,tot=g*cnt,doneG=g*Math.max(0,cnt-(r.rest!=null?r.rest:cnt)),rdy=r.kind==='c'?doneG+Math.max(0,(r.need||0)-(r.short||0)):doneG,c=l.c&&invGet(l.c),x=c&&invGet(c.series),b=x&&invGet(x.brand);
       return{hx:hexOfCid(l.c,l.want)||'#B9BEC7',col:c?c.name:(l.want&&l.want.col)||'Renk seçilmedi',fam:c?famForC(b?b.name:'',x?x.name:''):(l.want?famForC(l.want.b||'',l.want.s||''):''),need:tot,ready:Math.min(tot,rdy),none:!c&&!(l.want&&l.want.col)}}).filter(r=>r.need>0||r.none);
@@ -4601,7 +4603,7 @@ function mixCardHTML(setRows,q,plog,recNow){
   const sRows=setRows.map(r=>{const rdy=Math.min(r.need,(r.inDep?r.have:0)+r.cov);return{hx:nameHex(r.col)||'#B9BEC7',col:r.col,fam:famForC(r.bn,r.sn),need:r.need,ready:rdy}});
   const sNeed=sRows.reduce((a,r)=>a+r.need,0),sReady=sRows.reduce((a,r)=>a+r.ready,0);
   if(st.sel!=='set'&&!parts.some(p=>p.pid===st.sel))st.sel='set';
-  const multi=parts.length>1,setName=oMulti()?'Tüm sipariş':(($('oItem').value||'').trim()||'Sipariş');
+  const multi=parts.length>1,setName=k==='s'?(($('sItem').value||'').trim()||'Satış'):oMulti()?'Tüm sipariş':(($('oItem').value||'').trim()||'Sipariş');
   const pre=(()=>{if(parts.length<2)return '';const ws=parts.map(p=>String(p.name).split(' '));let n=0;while(ws.every(w=>w.length>n+1&&w[n]===ws[0][n]))n++;return n?ws[0].slice(0,n).join(' ')+' ':''})(),short=nm=>pre&&String(nm).startsWith(pre)?String(nm).slice(pre.length):nm;
   const cur=st.sel==='set'||!multi?{name:multi?setName:(parts[0]?parts[0].name:setName),sub:multi?`${nf.format(q)} ${esc(setName)} için`:`${nf.format(parts[0]?parts[0].cnt:q)} adet için`,rows:multi?sRows:(parts[0]?parts[0].rows:[]),need:multi?sNeed:(parts[0]?parts[0].need:0),ready:multi?sReady:(parts[0]?parts[0].ready:0)}:(()=>{const p=parts.find(x=>x.pid===st.sel);return{name:p.name,sub:`${esc(short(p.name))} · ${nf.format(p.cnt)} adet için`,rows:p.rows,need:p.need,ready:p.ready}})();
   const pct=cur.need>0?Math.round(cur.ready/cur.need*100):0,miss=Math.max(0,cur.need-cur.ready),noSel=!cur.rows.length||cur.rows.every(r=>r.none);
@@ -4612,7 +4614,7 @@ function mixCardHTML(setRows,q,plog,recNow){
   const rows=cur.rows.filter(r=>!r.none);
   const dist=rows.length?`<div class="mcd-rows"><button type="button" class="mcd-tg" data-mdet aria-expanded="${MDET}">${MDET?'Detayları gizle ▴':'Detayları göster ▾'}</button>${rows.map(r=>{const w=r.need?Math.min(100,r.ready/r.need*100):0,ms=r.need-r.ready;return `<div class="mcd-r"><i class="mcd-sw" style="background:${r.hx}"></i><span class="mcd-bar"><b data-w="${w.toFixed(1)}" class="${w>=99.5?'ok':''}" style="width:${w.toFixed(1)}%"></b></span><span class="mcd-v">${esc(r.col)}</span><span class="mcd-f">${esc(r.fam||'')}</span><span class="mcd-x">${ms>0.5?`<b class="ms">${fmtG(ms)} eksik</b>`:`<b class="ok">✓ ${fmtG(r.need)}</b>`}</span></div>`}).join('')}</div>`:'<div class="mcd-rows"><span class="mcd-v" style="opacity:.8">Renk seçilince dağılım burada görünür</span></div>';
   const who=esc(st.sel==='set'||!multi?(multi?setName:cur.name):short(cur.name)),cn=st.sel==='set'||!multi?(multi?q:(parts[0]?parts[0].cnt:q)):((parts.find(x=>x.pid===st.sel)||{}).cnt||q);
-  return `<div class="phero mcard${MDET?' det':''}" data-phk="mixc:${esc(editOrder&&editOrder.id||'new')}" data-pct="${pct}">
+  return `<div class="phero mcard${MDET?' det':''}" data-phk="${k==='s'?'mixcs:'+esc(editSale&&editSale.id||'new'):'mixc:'+esc(editOrder&&editOrder.id||'new')}" data-pct="${pct}">
     <div class="mcd-top"><div class="mcd-l"><span class="mcd-kg" data-g="${r2(cur.need)}">${(cur.need>=1000?nf.format(Math.round(cur.need/10)/100):nf.format(Math.round(cur.need)))} <small>${cur.need>=1000?'kg':'g'}</small></span><span class="mcd-w">${multi&&st.sel==='set'?`${nf.format(cn)} ${who}`:`${who} · ${nf.format(cn)} adet`}</span>${noSel?'':miss>0.5?`<span class="mcd-m">${fmtG(miss)} eksik</span>`:'<span class="mcd-ok">✓ hepsi depoda</span>'}</div>${dist}</div>
     ${chips}</div>`;
 }
@@ -4625,12 +4627,12 @@ function renderMix(k){
   box.hidden=false;
   const off=(M.off||[]),rem=off.length?full.filter(p=>off.includes(p.pid)):[];
   const L=mine('library').filter(x=>!x.set).sort((a,b)=>String(a.name).localeCompare(String(b.name),'tr'));
-  const MS=k==='o'?mstOf():null;
+  const MS=mstOf(k);
   if(MS&&!MS.init){MS.init=true;if(!M.parts.some(pt=>pt.lines.some(l=>l.c||(l.want&&l.want.col))))M.parts.forEach(pt=>MS.show.add(pt.pid))}
   const shownN=MS?M.parts.filter(pt=>MS.show.has(pt.pid)).length:M.parts.length;
   box.innerHTML=`<div class="mix-h"><b>Renk ve filament</b><span>gramı 1 adet için yaz</span></div>
-    ${k==='o'?'<div class="mcw" data-mcard></div>':''}
-    ${k==='o'&&shownN?`<div class="mshown"><span>${nf.format(shownN)} parça açık</span><button type="button" class="lnk" data-mhideall>Hepsini gizle</button></div>`:''}
+    <div class="mcw" data-mcard></div>
+    ${shownN?`<div class="mshown"><span>${nf.format(shownN)} parça açık</span><button type="button" class="lnk" data-mhideall>Hepsini gizle</button></div>`:''}
     ${noDepot?'<span class="k" style="font-size:.84rem;color:var(--mute)">Depoda henüz filament yok. Renk seçerken “Depoda yok · alınacak” ile fiyat listendeki ürünlerden seçebilirsin.</span>':''}
     ${M.parts.map((pt,i)=>{const multi=M.parts.length>1||(+pt.per||1)>1,ed=MQE[k]===i,inFull=full.some(p=>p.pid===pt.pid);
       return `<div class="mpart${i%2?' alt':''}" data-mi="${i}" data-mpid="${esc(pt.pid)}" style="--i:${i}"${MS&&!MS.show.has(pt.pid)?' hidden':''}>
@@ -4711,7 +4713,11 @@ function mixTotals(k){
       :'<span class="k">Renk seçince toplam filament ve depoda olup olmadığı burada görünür.</span>')
       +(wantN?'<span class="k">“Alınacak” işaretli renkler depoya eklenince kendiliğinden bağlanır.</span>':'')
       +(miss?'<span class="k">Rengi seçilmemiş satırlar hesaba katılmaz.</span>':'');
-    renderFCalc(k,q,plog,prev,rec);return;
+    {const g=new Map();uses.forEach(u=>{const gk=gkeyCid(u.c),c=invGet(u.c),x=c&&invGet(c.series),b=x&&invGet(x.brand);const e=g.get(gk)||{gk,col:c?c.name:'',bn:b?b.name:'',sn:x?x.name:'',need:0};e.need+=u.g;g.set(gk,e)});
+     M.parts.forEach(pt=>pt.lines.forEach(l=>{if(!l.c&&l.want&&+l.g>0){const gk=gkeyOf(l.want.b,l.want.s,l.want.col),e=g.get(gk)||{gk,col:l.want.col,bn:l.want.b,sn:l.want.s,need:0};e.need+=(+l.g)*(+pt.per||1)*q;g.set(gk,e)}}));
+     const srows=[...g.values()].map(r=>{const own=prev.filter(x=>x&&x.c&&gkeyCid(x.c)===r.gk).reduce((a,x)=>a+(+x.g||0),0),inDep=groupCids(r.gk).length>0;return{...r,inDep,have:Math.max(0,groupStock(r.gk,st)+own),cov:0}});
+     const cw=box.querySelector('[data-mcard]');if(cw){const g0=(cw.querySelector('.mcd-kg')||{}).dataset;const prevG=g0&&g0.g!=null?+g0.g:null;cw.innerHTML=mixCardHTML(srows,q,[],null,'s');if(MCSW||MCFRESH)mcAnim(cw,MCFRESH?0:prevG,MCSW);else prodAnimate(cw,'mixcs:'+(editSale&&editSale.id||'new'),{});MCFRESH=false;MCSW=false}}
+    renderFCalc(k,q,plog,prev,rec);if(SMIXC)smixSave();return;
   }
   if(k==='o'){
     const need=[...orderNeeds(recNow||{},M.parts,q).values()],cov=orderCovered(recNow,ORES||undefined);
@@ -4822,15 +4828,15 @@ function fcalcBuy(k){
       saveProd(pr=>{pr.log=pr.log.map(l=>{if(!l.ok)return l;const pt=parts.find(x=>x.pid===l.part);if(!pt)return l;n++;return{...l,uses:splitUses(pt.lines.map(x=>({c:lineCid(x),g:r2((+x.g||0)*l.n)})).filter(u=>u.c&&u.g>0))}})});
       const cur=S.orders.find(x=>x.id===editOrder.id);if(cur){editOrder={...cur,mix:parts.map(x=>({...x,lines:x.lines.map(y=>({...y}))}))};put('orders',editOrder)}
       mixTotals('o');toast(`✓ ${n} üretim kaydı yeni renklere çevrildi · depo güncellendi`);return}
-    if(k==='o'){const st=mstOf();
+    {const st=mstOf(k);
       if(e.target.closest('[data-mdet]')){MDET=!MDET;try{localStorage.setItem('ad-mdet',MDET?'1':'0')}catch(er){}const c=box.querySelector('.mcard'),b=box.querySelector('[data-mdet]');if(c)c.classList.toggle('det',MDET);if(b){b.setAttribute('aria-expanded',MDET);b.textContent=MDET?'Detayları gizle ▴':'Detayları göster ▾'}return}
-      const ms=e.target.closest('[data-msel]');if(ms){if(st.sel!==ms.dataset.msel){st.sel=ms.dataset.msel;MCSW=true;mixTotals('o')}return}
-      const sh=e.target.closest('[data-mshow]');if(sh){const id=sh.dataset.mshow,M=MIX.o;let first=null;
+      const ms=e.target.closest('[data-msel]');if(ms){if(st.sel!==ms.dataset.msel){st.sel=ms.dataset.msel;MCSW=true;mixTotals(k)}return}
+      const sh=e.target.closest('[data-mshow]');if(sh){const id=sh.dataset.mshow,M=MIX[k];let first=null;
         if(id==='set'){const all=M.parts.every(p=>st.show.has(p.pid));if(all)st.show.clear();else{M.parts.forEach(p=>st.show.add(p.pid));first=M.parts[0]&&M.parts[0].pid}}
         else if(st.show.has(id))st.show.delete(id);else{st.show.add(id);first=id}
-        renderMix('o');if(first){const el=box.querySelector(`[data-mpid="${CSS.escape(first)}"]`);if(el){el.scrollIntoView({behavior:REDUCE()?'auto':'smooth',block:'nearest'});if(!REDUCE())el.animate([{boxShadow:'0 0 0 3px var(--accent)'},{boxShadow:'0 0 0 0 transparent'}],{duration:900})}}return}
-      const hd=e.target.closest('[data-mhide]');if(hd){st.show.delete(hd.dataset.mhide);renderMix('o');return}
-      if(e.target.closest('[data-mhideall]')){st.show.clear();renderMix('o');return}
+        renderMix(k);if(first){const el=box.querySelector(`[data-mpid="${CSS.escape(first)}"]`);if(el){el.scrollIntoView({behavior:REDUCE()?'auto':'smooth',block:'nearest'});if(!REDUCE())el.animate([{boxShadow:'0 0 0 3px var(--accent)'},{boxShadow:'0 0 0 0 transparent'}],{duration:900})}}return}
+      const hd=e.target.closest('[data-mhide]');if(hd){st.show.delete(hd.dataset.mhide);renderMix(k);return}
+      if(e.target.closest('[data-mhideall]')){st.show.clear();renderMix(k);return}
     }
     if(k==='o'&&e.target.closest('[data-obuyask]')){bokOpen();return}
     if(k==='o'&&e.target.closest('[data-obuyoff]')){OINBUY=false;$('dOrder').dataset.dirty='1';if(editOrder&&S.orders.some(x=>x.id===editOrder.id)){const cur=S.orders.find(x=>x.id===editOrder.id);editOrder={...cur,inBuy:false};put('orders',editOrder)}mixTotals('o');toast('Alınacaklardan çıkarıldı');return}
@@ -7186,12 +7192,34 @@ function cdSaleDet(x){const t=todayISO();return `<div class="otl"><section class
   <button type="button" class="btn" data-cdedit="s:${x.id}" style="justify-self:start">✎ Satışı düzenle</button>`}
 function cdSaleProd(x){const parts=prodPartsOf(x).map(p=>({...p,target:(+p.per||1)*(+x.qty||1)}));return prodBlockHTML({key:'s:'+x.id,parts,doneOf:()=>0,locked:true,fails:0,fn:0,fg:0,fc:0,daysTxt:`satış ${fmtLong(x.date)}`,A:{sel:'cpsel'},kOf:p=>p,failOpen:()=>false,failHTML:()=>''}).replace('Sipariş teslim edildi','Satış anında hazır sayılır')}
 function cdSalePay(x){return payBlockHTML({key:'spay:'+x.id,price:+x.amt||0,pays:[{d:x.date,a:+x.amt||0,m:x.m}],doneAt:null,A:{add:'cdsadd',del:'cdsdel',q:'cdsq',cyc:'cdscy'},ids:{a:'cdSA2',d:'cdSD2',n:'cdSN2'},noAdd:true})+`<button type="button" class="btn" data-cdedit="s:${x.id}" style="justify-self:start">✎ Satış tutarını ya da tarihini düzenle</button>`}
+/* Müşteri penceresi: satışın renk ve filament düzenleyicisi, siparişteki gibi yerinde */
+let SMIXC=false,SMIXT=null,SMIXBASE='';
+function cdMaybeMount(){if(CDTAB!=='cost')return;const it=cdCurItem();if(it.x&&$('cdMixSlot'))smixMount(it.x)}
+function smixHome(){if(SMIXT&&SMIXC)smixSave(true);const m=$('sMix');if(!m)return;const h=$('sLib');if(m.parentNode!==h.parentNode)h.after(m);SMIXC=false}
+function smixMount(x){
+  smixHome();const slot=$('cdMixSlot');if(!slot)return;
+  editSale=x;$('sItem').value=x.item||'';$('sCust').value=x.cust||'';$('sQty').value=x.qty||1;$('sDate').value=x.date;$('sAmt').value=numStr(x.amt);$('sCost').value=numStr(x.cost);
+  AUTO={cost:false,amt:false};MIX.s=null;SDED=x.deduct!==false;MCFRESH=true;
+  try{saleLib()}catch(e){}
+  const m=$('sMix');if(!m||m.hidden){slot.innerHTML='<p class="help" style="margin:0">Bu ürün kütüphanede yok; parça ve filament düzenlenemiyor.</p>';return}
+  slot.appendChild(m);SMIXBASE=JSON.stringify([MIX.s&&MIX.s.parts,SDED]);SMIXC=true;mixTotals('s');
+}
+function smixSave(now){clearTimeout(SMIXT);const run=()=>{SMIXT=null;if(!SMIXC||!editSale||!MIX.s)return;const sig=JSON.stringify([MIX.s.parts,SDED]);if(sig===SMIXBASE)return;SMIXBASE=sig;const x=S.sales.find(y=>y.id===editSale.id);if(!x)return;
+  const qty=+x.qty||1;let uses=mixUses(MIX.s.parts,qty);
+  if(SDED){const ex={};if(x.deduct!==false)[x.use,...(x.uses||[])].forEach(u=>{if(u&&u.c)ex[u.c]=(ex[u.c]||0)+(+u.g||0)});uses=splitUses(uses,ex)}
+  const C=costOfParts(resolveParts(MIX.s.parts).map(p=>({...p,target:(+p.per||1)*qty})));
+  const rec={...x,mix:MIX.s.parts.map(p=>({...p,lines:p.lines.map(l=>({...l}))})),mixOff:MIX.s.off&&MIX.s.off.length?MIX.s.off:null,use:null,uses,deduct:SDED,cost:C?r2(C.cost):x.cost};
+  if(JSON.stringify([x.mix,x.uses,x.deduct,x.cost])===JSON.stringify([rec.mix,rec.uses,rec.deduct,rec.cost]))return;
+  editSale=rec;put('sales',rec);
+  const cb=$('cdCostBox');if(cb&&CUR){const it=cdCurItem();if(it.x){const tmp=document.createElement('div');tmp.innerHTML=cdCostView({k:'s:'+rec.id,x:rec},CUR);const nb=tmp.querySelector('#cdCostBox');if(nb)cb.innerHTML=nb.innerHTML}}
+};if(now)run();else SMIXT=setTimeout(run,500)}
 function cdPaint(){
   const box=$('cdTabs').querySelector('.seg');box.querySelectorAll('[data-cdt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cdt===CDTAB));placeInd(box);
   const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info);$('cdPane').hidden=info;
   if(!info&&CUR){const L=cdItems(CUR);let it=L.find(x=>x.k===CDSEL);if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!CUR.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];if(it)CDSEL=it.k}
     if(it&&it.o){const tb=CDTAB;CDTAB='info';openOrderFromCust(it.o.id,tb);return}}
-  if(!info&&CUR){$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.remove('live');cdProdAnim({fresh:true})}
+  smixHome();
+  if(!info&&CUR){$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.remove('live');cdProdAnim({fresh:true});cdMaybeMount()}
   $('cdStats').hidden=!CUR||!info;$('cdTop').hidden=!CUR||!info;
   if(info){$('cdOpen').hidden=!$('cdOpen').innerHTML;$('cdFav').hidden=!$('cdFav').innerHTML;$('cdHist').hidden=!$('cdHist').innerHTML}
 }
@@ -7220,7 +7248,7 @@ function cdCostView(it,c){
   const pin=c.free?'':`<div class="crow"><span>${lab}<small>${C?`önerilen (%100 kâr) ${tl(C.cost*2)} · `:''}değiştirip Enter’a bas</small></span><span class="cdpin"><input data-cdprice inputmode="decimal" value="${esc(inStr(r2(price)))}" aria-label="${lab}"> ₺</span></div>`;
   if(!C)return `<div class="cbox"><h4>Parça parça maliyet</h4><p class="help" style="margin:0">Bu ürün kütüphanede yok; maliyet hesaplanamadı. Hesaplayıcı'da hesaplayıp kaydedince burada görünür.${it.x&&+r.cost?` Satışta kayıtlı maliyet: <b>${tl(+r.cost)}</b>.`:''}</p></div>${pin?`<div class="cres">${pin}</div>`:''}`;
   const {rows,cost,g,hrs,fil}=C,profit=price-cost;
-  return `<button type="button" class="btn" data-cdedit="${it.k}" style="justify-self:start">✎ Parçaları ve filamenti düzenle</button><div class="cbox"><h4>Parça parça maliyet</h4>
+  return `${it.x?'<div id="cdMixSlot" class="cmixslot"></div><div id="cdCostBox" style="display:contents">':`<button type="button" class="btn" data-cdedit="${it.k}" style="justify-self:start">✎ Parçaları ve filamenti düzenle</button>`}<div class="cbox"><h4>Parça parça maliyet</h4>
     ${rows.map(x=>`<div class="crow"><span>${esc(x.p.name)} <span style="color:var(--mute)">× ${nf.format(x.cnt)}</span><small>1 adet: ${x.fils.length?x.fils.map(f=>`${f.c&&invGet(f.c)?esc(invGet(f.c).name)+' ':f.want?esc(f.want.col)+' ':''}${nf.format(f.g)} g`).join(' + '):fmtG(x.pc.g)}${x.pc.hrs?` · ${hm(x.pc.hrs)}`:''} · ${tl(x.pc.cost)}${x.lib?'':' · kütüphanede yok, sadece filament'}</small></span><b>${tl(x.tot)}</b></div>`).join('')}
     <div class="crow" style="border-top:1px solid var(--line);padding-top:8px"><span>Filament<small>${fmtG(g)} toplam</small></span><b>${tl(fil)}</b></div>
     <div class="crow"><span>Baskı süresi, elektrik, aşınma, işçilik, hata payı<small>${hm(hrs)} baskı</small></span><b>${tl(cost-fil)}</b></div>
@@ -7229,7 +7257,7 @@ function cdCostView(it,c){
     <div class="crow"><span>Toplam maliyet<small>${nf.format(C.n)} parça</small></span><b>${tl(cost)}</b></div>
     ${pin}
     ${c.free?'':`<hr><div class="cprofit"><span>Kâr${cost>0?`<br>maliyet üzerine %${Math.round(profit/cost*100)}`:''}</span><b class="${profit<0?'neg':'pos'}">${profit<0?'−':''}${tl(Math.abs(profit))}</b></div>`}
-  </div>`;
+  </div>${it.x?'</div>':''}`;
 }
 function cdLogHTML(o){const t=todayISO(),log=(o.prod&&o.prod.log)||[];if(!log.length)return '';
   return `<div class="plog"><h4>Üretim kaydı</h4>${[...log].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,30).map(l=>{const g=logUses(o,l).reduce((a,u)=>a+(+u.g||0),0);return `<div class="plog-r ${l.ok?'ok':'no'}"><span class="ic2">${l.ok?'✓':'✕'}</span><span>${esc(l.name||'')}<small>${l.d===t?'Bugün':fmtDay(l.d)}${l.note?' · '+esc(l.note):''}</small></span><span class="a">${l.ok?`+${nf.format(l.n)} adet${g?` · ${fmtG(g)}`:''}`:`${nf.format(l.n)} adet · ${fmtG(g)}`}</span><button type="button" class="ldel" data-cplogdel="${o.id}|${l.id}" aria-label="Kaydı sil">${DELSVG}</button></div>`}).join('')}</div>`}
@@ -7257,7 +7285,7 @@ function cdPayView(it,c){
     <p class="help" style="margin:0">Eklediğin ödeme o günün kazancına yazılır ve siparişe hemen kaydedilir.</p>`;
 }
 function cpSave(oid,mut){const o=S.orders.find(x=>x.id===oid);if(!o)return null;const prod=JSON.parse(JSON.stringify(o.prod||{log:[],step:{}}));if(!prod.log)prod.log=[];mut(prod);const rec={...o,prod};put('orders',rec);return rec}
-function cpRefresh(anim){if(!CUR)return;const c=custAll().find(x=>x.key===CUR.key);if(c)CUR=c;cdBadges(CUR);if(CDTAB!=='info'){const it=CDTAB==='prod'?cdCurItem():{},cx0=anim&&anim.dir&&it.o?prodCx($('cdPane'),it.o.id):null;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.toggle('live',!!anim&&!anim.fresh);cdProdAnim(anim,cx0)}}
+function cpRefresh(anim){if(!CUR)return;smixHome();const c=custAll().find(x=>x.key===CUR.key);if(c)CUR=c;cdBadges(CUR);if(CDTAB!=='info'){const it=CDTAB==='prod'?cdCurItem():{},cx0=anim&&anim.dir&&it.o?prodCx($('cdPane'),it.o.id):null;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.toggle('live',!!anim&&!anim.fresh);cdProdAnim(anim,cx0);cdMaybeMount()}}
 function cdProdAnim(anim,cx0){const it=cdCurItem();if(it.x){if(CDTAB==='prod')prodAnimate($('cdPane'),'s:'+it.x.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'spay:'+it.x.id,{fresh:anim&&anim.fresh});return}if(!it.o)return;if(CDTAB==='prod')prodAnimate($('cdPane'),it.o.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'cpay:'+it.o.id,{fresh:anim&&anim.fresh,bumpTxt:anim&&anim.bumpTxt})}
 function cdBadges(c){const op=c.orders.filter(o=>o.status!=='done');let d=0,tt=0;op.forEach(o=>{const pg=prodProgress(S.orders.find(x=>x.id===o.id)||o);d+=pg.done;tt+=pg.target});$('cdTProd').textContent=tt?`${nf.format(d)}/${nf.format(tt)}`:'';$('cdTPay').textContent=c.free?'':c.owed>0.009?tl(c.owed):(c.orders.some(o=>+o.price>0)||c.sales.length?'✓':'')}
 function cpPart(k){const [oid,pid]=k.split('|'),o=S.orders.find(x=>x.id===oid);return{o,oid,pid,p:o&&prodPartsOf(o).find(x=>x.pid===pid)}}
@@ -7354,6 +7382,7 @@ $('cdOrder').addEventListener('click',()=>{const n=CUR&&CUR.name;$('dCust').clos
 $('cdTabs').addEventListener('click',e=>{const b=e.target.closest('[data-cdt]');if(!b)return;CPFAIL=null;CDTAB=b.dataset.cdt===CDTAB?'info':b.dataset.cdt;cdPaint();if(CDTAB!=='info')stagger($('cdPane').querySelectorAll('.cdrow'),60)});
 $('dCust').addEventListener('change',e=>{if(e.target.matches('[data-cdprice]'))cdPriceSave(e.target)});
 $('dCust').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-cdprice]')){e.preventDefault();cdPriceSave(e.target);return}if(e.key==='Enter'&&e.target.matches('#cdPA,#cdPN')){e.preventDefault();($('cdPane').querySelector('[data-cdpadd].pri')||$('cdPane').querySelector('[data-cdpadd]')).click();return}if(e.key==='Enter'&&e.target.matches('.cdord')){$('dCust').close();openOrderById(e.target.dataset.cdo)}});
+$('dCust').addEventListener('close',()=>{if(SMIXT&&SMIXC)smixSave(true);smixHome()});
 $('dCust').addEventListener('click',e=>{
   if(CDTAB!=='info'&&cpClick(e))return;
   if(e.target.closest('[data-cdback]')){CDTAB='info';cdPaint();return}
