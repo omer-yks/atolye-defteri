@@ -3272,14 +3272,16 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.29-1795913910"></script>
+<script src="shim.js?v=2.31-1795915335"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.29',VERDATE='29 Kasım 2026';
+const VERSION='2.31',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.31',['Bir kerelik: teslim edilmiş bütün siparişler Baskılar’a eklendi; tarihleri siparişin teslim günü, kartta müşterinin adı görünür. Ana sayfa masrafına ve depoya eklenmez (maliyet zaten teslimde yazılıyor).']],
+  ['2.30',['Üretimde “Başarılı” ya da “Hatalı” ile girilen kayıt Baskılar’a da kendiliğinden eklenir: bitmiş baskı olarak (süre beklemeden), sağlamsa başarılı, hatalıysa hatalı. Filament yalnızca bir kez düşer.','Üretimden silinen kayıt Baskılar’dan da silinir; Baskılar’da düzeltilen baskı Üretim’e yansır.']],
   ['2.29',['Üretimden silinen kayıt Baskılar’dan da kendiliğinden siliniyor; “Geri al” ikisini birlikte geri getiriyor.','Müşteri penceresinde “+ Satış” düğmesi kaldırıldı; altta yalnızca “+ Sipariş” ve “Kaydet” var.']],
   ['2.28',['Müşteri > satış > Maliyet: “Parçaları ve filamenti düzenle” ayrı pencere açmaz; siparişteki Renk ve filament kartı ve parça düzenleyicisi yerinde açılır, değişiklikler kendiliğinden kaydedilir','Satış penceresinde de aynı Renk ve filament kartı']],
   ['2.27',['Müşteri penceresi: bir siparişin Maliyet / Bilgiler / Üretim / Ödeme’sine girince Siparişler’deki pencerenin aynısı açılır; üstteki “← Müşteri” ya da kapatınca müşteriye dönülür','Satışlarda da aynı görünüm: Bilgiler sekmesi, mor Üretim ve Ödeme kartları; ödeme şekli simgeye dokunarak seçilir']],
@@ -3550,6 +3552,7 @@ async function connect(){
         if(snap.metadata.fromCache&&!snap.size)return;
         S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));if(!snap.metadata.fromCache){LOADED[c]=true;if(c==='settings')setTimeout(()=>{try{if(PRN.st)phLast(PRN.st)}catch(e){}},0)}
         saveLocal();render();
+        if(LOADED.orders&&LOADED.prints&&LOADED.settings)setTimeout(histPrintsOnce,0);
         if(!snap.metadata.fromCache&&SYNC!=='err')setSync('on');
       },()=>setSync('err'));
     });
@@ -4181,6 +4184,35 @@ $('oTabs').addEventListener('click',e=>{const b=e.target.closest('[data-otab]');
 function logPrint(oid,l){if(!l)return null;return (S.prints||[]).find(p=>(l.print&&p.id===l.print)||(p.orderId===oid&&p.logId&&(p.logId===l.id||p.logId2===l.id)))||null}
 function logDelPlan(oid,log,l){const pr=logPrint(oid,l),ids=new Set([l.id]);if(pr){if(pr.logId)ids.add(pr.logId);if(pr.logId2)ids.add(pr.logId2);(log||[]).forEach(x=>{if(x.print===pr.id)ids.add(x.id)})}
   return {pr:pr?JSON.parse(JSON.stringify(pr)):null,ids,olds:(log||[]).filter(x=>ids.has(x.id))}}
+/* Üretimden girilen kayıt Baskılar'a bitmiş baskı olarak düşer (sağlam ya da hatalı); filament iki kez düşmez (siparişe bağlı baskı depodan düşmez) */
+function prodPrint(o,l){if(!o||!o.id||!l)return null;const ok=l.ok!==false,n=Math.max(1,Math.round(+l.n||1));
+  const fil=(l.uses||[]).filter(u=>+u.g>0).map(u=>({hex:'',type:'',cname:'',c:u.c||'',g:r2(+u.g)}));
+  if(!fil.length&&+l.g>0)fil.push({hex:'',type:'',cname:'',c:'',g:r2(+l.g)});
+  const grams=r2(fil.reduce((a,f)=>a+f.g,0)),h=partHrs(l.part,o)||0;
+  const rec={id:uid(),acc:o.acc||ACC,name:l.name||'Baskı',partName:l.name||'',file:'',plate:null,sec:Math.round(h*n*3600),grams,fil,thumb:'',src:'uretim',date:l.d||todayISO(),ok,good:ok?n:0,bad:ok?0:n,fireG:0,orderId:o.id,part:l.part,n,logId:l.id,logId2:'',note:l.note?`Üretimden · ${l.note}`:'Üretimden',t:l.t||Date.now(),run:false,start:null,doneAt:Date.now()};
+  l.print=rec.id;put('prints',rec);return rec}
+/* Tek seferlik: teslim edilmiş siparişleri Baskılar'a teslim tarihiyle ekler. Siparişe bağlı olduğu için ana sayfa masrafına ve depoya etki etmez
+   (sipariş maliyeti teslimde zaten yazılıyor). Kimlikler sabit (h_<sipariş>_<parça>), iki cihaz aynı anda çalıştırsa da çift kayıt olmaz. */
+let HISTRUN=false;
+function histPrintsOnce(){
+  if(HISTRUN||!ROOT)return;const FLAG='once-histprints';if(S.settings.some(x=>x.id===FLAG))return;HISTRUN=true;
+  try{
+    const have=new Set(S.prints.map(p=>p.id)),out=[];
+    S.orders.filter(o=>o.status==='done').forEach(o=>{
+      const d=validDate(o.doneAt)||validDate(o.due)||validDate(o.created)||todayISO();let parts=[];try{parts=prodPartsOf(o)}catch(e){}
+      parts.forEach(pt=>{
+        const id=`h_${o.id}_${pt.pid}`;if(have.has(id))return;
+        const prior=S.prints.filter(x=>x.orderId===o.id&&x.part===pt.pid&&!x.run).reduce((a,x)=>a+prGood(x),0),n=Math.round((+pt.target||0)-prior);if(n<=0)return;
+        const fil=(pt.lines||[]).filter(l=>+l.g>0).map(l=>({hex:'',type:'',cname:l.want&&l.want.col||'',c:lineCid(l)||'',g:r2((+l.g)*n)}));
+        let h=0;try{h=partHrs(pt.pid,o)||0}catch(e){}
+        out.push({id,acc:o.acc||ACC,name:pt.pid==='_'?(o.item||pt.name||'Ürün'):(pt.name||o.item||'Ürün'),partName:pt.name||o.item||'',file:'',plate:null,sec:Math.round(h*n*3600),grams:r2(fil.reduce((a,f)=>a+f.g,0)),fil,thumb:'',src:'gecmis',hist:true,
+          date:d,ok:true,good:n,bad:0,fireG:0,orderId:o.id,part:pt.pid,n,logId:'',logId2:'',note:'Teslim edilen sipariş',t:Date.now(),run:false,start:null,doneAt:Date.now()})});
+    });
+    out.forEach(r=>{S.prints.push(r);const data={...r};delete data.id;write({col:'prints',id:r.id,data})});
+    const f={id:FLAG,acc:'_',at:new Date().toISOString(),n:out.length};S.settings.push(f);write({col:'settings',id:FLAG,data:{acc:'_',at:f.at,n:out.length}});
+    saveLocal();render();if(out.length)toast(`Teslim edilmiş ${new Set(out.map(r=>r.orderId)).size} sipariş Baskılar’a eklendi (${out.length} baskı, teslim tarihleriyle)`);
+  }catch(e){HISTRUN=false;console.error(e)}
+}
 function logDelMsg(P,l){const n=P.olds.reduce((a,x)=>a+(+x.n||0),0);return `${l.name||'Kayıt'} · ${P.pr?nf.format(n):(l.ok?'+':'')+nf.format(l.n)} adet silindi${P.pr?' · Baskılar’dan da silindi':''}`}
 function saveProd(mut){
   const o=S.orders.find(x=>x.id===editOrder.id)||editOrder;
@@ -4299,13 +4331,13 @@ $('oProd').addEventListener('click',e=>{
   if(ok){const pid=ok.dataset.pok,p=partOf(pid),n=Math.max(1,Math.round(num($('oProd').querySelector(`[data-pn="${CSS.escape(pid)}"]`).value)||1));
     const before=((editOrder.prod&&editOrder.prod.log)||[]).filter(l=>l.ok&&l.part===pid).reduce((a,l)=>a+l.n,0);
     const okUses=splitUses((p&&p.lines||[]).filter(l=>l.c&&+l.g>0).map(l=>({c:l.c,g:r2((+l.g)*n)})));
-    saveProd(pr=>{pr.step[pid]=n;pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:true,uses:okUses})});
+    const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:true,uses:okUses},NP=prodPrint(S.orders.find(x=>x.id===editOrder.id)||editOrder,NL);saveProd(pr=>{pr.step[pid]=n;pr.log.push(NL)});
     PFAIL=null;const o2=S.orders.find(x=>x.id===editOrder.id)||editOrder,key=o2.id||'new';let dir=0;PMORE[key]=null;
     if(before<p.target&&before+n>=p.target){const qty=oMulti()?1:(num($('oQty').value)||+o2.qty||1),mp=MIX.o&&MIX.o.parts?resolveParts(MIX.o.parts):null,ps=(mp?mp.map(x=>({...x,target:(+x.per||1)*qty})):prodPartsOf(o2,qty)),lg=(o2.prod&&o2.prod.log)||[],dOf=q=>lg.filter(l=>l.ok&&l.part===q).reduce((a,l)=>a+l.n,0),nx=nextOpen(ps,dOf,pid);if(nx!==pid){PSEL[key]=nx;dir=1}}
     renderProd(null,{bump:{pid,n},dir});
     const pg=prodProgress(editOrder);
     const okg=okUses.reduce((a,u)=>a+u.g,0);
-    toast(pg.target&&pg.done>=pg.target?'Üretim tamamlandı, teslime hazır':`${p?p.name:''}: +${n} adet${okg?` · ${fmtG(okg)} depodan düştü`:''}`);return}
+    toast((pg.target&&pg.done>=pg.target?'Üretim tamamlandı, teslime hazır':`${p?p.name:''}: +${n} adet${okg?` · ${fmtG(okg)} depodan düştü`:''}`)+(NP?' · Baskılar’a eklendi':''));return}
   const bad=e.target.closest('[data-pbad]');
   if(bad){const pid=bad.dataset.pbad;PFAIL=PFAIL&&PFAIL.pid===pid?null:{pid,n:Math.max(1,Math.round(num($('oProd').querySelector(`[data-pn="${CSS.escape(pid)}"]`).value)||1))};renderProd();const f=$('pfN');if(f)f.focus();return}
   const fo=e.target.closest('[data-pfok]');
@@ -4313,8 +4345,8 @@ $('oProd').addEventListener('click',e=>{
     if(isNaN(n)||n<=0||isNaN(g)||g<0){toast('Adet ve gram için sayı yaz');return}
     const lines=(p&&p.lines||[]).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0);
     const uses=lines.length?lines.map(l=>({c:l.c,g:r2(g*(sum?(+l.g||0)/sum:1/lines.length))})):[];
-    saveProd(pr=>{pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:false,uses,g,note:$('pfW').value.trim()})});
-    PFAIL=null;renderProd();toast(lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi');return}
+    const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:false,uses,g,note:$('pfW').value.trim()},NP=prodPrint(S.orders.find(x=>x.id===editOrder.id)||editOrder,NL);saveProd(pr=>{pr.log.push(NL)});
+    PFAIL=null;renderProd();toast((lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi')+(NP?' · Baskılar’a eklendi':''));return}
   const d=e.target.closest('[data-plogdel]');
   if(d){const id=d.dataset.plogdel,o=S.orders.find(x=>x.id===editOrder.id)||editOrder,LG=(o.prod&&o.prod.log)||[],old=LG.find(l=>l.id===id);if(!old)return;
     const P=logDelPlan(o.id,LG,old);
@@ -5483,7 +5515,8 @@ $('fPrint').addEventListener('submit',e=>{
   if(run){rec.ok=true;rec.bad=0;rec.fireG=0;rec.good=null}
   else if(rec.ok){rec.bad=bv;rec.good=rec.n-bv;rec.fireG=bv?r2(rec.grams*bv/rec.n):0}
   else{rec.good=bv;rec.bad=0;rec.fireG=0}
-  const PL=linked&&!run?prLogs(rec,'Baskılar'):null;
+  if(old&&old.hist){rec.hist=true;rec.logId=''}
+  const PL=linked&&!run&&!rec.hist?prLogs(rec,'Baskılar'):null;
   put('prints',rec);
   if(run){
     try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(er){}
@@ -5700,7 +5733,7 @@ ${KP('u')}</div>
         <div class="pthumb">${libThumbFor(p)}</div>
         <div class="prc-m"><div class="prc-t"><b>${esc(p.name)}${!o&&(p.n||1)>1?` ×${nf.format(p.n)}`:''}</b>${p.ok===false?`<span class="chip late">Başarısız${prGood(p)?` · ${prGood(p)} sağlam`:''}</span>`:prBad(p)?`<span class="chip late">${nf.format(prBad(p))} hatalı</span>`:''}${o?`<span class="chip link">${esc(o.cust||'Müşterisiz')} · ${esc(p.partName||o.item||'')} ×${nf.format(p.n||1)}</span>`:p.orderId?'<span class="chip">sipariş silinmiş</span>':''}</div>
           <div class="prc-f"><span>${hrs(p.sec||0)}</span><span>${fmtG(p.grams||0)}${prFire(p)>0?` <em class="fire">· ${fmtG(prFire(p))} fire</em>`:''}</span>${(p.fil||[]).map(f=>{const c=f.c&&invGet(f.c);return `<span class="fc"><i style="background:${c?(nameHex(c.name)||f.hex||'#bbb'):(f.hex||'#ddd')}"></i>${c?esc(c.name):'renk seçilmedi'} ${nf.format(f.g)} g</span>`}).join('')}</div></div>
-        <div class="prc-a"><span class="chip ${p.src==='shot'?'today':p.src==='file'||p.src==='bambu'||p.src==='printer'?'info':''}">${p.src==='shot'?'Ekran görüntüsü':p.src==='file'?'Bambu dosyası':p.src==='bambu'?'Bambu geçmişi':p.src==='printer'?'Yazıcı':p.src==='asistan'?'Asistan':'Elle'}</span><span class="acts"><button type="button" class="btn" data-prcopy="${p.id}" style="min-height:34px;padding:5px 10px;font-size:.82rem">Tekrar bas</button><button type="button" class="ibtn2" data-prlib="${p.id}" title="Kütüphaneye kaydet" aria-label="Kütüphaneye kaydet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></button></span></div>
+        <div class="prc-a"><span class="chip ${p.src==='shot'?'today':p.src==='file'||p.src==='bambu'||p.src==='printer'?'info':''}">${p.src==='shot'?'Ekran görüntüsü':p.src==='file'?'Bambu dosyası':p.src==='bambu'?'Bambu geçmişi':p.src==='printer'?'Yazıcı':p.src==='asistan'?'Asistan':p.src==='uretim'?'Üretim':p.src==='gecmis'?'Teslim edilen':'Elle'}</span><span class="acts"><button type="button" class="btn" data-prcopy="${p.id}" style="min-height:34px;padding:5px 10px;font-size:.82rem">Tekrar bas</button><button type="button" class="ibtn2" data-prlib="${p.id}" title="Kütüphaneye kaydet" aria-label="Kütüphaneye kaydet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></button></span></div>
       </div>`}).join('')}</section>`}).join('')
     :`<div class="soon"><b>${all.length?'Bu dönemde baskı yok.':'Henüz baskı yok.'}</b><p>${all.length?'Dönemi değiştirerek eski baskıları görebilirsin.':'“Baskı ekle” ile Bambu Studio dosyasını ya da dilimleme ekranının görüntüsünü bırak. Süre, renkler ve gramlar okunur; siparişe bağlarsan üretimine işlenir.'}</p></div>`;
   if(anim)stagger($('prList').querySelectorAll('.prc'),120);
@@ -7309,17 +7342,17 @@ function cpClick(e){
   const ok=e.target.closest('[data-cpok]');
   if(ok){const k=ok.dataset.cpok,{o,oid,pid,p}=cpPart(k);if(!o||!p)return true;const n=Math.max(1,Math.round(num($('cdPane').querySelector(`[data-cpn="${CSS.escape(k)}"]`).value)||1));
     const uses=splitUses((p.lines||[]).filter(l=>l.c&&+l.g>0).map(l=>({c:l.c,g:r2((+l.g)*n)})));
-    const before=((o.prod&&o.prod.log)||[]).filter(l=>l.ok&&l.part===pid).reduce((a,l)=>a+l.n,0);const rec=cpSave(oid,pr=>pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:true,uses}));CPFAIL=null;PMORE[oid]=null;let dir=0;
+    const before=((o.prod&&o.prod.log)||[]).filter(l=>l.ok&&l.part===pid).reduce((a,l)=>a+l.n,0);const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:true,uses},NP=prodPrint(o,NL);const rec=cpSave(oid,pr=>pr.log.push(NL));CPFAIL=null;PMORE[oid]=null;let dir=0;
     if(rec&&before<p.target&&before+n>=p.target){const ps=prodPartsOf(rec),lg=rec.prod.log,dOf=q=>lg.filter(l=>l.ok&&l.part===q).reduce((a,l)=>a+l.n,0),nx=nextOpen(ps,dOf,pid);if(nx!==pid){PSEL[oid]=nx;dir=1}}
     cpRefresh({bump:{pid,n},dir});
-    const pg=rec?prodProgress(rec):null,g=uses.reduce((a,u)=>a+u.g,0);toast(pg&&pg.target&&pg.done>=pg.target?'Üretim tamamlandı, teslime hazır':`${p.name}: +${n} adet${g?` · ${fmtG(g)} depodan düştü`:''}`);return true}
+    const pg=rec?prodProgress(rec):null,g=uses.reduce((a,u)=>a+u.g,0);toast((pg&&pg.target&&pg.done>=pg.target?'Üretim tamamlandı, teslime hazır':`${p.name}: +${n} adet${g?` · ${fmtG(g)} depodan düştü`:''}`)+(NP?' · Baskılar’a eklendi':''));return true}
   const bad=e.target.closest('[data-cpbad]');
   if(bad){const k=bad.dataset.cpbad;CPFAIL=CPFAIL&&CPFAIL.k===k?null:{k,n:Math.max(1,Math.round(num($('cdPane').querySelector(`[data-cpn="${CSS.escape(k)}"]`).value)||1))};cpRefresh();const f=$('cpfN');if(f)f.focus();return true}
   const fo=e.target.closest('[data-cpfok]');
   if(fo){const k=fo.dataset.cpfok,{o,oid,pid,p}=cpPart(k);if(!o||!p)return true;const n=num($('cpfN').value),g=num($('cpfG').value);
     if(isNaN(n)||n<=0||isNaN(g)||g<0){toast('Adet ve gram için sayı yaz');return true}
     const lines=(p.lines||[]).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0),uses=lines.length?lines.map(l=>({c:l.c,g:r2(g*(sum?(+l.g||0)/sum:1/lines.length))})):[];
-    cpSave(oid,pr=>pr.log.push({id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:false,uses,g,note:$('cpfW').value.trim()}));CPFAIL=null;cpRefresh();toast(lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi');return true}
+    const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:false,uses,g,note:$('cpfW').value.trim()},NP=prodPrint(o,NL);cpSave(oid,pr=>pr.log.push(NL));CPFAIL=null;cpRefresh();toast((lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi')+(NP?' · Baskılar’a eklendi':''));return true}
   const ld=e.target.closest('[data-cplogdel]');
   if(ld){const [oid,lid]=ld.dataset.cplogdel.split('|'),o=S.orders.find(x=>x.id===oid),LG=(o&&o.prod&&o.prod.log)||[],old=LG.find(l=>l.id===lid);if(!old)return true;
     const P=logDelPlan(oid,LG,old);
