@@ -3295,14 +3295,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.38-1795919985"></script>
+<script src="shim.js?v=2.39-1795920236"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.38',VERDATE='29 Kasım 2026';
+const VERSION='2.39',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.39',['Hesaplayıcı (grup / Detay): tek üründeki gibi gider dökümü: filament (renk renk), elektrik, yazıcı aşınması, bakım, işçilik ve hata payı; girilen set adedi için.']],
   ['2.38',['Hesaplayıcı: adet 1’den fazlaysa maliyet, fiyat ve kâr girilen adet için gösterilir (ör. 30 set); 1 adetlik/setlik değerler altta küçük satırda.']],
   ['2.37',['Parça parça maliyet kutusunun sağ altında “Detay”: ürünü Hesaplayıcı’da açar (Kurumsal Set gibi gruplar grup görünümüyle); kapatınca siparişe dönülür.']],
   ['2.36',['“Baskılar’a ekle” düğmesinin üstüne gelince yanında “Hatalı baskı olarak ekle” açılır: seçilen adetler Baskılar’a hatalı baskı olarak, Üretim’e de hatalı olarak yazılır.','Baskılar grafiğinde satışa bağlı baskılar (ör. Pamidor) “Siparişsiz” yerine müşterinin adıyla görünür.']],
@@ -5201,6 +5202,20 @@ function renderGroupSum(){
   const T=groupTotals(),q=Math.max(1,Math.round(num($('cQty').value)||1)),realM=T.cost>0?Math.round(T.profit/T.cost*100):0;
   const Q=nf.format(q),m=q>1;
   $('cSum').innerHTML=`<div class="cbox"><h4>${m?`${Q} set`:'1 set'}</h4>${T.rows.map(r=>{const n=r.pt.q*q;return `<div class="crow"><span>${esc(r.pt.p.name)}${n>1?` ×${nf.format(n)}`:''}<small>${fmtG(r.g*n)}${r.hrs?' · '+hm(r.hrs*n):''}${m?` · 1 adet ${tl(r.cost)}`:''}</small></span><b>${tl(r.cost*n)}</b></div>`}).join('')}</div>
+    ${(()=>{const r0=rates(),V=(p,k)=>p[k]!=null&&p[k]!==''?+p[k]:+r0[k]||0,K=['el','wear','maint','lab'],A={fil:0,fail:0,H:0,G:0},rt={},fm=new Map();K.forEach(k=>{A[k]=0;rt[k]=new Set()});const fr=new Set();
+      T.rows.forEach(r=>{const p=r.pt.p,n=r.pt.q*q;A.fil+=r.fil*n;A.H+=r.hrs*n;A.G+=r.g*n;A.fail+=r.fil*V(p,'fail')/100*n;fr.add(V(p,'fail'));K.forEach(k=>{A[k]+=r.hrs*V(p,k)*n;rt[k].add(V(p,k))});
+        (r.pt.fils||[]).filter(f=>+f.g>0).forEach(f=>{const c=f.c&&invGet(f.c),key=c?'c:'+c.id:f.want?'w:'+f.want.col+f.want.s:'x',x=fm.get(key)||{c,w:f.want,g:0,cost:0};x.g+=+f.g*n;x.cost+=(+f.g)/1000*(+f.kg||0)*n;fm.set(key,x)})});
+      const ht=A.H?hm(A.H):'süre yok',one=(set,f)=>set.size===1?f([...set][0]):'ürüne göre değişir',row=(l,val,sub,cls)=>`<div class="crow${cls?' '+cls:''}"><span>${l}${sub?`<small>${sub}</small>`:''}</span><b>${tl(val)}</b></div>`;
+      const F=[...fm.values()].sort((a,b)=>b.cost-a.cost);
+      return `<div class="cbox"><h4>${m?`Gider dökümü · ${Q} set`:'Set başı gider'}</h4>
+        ${row('Filament gideri',A.fil,`${F.length>1?F.length+' renk · ':''}toplam ${fmtG(A.G)}`)}
+        ${F.length>1?F.map(x=>`<div class="crow fsub"><span>${x.c?swatch(x.c.name):x.w?swatch(x.w.col):'<i class="swt"></i>'}${x.c?esc(x.c.name):x.w?esc(x.w.col+' · '+x.w.s)+' (depoda yok)':'Renk seçilmedi'} · ${fmtG(x.g)}</span><b>${tl(x.cost)}</b></div>`).join(''):''}
+        ${row('Elektrik',A.el,`${ht} × ${one(rt.el,tl)}`)}
+        ${row('Yazıcı aşınması',A.wear,`${ht} × ${one(rt.wear,tl)}`)}
+        ${row('Bakım ve temizlik',A.maint,`${ht} × ${one(rt.maint,tl)}`)}
+        ${row('İşçilik ve paketleme',A.lab,`${ht} × ${one(rt.lab,tl)}`)}
+        ${row(`Hata payı${fr.size===1?` (%${nf.format([...fr][0])})`:''}`,A.fail,'filament üzerinden')}
+      </div>`})()}
     <div class="cres">
       <div class="crow"><span>${m?'Toplam maliyet':'Set maliyeti'}<small>${m?`${Q} set · set başı ${tl(T.cost)}`:'1 set'}</small></span><b>${tl(T.cost*q)}</b></div>
       <div class="crow"><span>${m?'Toplam fiyat':'Set fiyatı'}<small>${m?`set başı ${tl(T.price)} · `:''}${num(CGRP.own)>0?'senin fiyatın':'ürünlerin fiyat toplamı'}${CGRP.off.length?` · ${CGRP.off.length} ürün çıkarıldı`:''}</small></span><b>${tl(T.price*q)}</b></div>
