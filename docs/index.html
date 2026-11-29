@@ -652,6 +652,9 @@ dialog[open] .dlg-b>*:nth-child(n+7){animation-delay:.4s}
 .oc-print .chip{font-size:.7rem}
 @media (max-width:640px){.cfl-h{display:none}.cfl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px}.cfl .fpick{grid-column:1 / -1}}
 .cbox{background:var(--soft);border-radius:16px;padding:14px 16px;display:grid;gap:9px}
+.cdet-go{justify-self:end;display:inline-flex;align-items:center;gap:4px;margin-top:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 10px 6px 13px;font-weight:700;font-size:.82rem;transition:background .2s,border-color .2s,color .2s}
+.cdet-go svg{width:15px;height:15px;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.cdet-go:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.cdet-go:hover svg{transform:translateX(3px)}
 .cbox h4{margin:0 0 2px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline}
 .crow span{font-size:.9rem;min-width:0}
@@ -3292,14 +3295,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.36-1795919362"></script>
+<script src="shim.js?v=2.37-1795919737"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.36',VERDATE='29 Kasım 2026';
+const VERSION='2.37',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.37',['Parça parça maliyet kutusunun sağ altında “Detay”: ürünü Hesaplayıcı’da açar (Kurumsal Set gibi gruplar grup görünümüyle); kapatınca siparişe dönülür.']],
   ['2.36',['“Baskılar’a ekle” düğmesinin üstüne gelince yanında “Hatalı baskı olarak ekle” açılır: seçilen adetler Baskılar’a hatalı baskı olarak, Üretim’e de hatalı olarak yazılır.','Baskılar grafiğinde satışa bağlı baskılar (ör. Pamidor) “Siparişsiz” yerine müşterinin adıyla görünür.']],
   ['2.35',['“Baskılar’a ekle” düğmesine basınca parçayı ve kaç adet ekleneceğini sen seçersin (varsayılan: o parçanın Baskılar’da olmayan adedi). Bir kaydın yalnızca bir kısmı eklenirse kayıt ikiye bölünür, toplam değişmez.']],
   ['2.34',['Üretim kartının sağ altında “N adedi Baskılar’a ekle” düğmesi: Baskılar’da karşılığı olmayan üretim kayıtlarını (ör. önceden girilenler) üretildiği günle bitmiş baskı olarak ekler; hepsi oradaysa “Hepsi Baskılar’da ✓” yazar. Geri alınabilir.']],
@@ -4126,6 +4130,7 @@ function renderCost(){
     ${rows.map(x=>`<div class="crow"><span>${esc(x.p.name)} <span style="color:var(--mute)">× ${nf.format(x.cnt)}</span><small>1 adet: ${x.fils.length?x.fils.map(f=>`${f.c?esc(invGet(f.c).name)+' ':f.want?esc(f.want.col)+' ':''}${nf.format(f.g)} g`).join(' + '):`${fmtG(x.pc.g)}`}${x.pc.hrs?` · ${hm(x.pc.hrs)}`:''} · ${tl(x.pc.cost)}${x.lib?'':' · kütüphanede yok, sadece filament'}</small></span><b>${tl(x.tot)}</b></div>`).join('')}
     <div class="crow" style="border-top:1px solid var(--line);padding-top:8px"><span>Filament<small>${fmtG(g)} toplam${g>0&&fil===0?' · renk seçilmediği için kg fiyatı yok, Bilgiler\'den renk seç':''}</small></span><b>${tl(fil)}</b></div>
     <div class="crow"><span>Baskı süresi, elektrik, aşınma, işçilik, hata payı<small>${hm(hrs)} baskı</small></span><b>${tl(cost-fil)}</b></div>
+    <button type="button" class="cdet-go" data-calcgo="${esc(L.length>1?L[0].item:$('oItem').value)}" data-calcsrc="o" title="Hesaplayıcı’da ayrıntılı aç">Detay<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
   <div class="cres" style="grid-column:1 / -1">
     <div class="crow"><span>Toplam maliyet<small>${nf.format(C.n)} parça</small></span><b>${tl(cost)}</b></div>
@@ -5233,8 +5238,26 @@ $('cGrp').addEventListener('click',e=>{
   const bk=e.target.closest('[data-cgback]');if(bk){CGRP.off=CGRP.off.filter(x=>x!==bk.dataset.cgback);if(!CGRP.off.length)CGRP.drop=false;renderGroup(false);calcNow();return}
   const ed=e.target.closest('[data-cgedit]');if(ed){const pt=CGRP.parts[+ed.dataset.cgedit];const g=saveGroup();if(!g)return;CRET=g.id;const part=libById(pt.p.id);exitGroup();editLib=part;fillCalc(part);$('cBack').hidden=false;$('cBack').querySelector('span').textContent=g.name;toast('Grup kaydedildi; ürünü düzenliyorsun')}
 });
+$('dCalc').addEventListener('close',()=>{try{if($('dOrder').open&&OTAB==='cost')renderCost()}catch(e){}});
 $('cBack').addEventListener('click',()=>{const g=CRET&&libById(CRET);if(!g)return;const rec=saveCalc();if(!rec)return;CRET=null;$('cBack').hidden=true;$('cName').value=g.name;enterGroup(g);toast(`${rec.name} kaydedildi`)});
 
+/* Maliyet kutusundaki “Detay”: ürünü Hesaplayıcı’da açar (grup ise grup görünümüyle) */
+function calcFor(name,src){const li=libFind(name);
+  let parts=null,qty=1;try{
+    if(src==='o'){parts=oDlgParts();qty=oMulti()?1:(num($('oQty').value)||1)}
+    else if(src&&src.startsWith('s:')){const x=S.sales.find(y=>y.id===src.slice(2));if(x){qty=+x.qty||1;parts=prodPartsOf({item:x.item,qty,mix:x.mix})}}
+    else if(src&&src.startsWith('id:')){const o=S.orders.find(y=>y.id===src.slice(3));if(o){qty=+o.qty||1;parts=prodPartsOf(o)}}
+  }catch(e){parts=null}
+  const open=it=>{exitGroup();CRET=null;$('cBack').hidden=true;editLib=it||null;cImpReset();fillCalc(editLib);$('cQty').value=Math.max(1,Math.round(qty));$('dCalc').showModal()};
+  if(!li){open(null);$('cName').value=name||'';toast('Bu ürün kütüphanede yok; burada hesaplayıp kaydedebilirsin');return}
+  if(!li.set){open(li);calcNow();return}
+  open(null);$('cName').value=li.name;enterGroup(li);
+  if(parts&&CGRP){const mk=(l,lib)=>{const cid=lineCid(l)||'',k=cid||l.want?calcKg(cid,cid?null:l.want):0,dk=(lib&&+lib.kg)||+rates().kg||0;return cid?{c:cid,g:+l.g,kg:r2(k||dk)}:{c:'',want:l.want,g:+l.g,kg:r2(k||dk)}};
+    CGRP.parts.forEach(pt=>{const mp=parts.find(x=>x.pid===pt.p.id),L=mp?(mp.lines||[]).filter(l=>+l.g>0):[];if(L.length)pt.fils=L.map(l=>mk(l,pt.p))});
+    CGRP.off=CGRP.parts.filter(pt=>!parts.some(x=>x.pid===pt.p.id)).map(pt=>pt.p.id);
+    renderGroup(false);calcNow();toast('Siparişteki renk, gram ve adetle açıldı · kaydetmezsen kütüphane değişmez')}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-calcgo]');if(b){e.preventDefault();calcFor(b.dataset.calcgo,b.dataset.calcsrc||'')}});
 function openCalc(it){exitGroup();CRET=null;$('cBack').hidden=true;editLib=it||null;cImpReset();$('cQty').value=1;fillCalc(editLib);$('dCalc').showModal();if(!it)$('cName').focus()}
 function calcVals(){
   const fr=CFILS.map(f=>({c:f.c,want:f.c?null:f.want||null,hint:f.hint||'',g:String(f.g).trim()?num(f.g):0,kg:String(f.kg).trim()?num(f.kg):0}));
@@ -7369,6 +7392,7 @@ function cdCostView(it,c){
     ${rows.map(x=>`<div class="crow"><span>${esc(x.p.name)} <span style="color:var(--mute)">× ${nf.format(x.cnt)}</span><small>1 adet: ${x.fils.length?x.fils.map(f=>`${f.c&&invGet(f.c)?esc(invGet(f.c).name)+' ':f.want?esc(f.want.col)+' ':''}${nf.format(f.g)} g`).join(' + '):fmtG(x.pc.g)}${x.pc.hrs?` · ${hm(x.pc.hrs)}`:''} · ${tl(x.pc.cost)}${x.lib?'':' · kütüphanede yok, sadece filament'}</small></span><b>${tl(x.tot)}</b></div>`).join('')}
     <div class="crow" style="border-top:1px solid var(--line);padding-top:8px"><span>Filament<small>${fmtG(g)} toplam</small></span><b>${tl(fil)}</b></div>
     <div class="crow"><span>Baskı süresi, elektrik, aşınma, işçilik, hata payı<small>${hm(hrs)} baskı</small></span><b>${tl(cost-fil)}</b></div>
+    <button type="button" class="cdet-go" data-calcgo="${esc(r.item||'')}" data-calcsrc="${it.o?'id:'+esc(r.id):'s:'+esc(r.id)}" title="Hesaplayıcı’da ayrıntılı aç">Detay<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
   <div class="cres">
     <div class="crow"><span>Toplam maliyet<small>${nf.format(C.n)} parça</small></span><b>${tl(cost)}</b></div>
