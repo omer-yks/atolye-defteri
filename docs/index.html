@@ -582,6 +582,7 @@ dialog[open] .dlg-b>*:nth-child(n+7){animation-delay:.4s}
 #dCalc.grp .csx{display:none!important}
 #cGrp{display:none}
 #dCalc.grp #cGrp{display:grid}
+#dCalc.grp .csx.cgk{display:grid!important;animation:prfIn .3s ease}
 .cg-part{display:grid;gap:8px;background:var(--soft);border-radius:14px;padding:12px;animation:fadeUp .3s both;animation-delay:calc(var(--i) * 50ms)}
 .cg-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .cg-h b{font-weight:600}
@@ -2862,15 +2863,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
           <div class="f"><label for="cH">Baskı süresi (saat)</label><input id="cH" inputmode="numeric" placeholder="0"></div>
           <div class="f"><label for="cM">Dakika</label><input id="cM" inputmode="numeric" placeholder="0"></div>
         </div>
-        <div class="sec csx">
+        <div class="sec csx cgk">
           <span class="sec-h">Saatlik giderler <em>₺ / saat</em></span>
           <div class="f"><label for="cEl">Elektrik</label><input id="cEl" inputmode="decimal"></div>
           <div class="f"><label for="cWear">Yazıcı aşınması</label><input id="cWear" inputmode="decimal"></div>
           <div class="f"><label for="cMaint">Bakım ve temizlik</label><input id="cMaint" inputmode="decimal"></div>
           <div class="f"><label for="cLab">Sabit işçilik ve paketleme</label><input id="cLab" inputmode="decimal"></div>
-          <p class="help w">Bu dört değer baskı süresiyle çarpılır. Değiştirdiğinde bu hesapta saklanır, bir sonraki hesapta hazır gelir.</p>
+          <p class="help w" id="cRtHelp">Bu dört değer baskı süresiyle çarpılır. Değiştirdiğinde bu hesapta saklanır, bir sonraki hesapta hazır gelir.</p>
         </div>
-        <div class="sec csx">
+        <div class="sec csx cgk">
           <span class="sec-h"><label for="cFail" style="cursor:pointer">Hata payı</label><em class="v" id="cFailV">%10</em></span>
           <div class="f w"><input type="range" class="range" id="cFail" min="0" max="50" step="1" value="10"><span class="help">Başarısız baskılar için filament giderine eklenir</span></div>
         </div>
@@ -3295,14 +3296,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.39-1795920236"></script>
+<script src="shim.js?v=2.40-1795920320"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.39',VERDATE='29 Kasım 2026';
+const VERSION='2.40',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.40',['Hesaplayıcı’da Kurumsal Set gibi bir grup seçince Saatlik giderler ve Hata payı kaybolmaz; buradaki değerler setteki bütün ürünlere uygulanır, kaydedince ürünlere yazılır.']],
   ['2.39',['Hesaplayıcı (grup / Detay): tek üründeki gibi gider dökümü: filament (renk renk), elektrik, yazıcı aşınması, bakım, işçilik ve hata payı; girilen set adedi için.']],
   ['2.38',['Hesaplayıcı: adet 1’den fazlaysa maliyet, fiyat ve kâr girilen adet için gösterilir (ör. 30 set); 1 adetlik/setlik değerler altta küçük satırda.']],
   ['2.37',['Parça parça maliyet kutusunun sağ altında “Detay”: ürünü Hesaplayıcı’da açar (Kurumsal Set gibi gruplar grup görünümüyle); kapatınca siparişe dönülür.']],
@@ -5174,16 +5176,16 @@ function enterGroup(g){
   CGRP={g,parts:items.map(x=>({p:x.p,q:x.q,fils:partFils(x.p)})),own:+g.own>0?inStr(g.own):'',off:[],drop:false};
   editLib=null;$('dCalc').classList.add('grp');
   $('dCalcT').textContent=g.name;$('dCalcTs').textContent=`Grup · ${CGRP.parts.length} ürün`;
-  $('cEditBtns').hidden=true;showErr('cErr','');
+  $('cEditBtns').hidden=true;showErr('cErr','');grpRtFill();
   renderGroup(true);calcNow();
 }
-function exitGroup(){if(!CGRP)return;CGRP=null;$('dCalc').classList.remove('grp');$('cGrp').innerHTML=''}
+function exitGroup(){if(!CGRP)return;CGRP=null;$('cRtHelp').textContent='Bu dört değer baskı süresiyle çarpılır. Değiştirdiğinde bu hesapta saklanır, bir sonraki hesapta hazır gelir.';$('dCalc').classList.remove('grp');$('cGrp').innerHTML=''}
 function renderGroup(anim){
   const G=CGRP,X='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $('cGrp').innerHTML=`<span class="sec-h">Gruptaki ürünler <em>1 set için</em></span>
     <p class="help w" style="margin:0">Her ürünün renklerini ve gramlarını buradan değiştirebilirsin. Kaydedince her ürün kütüphanede güncellenir. Süre ve saatlik giderler için “Ayrıntılı düzenle”.</p>
     ${(()=>{const rem=G.parts.filter(pt=>G.off.includes(pt.p.id));return rem.length?`<div class="moff w"><span>Bu hesapta yok:</span>${rem.map(pt=>`<button type="button" data-cgback="${esc(pt.p.id)}" title="Geri ekle">+ ${esc(pt.p.name)}</button>`).join('')}<label class="cg-drop"><input type="checkbox" id="cgDrop"${G.drop?' checked':''}> Kaydederken bunları gruptan da çıkar</label></div>`:''})()}
-    ${G.parts.length?G.parts.map((pt,i)=>{if(G.off.includes(pt.p.id))return '';const pc=partCost(pt.p,pt.fils),live=G.parts.filter(x=>!G.off.includes(x.p.id)).length;return `<div class="cg-part w" style="--i:${anim?i:0}">
+    ${G.parts.length?G.parts.map((pt,i)=>{if(G.off.includes(pt.p.id))return '';const pc=partCost(gpOf(pt),pt.fils),live=G.parts.filter(x=>!G.off.includes(x.p.id)).length;return `<div class="cg-part w" style="--i:${anim?i:0}">
       <div class="cg-h"><b>${esc(pt.p.name)}</b><span class="chip info">sette ×${nf.format(pt.q)}</span><span class="cg-m">${pc.hrs?hm(pc.hrs)+' · ':''}${fmtG(pc.g)} · maliyet <b>${tl(pc.cost)}</b> · fiyat <b>${tl(pc.price)}</b></span><button type="button" class="cg-lnk" data-cgedit="${i}">Ayrıntılı düzenle</button>${live>1?`<button type="button" class="mpdel" data-cgoff="${i}" title="Bu ürünü hesaptan çıkar" aria-label="${esc(pt.p.name)} ürününü çıkar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Çıkar</button>`:''}</div>
       ${pt.fils.map((f,j)=>`<div class="cfl">${fpickBtn(f.c,`data-cgpick="${i}:${j}"`,`${esc(pt.p.name)} ${j+1}. renk`,f.want).replace('<span class="st buy">alınacak</span>','<span class="st">depoda yok</span>').replace('<small>depodan</small>','<small>marka · seri · renk</small>')}
         <span class="gw"><input data-cgf="g" data-cgi="${i}:${j}" inputmode="decimal" value="${esc(inStr(f.g))}" placeholder="0" aria-label="gram"><span>g</span></span>
@@ -5193,8 +5195,17 @@ function renderGroup(anim){
     </div>`}).join(''):'<p class="help w">Bu grupta henüz ürün yok. Kütüphane → grubu düzenle ile ürün ekle.</p>'}
     <div class="f"><label for="cgOwn">Set fiyatım (₺)</label><input id="cgOwn" inputmode="decimal" value="${esc(G.own)}" placeholder="Boşsa ürünlerin toplamı"></div>`;
 }
+const RTK=['el','wear','maint','lab','fail'];
+function gpOf(pt){return CGRP&&CGRP.rtDirty?{...pt.p,...CGRP.rt}:pt.p}
+function grpRtFill(){const G=CGRP;if(!G)return;const r=rates(),val=(p,k)=>p[k]!=null&&p[k]!==''?+p[k]:+r[k]||0,ps=G.parts.filter(pt=>!G.off.includes(pt.p.id)).map(pt=>pt.p);
+  const mixed=RTK.filter(k=>new Set(ps.map(p=>val(p,k))).size>1),f=k=>ps.length?val(ps[0],k):+r[k]||0;
+  $('cEl').value=inStr(f('el'));$('cWear').value=inStr(f('wear'));$('cMaint').value=inStr(f('maint'));$('cLab').value=inStr(f('lab'));$('cFail').value=f('fail');
+  $('cFail').style.setProperty('--p',(f('fail')/50*100)+'%');$('cFailV').textContent='%'+f('fail');G.rtDirty=false;G.rt=null;
+  $('cRtHelp').textContent=mixed.length?'Setteki ürünlerde bu değerler farklı; burada değiştirirsen hepsine aynı değer uygulanır, kaydedince ürünlere yazılır.':'Bu değerler setteki bütün ürünlere uygulanır. Değiştirip kaydedersen her ürüne yazılır.'}
+function grpRtRead(){const n=id=>{const v=num($(id).value);return isNaN(v)?0:v};return{el:n('cEl'),wear:n('cWear'),maint:n('cMaint'),lab:n('cLab'),fail:+$('cFail').value||0}}
+['cEl','cWear','cMaint','cLab','cFail'].forEach(id=>$(id).addEventListener('input',()=>{if(!CGRP)return;CGRP.rtDirty=true;CGRP.rt=grpRtRead();const fv=CGRP.rt.fail;$('cFail').style.setProperty('--p',(fv/50*100)+'%');$('cFailV').textContent='%'+fv;renderGroup(false);calcNow()}));
 function groupTotals(){
-  const G=CGRP,rows=G.parts.filter(pt=>!G.off.includes(pt.p.id)).map(pt=>({pt,...partCost(pt.p,pt.fils)}));
+  const G=CGRP,rows=G.parts.filter(pt=>!G.off.includes(pt.p.id)).map(pt=>{const pp=gpOf(pt);return {pt,pp,...partCost(pp,pt.fils)}});
   const cost=rows.reduce((a,r)=>a+r.cost*r.pt.q,0),sum=rows.reduce((a,r)=>a+r.price*r.pt.q,0),own=num(G.own),price=own>0?own:sum;
   return{rows,cost,sum,price,profit:price-cost};
 }
@@ -5203,7 +5214,7 @@ function renderGroupSum(){
   const Q=nf.format(q),m=q>1;
   $('cSum').innerHTML=`<div class="cbox"><h4>${m?`${Q} set`:'1 set'}</h4>${T.rows.map(r=>{const n=r.pt.q*q;return `<div class="crow"><span>${esc(r.pt.p.name)}${n>1?` ×${nf.format(n)}`:''}<small>${fmtG(r.g*n)}${r.hrs?' · '+hm(r.hrs*n):''}${m?` · 1 adet ${tl(r.cost)}`:''}</small></span><b>${tl(r.cost*n)}</b></div>`}).join('')}</div>
     ${(()=>{const r0=rates(),V=(p,k)=>p[k]!=null&&p[k]!==''?+p[k]:+r0[k]||0,K=['el','wear','maint','lab'],A={fil:0,fail:0,H:0,G:0},rt={},fm=new Map();K.forEach(k=>{A[k]=0;rt[k]=new Set()});const fr=new Set();
-      T.rows.forEach(r=>{const p=r.pt.p,n=r.pt.q*q;A.fil+=r.fil*n;A.H+=r.hrs*n;A.G+=r.g*n;A.fail+=r.fil*V(p,'fail')/100*n;fr.add(V(p,'fail'));K.forEach(k=>{A[k]+=r.hrs*V(p,k)*n;rt[k].add(V(p,k))});
+      T.rows.forEach(r=>{const p=r.pp||r.pt.p,n=r.pt.q*q;A.fil+=r.fil*n;A.H+=r.hrs*n;A.G+=r.g*n;A.fail+=r.fil*V(p,'fail')/100*n;fr.add(V(p,'fail'));K.forEach(k=>{A[k]+=r.hrs*V(p,k)*n;rt[k].add(V(p,k))});
         (r.pt.fils||[]).filter(f=>+f.g>0).forEach(f=>{const c=f.c&&invGet(f.c),key=c?'c:'+c.id:f.want?'w:'+f.want.col+f.want.s:'x',x=fm.get(key)||{c,w:f.want,g:0,cost:0};x.g+=+f.g*n;x.cost+=(+f.g)/1000*(+f.kg||0)*n;fm.set(key,x)})});
       const ht=A.H?hm(A.H):'süre yok',one=(set,f)=>set.size===1?f([...set][0]):'ürüne göre değişir',row=(l,val,sub,cls)=>`<div class="crow${cls?' '+cls:''}"><span>${l}${sub?`<small>${sub}</small>`:''}</span><b>${tl(val)}</b></div>`;
       const F=[...fm.values()].sort((a,b)=>b.cost-a.cost);
@@ -5230,9 +5241,9 @@ function saveGroup(){
   G.parts.forEach(pt=>{
     if(G.off.includes(pt.p.id))return;
     const fils=pt.fils.filter(f=>f.g>0||f.c||f.want).map(f=>f.c||!f.want?{c:f.c||'',g:+f.g||0,kg:+f.kg||0}:{c:'',want:f.want,g:+f.g||0,kg:+f.kg||0});
-    const pc=partCost(pt.p,fils),c0=fils.find(f=>f.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series);
+    const pp=gpOf(pt),pc=partCost(pp,fils),c0=fils.find(f=>f.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series);
     const cur=libById(pt.p.id)||pt.p;
-    put('library',{...cur,fils,g:r2(pc.g),kg:pc.g?r2(pc.fil/pc.g*1000):(fils[0]?fils[0].kg:0),color:c0?c0.c:'',brand:xx?xx.brand:'',series:xx?xx.id:'',cost:r2(pc.cost),price:r2(pc.price),t:Date.now()});
+    put('library',{...cur,...(G.rtDirty&&G.rt?G.rt:{}),fils,g:r2(pc.g),kg:pc.g?r2(pc.fil/pc.g*1000):(fils[0]?fils[0].kg:0),color:c0?c0.c:'',brand:xx?xx.brand:'',series:xx?xx.id:'',cost:r2(pc.cost),price:r2(pc.price),t:Date.now()});
   });
   const g=libById(G.g.id)||G.g,items=G.drop&&G.off.length?(g.items||[]).filter(x=>!G.off.includes(x.id)):g.items;
   put('library',{...g,items,own:own>0?own:0});
