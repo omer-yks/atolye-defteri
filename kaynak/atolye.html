@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.10.0/build/index.module.js"}}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Atölye Defteri</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2159,29 +2159,84 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .fm-im:hover .fm-ed,.fm-im:focus-visible .fm-ed{opacity:1;transform:none}@media (hover:none){.fm-ed{opacity:1;transform:none}}
 .fm-tg{font-size:.74rem;font-weight:800;background:#FFF1DC;color:#B26A00;border-radius:99px;padding:2px 9px}
 /* 3D boyama */
-.pndlg{width:min(1180px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
-.pn-h{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(135deg,#2A2550,#4B3BEF);color:#fff}.pn-h small{opacity:.75;font-weight:700}.pn-h h3{margin:0;color:#fff;font-size:1.25rem}.pn-h .sp{flex:1}
-.pn-x{border:0;background:rgba(255,255,255,.16);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer}
-.pn-m{display:grid;grid-template-columns:minmax(0,1fr) 290px;min-height:0}
-.pn-v{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;border-right:1px solid var(--line)}
-.pn-c{position:relative;height:min(62dvh,560px);background:radial-gradient(circle at 50% 40%,var(--surface),var(--soft));touch-action:none}
-.pn-c canvas{display:block;width:100%;height:100%}
-.pn-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:700;text-align:center;padding:20px}
-.pn-empty{display:grid;justify-items:center;gap:10px;max-width:420px;color:var(--ink)}.pn-empty span{color:var(--mute);font-weight:500;font-size:.9rem}
-.pn-tb{display:flex;align-items:center;gap:6px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}.pn-tb .sp{flex:1}
-.pn-tb button{border:0;background:var(--soft);color:var(--ink);border-radius:11px;padding:8px 12px;font:inherit;font-weight:700;font-size:.84rem;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
-.pn-tb button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent,#fff);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent)}
-.pn-sz{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mute);font-weight:700}.pn-sz input{width:110px;accent-color:var(--accent)}
-.pn-s{padding:14px 16px;overflow:auto;max-height:min(68dvh,620px)}
-.pn-sh{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
-.pn-pal{display:grid;gap:4px}.pn-sw{display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:11px;padding:7px 9px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.pn-sw:hover{background:var(--soft)}.pn-sw.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}.pn-sw i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);flex:none}.pn-sw span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem}.pn-sw b{font-size:.72rem;color:var(--mute)}
-.pn-dep{display:flex;flex-wrap:wrap;gap:6px}.pn-dc{width:26px;height:26px;border-radius:8px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);cursor:pointer;transition:transform .15s}.pn-dc:hover{transform:scale(1.15)}
-.pn-cc{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.84rem;font-weight:700;cursor:pointer}.pn-cc input{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer}
-.pn-up{display:flex;gap:6px;flex-wrap:wrap}.pn-up .btn{cursor:pointer}.pn-scope{margin-top:8px;flex-wrap:wrap}.pn-scope button{font-size:.76rem}
-.pn-hint{color:var(--mute);font-size:.78rem;margin:10px 0 0}
-.pn-f{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.pn-f .sp{flex:1}
-@media (max-width:820px){.pn-tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.pn-tb button{padding:8px 4px;font-size:.78rem}.pn-tb .sp{display:none}.pn-sz{grid-column:1/3}.pn-sz input{flex:1;min-width:0}.pn-m{grid-template-columns:minmax(0,1fr)}.pn-v{border-right:0}.pn-c{height:46dvh}.pn-s{max-height:none}}
+.pndlg{width:calc(100vw - 24px);height:calc(100dvh - 24px);max-width:1500px;max-height:calc(100dvh - 24px);overflow:hidden;border-radius:14px;background:#2B2B30;color:#E6E6E9;--pg:#00AE42;--pp:#2F2F35;--pl:#3A3A41;--pm:#A2A2AA}
+#pnBody{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+.pn-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#232327;border-bottom:1px solid #18181B}
+.pn-h .sp{flex:1}
+.pn-ib{border:0;background:transparent;color:#E6E6E9;width:34px;height:34px;border-radius:8px;font-size:1.5rem;line-height:1;cursor:pointer}
+.pn-ib:hover{background:#34343A}
+.pn-tt{display:grid;line-height:1.2;min-width:0}.pn-tt b{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn-tt small{color:var(--pm);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-hb{display:inline-flex;align-items:center;gap:6px;border:1px solid #45454C;background:#303036;color:#E6E6E9;border-radius:8px;padding:7px 11px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
+.pn-xm{display:none}.pn-hb:hover{background:#3A3A41;border-color:#5A5A62}.pn-hb em{font-style:normal}
+.pn-ok{border:0;background:var(--pg);color:#fff;border-radius:8px;padding:8px 18px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;transition:filter .2s}
+.pn-ok:hover{filter:brightness(1.1)}
+.pn-m{position:relative;min-height:0}
+.pn-vw{position:absolute;inset:0}
+.pn-c{position:absolute;inset:0;background:#4E4E54;touch-action:none;overflow:hidden}
+.pn-c canvas{display:block;width:100%;height:100%;outline:0}
+.pn-load{position:absolute;inset:0;display:grid;place-items:center;color:#C9C9CF;font-weight:600;text-align:center;padding:20px}
+.pn-spin{display:inline-block;width:16px;height:16px;border:2px solid #77777F;border-top-color:var(--pg);border-radius:50%;margin-right:8px;vertical-align:-3px;animation:pnspin .8s linear infinite}
+@keyframes pnspin{to{transform:rotate(360deg)}}
+.pn-empty{display:grid;justify-items:center;gap:10px;max-width:400px;background:#2F2F35;border-radius:12px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pn-empty span{color:var(--pm);font-weight:500;font-size:.88rem;line-height:1.45}
+.pn-p{position:absolute;top:14px;right:14px;width:340px;max-height:calc(100% - 28px);overflow:auto;background:rgba(43,43,48,.97);border:1px solid #3E3E45;border-radius:8px;padding:0 0 10px;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:.86rem;animation:pnIn .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes pnIn{from{opacity:0;transform:translateY(-6px)}}
+.pn-fl{background:#36363C;margin:10px 10px 4px;border-radius:6px;padding:8px 10px 10px}
+.pn-flh{display:flex;align-items:center;gap:4px;margin-bottom:8px}.pn-flh span{font-weight:600;margin-right:4px}
+.pn-flh button{border:0;background:transparent;color:#E6E6E9;width:26px;height:24px;border-radius:5px;font-size:1.15rem;line-height:1;cursor:pointer}
+.pn-flh button:hover{background:#45454C}.pn-flh button:disabled{opacity:.35;cursor:default;background:transparent}
+.pn-fs{display:flex;flex-wrap:wrap;gap:7px}
+.pn-f{width:30px;height:28px;border:0;border-radius:3px;background:var(--c);font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s,transform .15s}
+.pn-f:hover{transform:translateY(-1px)}
+.pn-f.on{outline-color:var(--pg)}
+.pn-er{background:#45454C;color:#E6E6E9;font-size:.9rem}
+.pn-add{margin-top:10px;padding-top:10px;border-top:1px solid #45454C;display:grid;gap:8px;animation:pnIn .25s}
+.pn-add small{color:var(--pm)}
+.pn-dep{display:flex;flex-wrap:wrap;gap:6px}
+.pn-dc{width:24px;height:24px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);cursor:pointer;transition:transform .15s}
+.pn-dc:hover{transform:scale(1.15)}
+.pn-cc{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.pn-cc input{width:28px;height:26px;border:0;padding:0;background:none;cursor:pointer}
+.pn-sec{padding:8px 14px 0}
+.pn-lb{color:#E6E6E9;margin-bottom:8px}
+.pn-tls{display:flex;gap:6px;flex-wrap:wrap}
+.pn-tl{width:46px;height:36px;display:grid;place-items:center;border:1px solid transparent;background:#3A3A41;color:#D9D9DE;border-radius:4px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.pn-tl:hover{background:#45454C}
+.pn-tl.on{border-color:var(--pg);background:rgba(0,174,66,.16);color:#fff}
+.pn-tl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.pn-tn{color:var(--pm);font-size:.78rem;margin-top:6px;min-height:1em}
+.pn-rows{margin-top:6px}
+.pn-sl{display:grid;grid-template-columns:minmax(0,1fr) 112px 64px;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid #38383E}
+.pn-sl.off{opacity:.45;pointer-events:none}
+.pn-sl input[type=range]{width:100%;accent-color:var(--pg);margin:0}
+.pn-num{width:100%;box-sizing:border-box;background:#26262A;border:1px solid #4A4A52;color:#E6E6E9;border-radius:4px;padding:5px 6px;font:inherit;font-size:.84rem;text-align:left}
+.pn-num:focus{outline:0;border-color:var(--pg)}
+.pn-ck{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 14px;border-top:1px solid #38383E}
+.pn-ck label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.pn-ck input{width:17px;height:17px;accent-color:var(--pg);margin:0}
+.pn-act{padding:9px 14px;border-top:1px solid #38383E}
+.pn-bt{border:1px solid #55555D;background:#36363C;color:#E6E6E9;border-radius:4px;padding:6px 12px;font:inherit;font-size:.84rem;cursor:pointer}
+.pn-bt:hover{background:#414148;border-color:#6A6A72}
+.pn-ft{display:flex;align-items:center;gap:10px;padding:10px 14px 0;border-top:1px solid #38383E}
+.pn-kb{border:0;background:transparent;color:var(--pg);cursor:pointer;padding:2px;display:grid}
+.pn-kb svg{width:26px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+.pn-keys{margin:8px 14px 0;background:#232327;border-radius:6px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:.78rem;animation:pnIn .25s}
+.pn-keys kbd{font:inherit;font-weight:700;color:#fff;white-space:nowrap;background:none;border:0;box-shadow:none;padding:0;min-width:0;height:auto}.pn-keys span{color:var(--pm)}
+.pn-bl{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;pointer-events:none;max-width:calc(100% - 380px)}
+.pn-bl>*{pointer-events:auto}
+.pn-fb{width:34px;height:34px;border:0;border-radius:8px;background:rgba(35,35,39,.85);color:#E6E6E9;font-size:1rem;cursor:pointer}
+.pn-fb:hover{background:#2B2B30}
+#pnInfo{color:#D2D2D8;font-size:.76rem;background:rgba(35,35,39,.7);border-radius:6px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-sc{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(35,35,39,.92);border-radius:8px;padding:5px 6px 5px 10px;font-size:.8rem;animation:pnIn .3s}
+.pn-sc button{border:1px solid #4A4A52;background:transparent;color:#E6E6E9;border-radius:6px;padding:4px 9px;font:inherit;font-size:.78rem;cursor:pointer}
+.pn-sc button[aria-pressed="true"]{border-color:var(--pg);background:rgba(0,174,66,.18)}
+@media (max-width:760px){.pndlg{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ .pn-hb em{display:none}.pn-xm{display:inline}.pn-hb{padding:7px 9px}
+ .pn-m{display:grid;grid-template-rows:minmax(260px,50dvh) auto;overflow:auto}
+ .pn-vw{position:relative;inset:auto}
+ .pn-p{position:static;width:auto;max-height:none;border-radius:0;border:0;box-shadow:none;animation:none}
+ .pn-bl{max-width:calc(100% - 24px)}
+ .pn-sc{top:8px;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center;font-size:.74rem}.pn-hn{display:none}
+ .pn-sl{grid-template-columns:minmax(0,1fr) 40% 60px}}
 .fm-pc.diff .fm-im{background:linear-gradient(180deg,#FFF9E8,#FFF1CC)}
 .fm-im img{max-height:130px;max-width:80%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
 .fm-ph{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:2.2rem;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12),0 10px 20px rgba(0,0,0,.12)}
@@ -3544,8 +3599,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.47',VERDATE='29 Kasım 2026';
+const VERSION='2.48',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.48',['Boyama ekranı Bambu Studio’daki gibi: koyu sahne, baskı plakası ve sağ üstte Filamentler (1, 2, 3…; + ekle, − kaldır, seçiliye tekrar tıkla: rengi değiştir).','Araç türleri: Daire · Küre · Üçgen · Yükseklik aralığı · Doldur (kenar algılama + açı) · Boşluk doldurma; Kalem boyutu, Bölüm görünümü, Dikey/Yatay çizgi, yatay görünüm ve döndürme, Tüm boyamayı sil.','Modele tıkla: boya · Shift: sil · boşlukta sürükle: döndür · 1–9 filament seç · Alt+tekerlek kalem boyutu. İnce boyama için model otomatik olarak küçük yüzeylere bölünür.']],
   ['2.47',['Firma sayfası taslaktaki gibi sadeleşti; ürünler firmanın renklerinde çizimle görünür.','Ürün görseline dokun: 3MF / STL yükle, 3D olarak döndür ve boya (Fırça · Akıllı doldur · Tamamı; depodaki renkler ya da özel renk; geri al). Kaydedince görsel kartta görünür. Model sadece o firma için ya da tüm firmalar için yüklenebilir; istersen fotoğraf da koyabilirsin. Modeller buluta kaydedilir, açılışı yavaşlatmaz.']],
   ['2.46',['Kütüphane · gruplarda Firmalar: grubu açınca o grupla çalıştığın firmalar rehber gibi listelenir (ürünler, renkler, önemli not, set maliyeti, son sipariş); arama (“/” tuşu) firma, ürün, renk ve notlarda arar.','Detaylı görüntüle: mor başlıklı firma sayfası: set maliyeti, toplam satış, maliyet, kazanç; ürünler firmanın renklerinde görselleriyle, ölçü notları (ör. 56 mm), önemli noktalar ve siparişler. “＋ Sipariş” o firmanın son siparişini (renkler, adet, fiyat) hazır doldurur.']],
   ['2.45',['Masraflar · boş dönemde “Son masraf” sadeleşti: tarih, tutar ve tek satır özet (ör. “Porima’dan 9 kg filament alımı”); “Detayları göster” ile hangi renkten ne kadar alındığı ve tutarı.']],
@@ -8426,87 +8482,209 @@ async function tmfParse(buf){
   else Object.keys(objs(main)).forEach(id=>emit('/3D/3dmodel.model',id,tf(''),0));
   if(!soup.length)throw new Error('3MF içinde üçgen bulunamadı');
   return weld(new Float32Array(soup))}
-/* ---------- Boyama penceresi ---------- */
+/* ---------- Boyama penceresi (Bambu Studio renk boyama mantığı) ---------- */
 let PNT=null;
-async function three(){const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');return{T,OrbitControls}}
+async function three(){const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');let B=null;try{B=await import('three-mesh-bvh')}catch(e){console.warn('bvh',e)}return{T,OrbitControls,B}}
 function paintCtx(gid,fk,pid){const g=libById(gid),f=g&&grpFirms(g).find(x=>x.key===fk),p=f&&f.parts.find(x=>x.pid===pid),m=(g&&g.firms&&g.firms[fk])||{},lib=libById(pid);return{g,f,p,m,lib}}
 function partModelRef(gid,fk,pid){const{m,lib}=paintCtx(gid,fk,pid);return (m.models&&m.models[pid])||(lib&&lib.model)||null}
 function partPal(p){const ln=(p&&p.lines||[]).filter(l=>lineCid(l)||l.want);return ln.map(l=>{const cid=lineCid(l),c=cid&&invGet(cid);return{hex:hexOfCid(cid,l.want)||'#C9C2FF',cid:cid||'',name:c?c.name:l.want.col}})}
 function depotPal(){const st=stockMap(),seen=new Set();return invOf('color').map(c=>({c,g:st[c.id]||0,hex:nameHex(c.name)})).filter(x=>x.hex).sort((a,b)=>b.g-a.g).filter(x=>{const k=x.hex.toLowerCase()+lc(x.c.name);if(seen.has(k))return false;seen.add(k);return true}).map(x=>({hex:x.hex,cid:x.c.id,name:filName(x.c.id)||x.c.name,g:x.g}))}
+const PN_MAXF=16,PN_COARSE=matchMedia('(pointer:coarse)').matches,PN_MAC=/Mac|iP(hone|ad)/.test(navigator.platform||navigator.userAgent);
+const PN_TOOLS=[['circle','Daire','Görünen yüzeye daire fırçayla boyar'],['sphere','Küre','Kürenin içinde kalan her yeri boyar (arkadakiler dahil)'],['tri','Üçgen','Modelin tek bir üçgenini boyar'],['height','Yükseklik aralığı','İmlecin hizasındaki yatay şeridi boyar'],['fill','Doldur','Tıkladığın bölgeyi kenarına kadar doldurur'],['gap','Boşluk doldurma','Küçük boyanmamış boşlukları komşu renkle doldurur']];
+const PN_IC={circle:'<circle cx="12" cy="12" r="7.5"/>',sphere:'<circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="7.5" ry="2.6"/>',tri:'<path d="M12 4.5 19.5 18.5h-15z"/>',height:'<path d="M12 5 20 9.2 12 13.4 4 9.2z"/><path d="M4 13.2l8 4.2 8-4.2"/>',fill:'<path d="M6 11.5 11.5 6l6.5 6.5-5.5 5.5z"/><path d="M9 8.5 5.5 5"/><path d="M19.5 15.5c.9 1.3 1.4 2.2 1.4 2.8a1.4 1.4 0 0 1-2.8 0c0-.6.5-1.5 1.4-2.8z"/>',gap:'<rect x="7.5" y="7.5" width="9" height="9" rx="1"/><path d="M10 4v3.5M14 4v3.5M10 16.5V20M14 16.5V20M4 10h3.5M4 14h3.5M16.5 10H20M16.5 14H20"/>'};
+const pnFmt=(v,d=2)=>Number(v).toFixed(d).replace('.',',');
+const pnInk=h=>{const[r,g,b]=hexRgb(h)||[128,128,128];return (0.299*r+0.587*g+0.114*b)>150?'#1A1A1E':'#fff'};
+const PN_SL={size:['Kalem boyutu',.25,30,.25,2],hgt:['Yükseklik aralığı',.2,60,.2,2],ang:['Akıllı doldurma açısı',0,90,1,0],gapA:['Boşluk alanı (mm²)',0,30,.1,1],sec:['Bölüm görünümü',0,1,.01,2],spin:['Yatay olarak döndür',0,90,1,0]};
 async function openPaint(gid,fk,pid){
   const{g,f,p,m,lib}=paintCtx(gid,fk,pid);if(!p)return;
-  const pal0=partPal(p);PNT={gid,fk,pid,tool:'rot',ci:1,size:6,pal:[{hex:'#D9D6E8',cid:'',name:'Boyanmamış'},...pal0],undo:[],scope:'firm',dirty:false};
-  let sp=null;const vr=m.vis&&m.vis[pid];if(vr&&!vr.photo){try{const b=await modelGet(vr.id);sp=b&&b.paint||null}catch(e){}}if(sp&&sp.pal)PNT.pal=sp.pal.map(x=>({...x}));
-  $('pnBody').innerHTML=`<div class="pn-h"><div><small>${esc(f.name)} · ${esc(shortName(lib||p,g))}</small><h3>3D görünüm ve boyama</h3></div><span class="sp"></span><button type="button" class="pn-x" data-pnclose aria-label="Kapat">✕</button></div>
-    <div class="pn-m"><div class="pn-v"><div class="pn-c" id="pnCanvas"><div class="pn-load" id="pnLoad">Yükleniyor…</div></div>
-      <div class="pn-tb" role="toolbar" aria-label="Araçlar"><button type="button" data-pt="rot" title="Döndür / yakınlaştır">🖐 Döndür</button><button type="button" data-pt="brush" title="Fırça: sürükleyerek boya">🖌 Fırça</button><button type="button" data-pt="fill" title="Akıllı doldur: dokunduğun yüzeyi boya">🪣 Doldur</button><button type="button" data-pt="all" title="Tamamını seçili renge boya">⬛ Tamamı</button><span class="pn-sz" id="pnSz"><span>Boyut</span><input type="range" min="1" max="30" value="6" id="pnSize" aria-label="Fırça boyutu"></span><span class="sp"></span><button type="button" data-pundo title="Geri al (⌘Z)">↶</button><button type="button" data-preset title="Görünümü sıfırla">⟲</button></div></div>
-      <div class="pn-s"><div class="pn-sh">Bu üründeki renkler</div><div class="pn-pal" id="pnPal"></div>
-        <div class="pn-sh" style="margin-top:12px">Depodan renk ekle</div><div class="pn-dep" id="pnDep"></div>
-        <label class="pn-cc"><input type="color" id="pnCustom" value="#7B6CF6"><span>Özel renk</span></label>
-        <div class="pn-sh" style="margin-top:14px">Model</div>
-        <div class="pn-up"><label class="btn"><input type="file" id="pnFile" accept=".stl,.3mf" hidden>⤒ 3MF / STL yükle</label><label class="btn"><input type="file" id="pnPhoto" accept="image/*" hidden>📷 Fotoğraf</label></div>
-        <div class="exsw pn-scope" id="pnScope" role="group" aria-label="Model kimin için"><button type="button" data-pscope="firm" aria-pressed="true">Sadece ${esc(f.name)}</button><button type="button" data-pscope="all" aria-pressed="false">Tüm firmalar</button></div>
-        <p class="pn-hint" id="pnInfo"></p></div></div>
-    <div class="pn-f"><button type="button" class="btn" data-pimgdel ${m.vis&&m.vis[pid]?'':'hidden'}>Görseli kaldır</button><span class="sp"></span><button type="button" class="btn" data-pnclose>Vazgeç</button><button type="button" class="btn primary" data-psave>Kaydet</button></div>`;
-  paintPalUI();$('dPaint').showModal();
+  let pal=partPal(p);if(!pal.length)pal=[{hex:'#8E97A8',cid:'',name:'Filament 1'}];
+  PNT={gid,fk,pid,tool:'circle',ci:0,size:2,hgt:2,ang:30,edge:true,gapA:1,sec:0,lockV:false,lockH:false,hview:false,spin:0,erase:false,add:null,keys:false,pal,undo:[],scope:'firm',dirty:false};
+  let sp=null;const vr=m.vis&&m.vis[pid];if(vr&&!vr.photo){try{const b=await modelGet(vr.id);sp=b&&b.paint||null}catch(e){}}
+  if(sp&&sp.pal){let a=sp.pal.map(x=>({...x}));if(sp.v!==2&&a[0]&&!a[0].cid&&a[0].name==='Boyanmamış')a=a.slice(1);if(a.length)PNT.pal=a.slice(0,PN_MAXF)}
+  $('pnBody').innerHTML=`<div class="pn-h"><button type="button" class="pn-ib" data-pnclose aria-label="Kapat" title="Kapat">‹</button><div class="pn-tt"><b>${esc(shortName(lib||p,g))}</b><small>${esc(f.name)} · Renk boyama</small></div><span class="sp"></span>
+    <label class="pn-hb" title="3MF ya da STL yükle"><input type="file" id="pnFile" accept=".stl,.3mf" hidden><span>⤒</span><em>Model yükle</em></label>
+    <label class="pn-hb" title="Bunun yerine fotoğraf koy"><input type="file" id="pnPhoto" accept="image/*" hidden><span>📷</span><em>Fotoğraf</em></label>
+    ${m.vis&&m.vis[pid]?'<button type="button" class="pn-hb" data-pimgdel title="Görseli kaldır"><span>🗑</span><em>Kaldır</em></button>':''}
+    <button type="button" class="pn-hb" data-pnclose><em>Vazgeç</em><span class="pn-xm">✕</span></button><button type="button" class="pn-ok" data-psave>Kaydet</button></div>
+  <div class="pn-m"><div class="pn-vw"><div class="pn-c" id="pnCanvas"><div class="pn-load" id="pnLoad"><div><i class="pn-spin"></i>Yükleniyor…</div></div></div>
+    <div class="pn-bl"><button type="button" class="pn-fb" data-pundo title="Geri al (⌘Z)" aria-label="Geri al">↶</button><button type="button" class="pn-fb" data-preset title="Görünümü sıfırla (0)" aria-label="Görünümü sıfırla">⟲</button><span id="pnInfo"></span></div>
+    <div class="pn-sc" id="pnScope" hidden>Yeni model kimin için?<button type="button" data-pscope="firm">Sadece ${esc(f.name)}</button><button type="button" data-pscope="all">Tüm firmalar</button></div></div>
+    <div class="pn-p" id="pnPanel" hidden></div></div>`;
+  $('dPaint').showModal();
   const ref=partModelRef(gid,fk,pid);
-  if(!ref){$('pnLoad').innerHTML=`<div class="pn-empty"><div style="width:160px">${prodArt(p.name,pal0.map(x=>x.hex),firmIni(f.name))}</div><b>Henüz 3D model yok</b><span>Bambu Studio’dan dışa aktardığın <b>3MF</b> ya da <b>STL</b> dosyasını yükle; sonra fırçayla dilediğin yeri boya.</span><label class="btn primary"><input type="file" accept=".stl,.3mf" hidden data-pfile2>⤒ Model yükle</label></div>`;$('pnInfo').textContent='';return}
-  try{const raw=await modelGet(ref.id);if(!raw)throw new Error('Model bu cihaza indirilemedi (bağlantı?)');const geo=await geoUnpack(raw);await pnShow(geo,ref,sp)}catch(e){$('pnLoad').innerHTML=`<div class="pn-empty"><b>Model açılamadı</b><span>${esc(e.message||e)}</span></div>`}
+  if(!ref){pnEmpty(p,f);return}
+  try{const raw=await modelGet(ref.id);if(!raw)throw new Error('Model bu cihaza indirilemedi (bağlantı?)');const geo=await geoUnpack(raw);await pnShow(geo,ref,sp)}catch(e){console.error(e);$('pnLoad').innerHTML=`<div class="pn-empty"><b>Model açılamadı</b><span>${esc(e.message||e)}</span><label class="pn-ok"><input type="file" accept=".stl,.3mf" hidden data-pfile2>⤒ Başka model yükle</label></div>`}
 }
-function paintPalUI(){
-  $('pnPal').innerHTML=PNT.pal.map((c,i)=>`<button type="button" class="pn-sw${PNT.ci===i?' on':''}" data-pci="${i}" title="${esc(c.name)}"><i style="background:${c.hex}"></i><span>${esc(c.name)}</span>${i?`<b>${i}</b>`:''}</button>`).join('');
-  $('pnDep').innerHTML=depotPal().slice(0,24).map(c=>`<button type="button" class="pn-dc" data-pdep="${esc(c.cid)}" title="${esc(c.name)}${c.g?` · ${fmtG(c.g)}`:''}" style="background:${c.hex}"></button>`).join('')||'<small class="m">Depoda renkli filament yok.</small>';
-  document.querySelectorAll('#dPaint [data-pt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pt===PNT.tool));
-  $('pnSz').style.visibility=PNT.tool==='brush'?'visible':'hidden';
-  document.querySelectorAll('#pnScope [data-pscope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pscope===PNT.scope));
+function pnEmpty(p,f){$('pnLoad').innerHTML=`<div class="pn-empty"><div style="width:150px">${prodArt(p.name,PNT.pal.map(x=>x.hex),firmIni(f.name))}</div><b>Henüz 3D model yok</b><span>Bambu Studio’dan dışa aktardığın <b>3MF</b> ya da <b>STL</b> dosyasını yükle; sonra Bambu Studio’daki gibi filament seçip boya.</span><label class="pn-ok"><input type="file" accept=".stl,.3mf" hidden data-pfile2>⤒ Model yükle</label></div>`;$('pnInfo').textContent=''}
+function pnSlider(k,dis){const[l,mn,mx,st,d]=PN_SL[k],v=PNT[k];return`<div class="pn-sl${dis?' off':''}"><span>${l}</span><input type="range" data-pk="${k}" min="${mn}" max="${mx}" step="${st}" value="${v}" aria-label="${l}"><input class="pn-num" data-pn="${k}" inputmode="decimal" value="${pnFmt(v,d)}${k==='spin'?' °/s':''}" aria-label="${l} değeri"></div>`}
+function pnPanel(){
+  const P=PNT,el=$('pnPanel');if(!P||!el)return;const t=P.tool,ck=(k,l)=>`<label><input type="checkbox" data-pc="${k}"${P[k]?' checked':''}>${l}</label>`;
+  const add=P.add?`<div class="pn-add"><small>${P.add.mode==='edit'?`${P.add.i+1}. filamentin rengini değiştir`:'Depodan filament ekle'}</small><div class="pn-dep">${depotPal().slice(0,30).map(c=>`<button type="button" class="pn-dc" data-pdep="${esc(c.cid)}" title="${esc(c.name)}${c.g?` · ${fmtG(c.g)}`:''}" style="background:${c.hex}"></button>`).join('')||'<small>Depoda renkli filament yok.</small>'}</div><label class="pn-cc"><input type="color" id="pnCustom" value="${P.add.mode==='edit'?P.pal[P.add.i].hex:'#7B6CF6'}">Özel renk</label></div>`:'';
+  el.innerHTML=`<div class="pn-fl"><div class="pn-flh"><span>Filamentler</span><button type="button" data-padd title="Filament ekle" aria-label="Filament ekle"${P.pal.length>=PN_MAXF?' disabled':''}>+</button><button type="button" data-pdel title="Seçili filamenti kaldır" aria-label="Seçili filamenti kaldır"${P.pal.length<2?' disabled':''}>−</button></div>
+    <div class="pn-fs">${P.pal.map((c,i)=>`<button type="button" class="pn-f${i===P.ci&&!P.erase?' on':''}" data-pci="${i}" style="--c:${c.hex};color:${pnInk(c.hex)}" title="${esc(c.name)} · ${i<9?`kısayol ${i+1} · `:''}rengini değiştirmek için tekrar tıkla">${i+1}</button>`).join('')}${PN_COARSE?`<button type="button" class="pn-f pn-er${P.erase?' on':''}" data-perase title="Silgi" aria-label="Silgi">⌫</button>`:''}</div>${add}</div>
+  <div class="pn-sec"><div class="pn-lb">Araç türü</div><div class="pn-tls" role="toolbar" aria-label="Araç türü">${PN_TOOLS.map(([k,l,d])=>`<button type="button" class="pn-tl${k===t?' on':''}" data-pt="${k}" title="${l} — ${d}" aria-label="${l}" aria-pressed="${k===t}"><svg viewBox="0 0 24 24">${PN_IC[k]}</svg></button>`).join('')}</div><div class="pn-tn">${PN_TOOLS.find(x=>x[0]===t)[1]}</div></div>
+  <div class="pn-rows">${t==='circle'||t==='sphere'?pnSlider('size'):''}${t==='height'?pnSlider('hgt'):''}${t==='fill'?`<div class="pn-ck">${ck('edge','Kenar algılama')}</div>${pnSlider('ang',!P.edge)}`:''}${t==='gap'?pnSlider('gapA')+'<div class="pn-act"><button type="button" class="pn-bt" data-pgap>Boşlukları doldur</button></div>':''}
+    ${pnSlider('sec')}${t==='circle'||t==='sphere'?`<div class="pn-ck">${ck('lockV','Dikey')}${ck('lockH','Yatay')}</div>`:''}
+    <div class="pn-ck">${ck('hview','Görünüm: yatay tut')}</div>${pnSlider('spin',!P.hview)}</div>
+  <div class="pn-ft"><button type="button" class="pn-kb" data-pkeys title="Kısayollar" aria-label="Kısayollar" aria-expanded="${P.keys}"><svg viewBox="0 0 26 20"><rect x="1" y="3" width="24" height="14" rx="2"/><path d="M5 7h1M9 7h1M13 7h1M17 7h1M21 7h0M5 10.5h1M9 10.5h1M13 10.5h1M17 10.5h1M21 10.5h0M8 14h10"/></svg></button><button type="button" class="pn-bt" data-pclear>Tüm boyamayı sil</button></div>
+  ${P.keys?`<div class="pn-keys"><kbd>Sol tık</kbd><span>Boya</span><kbd>Shift + sol tık</kbd><span>Boyamayı sil</span><kbd>Boşlukta sürükle</kbd><span>Döndür</span><kbd>Sağ tık sürükle</kbd><span>Kaydır</span><kbd>Tekerlek</kbd><span>Yakınlaştır</span><kbd>1 – 9</kbd><span>Filament seç</span><kbd>${PN_MAC?'⌥':'Alt'} + tekerlek</kbd><span>Kalem boyutu</span>${PN_MAC?'':'<kbd>Ctrl + tekerlek</kbd><span>Bölüm görünümü</span>'}<kbd>${PN_MAC?'⌘':'Ctrl'} + Z</kbd><span>Geri al</span><kbd>0</kbd><span>Görünümü sıfırla</span></div>`:''}`;
+  el.hidden=!P.view;
+  const sc=$('pnScope');if(sc){sc.hidden=!P.newRef;sc.querySelectorAll('[data-pscope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pscope===P.scope))}
 }
 function rleEnc(u8){const out=[];for(let i=0;i<u8.length;){const v=u8[i];let n=1;while(i+n<u8.length&&u8[i+n]===v&&n<65535)n++;out.push(v,n&255,n>>8);i+=n}return b64e(new Uint8Array(out))}
 function rleDec(s,n){const a=b64d(s),u=new Uint8Array(n);let j=0;for(let i=0;i<a.length;i+=3){const v=a[i],c=a[i+1]|(a[i+2]<<8);u.fill(v,j,Math.min(n,j+c));j+=c}return u}
-async function pnShow(geo,ref,sp){
-  const{T,OrbitControls}=await three(),host=$('pnCanvas');host.querySelector('#pnLoad').remove();
-  const nt=geo.idx.length/3,np=new Float32Array(nt*9);for(let t=0;t<nt;t++)for(let v=0;v<3;v++){const s=geo.idx[t*3+v]*3;np.set([geo.pos[s],geo.pos[s+1],geo.pos[s+2]],t*9+v*3)}
-  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(np,3));bg.computeVertexNormals();bg.rotateX(-Math.PI/2);bg.computeBoundingBox();const bb=bg.boundingBox,ctr=new T.Vector3();bb.getCenter(ctr);bg.translate(-ctr.x,-bb.min.y,-ctr.z);bg.computeBoundingSphere();
+/* İnce boyama için ağı böl: en uzun kenarı ortadan böler, komşu üçgeni de böler (çatlak yok). Aynı girdi → aynı sonuç. */
+function pnSubdiv(pos,idx,maxTri,kf){kf=kf||5;
+  const n0=idx.length/3,id0=()=>{const p=new Uint32Array(n0);for(let i=0;i<n0;i++)p[i]=i;return p};
+  let area=0;const V=(i,k)=>pos[i*3+k];for(let t=0;t<n0;t++){const a=idx[t*3],b=idx[t*3+1],c=idx[t*3+2],ux=V(b,0)-V(a,0),uy=V(b,1)-V(a,1),uz=V(b,2)-V(a,2),vx=V(c,0)-V(a,0),vy=V(c,1)-V(a,1),vz=V(c,2)-V(a,2);area+=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/2}
+  if(n0>=maxTri*.5||!area)return{pos,idx,par:id0()};
+  const L=Math.max(.3,Math.sqrt(area*kf/maxTri)),L2=L*L,P=Array.from(pos),A=[],B=[],C=[],Q=[],E=new Map(),K=4194304;
+  const key=(u,v)=>u<v?u*K+v:v*K+u,eAdd=(u,v,t)=>{const k=key(u,v),l=E.get(k);if(l)l.push(t);else E.set(k,[t])},eDel=(u,v,t)=>{const k=key(u,v),l=E.get(k);if(!l)return;const i=l.indexOf(t);if(i>=0)l.splice(i,1);if(!l.length)E.delete(k)},eRep=(u,v,t,t2)=>{const l=E.get(key(u,v));if(l){const i=l.indexOf(t);if(i>=0)l[i]=t2}};
+  const d2=(u,v)=>{const x=P[u*3]-P[v*3],y=P[u*3+1]-P[v*3+1],z=P[u*3+2]-P[v*3+2];return x*x+y*y+z*z};
+  for(let t=0;t<n0;t++){A.push(idx[t*3]);B.push(idx[t*3+1]);C.push(idx[t*3+2]);Q.push(t);eAdd(A[t],B[t],t);eAdd(B[t],C[t],t);eAdd(C[t],A[t],t)}
+  const rot=(t,u,v)=>{const a=A[t],b=B[t],c=C[t];if(a===u&&b===v)return c;if(b===u&&c===v)return a;if(c===u&&a===v)return b;return -1};
+  const split=(t,u,v,w,m)=>{const t2=A.length;A[t]=u;B[t]=m;C[t]=w;A.push(m);B.push(v);C.push(w);Q.push(Q[t]);eRep(v,w,t,t2);eAdd(u,m,t);eAdd(m,w,t);eAdd(m,w,t2);eAdd(m,v,t2);return t2};
+  // En uzun kenardan başlayarak böl (öncelik kuyruğu): noktalar düzgün dağılır
+  const cap=maxTri*1.15,hk=[],hv=[],hpush=(k,v)=>{let i=hk.length;hk.push(k);hv.push(v);while(i>0){const p=(i-1)>>1;if(hv[p]>=v)break;hk[i]=hk[p];hv[i]=hv[p];i=p}hk[i]=k;hv[i]=v},
+    hpop=()=>{const k=hk[0],v=hv[0],lk=hk.pop(),lv=hv.pop(),n=hk.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&hv[c+1]>hv[c])c++;if(hv[c]<=lv)break;hk[i]=hk[c];hv[i]=hv[c];i=c}hk[i]=lk;hv[i]=lv}return[k,v]};
+  const pe=(u,v)=>{const l=d2(u,v);if(l>L2)hpush(key(u,v),l)};E.forEach((l,k)=>pe(Math.floor(k/K),k%K));
+  while(hk.length&&A.length<cap){const[k,l]=hpop(),ts=E.get(k);if(!ts)continue;const u=Math.floor(k/K),v=k%K;if(d2(u,v)!==l)continue;
+    const m=P.length/3;P.push((P[u*3]+P[v*3])/2,(P[u*3+1]+P[v*3+1])/2,(P[u*3+2]+P[v*3+2])/2);
+    for(const o of ts.slice()){let x=rot(o,u,v),q=u,r=v;if(x<0){x=rot(o,v,u);q=v;r=u}if(x<0)continue;eDel(q,r,o);split(o,q,r,x,m);pe(m,x)}
+    pe(u,m);pe(m,v)}
+  if(A.length>=cap&&kf<40)return pnSubdiv(pos,idx,maxTri,kf*1.6);
+  // Düz bölgelerde kenar çevirme (Delaunay): ince uzun üçgenleri düzeltir, şekil değişmez
+  const nrmT=t=>{const a=A[t],b=B[t],c=C[t],ux=P[b*3]-P[a*3],uy=P[b*3+1]-P[a*3+1],uz=P[b*3+2]-P[a*3+2],vx=P[c*3]-P[a*3],vy=P[c*3+1]-P[a*3+1],vz=P[c*3+2]-P[a*3+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]};
+  const ang=(o,p,q)=>{const ux=P[p*3]-P[o*3],uy=P[p*3+1]-P[o*3+1],uz=P[p*3+2]-P[o*3+2],vx=P[q*3]-P[o*3],vy=P[q*3+1]-P[o*3+1],vz=P[q*3+2]-P[o*3+2];return Math.acos(Math.max(-1,Math.min(1,(ux*vx+uy*vy+uz*vz)/(Math.hypot(ux,uy,uz)*Math.hypot(vx,vy,vz)||1))))};
+  const side=(p,q,r,n)=>{const ux=P[q*3]-P[p*3],uy=P[q*3+1]-P[p*3+1],uz=P[q*3+2]-P[p*3+2],vx=P[r*3]-P[p*3],vy=P[r*3+1]-P[p*3+1],vz=P[r*3+2]-P[p*3+2];return (uy*vz-uz*vy)*n[0]+(uz*vx-ux*vz)*n[1]+(ux*vy-uy*vx)*n[2]};
+  const flipAll=()=>{const es=[];E.forEach((l,k)=>{if(l.length===2)es.push(k)});let guard=A.length*12;
+  while(es.length&&guard-->0){const k=es.pop(),l=E.get(k);if(!l||l.length!==2)continue;const a=Math.floor(k/K),b=k%K;let t1=l[0],t2=l[1],c=rot(t1,a,b),d=rot(t2,b,a),u=a,v=b;
+    if(c<0||d<0){c=rot(t1,b,a);d=rot(t2,a,b);u=b;v=a}if(c<0||d<0||c===d)continue;
+    const n1=nrmT(t1),n2=nrmT(t2);if(n1[0]*n2[0]+n1[1]*n2[1]+n1[2]*n2[2]<.9995)continue;
+    if(ang(c,u,v)+ang(d,v,u)<=Math.PI+1e-6)continue;
+    if(side(c,d,u,n1)*side(c,d,v,n1)>=0)continue;
+    // t1=(u,v,c), t2=(v,u,d) → t1=(u,d,c), t2=(d,v,c)
+    E.delete(k);A[t1]=u;B[t1]=d;C[t1]=c;A[t2]=d;B[t2]=v;C[t2]=c;eRep(u,d,t2,t1);eRep(v,c,t1,t2);E.set(key(c,d),[t1,t2]);
+    es.push(key(u,d),key(d,v),key(v,c),key(c,u))}};
+  // Düz bölgelerdeki iç noktaları komşularının ortasına çek (kenar ve köşeler sabit)
+  const relax=()=>{const nv=P.length/3,nt=A.length,fix=new Uint8Array(nv),N0=new Float32Array(nv*3),has=new Uint8Array(nv),S=new Float64Array(nv*3),cnt=new Uint32Array(nv),TN=[];
+    E.forEach((l,k)=>{if(l.length!==2){fix[Math.floor(k/K)]=1;fix[k%K]=1}});
+    for(let t=0;t<nt;t++){const n=nrmT(t);TN.push(n);for(const v of[A[t],B[t],C[t]]){if(!has[v]){has[v]=1;N0[v*3]=n[0];N0[v*3+1]=n[1];N0[v*3+2]=n[2]}else if(N0[v*3]*n[0]+N0[v*3+1]*n[1]+N0[v*3+2]*n[2]<.99995)fix[v]=1}
+      const q=[A[t],B[t],C[t]];for(let e=0;e<3;e++){const x=q[e],y=q[(e+1)%3];for(let k=0;k<3;k++){S[x*3+k]+=P[y*3+k];S[y*3+k]+=P[x*3+k]}cnt[x]++;cnt[y]++}}
+    const old=P.slice();for(let v=0;v<nv;v++)if(!fix[v]&&cnt[v])for(let k=0;k<3;k++)P[v*3+k]=S[v*3+k]/cnt[v];
+    for(let t=0;t<nt;t++){const n=nrmT(t),o=TN[t];if(n[0]*o[0]+n[1]*o[1]+n[2]*o[2]<.999)for(const v of[A[t],B[t],C[t]])for(let k=0;k<3;k++)P[v*3+k]=old[v*3+k]}};
+  for(let i=0;i<4;i++){flipAll();relax()}flipAll();const n=A.length,I=new Uint32Array(n*3),par=new Uint32Array(n);for(let t=0;t<n;t++){I[t*3]=A[t];I[t*3+1]=B[t];I[t*3+2]=C[t];par[t]=Q[t]}
+  return{pos:new Float32Array(P),idx:I,par}}
+async function pnShow(geo0,ref,sp){
+  const{T,OrbitControls,B}=await three(),host=$('pnCanvas');
+  $('pnLoad').innerHTML='<div><i class="pn-spin"></i>İnce boyama için hazırlanıyor…</div>';await new Promise(r=>setTimeout(r,30));
+  const geo=pnSubdiv(geo0.pos,geo0.idx,PN_COARSE?70000:120000),nt=geo.idx.length/3;host.querySelector('#pnLoad')?.remove();
+  const np=new Float32Array(nt*9);for(let t=0;t<nt;t++)for(let v=0;v<3;v++){const s=geo.idx[t*3+v]*3;np[t*9+v*3]=geo.pos[s];np[t*9+v*3+1]=geo.pos[s+1];np[t*9+v*3+2]=geo.pos[s+2]}
+  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(np,3));bg.rotateX(-Math.PI/2);bg.computeVertexNormals();bg.computeBoundingBox();const bb0=bg.boundingBox,ctr=new T.Vector3();bb0.getCenter(ctr);bg.translate(-ctr.x,-bb0.min.y,-ctr.z);bg.computeBoundingBox();bg.computeBoundingSphere();
+  const bb=bg.boundingBox,hy=(bb.max.y-bb.min.y)/2,R=bg.boundingSphere.radius,C0=new T.Vector3(0,hy,0);
   const col=new Float32Array(nt*9);bg.setAttribute('color',new T.BufferAttribute(col,3));
-  const face=sp&&sp.model===ref.id&&sp.n===nt?rleDec(sp.d,nt):new Uint8Array(nt).fill(PNT.pal.length>1?1:0);
-  const R=bg.boundingSphere.radius,W=host.clientWidth,H=host.clientHeight;
-  const rd=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});rd.setPixelRatio(Math.min(2,devicePixelRatio));rd.setSize(W,H);host.appendChild(rd.domElement);
-  const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,W/H,R/100,R*50);sc.add(new T.HemisphereLight(0xffffff,0x8888aa,1.6));const dl=new T.DirectionalLight(0xffffff,1.4);dl.position.set(1,2,1.5);sc.add(dl);const dl2=new T.DirectionalLight(0xffffff,.5);dl2.position.set(-1.5,1,-1);sc.add(dl2);
-  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.05}),mesh=new T.Mesh(bg,mat);sc.add(mesh);
-  const grid=new T.Mesh(new T.CircleGeometry(R*1.4,64),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.06}));grid.rotation.x=-Math.PI/2;grid.position.y=-.001;sc.add(grid);
-  const ctl=new OrbitControls(cam,rd.domElement);ctl.enableDamping=true;const hy=(bb.max.y-bb.min.y)/2,home=()=>{const d=R/Math.sin(cam.fov*Math.PI/360)*1.12/Math.min(1,cam.aspect),v=new T.Vector3(1,.75,1.35).normalize().multiplyScalar(d);ctl.target.set(0,hy,0);cam.position.set(v.x,hy+v.y,v.z);ctl.update()};home();
-  const cen=new Float32Array(nt*3),nrm=new Float32Array(nt*3),pa=bg.attributes.position.array;
-  for(let t=0;t<nt;t++){const o=t*9;for(let k=0;k<3;k++)cen[t*3+k]=(pa[o+k]+pa[o+3+k]+pa[o+6+k])/3;const ax=pa[o+3]-pa[o],ay=pa[o+4]-pa[o+1],az=pa[o+5]-pa[o+2],bx=pa[o+6]-pa[o],by=pa[o+7]-pa[o+1],bz=pa[o+8]-pa[o+2];let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1;nrm[t*3]=nx/l;nrm[t*3+1]=ny/l;nrm[t*3+2]=nz/l}
-  let adj=null;const buildAdj=()=>{const em=new Map(),A=Array.from({length:nt},()=>[]);for(let t=0;t<nt;t++)for(let e=0;e<3;e++){const a=geo.idx[t*3+e],b=geo.idx[t*3+(e+1)%3],k=a<b?a+'_'+b:b+'_'+a,o=em.get(k);if(o==null)em.set(k,t);else{A[t].push(o);A[o].push(t)}}return A};
-  const tc=new T.Color(),paint=()=>{for(let t=0;t<nt;t++){tc.set(PNT.pal[face[t]]?PNT.pal[face[t]].hex:'#D9D6E8');tc.convertSRGBToLinear();for(let v=0;v<3;v++){col[t*9+v*3]=tc.r;col[t*9+v*3+1]=tc.g;col[t*9+v*3+2]=tc.b}}bg.attributes.color.needsUpdate=true};paint();
-  const ray=new T.Raycaster(),mv=new T.Vector2();let down=false,stroke=false;
-  const hit=e=>{const r=rd.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObject(mesh)[0];return h||null};
-  const push=()=>{PNT.undo.push(face.slice());if(PNT.undo.length>25)PNT.undo.shift()};
-  const brush=h=>{const r=R*2*PNT.size/100,r2=r*r,p=h.point,ci=PNT.ci;let ch=false;for(let t=0;t<nt;t++){const dx=cen[t*3]-p.x,dy=cen[t*3+1]-p.y,dz=cen[t*3+2]-p.z;if(dx*dx+dy*dy+dz*dz<=r2&&face[t]!==ci){face[t]=ci;ch=true}}face[h.faceIndex]=ci;return ch};
-  const fill=t0=>{adj=adj||buildAdj();const ci=PNT.ci,seen=new Uint8Array(nt),st=[t0],cos=Math.cos(32*Math.PI/180);seen[t0]=1;
-    while(st.length){const t=st.pop();face[t]=ci;for(const o of adj[t]){if(seen[o])continue;const d=nrm[t*3]*nrm[o*3]+nrm[t*3+1]*nrm[o*3+1]+nrm[t*3+2]*nrm[o*3+2];if(d>=cos){seen[o]=1;st.push(o)}}}};
-  const el=rd.domElement;
-  el.addEventListener('pointerdown',e=>{if(PNT.tool==='rot'||e.button===2)return;const h=hit(e);if(!h)return;ctl.enabled=false;down=true;push();PNT.dirty=true;
-    if(PNT.tool==='brush'){brush(h);stroke=true}else if(PNT.tool==='fill')fill(h.faceIndex);else if(PNT.tool==='all')face.fill(PNT.ci);paint();el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!down||!stroke)return;const h=hit(e);if(h&&brush(h))paint()});
-  const up=()=>{if(down){down=false;stroke=false;ctl.enabled=true}};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  let alive=true;const loop=()=>{if(!alive)return;ctl.update();rd.render(sc,cam);requestAnimationFrame(loop)};loop();
+  let face=new Uint8Array(nt);if(sp&&sp.model===ref.id&&sp.n===nt&&sp.v===2)face=rleDec(sp.d,nt);
+  const W=host.clientWidth||800,H=host.clientHeight||600,rd=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});rd.setPixelRatio(Math.min(2,devicePixelRatio));rd.setSize(W,H);rd.localClippingEnabled=true;host.appendChild(rd.domElement);rd.domElement.tabIndex=0;
+  const BGC=new T.Color('#4E4E54'),sc=new T.Scene();sc.background=BGC;const cam=new T.PerspectiveCamera(32,W/H,R/200,R*60);sc.add(cam);
+  sc.add(new T.HemisphereLight(0xffffff,0x3a3a40,1.25));const hl=new T.DirectionalLight(0xffffff,1.55);hl.position.set(.35,.5,1);cam.add(hl);hl.target.position.set(0,0,-1);cam.add(hl.target);
+  const clip=new T.Plane(new T.Vector3(0,0,-1),0),mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,clippingPlanes:[clip]}),mesh=new T.Mesh(bg,mat);sc.add(mesh);
+  if(B){try{T.Mesh.prototype.raycast=B.acceleratedRaycast;bg.computeBoundsTree=B.computeBoundsTree;bg.computeBoundsTree()}catch(e){console.warn(e)}}
+  // Baskı plakası
+  const fs=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z),S=Math.max(40,Math.ceil(fs*1.7/10)*10),plate=new T.Group();
+  const pl=new T.Mesh(new T.PlaneGeometry(S,S),new T.MeshBasicMaterial({color:0x3B3B40}));pl.rotation.x=-Math.PI/2;pl.position.y=-.05;plate.add(pl);
+  const gr=new T.GridHelper(S,S/10,0x606068,0x4C4C53);gr.position.y=-.02;plate.add(gr);sc.add(plate);
+  // İmleçler
+  const curMat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthTest:false,side:T.DoubleSide}),ring=new T.Mesh(new T.RingGeometry(.9,1,64),curMat);ring.renderOrder=9;
+  const sph=new T.Mesh(new T.SphereGeometry(1,32,16),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false}));
+  const band=new T.Mesh(new T.CylinderGeometry(1,1,1,64,1,true),new T.MeshBasicMaterial({color:0x00AE42,transparent:true,opacity:.28,side:T.DoubleSide,depthWrite:false}));
+  [ring,sph,band].forEach(o=>{o.visible=false;sc.add(o)});
+  const ctl=new OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.mouseButtons={LEFT:T.MOUSE.ROTATE,MIDDLE:T.MOUSE.PAN,RIGHT:T.MOUSE.PAN};
+  const fit=()=>R/Math.sin(cam.fov*Math.PI/360)*1.18/Math.min(1,cam.aspect);
+  const home=()=>{const d=fit(),v=PNT&&PNT.hview?new T.Vector3(0,0,1).multiplyScalar(d):new T.Vector3(1,.72,1.35).normalize().multiplyScalar(d);ctl.target.copy(C0);cam.position.set(v.x,hy+v.y,v.z);ctl.update()};
+  const setView=()=>{const P=PNT;if(P.hview){ctl.minPolarAngle=ctl.maxPolarAngle=Math.PI/2}else{ctl.minPolarAngle=0;ctl.maxPolarAngle=Math.PI}ctl.autoRotate=!!(P.hview&&P.spin>0);ctl.autoRotateSpeed=P.spin/6;ctl.update()};
+  home();
+  // Üçgen verisi
+  const pa=bg.attributes.position.array,cen=new Float32Array(nt*3),nrm=new Float32Array(nt*3),ar=new Float32Array(nt);
+  for(let t=0;t<nt;t++){const o=t*9;for(let k=0;k<3;k++)cen[t*3+k]=(pa[o+k]+pa[o+3+k]+pa[o+6+k])/3;const ax=pa[o+3]-pa[o],ay=pa[o+4]-pa[o+1],az=pa[o+5]-pa[o+2],bx=pa[o+6]-pa[o],by=pa[o+7]-pa[o+1],bz=pa[o+8]-pa[o+2];let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1;ar[t]=l/2;nrm[t*3]=nx/l;nrm[t*3+1]=ny/l;nrm[t*3+2]=nz/l}
+  let adj=null;const ADJ=()=>{if(adj)return adj;adj=new Int32Array(nt*3).fill(-1);const em=new Map(),K=4194304;for(let t=0;t<nt;t++)for(let e=0;e<3;e++){const a=geo.idx[t*3+e],b=geo.idx[t*3+(e+1)%3],k=a<b?a*K+b:b*K+a,o=em.get(k);if(o==null)em.set(k,t);else{for(let j=0;j<3;j++)if(adj[t*3+j]<0){adj[t*3+j]=o;break}for(let j=0;j<3;j++)if(adj[o*3+j]<0){adj[o*3+j]=t;break}}}return adj};
+  let grp=null;const GRP=()=>{if(grp)return grp;const m=new Map();for(let t=0;t<nt;t++){const p=geo.par[t],l=m.get(p);if(l)l.push(t);else m.set(p,[t])}return grp=m};
+  // Renkler
+  let lin=[];const tc=new T.Color(),mkLin=()=>{lin=PNT.pal.map(c=>{tc.set(c.hex);tc.r=.13+.87*tc.r;tc.g=.13+.87*tc.g;tc.b=.13+.87*tc.b;tc.convertSRGBToLinear();return[tc.r,tc.g,tc.b]})};mkLin();
+  const wr=(t,c,k)=>{const o=t*9;for(let v=0;v<3;v++){col[o+v*3]=c[0]*k;col[o+v*3+1]=c[1]*k;col[o+v*3+2]=c[2]*k}};
+  const wrT=t=>wr(t,lin[face[t]]||lin[0],1),all=()=>{for(let t=0;t<nt;t++)wrT(t);bg.attributes.color.needsUpdate=true};all();
+  let pv=null;const pvClear=()=>{if(pv){for(const t of pv)wrT(t);pv=null;bg.attributes.color.needsUpdate=true}},pvSet=l=>{pvClear();pv=l;const c=PNT.erase?lin[0]:lin[PNT.ci];for(const t of l){const o=lin[face[t]]||lin[0],m=[(o[0]+c[0])/2+.08,(o[1]+c[1])/2+.08,(o[2]+c[2])/2+.08];wr(t,m,1)}bg.attributes.color.needsUpdate=true};
+  // Kesit düzlemi
+  const camDir=new T.Vector3(),updClip=()=>{cam.getWorldDirection(camDir);const s=PNT?PNT.sec:0,p0=C0.clone().addScaledVector(camDir,s>0?-R+2*R*s:-R*3);clip.normal.copy(camDir);clip.constant=-camDir.dot(p0)};
+  const clipped=t=>PNT.sec>0&&(clip.normal.x*cen[t*3]+clip.normal.y*cen[t*3+1]+clip.normal.z*cen[t*3+2]+clip.constant)<0;
+  // Seçme
+  const ray=new T.Raycaster(),mv=new T.Vector2(),hitXY=(x,y)=>{const r=rd.domElement.getBoundingClientRect();mv.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);ray.firstHitOnly=!(PNT.sec>0);const hs=ray.intersectObject(mesh);for(const h of hs){if(PNT.sec>0&&clip.distanceToPoint(h.point)<0)continue;h.tri=Math.floor(h.face.a/3);return h}return null};
+  const region=(h)=>{const P=PNT,t0=h.tri,p=h.point,out=[];
+    if(P.tool==='sphere'){const r2=P.size*P.size;for(let t=0;t<nt;t++){const dx=cen[t*3]-p.x,dy=cen[t*3+1]-p.y,dz=cen[t*3+2]-p.z;if(dx*dx+dy*dy+dz*dz<=r2&&!clipped(t))out.push(t)}if(!out.length)out.push(t0);return out}
+    if(P.tool==='height'){const h2=P.hgt/2;for(let t=0;t<nt;t++)if(Math.abs(cen[t*3+1]-p.y)<=h2&&!clipped(t))out.push(t);return out}
+    if(P.tool==='tri')return GRP().get(geo.par[t0]).slice();
+    const A=ADJ(),seen=new Uint8Array(nt),st=[t0];seen[t0]=1;
+    if(P.tool==='circle'){const d=ray.ray.direction,r2=P.size*P.size;
+      while(st.length){const t=st.pop();out.push(t);for(let j=0;j<3;j++){const o=A[t*3+j];if(o<0||seen[o])continue;seen[o]=1;if(clipped(o))continue;const dx=cen[o*3]-p.x,dy=cen[o*3+1]-p.y,dz=cen[o*3+2]-p.z,pr=dx*d.x+dy*d.y+dz*d.z,qx=dx-pr*d.x,qy=dy-pr*d.y,qz=dz-pr*d.z;if(qx*qx+qy*qy+qz*qz>r2)continue;if(nrm[o*3]*d.x+nrm[o*3+1]*d.y+nrm[o*3+2]*d.z>.08)continue;st.push(o)}}return out}
+    if(P.tool==='fill'){const c0=face[t0],cs=Math.cos(P.ang*Math.PI/180);
+      while(st.length){const t=st.pop();out.push(t);for(let j=0;j<3;j++){const o=A[t*3+j];if(o<0||seen[o])continue;if(face[o]!==c0||clipped(o))continue;if(P.edge&&nrm[t*3]*nrm[o*3]+nrm[t*3+1]*nrm[o*3+1]+nrm[t*3+2]*nrm[o*3+2]<cs)continue;seen[o]=1;st.push(o)}}return out}
+    return out};
+  const gapFill=()=>{const A=ADJ(),comp=new Int32Array(nt).fill(-1),thr=PNT.gapA;let ch=0;
+    for(let s=0;s<nt;s++){if(comp[s]>=0)continue;const c0=face[s],st=[s],mem=[];comp[s]=s;let a=0;const nb=new Map();
+      while(st.length){const t=st.pop();mem.push(t);a+=ar[t];for(let j=0;j<3;j++){const o=A[t*3+j];if(o<0)continue;if(face[o]===c0){if(comp[o]<0){comp[o]=s;st.push(o)}}else nb.set(face[o],(nb.get(face[o])||0)+1)}}
+      if(a<thr&&nb.size){let bc=-1,bn=0;nb.forEach((n,c)=>{if(n>bn){bn=n;bc=c}});for(const t of mem){face[t]=bc;wrT(t)}ch+=mem.length}}
+    if(ch)bg.attributes.color.needsUpdate=true;return ch};
+  const pushU=()=>{PNT.undo.push({f:face.slice(),p:PNT.pal.map(c=>({...c}))});if(PNT.undo.length>30)PNT.undo.shift()};
+  const apply=(h,erase)=>{const ci=erase?0:PNT.ci,l=region(h);let ch=false;for(const t of l)if(face[t]!==ci){face[t]=ci;wrT(t);ch=true}if(ch){bg.attributes.color.needsUpdate=true;PNT.dirty=true}return ch};
+  // İmleç
+  let hov=null,hovKey=-1;const cursor=h=>{const P=PNT;ring.visible=sph.visible=band.visible=false;if(!h){if(pv)pvClear();hovKey=-1;return}
+    if(P.tool==='circle'){ring.position.copy(h.point);ring.lookAt(cam.position);ring.scale.setScalar(P.size);ring.visible=true}
+    else if(P.tool==='sphere'){sph.position.copy(h.point);sph.scale.setScalar(P.size);sph.visible=true}
+    else if(P.tool==='height'){const rr=Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2*1.08;band.position.set(0,h.point.y,0);band.scale.set(rr,P.hgt,rr);band.visible=true}
+    if(P.tool==='tri'||P.tool==='fill'){const k=P.tool==='tri'?geo.par[h.tri]:h.tri;if(k!==hovKey){hovKey=k;pvSet(region(h))}}else if(pv){pvClear();hovKey=-1}};
+  // Fare / dokunma
+  const el=rd.domElement;let stroke=null,touches=new Set();
+  el.addEventListener('pointerdown',e=>{touches.add(e.pointerId);const P=PNT;if(!P||e.button!==0)return;if(touches.size>1){if(stroke){stroke=null}return}
+    const h=hitXY(e.clientX,e.clientY);if(!h)return;e.stopImmediatePropagation();e.preventDefault();el.focus({preventScroll:true});pvClear();hovKey=-1;
+    if(P.tool==='gap'){pushU();const n=gapFill();if(n){P.dirty=true;toast(`${nf.format(n)} küçük boşluk dolduruldu`)}else{P.undo.pop();toast('Doldurulacak boşluk bulunamadı')}return}
+    pushU();const erase=e.shiftKey||P.erase;const ch=apply(h,erase);
+    if(P.tool==='circle'||P.tool==='sphere'||P.tool==='height'){stroke={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,erase,ch,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(_){}}else if(!ch)P.undo.pop()},true);
+  const mvq={e:null};el.addEventListener('pointermove',e=>{if(stroke&&e.pointerId===stroke.id){e.stopImmediatePropagation();const P=PNT;let x=e.clientX,y=e.clientY;if(P.lockV)x=stroke.x0;if(P.lockH)y=stroke.y0;
+      const dx=x-stroke.x,dy=y-stroke.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/5));for(let i=1;i<=n;i++){const h=hitXY(stroke.x+dx*i/n,stroke.y+dy*i/n);if(h&&apply(h,stroke.erase))stroke.ch=true;if(i===n)cursor(h)}stroke.x=x;stroke.y=y;return}
+    if(e.pointerType!=='touch'&&!e.buttons)mvq.e=e},true);
+  const end=e=>{touches.delete(e.pointerId);if(stroke&&e.pointerId===stroke.id){if(!stroke.ch)PNT.undo.pop();stroke=null}};el.addEventListener('pointerup',end,true);el.addEventListener('pointercancel',end,true);
+  el.addEventListener('pointerleave',()=>{if(!stroke){mvq.e=null;cursor(null)}});
+  el.addEventListener('wheel',e=>{const P=PNT;if(!P)return;if(e.altKey){e.preventDefault();e.stopImmediatePropagation();const k=P.tool==='height'?'hgt':'size',[,mn,mx,st]=PN_SL[k];P[k]=Math.min(mx,Math.max(mn,+(P[k]+(e.deltaY<0?st*2:-st*2)).toFixed(2)));pnSync(k);if(hov)cursor(hov)}
+    else if(e.ctrlKey&&!PN_MAC){e.preventDefault();e.stopImmediatePropagation();P.sec=Math.min(1,Math.max(0,+(P.sec+(e.deltaY<0?.02:-.02)).toFixed(2)));pnSync('sec')}},{capture:true,passive:false});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  // Döngü
+  let alive=true,last=performance.now();const loop=now=>{if(!alive)return;const dt=Math.min(.1,(now-last)/1000);last=now;ctl.update(dt);updClip();
+    if(mvq.e&&!stroke){const e=mvq.e;mvq.e=null;hov=hitXY(e.clientX,e.clientY);cursor(hov)}if(ring.visible)ring.lookAt(cam.position);rd.render(sc,cam);requestAnimationFrame(loop)};requestAnimationFrame(loop);
   const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(host);
-  PNT.view={undo(){const u=PNT.undo.pop();if(u){face.set(u);paint()}},home,repaint:paint,
-    snap(){const w=480,h=360,ow=host.clientWidth,oh=host.clientHeight;const pc=cam.position.clone(),pt=ctl.target.clone();home();rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();grid.visible=false;rd.setClearColor(0x000000,0);rd.render(sc,cam);const u=rd.domElement.toDataURL('image/webp',.86);grid.visible=true;rd.setSize(ow,oh);cam.aspect=ow/oh;cam.updateProjectionMatrix();cam.position.copy(pc);ctl.target.copy(pt);ctl.update();return u},
-    data(){return{model:ref.id,n:nt,d:rleEnc(face),pal:PNT.pal.map(c=>({hex:c.hex,cid:c.cid,name:c.name}))}},
-    dispose(){alive=false;ro.disconnect();ctl.dispose();bg.dispose();mat.dispose();rd.dispose();rd.domElement.remove()}};
-  $('pnInfo').textContent=`${esc(ref.name||'Model')} · ${nf.format(nt)} üçgen · sol tık/dokunuş: araç, sağ tık ya da Döndür: çevir`;
-  PNT.ready=true;
+  PNT.view={home,setView,
+    undo(){const u=PNT.undo.pop();if(!u)return;face.set(u.f);PNT.pal=u.p;PNT.ci=Math.min(PNT.ci,PNT.pal.length-1);mkLin();pvClear();all();pnPanel();PNT.dirty=true},
+    palChanged(){mkLin();pvClear();all()},
+    removeFil(i){pushU();for(let t=0;t<nt;t++){if(face[t]===i)face[t]=0;else if(face[t]>i)face[t]--}PNT.pal.splice(i,1);PNT.ci=Math.min(PNT.ci,PNT.pal.length-1);mkLin();pvClear();all();PNT.dirty=true},
+    clear(){pushU();face.fill(0);pvClear();all();PNT.dirty=true},
+    gap(){pushU();const n=gapFill();if(n){PNT.dirty=true;toast(`${nf.format(n)} küçük boşluk dolduruldu`)}else{PNT.undo.pop();toast('Doldurulacak boşluk bulunamadı')}},
+    preview(){pvClear();hovKey=-1;if(hov)cursor(hov)},pushU,hit:hitXY,
+    snap(){const w=480,h=360,ow=host.clientWidth,oh=host.clientHeight,pc=cam.position.clone(),pt=ctl.target.clone(),s0=PNT.sec,hv=PNT.hview;PNT.sec=0;PNT.hview=false;setView();pvClear();
+      home();rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();updClip();plate.visible=ring.visible=sph.visible=band.visible=false;sc.background=null;rd.setClearColor(0x000000,0);rd.render(sc,cam);const u=rd.domElement.toDataURL('image/webp',.86);
+      sc.background=BGC;plate.visible=true;PNT.sec=s0;PNT.hview=hv;rd.setSize(ow,oh);cam.aspect=ow/oh;cam.updateProjectionMatrix();cam.position.copy(pc);ctl.target.copy(pt);setView();return u},
+    data(){return{v:2,model:ref.id,n:nt,d:rleEnc(face),pal:PNT.pal.map(c=>({hex:c.hex,cid:c.cid,name:c.name}))}},
+    dispose(){alive=false;ro.disconnect();ctl.dispose();try{bg.disposeBoundsTree&&bg.disposeBoundsTree()}catch(e){}bg.dispose();mat.dispose();rd.dispose();rd.domElement.remove()}};
+  $('pnInfo').innerHTML=`${esc(ref.name||'Model')} · ${nf.format(nt)} yüzey<span class="pn-hn"> · ${PN_COARSE?'modele dokun: boya · boşlukta kaydır: döndür':'sol tık: boya · Shift: sil · boşlukta sürükle: döndür'}</span>`;
+  pnPanel();setView();PNT.ready=true;
 }
+function pnSync(k){const P=PNT,r=document.querySelector(`#pnPanel [data-pk="${k}"]`),n=document.querySelector(`#pnPanel [data-pn="${k}"]`);if(r)r.value=P[k];if(n)n.value=pnFmt(P[k],PN_SL[k][4])+(k==='spin'?' °/s':'')}
 async function pnLoadFile(file){
-  if(!file)return;if(file.size>40*1024*1024){toast('Dosya çok büyük (en fazla 40 MB)');return}
-  $('pnCanvas').innerHTML='<div class="pn-load" id="pnLoad">Model okunuyor…</div>';if(PNT.view){PNT.view.dispose();PNT.view=null}
+  if(!file||!PNT)return;if(file.size>40*1024*1024){toast('Dosya çok büyük (en fazla 40 MB)');return}
+  if(PNT.view){PNT.view.dispose();PNT.view=null}PNT.ready=false;$('pnPanel').hidden=true;$('pnCanvas').innerHTML='<div class="pn-load" id="pnLoad"><div><i class="pn-spin"></i>Model okunuyor…</div></div>';
   try{const buf=await file.arrayBuffer(),geo=/\.3mf$/i.test(file.name)?await tmfParse(buf):stlParse(buf),nt=geo.idx.length/3;
     if(nt>400000)throw new Error(`Model çok ayrıntılı (${nf.format(nt)} üçgen). Bambu Studio’da “Basitleştir” ile 400 binin altına indirip tekrar dene.`);
     const pack=await geoPack(geo.pos,geo.idx),id='m'+uid(),ref={id,name:file.name.replace(/\.(stl|3mf)$/i,''),nt,t:Date.now()};
-    $('pnLoad').textContent='Kaydediliyor…';const ok=await modelPut(id,pack);if(!ok)toast('Model bu cihaza kaydedildi; buluta yüklenemedi (bağlantı?)');
-    PNT.newRef=ref;PNT.dirty=true;await pnShow(geo,ref,null);toast(`${ref.name} yüklendi · ${nf.format(nt)} üçgen`)}
-  catch(e){$('pnCanvas').innerHTML=`<div class="pn-load"><div class="pn-empty"><b>Model açılamadı</b><span>${esc(e.message||String(e))}</span></div></div>`}
+    $('pnLoad').innerHTML='<div><i class="pn-spin"></i>Kaydediliyor…</div>';const ok=await modelPut(id,pack);if(!ok)toast('Model bu cihaza kaydedildi; buluta yüklenemedi (bağlantı?)');
+    PNT.newRef=ref;PNT.dirty=true;PNT.undo=[];await pnShow(geo,ref,null);toast(`${ref.name} yüklendi`)}
+  catch(e){console.error(e);$('pnCanvas').innerHTML=`<div class="pn-load"><div class="pn-empty"><b>Model açılamadı</b><span>${esc(e.message||String(e))}</span><label class="pn-ok"><input type="file" accept=".stl,.3mf" hidden data-pfile2>⤒ Başka model yükle</label></div></div>`}
 }
 function imgResize(file,max){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/webp',.82))};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)})}
 function pnClose(){if(PNT&&PNT.view)PNT.view.dispose();PNT=null;if($('dPaint').open)$('dPaint').close()}
@@ -8519,23 +8697,36 @@ async function pnSave(){
 }
 async function pnPhoto(file){if(!file||!PNT)return;try{const u=await imgResize(file,720),id='v'+uid();await modelPut(id,{img:u,photo:true});const P=PNT,g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{m.vis=m.vis||{};m.vis[P.pid]={id,photo:true,t:Date.now()}},f&&f.name);pnClose();toast('Fotoğraf eklendi');if($('dFirm').open)renderFirm()}catch(e){toast('Fotoğraf okunamadı')}}
 async function loadVis(root){(root||document).querySelectorAll('img[data-vis]').forEach(async im=>{const b=await modelGet(im.dataset.vis);if(b&&b.img){im.src=b.img;im.hidden=false;const ph=im.nextElementSibling;if(ph&&ph.classList.contains('fm-art'))ph.hidden=true}})}
+function pnPick(hex,cid,name){const P=PNT;if(!P||!P.add)return;if(P.add.mode==='edit'){const i=P.add.i;P.view&&P.view.pushU();P.pal[i]={hex,cid,name};P.ci=i}else{if(P.pal.length>=PN_MAXF){toast(`En fazla ${PN_MAXF} filament`);return}P.view&&P.view.pushU();P.pal.push({hex,cid,name});P.ci=P.pal.length-1}P.erase=false;P.add=null;P.dirty=true;P.view&&P.view.palChanged();pnPanel()}
 $('dPaint').addEventListener('close',()=>{if(PNT&&PNT.view)PNT.view.dispose();PNT=null});
 $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
   if(e.target===$('dPaint')||e.target.closest('[data-pnclose]')){if(P.dirty&&!confirmDirty())return;pnClose();return}
-  const t=e.target.closest('[data-pt]');if(t){P.tool=t.dataset.pt;paintPalUI();return}
-  const c=e.target.closest('[data-pci]');if(c){P.ci=+c.dataset.pci;paintPalUI();return}
-  const d=e.target.closest('[data-pdep]');if(d){const x=depotPal().find(z=>z.cid===d.dataset.pdep);if(!x)return;let i=P.pal.findIndex(z=>z.cid===x.cid);if(i<0){if(P.pal.length>=250){toast('En fazla 250 renk');return}P.pal.push({hex:x.hex,cid:x.cid,name:x.name});i=P.pal.length-1}P.ci=i;if(P.tool==='rot')P.tool='fill';paintPalUI();return}
-  const sc=e.target.closest('[data-pscope]');if(sc){P.scope=sc.dataset.pscope;paintPalUI();return}
+  const t=e.target.closest('[data-pt]');if(t){P.tool=t.dataset.pt;pnPanel();P.view&&P.view.preview();return}
+  const c=e.target.closest('[data-pci]');if(c){const i=+c.dataset.pci;if(i===P.ci&&!P.erase)P.add=P.add&&P.add.mode==='edit'?null:{mode:'edit',i};else{P.ci=i;P.add=null}P.erase=false;pnPanel();P.view&&P.view.preview();return}
+  if(e.target.closest('[data-perase]')){P.erase=!P.erase;P.add=null;pnPanel();return}
+  if(e.target.closest('[data-padd]')){P.add=P.add&&P.add.mode==='add'?null:{mode:'add'};pnPanel();return}
+  if(e.target.closest('[data-pdel]')){if(P.pal.length<2||!P.view)return;const i=P.ci;P.view.removeFil(i);P.add=null;pnPanel();toast(`${i+1}. filament kaldırıldı · o bölgeler 1. filamente döndü`);return}
+  const d=e.target.closest('[data-pdep]');if(d){const x=depotPal().find(z=>z.cid===d.dataset.pdep);if(x)pnPick(x.hex,x.cid,x.name);return}
+  if(e.target.closest('[data-pgap]')){P.view&&P.view.gap();return}
+  if(e.target.closest('[data-pclear]')){P.view&&P.view.clear();toast('Boyama silindi · ⌘Z ile geri alabilirsin');return}
+  if(e.target.closest('[data-pkeys]')){P.keys=!P.keys;pnPanel();return}
+  const sc=e.target.closest('[data-pscope]');if(sc){P.scope=sc.dataset.pscope;pnPanel();return}
   if(e.target.closest('[data-pundo]')){P.view&&P.view.undo();return}
   if(e.target.closest('[data-preset]')){P.view&&P.view.home();return}
   if(e.target.closest('[data-psave]')){pnSave();return}
   if(e.target.closest('[data-pimgdel]')){const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{if(m.vis)delete m.vis[P.pid]},f&&f.name);pnClose();toast('Görsel kaldırıldı');if($('dFirm').open)renderFirm();return}
 });
 function confirmDirty(){return confirm('Değişiklikler kaydedilmedi. Kapatılsın mı?')}
-$('dPaint').addEventListener('cancel',e=>{if(PNT&&PNT.dirty&&!confirmDirty())e.preventDefault()});
-$('dPaint').addEventListener('change',e=>{const t=e.target;if(t.id==='pnFile'||t.matches('[data-pfile2]'))pnLoadFile(t.files[0]);else if(t.id==='pnPhoto')pnPhoto(t.files[0]);else if(t.id==='pnCustom'&&PNT){PNT.pal.push({hex:t.value,cid:'',name:'Özel '+t.value.toUpperCase()});PNT.ci=PNT.pal.length-1;if(PNT.tool==='rot')PNT.tool='fill';paintPalUI()}});
-$('dPaint').addEventListener('input',e=>{if(e.target.id==='pnSize'&&PNT)PNT.size=+e.target.value});
-$('dPaint').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&PNT&&PNT.view){e.preventDefault();PNT.view.undo()}});
+$('dPaint').addEventListener('cancel',e=>{if(PNT&&PNT.add){e.preventDefault();PNT.add=null;pnPanel();return}if(PNT&&PNT.dirty&&!confirmDirty())e.preventDefault()});
+$('dPaint').addEventListener('change',e=>{const t=e.target,P=PNT;if(!P)return;if(t.id==='pnFile'||t.matches('[data-pfile2]'))pnLoadFile(t.files[0]);else if(t.id==='pnPhoto')pnPhoto(t.files[0]);else if(t.id==='pnCustom')pnPick(t.value,'','Özel '+t.value.toUpperCase());
+  else if(t.matches('[data-pc]')){const k=t.dataset.pc;P[k]=t.checked;if(k==='lockV'&&t.checked)P.lockH=false;if(k==='lockH'&&t.checked)P.lockV=false;if(k==='hview'&&P.view){P.view.setView();P.view.home()}pnPanel()}
+  else if(t.matches('[data-pn]')){const k=t.dataset.pn,[,mn,mx]=PN_SL[k],v=parseFloat(String(t.value).replace(',','.'));if(isFinite(v))P[k]=Math.min(mx,Math.max(mn,v));pnSync(k);if(k==='spin'&&P.view)P.view.setView()}});
+$('dPaint').addEventListener('input',e=>{const t=e.target,P=PNT;if(!P||!t.matches('[data-pk]'))return;const k=t.dataset.pk;P[k]=+t.value;pnSync(k);if(k==='spin'&&P.view)P.view.setView();if(k==='ang'&&P.view)P.view.preview()});
+$('dPaint').addEventListener('keydown',e=>{const P=PNT;if(!P||!P.view)return;const typing=e.target.matches('input[type=text],input:not([type]),.pn-num');
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();P.view.undo();return}
+  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[1-9]$/.test(e.key)){const i=+e.key-1;if(i<P.pal.length){P.ci=i;P.erase=false;P.add=null;pnPanel();P.view.preview()}e.preventDefault()}
+  else if(e.key==='0'){P.view.home();e.preventDefault()}});
 
 function renderLibrary(){
   const gs=groupsAll(),ps=prodsAll(),inG=new Set();
