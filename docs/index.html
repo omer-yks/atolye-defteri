@@ -2111,6 +2111,70 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .gsum b{color:var(--ink)}.gsum b.pos{color:var(--up)}.gsum b.neg{color:var(--down)}
 .gsub{font-size:.85rem;color:var(--mute);margin:-4px 0 0}
 .lib{position:relative}
+.gfirms{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.gf-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.gf-h h3{margin:0;font-size:1.05rem}.gf-h .n{color:var(--mute);font-size:.86rem}.gf-h .sp{flex:1}
+.gf-s{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:13px;padding:0 12px;margin-bottom:6px;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.gf-s:focus-within{box-shadow:inset 0 0 0 1.5px var(--accent)}.gf-s svg{width:17px;height:17px;color:var(--mute);flex:none}
+.gf-s input{flex:1;border:0;background:transparent;font:inherit;color:var(--ink);padding:11px 0;outline:none;min-width:0}
+.gf-s kbd{font:700 .7rem var(--f-body,sans-serif);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute);background:var(--surface)}
+.gfr{border-radius:14px;transition:background .25s}
+.gfr+.gfr{border-top:1px solid var(--line)}.gfr.open,.gfr.open+.gfr{border-top-color:transparent}
+.gfr.open{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.gfr-h{display:grid;grid-template-columns:40px minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr) 84px 64px;gap:12px;align-items:center;width:100%;border:0;background:none;padding:10px 10px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.fav{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:.86rem;color:#1B2130;flex:none}
+.gfr-n{min-width:0}.gfr-n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gfr-n small{color:var(--mute);font-size:.78rem}
+.gfr-p{display:flex;flex-wrap:wrap;gap:4px;min-width:0}.fpi{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;background:var(--soft);border-radius:8px;padding:3px 7px;white-space:nowrap}
+.gfr.open .fpi{background:var(--surface)}
+.gfr-c{display:flex;align-items:center;gap:6px;min-width:0}.gfr-c .sws{display:flex;gap:2px;flex:none}.gfr-c small{color:var(--mute);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfr-m{text-align:right}.gfr-m b{font-variant-numeric:tabular-nums;white-space:nowrap}.gfr-m small,.gfr-d{color:var(--mute);font-size:.76rem;text-align:right;white-space:nowrap}
+.gfr-x{padding:0 12px 14px 62px;animation:fadeUp .3s both}
+.gfr-xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.gfr-xg div{background:var(--surface);border-radius:10px;padding:8px 10px;font-size:.84rem;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.gfr-xg em{font-style:normal;color:var(--warn-ink,#B26A00);font-weight:800}
+.gfr-xf{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.gfr-xf .m{color:var(--mute);font-size:.84rem}.gfr-xf .m b{color:var(--ink)}.gfr-xf .ok{color:var(--ok)}.gfr-xf .sp{flex:1}
+.gf-empty{color:var(--mute);padding:14px 10px;font-size:.9rem}
+@media (max-width:900px){.gfr-h{grid-template-columns:40px minmax(0,1fr) auto}.gfr-p,.gfr-c,.gfr-d{display:none}.gfr-x{padding-left:12px}}
+/* firma detayı */
+.fmdlg{width:min(1000px,calc(100vw - 32px))}
+.fm-hero{position:relative;overflow:hidden;padding:24px 24px 22px;background:linear-gradient(135deg,#2A2550 0%,#4B3BEF 70%,#6A5CF5 100%);color:#fff}
+.fm-hero::before,.fm-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}.fm-hero::before{width:280px;height:280px;right:-70px;top:-110px}.fm-hero::after{width:200px;height:200px;right:180px;bottom:-140px}
+.fm-top{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.fm-top .sp{flex:1}
+.fm-top .fav{width:58px;height:58px;border-radius:17px;font-size:1.25rem;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.fm-top small{opacity:.75;font-weight:700;font-size:.76rem;letter-spacing:.05em}.fm-top h3{margin:0;font-family:var(--f-display);font-size:1.75rem;letter-spacing:-.02em;color:#fff}.fm-top p{margin:0;opacity:.78;font-size:.86rem}
+.fm-b{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:9px 15px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;transition:background .2s,transform .2s}
+.fm-b:hover{background:rgba(255,255,255,.26)}.fm-b:active{transform:scale(.97)}.fm-b.pri{background:#fff;color:#4B3BEF}.fm-b.pri:hover{background:#F1EFFF}
+.fm-x{width:38px;height:38px;padding:0;justify-content:center}
+.fm-in{padding:20px 24px 24px;display:grid;gap:18px}
+.fm-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fm-k div{background:var(--accent-soft);border-radius:16px;padding:13px 15px;min-width:0;animation:fadeUp .4s both;animation-delay:calc(var(--i)*50ms)}
+.fm-k small{display:block;color:var(--mute);font-size:.8rem}.fm-k b{display:block;font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fm-k div.win{background:linear-gradient(135deg,#4B3BEF,#6A5CF5);color:#fff}.fm-k div.win small{color:rgba(255,255,255,.78)}.fm-k div.neg{background:#FDE9EA}.fm-k div.neg b{color:var(--late)}
+.fm-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fm-pc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);animation:fadeUp .45s both;animation-delay:calc(var(--i)*70ms)}
+.fm-pc.diff{border-color:#F0CF7A}
+.fm-im{height:150px;display:grid;place-items:center;background:linear-gradient(180deg,var(--soft),color-mix(in srgb,var(--soft) 60%,var(--line)));position:relative}
+.fm-pc.diff .fm-im{background:linear-gradient(180deg,#FFF9E8,#FFF1CC)}
+.fm-im img{max-height:130px;max-width:80%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
+.fm-ph{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:2.2rem;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12),0 10px 20px rgba(0,0,0,.12)}
+.fm-tx{padding:12px 14px;display:grid;gap:5px;font-size:.88rem}
+.fm-tx .hd{display:flex;align-items:center;gap:6px}.fm-tx .hd b{font-size:.98rem}.fm-tx .hd .sp{flex:1}
+.fm-q{font-size:.74rem;font-weight:800;background:var(--soft);border-radius:8px;padding:2px 7px}
+.fm-cl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fm-cl .df{font-size:.7rem;font-weight:800;color:#8A5A00;background:#FFF1DC;border-radius:99px;padding:2px 8px}
+.fm-tx .mt{color:var(--mute);font-size:.8rem}
+.fm-tag{border:1px dashed var(--line);background:transparent;border-radius:99px;padding:4px 10px;font:inherit;font-size:.78rem;font-weight:700;color:var(--ink);width:100%;outline:none}
+.fm-tag:not(:placeholder-shown){border-style:solid;border-color:#F0CF7A;background:#FFF6DD;color:#8A5A00}.fm-tag:focus{border-color:var(--accent);background:var(--surface);color:var(--ink)}
+.fm-miss{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:.84rem;margin-top:-6px}
+.fm-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.fm-sh{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.fm-nt{display:grid;gap:6px}
+.fm-n{display:flex;align-items:flex-start;gap:8px;background:#FFFBEA;border-radius:12px;padding:9px 12px;font-size:.9rem;animation:fadeUp .3s both}
+:root[data-theme="dark"] .fm-n{background:#2A2416}
+.fm-n span{flex:1;min-width:0;overflow-wrap:anywhere}.fm-n button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:1rem;line-height:1;padding:0 2px;opacity:.5}.fm-n:hover button{opacity:1}
+.fm-add{display:flex;gap:8px}.fm-add input{flex:1;border:0;background:var(--soft);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);outline:none;min-width:0}.fm-add input:focus{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.fm-o{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--soft);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.fm-o+.fm-o{margin-top:6px}.fm-o:hover{background:var(--accent-soft)}.fm-o .sp{flex:1}.fm-o small{color:var(--mute)}.fm-o i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}.fm-o i.done{background:var(--line)}
+.fm-row>div,.fm-in>*{min-width:0}
+@media (max-width:760px){.fm-in{padding:16px}.fm-hero{padding:20px 16px}.fm-im{height:110px}.fm-ph{width:64px;height:64px;font-size:1.7rem;border-radius:20px}.fm-p{grid-template-columns:1fr 1fr;gap:10px}.fm-k{grid-template-columns:1fr 1fr}.fm-row{grid-template-columns:minmax(0,1fr)}.fm-top h3{font-size:1.4rem}}
 .gcard{background:var(--surface);border-radius:20px;border:1.5px solid transparent;transition:border-color .3s ease,box-shadow .3s ease}
 .gcard:hover{box-shadow:0 10px 26px rgba(20,30,60,.07)}
 .gcard.open{border-color:var(--accent-soft)}
@@ -3284,6 +3348,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <!-- Müşteri -->
+<dialog id="dFirm" class="fmdlg" aria-labelledby="fmName"><div id="fmBody"></div></dialog>
 <dialog id="dCust" aria-labelledby="dCustT">
   <form method="dialog" id="fCust" novalidate>
     <div class="dlg-h"><div><h3 id="dCustT">Müşteri</h3><p id="dCustTs"></p></div><button type="button" class="x" data-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -3445,14 +3510,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.45-1795981985"></script>
+<script src="shim.js?v=2.46-1796320632"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.45',VERDATE='29 Kasım 2026';
+const VERSION='2.46',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.46',['Kütüphane · gruplarda Firmalar: grubu açınca o grupla çalıştığın firmalar rehber gibi listelenir (ürünler, renkler, önemli not, set maliyeti, son sipariş); arama (“/” tuşu) firma, ürün, renk ve notlarda arar.','Detaylı görüntüle: mor başlıklı firma sayfası: set maliyeti, toplam satış, maliyet, kazanç; ürünler firmanın renklerinde görselleriyle, ölçü notları (ör. 56 mm), önemli noktalar ve siparişler. “＋ Sipariş” o firmanın son siparişini (renkler, adet, fiyat) hazır doldurur.']],
   ['2.45',['Masraflar · boş dönemde “Son masraf” sadeleşti: tarih, tutar ve tek satır özet (ör. “Porima’dan 9 kg filament alımı”); “Detayları göster” ile hangi renkten ne kadar alındığı ve tutarı.']],
   ['2.44',['Masraflar · “Neye harcandı?”: grafik türü seçilebilir: Çubuk · Halka · Sütun (zaman içinde) · Alan haritası; Satın alım ve Baskı için. Boş dönemde uzun yazı yerine kısa bilgi, son masraf ve “daha geniş dönemi göster” düğmesi.']],
   ['2.43',['Masraflar yeniden tasarlandı: üstte mor bant (seçili dönemin toplamı, geçen döneme göre fark, günlük ortalama, dönem seçimi ve son 6 ayın çizgisi: satın alım + baskı maliyeti).','Altında Filament alımı · Diğer masraflar · Baskı maliyeti kartları (küçük çizgi, değişim, ↗ ile ayrıntı); “Neye harcandı?” çubukları (Satın alım / Baskı); Filament stoğu (depoda, değeri, kaç ay yeter, azalan renkler); mor başlıklı masraf listesi. Hızlı ekle kaldırıldı.']],
@@ -8182,6 +8248,99 @@ function groupLast(g){
   if(!out.length)return '';
   return `<span class="glast"><span>Son kullanılan:</span>${out.slice(0,6).map((o,i)=>`<span class="gchip" style="--i:${i}">${swatch(o.name)}${esc(o.name)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</span>`).join('')}${out.length>6?`<span>+${out.length-6}</span>`:''}<span>· ${esc(last.who||'')}${last.d?` · ${fmtDay(last.d)}`:''}</span></span>`;
 }
+/* ---------- Grup içinde firmalar (firma sürümleri) ---------- */
+const FPAL=['#FFE18A','#8FA5F4','#F2A98A','#9FE3B4','#C9B6F2','#A9D8F5','#F7B6C9','#FFD9A8','#B9C7FA','#C8E6A0'];
+function firmCol(n){let h=0;for(const ch of lc(n||''))h=(h*31+ch.charCodeAt(0))>>>0;return FPAL[h%FPAL.length]}
+function firmIni(n){const w=String(n||'?').trim().split(/\s+/).filter(Boolean);return ((w[0]||'?').charAt(0)+(w[1]?w[1].charAt(0):'')).toLocaleUpperCase('tr')}
+function partIcon(n){const k=lc(n||'');return k.includes('kalem')?'✏️':k.includes('not')?'🗒️':k.includes('logo')?'◎':k.includes('stand')||k.includes('telefon')?'📱':k.includes('anahtar')?'🔑':k.includes('kart')?'💳':'🧩'}
+function recDate(r){return r.date||r.doneAt||r.due||r.created||''}
+function grpFirms(g){
+  const key=lc(g.name),M=new Map();
+  const add=(r,kind)=>{if(lc(r.item||'')!==key)return;const nm=String(r.cust||'').trim();if(!nm)return;const k=lc(nm);let f=M.get(k);if(!f){f={key:k,name:nm,recs:[]};M.set(k,f)}f.recs.push({r,kind,d:recDate(r)})};
+  mine('orders').forEach(o=>add(o,'o'));mine('sales').forEach(x=>add(x,'s'));
+  const meta=g.firms||{};Object.entries(meta).forEach(([k,m])=>{if(!M.has(k)&&m&&m.name)M.set(k,{key:k,name:m.name,recs:[]})});
+  return [...M.values()].map(f=>{
+    f.recs.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.r.t||0)-(a.r.t||0));
+    const last=f.recs[0],m=meta[f.key]||{};f.notes=m.notes||[];f.tags=m.tags||{};
+    let parts=[];try{parts=last?prodPartsOf(last.r,1):(g.items||[]).map(x=>{const p=libById(x.id);return p?{pid:p.id,name:p.name,per:x.q,target:x.q,lines:partFils(p).map(z=>({c:z.c,want:z.want,g:z.g}))}:null}).filter(Boolean)}catch(e){parts=[]}
+    f.parts=parts.filter(p=>p.pid!=='_');
+    let setC=null;try{const c=costOfParts(f.parts);setC=c?c.cost:null}catch(e){}
+    f.setCost=setC;f.n=f.recs.length;f.nO=f.recs.filter(x=>x.kind==='o').length;f.nS=f.n-f.nO;
+    f.sets=f.recs.reduce((a,x)=>a+(+x.r.qty||1),0);
+    f.sold=f.recs.reduce((a,x)=>a+(x.kind==='o'?(+x.r.price||0):(+x.r.amt||0)),0);
+    let cost=0,g2=0;f.recs.forEach(x=>{try{if(x.kind==='s'&&+x.r.cost>0){cost+=+x.r.cost;const c=costOfParts(prodPartsOf(x.r));if(c)g2+=c.g;return}const c=costOfParts(prodPartsOf(x.r));if(c){cost+=c.cost;g2+=c.g}}catch(e){}});
+    f.cost=cost;f.g=g2;f.profit=f.sold-cost;
+    f.setPrice=last&&(+last.r.qty||1)?((last.kind==='o'?+last.r.price:+last.r.amt)||0)/(+last.r.qty||1):0;
+    f.last=last?last.d:'';f.first=f.recs.length?f.recs[f.recs.length-1].d:'';
+    const cols=[];f.parts.forEach(p=>(p.lines||[]).forEach(l=>{const cid=lineCid(l),hx=hexOfCid(cid,l.want);const nm=cid?(invGet(cid)||{}).name:l.want&&l.want.col;if(nm&&!cols.some(c=>c.n===nm))cols.push({n:nm,h:hx})}));f.cols=cols;
+    f.missing=(g.items||[]).filter(x=>!f.parts.some(p=>p.pid===x.id)).map(x=>libById(x.id)).filter(Boolean);
+    f.hay=lc([f.name,...f.parts.map(p=>p.name),...cols.map(c=>c.n),...f.notes.map(n=>n.t),...Object.values(f.tags)].join(' '));
+    return f}).sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:a.name.localeCompare(b.name,'tr'));
+}
+function partLineTxt(p){return (p.lines||[]).filter(l=>+l.g>0||lineCid(l)||l.want).map(l=>{const cid=lineCid(l),c=cid&&invGet(cid);return c?c.name:l.want?l.want.col:''}).filter(Boolean)}
+function partDiff(p){const lib=libById(p.pid);if(!lib)return false;const a=partFils(lib).map(z=>z.c||wantCid(z.want)).filter(Boolean).sort().join(),b=(p.lines||[]).map(l=>lineCid(l)).filter(Boolean).sort().join();return !!(a&&b&&a!==b)}
+const FOPEN={},FQ={},FADD={};
+function grpFirmsHTML(g){
+  const all=grpFirms(g),q=lc(FQ[g.id]||'').trim(),L=q?all.filter(f=>q.split(/\s+/).every(w=>f.hay.includes(w))):all,op=FOPEN[g.id];
+  const row=f=>{const o=op===f.key,sn=p=>shortName(p,g);
+    return `<div class="gfr${o?' open':''}" data-fk="${esc(f.key)}"><button type="button" class="gfr-h" data-fopen="${esc(f.key)}" aria-expanded="${o}">
+      <span class="fav" style="background:${firmCol(f.name)}">${esc(firmIni(f.name))}</span>
+      <span class="gfr-n"><b>${esc(f.name)}</b><small>${f.nO?`${f.nO} sipariş`:''}${f.nO&&f.nS?' · ':''}${f.nS?`${f.nS} satış`:''}${f.n?` · ${nf.format(f.sets)} set`:'henüz sipariş yok'}</small></span>
+      <span class="gfr-p">${f.parts.map(p=>`<span class="fpi">${partIcon(p.name)} ${esc(sn(p))}${(+p.per||1)>1?` ×${nf.format(+p.per)}`:''}</span>`).join('')}</span>
+      <span class="gfr-c"><span class="sws">${f.cols.slice(0,5).map(c=>swatch(c.n)).join('')}</span><small>${f.notes[0]?'📌 '+esc(f.notes[0].t):''}</small></span>
+      <span class="gfr-m">${f.setCost!=null?`<b>${tl(f.setCost)}</b><small style="display:block">set</small>`:''}</span>
+      <span class="gfr-d">${f.last?fmtDay(f.last):''}</span></button>
+      ${o?`<div class="gfr-x"><div class="gfr-xg">${f.parts.map(p=>{const t=f.tags[p.pid];return `<div>${partIcon(p.name)} ${esc(sn(p))} · ${partLineTxt(p).map(n=>swatch(n)+esc(n)).join(' ')||'renk seçilmedi'}${t?` · <em>${esc(t)}</em>`:''}</div>`}).join('')}</div>
+        <div class="gfr-xf"><span class="m">toplam satış <b>${tl(f.sold)}</b> · kazanç <b class="${f.profit<0?'late':'ok'}">${f.profit<0?'−':''}${tl(Math.abs(f.profit))}</b></span><span class="sp"></span><button type="button" class="btn" data-fnew="${esc(f.key)}">＋ Sipariş</button><button type="button" class="btn primary" data-fdet="${esc(f.key)}">Detaylı görüntüle ›</button></div></div>`:''}</div>`};
+  return `<div class="gfirms" data-gf="${g.id}"><div class="gf-h"><h3>Firmalar</h3><span class="n">${all.length} firma</span><span class="sp"></span><button type="button" class="btn" data-fadd="${g.id}">＋ Firma</button></div>
+    ${FADD[g.id]?`<div class="fm-add" style="margin-bottom:10px"><input data-fname="${g.id}" placeholder="Firma adı · ör. Yıldız Optik" aria-label="Yeni firma adı"><button type="button" class="btn primary" data-faddok="${g.id}">Ekle</button></div>`:''}
+    ${all.length>3||q?`<label class="gf-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input data-fq="${g.id}" value="${esc(FQ[g.id]||'')}" placeholder="Firma, ürün, renk ya da not ara… ör. 56 mm" aria-label="Firmalarda ara"><kbd>/</kbd></label>`:''}
+    <div class="gf-l">${L.length?L.map(row).join(''):`<div class="gf-empty">${q?'Aramaya uyan firma yok.':'Bu grupla henüz sipariş yok. Sipariş girdikçe firmalar burada kendiliğinden oluşur.'}</div>`}</div></div>`;
+}
+function firmCreate(gid){const i=document.querySelector(`[data-fname="${gid}"]`),nm=i?i.value.trim():'',g0=libById(gid);if(!g0)return;if(!nm){i&&i.focus();return}const k=lc(nm);FADD[gid]=false;if(!grpFirms(g0).some(f=>f.key===k))saveFirm(g0,k,()=>{},nm);FOPEN[gid]=k;setTimeout(()=>{refreshGF(gid);openFirm(gid,k)},0)}
+function refreshGF(gid){const box=document.querySelector(`.gfirms[data-gf="${gid}"]`),g=libById(gid);if(!box||!g)return;const q=box.querySelector('[data-fq]'),had=q&&document.activeElement===q,pos=q?q.selectionStart:0;box.outerHTML=grpFirmsHTML(g);if(had){const n=document.querySelector(`[data-fq="${gid}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}}}
+function saveFirm(g,key,mut,name){const fs=JSON.parse(JSON.stringify(g.firms||{})),m=fs[key]||{name,notes:[],tags:{}};m.name=m.name||name;m.notes=m.notes||[];m.tags=m.tags||{};mut(m);fs[key]=m;const ng={...g,firms:fs};put('library',ng);return ng}
+let FMG=null,FMK=null;
+function openFirm(gid,key){FMG=gid;FMK=key;renderFirm(true);if(!$('dFirm').open)$('dFirm').showModal()}
+function renderFirm(anim){
+  const g=libById(FMG);if(!g)return;const f=grpFirms(g).find(x=>x.key===FMK);if(!f){$('dFirm').close();return}
+  const sn=p=>shortName(p,g),pct=f.cost>0?Math.round(f.profit/f.cost*100):null;
+  const kp=[['Set maliyeti',f.setCost!=null?tl(f.setCost):'—',f.setPrice?`fiyat ${tl(Math.round(f.setPrice*100)/100)}`:''],['Toplam satış',tl(f.sold),`${nf.format(f.sets)} set · ${f.n} kayıt`],['Toplam maliyet',tl(f.cost),f.g?`${fmtG(f.g)} filament`:''],['Kazanç',`${f.profit<0?'−':''}${tl(Math.abs(f.profit))}`,pct!=null?`maliyet üzerine %${nf.format(pct)}`:'']];
+  const card=(p,i)=>{const lib=libById(p.pid),ln=(p.lines||[]).filter(l=>lineCid(l)||l.want),hx=ln.length?hexOfCid(lineCid(ln[0]),ln[0].want):'',diff=partDiff(p),pc=(()=>{try{const c=costOfParts([{...p,target:1}]);return c&&c.rows[0]?c.rows[0].pc:null}catch(e){return null}})();
+    const im=lib&&lib.thumb?`<img data-tb="${lib.id}" data-hex="${esc(hx||'')}" src="${lib.thumb}" alt="">`:`<span class="fm-ph" style="background:${hx||'var(--accent-soft)'};color:${(()=>{const c=hexRgb(hx||'');return c&&(0.299*c[0]+0.587*c[1]+0.114*c[2])<120?'#fff':'#1B2130'})()}">${partIcon(p.name)}</span>`;
+    return `<div class="fm-pc${diff?' diff':''}" style="--i:${i}"><div class="fm-im">${im}</div><div class="fm-tx"><div class="hd"><span>${partIcon(p.name)}</span><b>${esc(sn(p))}</b><span class="sp"></span><span class="fm-q">×${nf.format(+p.per||1)}</span></div>
+      <div class="fm-cl">${ln.map(l=>{const cid=lineCid(l),c=cid&&invGet(cid),x=c&&invGet(c.series);const nm=c?c.name:l.want.col;return `${swatch(nm)}<span>${esc(nm)}${x?` <small class="mt">${esc(x.name)}</small>`:''}</span>`}).join(' ')||'<span class="mt">renk seçilmedi</span>'}${diff?'<span class="df">standarttan farklı</span>':''}</div>
+      <div class="mt">${pc?[pc.g?fmtG(pc.g):'',pc.hrs?hm(pc.hrs):'',pc.cost?tl(pc.cost):''].filter(Boolean).join(' · '):''}</div>
+      <input class="fm-tag" data-ftag="${esc(p.pid)}" value="${esc(f.tags[p.pid]||'')}" placeholder="✎ ölçü / ölçek · ör. 56 mm, %107" aria-label="${esc(sn(p))} için ölçü notu"></div></div>`};
+  $('fmBody').innerHTML=`<div class="fm-hero"><div class="fm-top"><span class="fav" style="background:${firmCol(f.name)}">${esc(firmIni(f.name))}</span><div><small>${esc(g.name.toLocaleUpperCase('tr'))} ›</small><h3 id="fmName">${esc(f.name)}</h3><p>${[f.nO?`${f.nO} sipariş`:'',f.nS?`${f.nS} satış`:'',f.n?`${nf.format(f.sets)} set`:'henüz sipariş yok',f.first?`ilk ${fmtDay(f.first)}`:'',f.last&&f.last!==f.first?`son ${fmtDay(f.last)}`:''].filter(Boolean).join(' · ')}</p></div><span class="sp"></span><button type="button" class="fm-b pri" data-fnew="${esc(f.key)}">＋ Sipariş</button><button type="button" class="fm-b fm-x" data-fclose aria-label="Kapat">✕</button></div></div>
+    <div class="fm-in"><div class="fm-k">${kp.map((k,i)=>`<div style="--i:${i}" class="${i===3?(f.profit<0?'neg':'win'):''}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
+      <div class="fm-p">${f.parts.map(card).join('')||'<div class="gf-empty">Bu firmanın siparişinde ürün bilgisi yok.</div>'}</div>
+      ${f.missing.length?`<div class="fm-miss">Bu firmada yok: ${f.missing.map(m=>`<span class="fpi">${partIcon(m.name)} ${esc(sn(m))}</span>`).join('')}</div>`:''}
+      <div class="fm-row"><div><div class="fm-sh">📌 Önemli noktalar</div><div class="fm-nt">${f.notes.map(n=>`<div class="fm-n"><span>${esc(n.t)}</span><button type="button" data-fndel="${esc(n.id)}" aria-label="Notu sil">✕</button></div>`).join('')}
+        <div class="fm-add"><input id="fmNote" placeholder="＋ Önemli nokta ekle · ör. Logo 56 mm (standart 50)" aria-label="Önemli nokta ekle"><button type="button" class="btn" data-fnadd>Ekle</button></div></div></div>
+        <div><div class="fm-sh">🧾 Siparişler</div>${f.recs.length?f.recs.map(x=>`<button type="button" class="fm-o" data-fref="${x.kind==='s'?'s':'o'}:${x.r.id}"><i class="${x.kind==='s'||x.r.status==='done'?'done':''}"></i><b>${nf.format(+x.r.qty||1)} set</b><small>${x.d?fmtDay(x.d):''} · ${x.kind==='s'?'satış':x.r.status==='done'?'teslim edildi':'açık'}</small><span class="sp"></span><b>${tl(x.kind==='o'?+x.r.price||0:+x.r.amt||0)}</b></button>`).join(''):'<div class="gf-empty">Henüz sipariş yok.</div>'}</div></div></div>`;
+  paintTints($('fmBody'));if(!anim)$('fmBody').querySelectorAll('.fm-k div,.fm-pc,.fm-n').forEach(x=>x.style.animation='none');
+}
+function firmNewOrder(gid,key){
+  const g=libById(gid);if(!g)return;const f=grpFirms(g).find(x=>x.key===key);if($('dFirm').open)$('dFirm').close();
+  openOrder(null);$('oCust').value=f?f.name:'';$('oItem').value=g.name;const last=f&&f.recs[0]&&f.recs[0].r;
+  if(last){$('oQty').value=last.qty||1;if(last.mix){MIX.o={item:g.id,parts:JSON.parse(JSON.stringify(last.mix)),off:Array.isArray(last.mixOff)?[...last.mixOff]:[]}}}
+  OAUTO=true;orderLib();if(MIX.o)renderMix('o');
+  if(f&&f.setPrice){$('oPrice').value=numStr(r2(f.setPrice*(num($('oQty').value)||1)));OAUTO=false}
+  if(f&&f.notes.length)toast('📌 '+f.notes.map(n=>n.t).join(' · '));
+}
+$('dFirm').addEventListener('click',e=>{
+  if(e.target===$('dFirm')||e.target.closest('[data-fclose]')){$('dFirm').close();return}
+  const n=e.target.closest('[data-fnew]');if(n){firmNewOrder(FMG,n.dataset.fnew);return}
+  const r=e.target.closest('[data-fref]');if(r){const [k,id]=r.dataset.fref.split(':');$('dFirm').close();if(k==='s'){const x=S.sales.find(y=>y.id===id);if(x)openSale(x)}else openOrderById(id);return}
+  const d=e.target.closest('[data-fndel]');if(d){const g=libById(FMG),f=grpFirms(g).find(x=>x.key===FMK),old=f&&f.notes.find(x=>x.id===d.dataset.fndel);if(!old)return;saveFirm(g,FMK,m=>{m.notes=m.notes.filter(x=>x.id!==old.id)},f.name);renderFirm();toastUndo('Not silindi',()=>{const g2=libById(FMG);saveFirm(g2,FMK,m=>{if(!m.notes.some(x=>x.id===old.id))m.notes.push(old)},f.name);renderFirm()});return}
+  if(e.target.closest('[data-fnadd]'))firmAddNote();
+});
+function firmAddNote(){const i=$('fmNote'),t=i.value.trim();if(!t){i.focus();return}const g=libById(FMG),f=grpFirms(g).find(x=>x.key===FMK);saveFirm(g,FMK,m=>{m.notes.push({id:uid(),t})},f&&f.name);renderFirm();setTimeout(()=>{const n=$('fmNote');if(n)n.focus()},0)}
+$('dFirm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fmNote'){e.preventDefault();firmAddNote()}else if(e.key==='Enter'&&e.target.matches('.fm-tag')){e.preventDefault();e.target.blur()}});
+$('dFirm').addEventListener('change',e=>{const t=e.target.closest('[data-ftag]');if(!t)return;const g=libById(FMG),f=grpFirms(g).find(x=>x.key===FMK);const v=t.value.trim();saveFirm(g,FMK,m=>{if(v)m.tags[t.dataset.ftag]=v;else delete m.tags[t.dataset.ftag]},f&&f.name);toast(v?'Ölçü notu kaydedildi':'Ölçü notu kaldırıldı')});
+$('dFirm').addEventListener('close',()=>{if(PAGE==='library')renderLibrary()});
+document.addEventListener('keydown',e=>{if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.matches('input,textarea,select')||t.isContentEditable))return;if(document.querySelector('dialog[open]'))return;const q=[...document.querySelectorAll('#pg-library:not([hidden]) [data-fq]')].find(x=>x.offsetParent);if(q){e.preventDefault();q.focus();q.select()}});
 function renderLibrary(){
   const gs=groupsAll(),ps=prodsAll(),inG=new Set();
   gs.forEach(g=>(g.items||[]).forEach(x=>inG.add(x.id)));
@@ -8204,12 +8363,14 @@ function renderLibrary(){
         </button>
         <button type="button" class="ibtn2" data-set="${g.id}" aria-label="${esc(g.name)} grubunu düzenle" title="Grubu düzenle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
       </div>
-      <div class="fold ${open?'open':''}"><div><div class="gbody">${items.length?`<div class="libgrid">${items.map(x=>prodCard(x.m,x.q)).join('')}</div>`:'<p class="gsub">Bu grupta henüz ürün yok.</p>'}</div></div></div>
+      <div class="fold ${open?'open':''}"><div><div class="gbody">${items.length?`<div class="libgrid">${items.map(x=>prodCard(x.m,x.q)).join('')}</div>`:'<p class="gsub">Bu grupta henüz ürün yok.</p>'}${items.length?grpFirmsHTML(g):''}</div></div></div>
     </div>`}).join('')}</section>`);
   const rest=ps.filter(x=>!inG.has(x.id));
   if(rest.length)secs.push(`<section class="libsec">${gs.length?`<div class="libsec-h"><h2>Gruplanmamış ürünler</h2><div class="gsum"><span>${rest.length} ürün</span></div></div>`:''}<div class="libgrid">${rest.map(x=>prodCard(x,1)).join('')}</div></section>`);
   $('libGrid').innerHTML=secs.join('');
 }
+$('libGrid').addEventListener('keydown',e=>{const n=e.target.closest('[data-fname]');if(n&&e.key==='Enter'){e.preventDefault();firmCreate(n.dataset.fname)}else if(n&&e.key==='Escape'){FADD[n.dataset.fname]=false;refreshGF(n.dataset.fname)}});
+$('libGrid').addEventListener('input',e=>{const q=e.target.closest('[data-fq]');if(!q)return;FQ[q.dataset.fq]=q.value;refreshGF(q.dataset.fq)});
 $('libGrid').addEventListener('click',e=>{
   const o=e.target.closest('[data-gopen]');
   if(o){
@@ -8219,6 +8380,12 @@ $('libGrid').addEventListener('click',e=>{
     if(open)stagger(card.querySelectorAll('.gbody .lib'),120);
     return;
   }
+  const fo=e.target.closest('[data-fopen]');if(fo){const gid=fo.closest('[data-gf]').dataset.gf,k=fo.dataset.fopen;FOPEN[gid]=FOPEN[gid]===k?null:k;refreshGF(gid);return}
+  const fd=e.target.closest('[data-fdet]');if(fd){openFirm(fd.closest('[data-gf]').dataset.gf,fd.dataset.fdet);return}
+  const fn=e.target.closest('[data-fnew]');if(fn){firmNewOrder(fn.closest('[data-gf]').dataset.gf,fn.dataset.fnew);return}
+  const fa=e.target.closest('[data-fadd]');if(fa){const gid=fa.dataset.fadd;FADD[gid]=!FADD[gid];refreshGF(gid);const i=document.querySelector(`[data-fname="${gid}"]`);if(i)i.focus();return}
+  const fk=e.target.closest('[data-faddok]');if(fk){firmCreate(fk.dataset.faddok);return}
+  if(0){const g0=null,nm='';const k=lc(nm);if(grpFirms(g0).some(f=>f.key===k)){FOPEN[g0.id]=k;refreshGF(g0.id);return}saveFirm(g0,k,()=>{},nm);FOPEN[g0.id]=k;setTimeout(()=>{refreshGF(g0.id);openFirm(g0.id,k)},0);return}
   const g=e.target.closest('[data-set]');if(g){const it=libById(g.dataset.set);if(it)openSet(it);return}
   const b=e.target.closest('[data-lib]');if(!b)return;const it=libById(b.dataset.lib);if(it)openCalc(it);
 });
