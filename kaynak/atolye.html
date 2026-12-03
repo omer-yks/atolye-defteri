@@ -2248,6 +2248,10 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .fm-tag{border:1px dashed var(--line);background:transparent;border-radius:99px;padding:4px 10px;font:inherit;font-size:.78rem;font-weight:700;color:var(--ink);width:100%;outline:none}
 .fm-eb{border:0;background:var(--soft);color:var(--ink);width:28px;height:26px;border-radius:8px;cursor:pointer;font-size:.85rem;transition:background .2s,transform .2s}.fm-eb:hover{background:var(--accent-soft);color:var(--accent);transform:rotate(-8deg)}
 .fm-sp{border:0;background:transparent;padding:2px 0;font:inherit;font-size:.8rem;text-align:left;cursor:pointer;border-radius:6px;display:flex;align-items:center;gap:6px}.fm-sp .fm-pen{opacity:0;transition:opacity .2s;color:var(--accent)}.fm-sp:hover{color:var(--ink)}.fm-sp:hover .fm-pen,.fm-pc:focus-within .fm-pen{opacity:1}@media (hover:none){.fm-sp .fm-pen{opacity:.7}}
+.fe-vn{display:grid;gap:4px}.fe-vn span{color:var(--mute);font-size:.74rem;font-weight:700}.fe-vn input{border:1px solid var(--line);border-radius:11px;padding:8px 10px;font:inherit;font-weight:700;color:var(--ink);background:var(--surface);outline:none}.fe-vn input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.fe-split{border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:11px;padding:7px 10px;font:inherit;font-weight:700;font-size:.8rem;text-align:left;cursor:pointer;display:grid;gap:2px;transition:background .2s}.fe-split:hover{background:var(--accent-soft)}.fe-split small{color:var(--mute);font-weight:600;font-size:.72rem}
+.mvn{display:flex;align-items:center;gap:6px;margin:2px 0 6px}.mvn input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font:inherit;font-size:.84rem;font-weight:700;background:var(--surface);color:var(--ink);outline:none}.mvn input:focus{border-color:var(--accent)}
+.msp{width:auto!important;padding:0 8px!important;font-size:.76rem;font-weight:800;color:var(--accent)}
 .fe{display:grid;gap:9px;animation:fadeUp .3s both}
 .fe-ls{display:grid;gap:6px}
 .fe-l{display:flex;align-items:center;gap:6px}
@@ -3616,8 +3620,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.49',VERDATE='29 Kasım 2026';
+const VERSION='2.50',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.50',['Çeşitler: aynı ürünün farklı kopyaları ayrı tutulur (ör. 2 logodan biri kalemlik, biri stand için; sarısı farklı). Firma sayfasında ürünü ✎ ile aç → “1 tanesini ayrı çeşit yap”; ya da sipariş girerken Renk ve filament’te “⑂ Ayır”. Her çeşidin adı, rengi, gramı, süresi, ölçü notu ve görseli ayrı; üretim ve maliyet çeşit çeşit sayılır.']],
   ['2.49',['Firma sayfasında her ürünün yanında ✎: rengi (filament türü), gramı ve süreyi düzenle; maliyet anında hesaplanır. Kaydedince o firmanın son siparişine işlenir; istersen “standart ürüne de uygula”. “Hesaplayıcıda aç” ile tam hesaplayıcıya geçilir.','Bir kerelik: Kurumsal Set’in standart ürünleri (Kalemlik, Not Kağıtlığı, Logo, Telefon Standı) Beyaz Smart PLA ve temel hesap ayarlarına çekildi; Logo 15 g. Süreler değişmedi, maliyetler yeniden hesaplandı. Firmaların kendi renkleri olduğu gibi kaldı.']],
   ['2.48',['Boyama ekranı Bambu Studio’daki gibi: koyu sahne, baskı plakası ve sağ üstte Filamentler (1, 2, 3…; + ekle, − kaldır, seçiliye tekrar tıkla: rengi değiştir).','Araç türleri: Daire · Küre · Üçgen · Yükseklik aralığı · Doldur (kenar algılama + açı) · Boşluk doldurma; Kalem boyutu, Bölüm görünümü, Dikey/Yatay çizgi, yatay görünüm ve döndürme, Tüm boyamayı sil.','Modele tıkla: boya · Shift: sil · boşlukta sürükle: döndür · 1–9 filament seç · Alt+tekerlek kalem boyutu. İnce boyama için model otomatik olarak küçük yüzeylere bölünür.']],
   ['2.47',['Firma sayfası taslaktaki gibi sadeleşti; ürünler firmanın renklerinde çizimle görünür.','Ürün görseline dokun: 3MF / STL yükle, 3D olarak döndür ve boya (Fırça · Akıllı doldur · Tamamı; depodaki renkler ya da özel renk; geri al). Kaydedince görsel kartta görünür. Model sadece o firma için ya da tüm firmalar için yüklenebilir; istersen fotoğraf da koyabilirsin. Modeller buluta kaydedilir, açılışı yavaşlatmaz.']],
@@ -4434,7 +4439,7 @@ function paintOTab(){
 function costOfParts(parts){
   parts=(parts||[]).filter(p=>p.pid!=='_'||(p.lines||[]).length);if(!parts.length)return null;
   const r=rates();
-  const rows=parts.map(p=>{const lib=libById(p.pid)||null,fils=(p.lines||[]).filter(l=>+l.g>0).map(l=>{const cid=lineCid(l),k=calcKg(cid,cid?null:l.want);return{c:cid,want:l.want,g:+l.g,kg:k||(lib&&+lib.kg)||+r.kg||0}});
+  const rows=parts.map(p=>{const lib=libById(pBase(p))||null,fils=(p.lines||[]).filter(l=>+l.g>0).map(l=>{const cid=lineCid(l),k=calcKg(cid,cid?null:l.want);return{c:cid,want:l.want,g:+l.g,kg:k||(lib&&+lib.kg)||+r.kg||0}});
     if(!fils.length&&lib)fils.push(...partFils(lib).filter(f=>f.g>0));
     const base=lib&&(p.h!=null||p.m!=null)?{...lib,h:+p.h||0,m:+p.m||0}:lib,pc=partCost(base||{},fils);return{p,lib,fils,pc,cnt:p.target,tot:pc.cost*p.target,ptot:pc.price*p.target}});
   const sum=f=>rows.reduce((a,x)=>a+f(x),0);
@@ -4896,6 +4901,8 @@ function fullParts(k){
 }
 function wantCid(w){if(!w)return '';const b=findBrand(w.b||''),x=b&&findSeries(b.id,w.s||''),c=x&&findColor(x.id,w.col||'');return c?c.id:''}
 const lineCid=l=>l.c||wantCid(l.want);
+/* Çeşit (aynı ürünün farklı renk/ölçüdeki kopyası): pid 'kütüphaneId~xxxx', base = kütüphane id */
+const pBase=p=>p?(p.base||String(p.pid||'').split('~')[0]):'';
 function resolveParts(parts){return (parts||[]).map(p=>({...p,lines:(p.lines||[]).map(l=>!l.c&&l.want?{...l,c:wantCid(l.want)}:l)}))}
 function mixUses(parts,qty){
   const m={};parts.forEach(pt=>pt.lines.forEach(l=>{const g=(+l.g||0)*(+pt.per||1)*qty,c=lineCid(l);if(c&&g>0)m[c]=(m[c]||0)+g}));
@@ -5107,9 +5114,11 @@ function renderMix(k){
         ${multi?(ed?`<span class="mqty ed"><button type="button" data-mper="${i}" data-d="-1" aria-label="Azalt">−</button><b data-mcount="${i}"></b><button type="button" data-mper="${i}" data-d="1" aria-label="Artır">+</button><button type="button" class="ok" data-mqe="${i}" aria-label="Tamam">✓</button></span>`
           :`<button type="button" class="mqty" data-mqe="${i}" title="Adedi değiştir"><b data-mcount="${i}"></b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button>`)
           :`<span class="mqty st"><b data-mcount="${i}"></b></span>`}
+        ${(+pt.per||1)>1?`<button type="button" class="mpx msp" data-msplit="${i}" title="Hepsi aynı değil mi? 1 tanesini ayrı çeşit yap (ör. farklı renkte logo)">⑂ Ayır</button>`:''}${pt.base?`<button type="button" class="mpx msp" data-mmerge="${i}" title="Bu çeşidi ana ürünle birleştir">⤺</button>`:''}
         ${MS?`<button type="button" class="mpx" data-mhide="${esc(pt.pid)}" title="Bu parçayı gizle" aria-label="${esc(pt.name)} parçasını gizle">${EYE}</button>`:''}
         ${M.parts.length>1?`<button type="button" class="mpx" ${inFull?`data-mpdel="${i}"`:`data-mprm="${i}"`} title="Bu parçayı çıkar" aria-label="${esc(pt.name)} parçasını çıkar">${XIC}</button>`:''}
       </div>
+      ${pt.base||M.parts.some(x=>x!==pt&&pBase(x)===pBase(pt))?`<label class="mvn"><input data-mvn="${i}" data-nodirty value="${esc(pt.vn||'')}" placeholder="Çeşit adı · ör. Stand logosu" aria-label="${esc(pt.name)} çeşit adı"></label>`:''}
       <div class="mtiles">${pt.lines.map((l,j)=>{const hx=hexOfCid(l.c,l.want);return `<div class="mtile${hx?'':' nohex'}" style="--h:${hx||'#B9BEC7'}">
         <div class="mtw">${mtopHTML(k,i,j,pt,l)}${pt.lines.length>1?`<button type="button" class="mdx" data-mdel="${i}:${j}" aria-label="Bu rengi çıkar">${XIC}</button>`:''}</div>
         <div class="mnums"><label><span>1 adette</span><span class="gw"><input data-mi="${i}" data-mj="${j}" data-mk="g" inputmode="decimal" value="${esc(inStr(l.g))}" aria-label="${esc(pt.name)} ${j+1}. renk, 1 adette gram"><em>g</em></span></label>
@@ -5330,8 +5339,12 @@ function fcalcBuy(k){
   box.addEventListener('click',e=>{
     const qe=e.target.closest('[data-mqe]');if(qe){const i=+qe.dataset.mqe;MQE[k]=MQE[k]===i?-1:i;renderMix(k);const f=box.querySelector(MQE[k]===i?`[data-mper="${i}"][data-d="1"]`:`[data-mqe="${i}"]`);if(f)f.focus();return}
     const pp=e.target.closest('[data-mper]');if(pp){const pt=MIX[k]&&MIX[k].parts[+pp.dataset.mper];if(!pt)return;pt.per=Math.max(1,(+pt.per||1)+(+pp.dataset.d));renderMix(k);dirty();return}
+    const sp=e.target.closest('[data-msplit]');if(sp){const M=MIX[k],i=+sp.dataset.msplit,pt=M&&M.parts[i];if(!pt||(+pt.per||1)<2)return;const b=pBase(pt),li=libById(b),bn=li?li.name:pt.name.split(' · ')[0];pt.per=(+pt.per||1)-1;if(!pt.vn){pt.vn='1. çeşit';pt.name=`${bn} · ${pt.vn}`}const n=M.parts.filter(x=>pBase(x)===b).length+1;
+      const nid=`${b}~${uid().slice(-5)}`,MSx=mstOf(k);if(MSx)MSx.show.add(nid);M.parts.splice(i+1,0,{pid:nid,base:b,vn:`${n}. çeşit`,name:`${bn} · ${n}. çeşit`,per:1,lg:pt.lg,lines:JSON.parse(JSON.stringify(pt.lines||[]))});renderMix(k);dirty();toast('Ayrı çeşit eklendi · rengini ve adını değiştir');const inp=box.querySelector(`[data-mvn="${i+1}"]`);if(inp){inp.focus();inp.select()}return}
+    const mg=e.target.closest('[data-mmerge]');if(mg){const M=MIX[k],i=+mg.dataset.mmerge,pt=M&&M.parts[i];if(!pt||!pt.base)return;const b=pt.base,li=libById(b),base=M.parts.find(x=>x.pid===b);if(base){base.per=(+base.per||1)+(+pt.per||1);M.parts.splice(i,1);const left=M.parts.filter(x=>pBase(x)===b);if(left.length===1&&left[0].vn){delete left[0].vn;left[0].name=li?li.name:left[0].name}}else{pt.pid=b;delete pt.base;delete pt.vn;pt.name=li?li.name:pt.name}renderMix(k);dirty();toast('Çeşit birleştirildi');return}
     const rm=e.target.closest('[data-mprm]');if(rm){const M=MIX[k],pt=M&&M.parts[+rm.dataset.mprm];if(!pt||M.parts.length<2)return;M.parts.splice(+rm.dataset.mprm,1);renderMix(k);dirty();toast(`${pt.name} çıkarıldı`)}
   });
+  box.addEventListener('input',e=>{const t=e.target.closest('[data-mvn]');if(!t||!MIX[k])return;const pt=MIX[k].parts[+t.dataset.mvn];if(!pt)return;const li=libById(pBase(pt)),bn=li?li.name:pt.name.split(' · ')[0],v=t.value.trim();pt.vn=v;pt.name=v?`${bn} · ${v}`:bn;dirty()});
   box.addEventListener('change',e=>{const sel=e.target.closest('[data-mpnew]');if(!sel||!sel.value||!MIX[k])return;const it=libById(sel.value);sel.value='';if(!it)return;
     const M=MIX[k],ex=M.parts.find(p=>p.pid===it.id);if(ex){ex.per=(+ex.per||1)+1;toast(`${it.name}: ${nf.format(ex.per*mixQty(k))} adet oldu`)}else{const np=blankMix(defaultMix(it))[0];if(!np)return;M.parts.push({...np,per:1});M.off=(M.off||[]).filter(x=>x!==it.id);toast(`${it.name} eklendi`)}
     renderMix(k);dirty();k==='s'?saleLib():orderLib()});
@@ -6129,7 +6142,7 @@ function prLibApply(hint){
   const per=(+li.h||0)+(+li.m||0)/60||partHrs(li.id),fl=partFils(li).filter(f=>+f.g>0),pg=fl.reduce((a,f)=>a+(+f.g||0),0),q=Math.max(1,Math.round(num($('prQty').value)||1));
   h.hidden=false;h.textContent=`1 adet: ${per?hm(per):'süre yok'} · ${fmtG(pg)}${q>1?`  →  ${q} adet: ${per?hm(per*q):'—'} · ${fmtG(pg*q)}`:''}`;
   if(hint)return;
-  if(PR.linkOn!==false&&!PR.orderId){const cand=openParts().filter(x=>x.p.pid===li.id&&x.rest>0).sort((a,b)=>(a.o.due||'9999')<(b.o.due||'9999')?-1:1)[0];if(cand){PR.orderId=cand.o.id;PR.part=cand.p.pid;PR.guess=true;paintPrLink()}}
+  if(PR.linkOn!==false&&!PR.orderId){const cand=openParts().filter(x=>pBase(x.p)===li.id&&x.rest>0).sort((a,b)=>(a.o.due||'9999')<(b.o.due||'9999')?-1:1)[0];if(cand){PR.orderId=cand.o.id;PR.part=cand.p.pid;PR.guess=true;paintPrLink()}}
   if(PR.src==='manual'){
     if(PR.autoT!==false&&per){const tm=Math.round(per*q*60);$('prH').value=String(Math.floor(tm/60));$('prM').value=String(tm%60)}
     if(PR.autoF!==false&&!prFilsFromPart()&&fl.length){PR.fil=fl.map(f=>({hex:'',type:'',cname:f.want&&f.want.col||'',c:f.c||'',g:r2((+f.g||0)*q)}));paintPrFils()}
@@ -6443,14 +6456,14 @@ function parseBDur(s){s=String(s||'').toLowerCase().replace(',','.');let t=0,m,h
 function bmLibHrs(li){return li?((+li.h||0)+(+li.m||0)/60)||partHrs(li.id):0}
 function bmGuess(sec){
   const hrsv=sec/3600;if(!(hrsv>0))return null;let best=null,be=1e9;
-  const inOrd=new Set(openParts().filter(x=>x.rest>0).map(x=>x.p.pid));
+  const inOrd=new Set(openParts().filter(x=>x.rest>0).map(x=>pBase(x.p)));
   mine('library').filter(l=>!l.set).forEach(li=>{const per=bmLibHrs(li);if(!(per>0))return;for(let n=1;n<=12;n++){const e=Math.abs(hrsv-n*per)/hrsv-(inOrd.has(li.id)?0.03:0);if(e<be){be=e;best={lib:li.id,n}}}});
   return be<0.12?best:null;
 }
-function bmCands(libId){return openParts().filter(x=>x.p.pid===libId&&x.rest>0).sort((a,b)=>(a.o.due||'9999')<(b.o.due||'9999')?-1:1)}
+function bmCands(libId){return openParts().filter(x=>pBase(x.p)===libId&&x.rest>0).sort((a,b)=>(a.o.due||'9999')<(b.o.due||'9999')?-1:1)}
 function bmFils(r){
   const li=libById(r.lib);if(!li)return[];
-  const o=r.orderId&&S.orders.find(x=>x.id===r.orderId),pt=o&&prodPartsOf(o).find(p=>p.pid===r.lib);
+  const o=r.orderId&&S.orders.find(x=>x.id===r.orderId),pt=o&&prodPartsOf(o).find(p=>r.part?p.pid===r.part:pBase(p)===r.lib);
   const ls=pt?(pt.lines||[]).filter(l=>+l.g>0).map(l=>({c:lineCid(l)||'',want:l.want,g:+l.g})):partFils(li).filter(f=>+f.g>0).map(f=>({c:f.c||'',want:f.want,g:+f.g}));
   let k=r.n;if(r.status==='canceled'||r.status==='failed'){const plan=bmLibHrs(li)*r.n*3600;k=plan>0?r.n*Math.min(1,r.sec/plan):r.n}
   return ls.map(f=>({c:f.c,cname:f.want&&f.want.col||'',hex:'',type:'',g:r2(f.g*k)}));
@@ -6555,7 +6568,7 @@ $('fBambu').addEventListener('submit',e=>{
   e.preventDefault();const R=BM.rows.filter(r=>r.sel&&!r.dup);if(!R.length)return;
   let n=0,lk=0,run=0;const libThumb=new Map();
   R.forEach(r=>{
-    const li=libById(r.lib),fil=bmFils(r),grams=r2(fil.reduce((a,f)=>a+f.g,0)),o=r.orderId&&S.orders.find(x=>x.id===r.orderId),part=o?prodPartsOf(o).find(p=>p.pid===r.lib):null;
+    const li=libById(r.lib),fil=bmFils(r),grams=r2(fil.reduce((a,f)=>a+f.g,0)),o=r.orderId&&S.orders.find(x=>x.id===r.orderId),part=o?prodPartsOf(o).find(p=>r.part?p.pid===r.part:pBase(p)===r.lib):null;
     const running=r.status==='printing',ok=r.status==='success'||running,linked=!!(o&&part),date=r.start.slice(0,10),id=uid(),logId=linked&&!running?uid():'';
     put('prints',{id,acc:ACC,name:li?li.name:r.title,partName:part?part.name:(li?li.name:''),file:'',plate:r.plate,sec:r.sec,grams,fil,thumb:r.thumb||'',src:'bambu',bkey:r.bkey,date,ok,good:ok?r.n:0,
       orderId:linked?o.id:'',part:linked?part.pid:'',n:r.n,logId,logId2:'',note:'Bambu geçmişinden',t:Date.now()+n,run:running,start:r.start});
@@ -8027,7 +8040,7 @@ function urg(o,t){
 }
 const DAYH=18;let PQ={};
 function partHrs(pid,o){
-  const m=libById(pid);let h=m&&!m.set?(+m.h||0)+(+m.m||0)/60:0;
+  const m=libById(String(pid).split('~')[0]);let h=m&&!m.set?(+m.h||0)+(+m.m||0)/60:0;
   if(!h&&pid==='_'){const li=libFind(o.item);if(li&&!li.set)h=(+li.h||0)+(+li.m||0)/60}
   if(!h){const ps=mine('prints').filter(p=>p.part===pid&&p.ok!==false&&+p.sec>0);if(ps.length)h=ps.reduce((a,p)=>a+p.sec/Math.max(1,p.n||1),0)/ps.length/3600}
   return h;
@@ -8397,12 +8410,12 @@ function grpFirms(g){
     f.setPrice=last&&(+last.r.qty||1)?((last.kind==='o'?+last.r.price:+last.r.amt)||0)/(+last.r.qty||1):0;
     f.last=last?last.d:'';f.first=f.recs.length?f.recs[f.recs.length-1].d:'';
     const cols=[];f.parts.forEach(p=>(p.lines||[]).forEach(l=>{const cid=lineCid(l),hx=hexOfCid(cid,l.want);const nm=cid?(invGet(cid)||{}).name:l.want&&l.want.col;if(nm&&!cols.some(c=>c.n===nm))cols.push({n:nm,h:hx})}));f.cols=cols;
-    f.missing=(g.items||[]).filter(x=>!f.parts.some(p=>p.pid===x.id)).map(x=>libById(x.id)).filter(Boolean);
+    f.missing=(g.items||[]).filter(x=>!f.parts.some(p=>pBase(p)===x.id)).map(x=>libById(x.id)).filter(Boolean);
     f.hay=lc([f.name,...f.parts.map(p=>p.name),...cols.map(c=>c.n),...f.notes.map(n=>n.t),...Object.values(f.tags)].join(' '));
     return f}).sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:a.name.localeCompare(b.name,'tr'));
 }
 function partLineTxt(p){return (p.lines||[]).filter(l=>+l.g>0||lineCid(l)||l.want).map(l=>{const cid=lineCid(l),c=cid&&invGet(cid);return c?c.name:l.want?l.want.col:''}).filter(Boolean)}
-function partDiff(p){const lib=libById(p.pid);if(!lib)return false;const a=partFils(lib).map(z=>z.c||wantCid(z.want)).filter(Boolean).sort().join(),b=(p.lines||[]).map(l=>lineCid(l)).filter(Boolean).sort().join();return !!(a&&b&&a!==b)}
+function partDiff(p){const lib=libById(pBase(p));if(!lib)return false;const a=partFils(lib).map(z=>z.c||wantCid(z.want)).filter(Boolean).sort().join(),b=(p.lines||[]).map(l=>lineCid(l)).filter(Boolean).sort().join();return !!(a&&b&&a!==b)}
 const FOPEN={},FQ={},FADD={};
 function grpFirmsHTML(g){
   const all=grpFirms(g),q=lc(FQ[g.id]||'').trim(),L=q?all.filter(f=>q.split(/\s+/).every(w=>f.hay.includes(w))):all,op=FOPEN[g.id];
@@ -8448,35 +8461,51 @@ function renderFirm(anim){
 }
 /* Firma kartında ürün düzenleme: filament, gram, süre */
 let FEDIT=null;
-function feStart(pid){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),p=f&&f.parts.find(x=>x.pid===pid);if(!p)return;const lib=libById(pid)||{};
+function feStart(pid){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),p=f&&f.parts.find(x=>x.pid===pid);if(!p)return;const lib=libById(pBase(p))||{};
   const ln=(p.lines||[]).filter(l=>+l.g>0||lineCid(l)||l.want).map(l=>{const cid=lineCid(l);return cid?{c:cid,g:+l.g||0}:{c:'',want:l.want?{...l.want}:undefined,g:+l.g||0}});
   const hrs=p.h!=null||p.m!=null?(+p.h||0)+(+p.m||0)/60:(+lib.h||0)+(+lib.m||0)/60;
-  FEDIT={pid,lines:ln.length?ln:[{c:'',g:0}],h:Math.floor(hrs+1e-9),m:Math.round((hrs-Math.floor(hrs+1e-9))*60),std:false};renderFirm()}
+  FEDIT={pid,base:pBase(p),vn:p.vn||'',lines:ln.length?ln:[{c:'',g:0}],h:Math.floor(hrs+1e-9),m:Math.round((hrs-Math.floor(hrs+1e-9))*60),std:false};renderFirm()}
 function feVals(){const P=FEDIT;return{lines:P.lines.filter(l=>+l.g>0||l.c||l.want).map(l=>l.c?{c:l.c,g:r2(+l.g||0)}:{c:'',want:l.want,g:r2(+l.g||0)}),h:Math.max(0,+P.h||0),m:Math.max(0,+P.m||0)}}
-function feCost(){const v=feVals(),lib=libById(FEDIT.pid)||{};const fils=v.lines.filter(l=>+l.g>0).map(l=>{const cid=lineCid(l);return{c:cid,want:l.want,g:+l.g,kg:calcKg(cid,cid?null:l.want)||+lib.kg||+rates().kg||0}});return partCost({...lib,h:v.h,m:v.m},fils)}
+function feCost(){const v=feVals(),lib=libById(FEDIT.base)||{};const fils=v.lines.filter(l=>+l.g>0).map(l=>{const cid=lineCid(l);return{c:cid,want:l.want,g:+l.g,kg:calcKg(cid,cid?null:l.want)||+lib.kg||+rates().kg||0}});return partCost({...lib,h:v.h,m:v.m},fils)}
 function feSumTxt(){const pc=feCost();return `${fmtG(pc.g)} · ${pc.hrs?hm(pc.hrs):'süre yok'} · maliyet <b>${tl(pc.cost)}</b>`}
-function feHTML(p,lib){const P=FEDIT;
-  return `<div class="fe" role="group" aria-label="${esc(p.name)} düzenle"><div class="fe-ls">${P.lines.map((l,j)=>{const c=l.c&&invGet(l.c),x=c&&invGet(c.series),nm=c?c.name:l.want?l.want.col:'Renk seç';return `<div class="fe-l"><button type="button" class="fe-c" data-fepick="${j}">${c||l.want?swatch(nm):'<i class="swt"></i>'}<span><b>${esc(nm)}</b><small>${x?esc(x.name):l.want?esc(l.want.s)+' · depoda yok':'filament'}</small></span></button><label class="fe-n"><input data-feg="${j}" inputmode="decimal" value="${l.g?numStr(l.g):''}" placeholder="0" aria-label="Gram"><span>g</span></label>${P.lines.length>1?`<button type="button" class="fe-x" data-fedel="${j}" aria-label="Bu rengi kaldır">✕</button>`:''}</div>`}).join('')}
+function feHTML(p,lib){const P=FEDIT,g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),sib=f?f.parts.filter(x=>pBase(x)===P.base):[p],many=sib.length>1||!!p.base,hasRec=!!(f&&f.recs.length);
+  return `<div class="fe" role="group" aria-label="${esc(p.name)} düzenle">${many?`<label class="fe-vn"><span>Çeşit adı</span><input data-fevn value="${esc(P.vn)}" placeholder="ör. Stand logosu, sarısı açık" aria-label="Çeşit adı"></label>`:''}<div class="fe-ls">${P.lines.map((l,j)=>{const c=l.c&&invGet(l.c),x=c&&invGet(c.series),nm=c?c.name:l.want?l.want.col:'Renk seç';return `<div class="fe-l"><button type="button" class="fe-c" data-fepick="${j}">${c||l.want?swatch(nm):'<i class="swt"></i>'}<span><b>${esc(nm)}</b><small>${x?esc(x.name):l.want?esc(l.want.s)+' · depoda yok':'filament'}</small></span></button><label class="fe-n"><input data-feg="${j}" inputmode="decimal" value="${l.g?numStr(l.g):''}" placeholder="0" aria-label="Gram"><span>g</span></label>${P.lines.length>1?`<button type="button" class="fe-x" data-fedel="${j}" aria-label="Bu rengi kaldır">✕</button>`:''}</div>`}).join('')}
     <button type="button" class="fe-add" data-feadd>＋ renk ekle</button></div>
     <div class="fe-t"><span>Süre</span><label class="fe-n"><input data-feh inputmode="numeric" value="${P.h}" aria-label="Saat"><span>sa</span></label><label class="fe-n"><input data-fem inputmode="numeric" value="${P.m}" aria-label="Dakika"><span>dk</span></label></div>
     <div class="fe-sum" id="feSum">${feSumTxt()}</div>
+    ${(+p.per||1)>1&&hasRec?`<button type="button" class="fe-split" data-fesplit>⑂ Hepsi aynı değil mi? 1 tanesini ayrı çeşit yap <small>ör. 2 logodan biri stand için, sarısı farklı</small></button>`:''}
+    ${p.base?'<button type="button" class="fe-split" data-femerge>⤺ Bu çeşidi ana ürünle birleştir</button>':''}
     <label class="fe-std"><input type="checkbox" data-festd${P.std?' checked':''}> Kütüphanedeki standart ürüne de uygula</label>
     <div class="fe-b"><button type="button" class="fe-calc" data-fecalc>Hesaplayıcıda aç ›</button><span class="sp"></span><button type="button" class="btn" data-fecancel>Vazgeç</button><button type="button" class="btn primary" data-fesave>Kaydet</button></div></div>`}
 function feSave(){
-  const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),P=FEDIT;if(!f||!P)return;const v=feVals(),lib=libById(P.pid);
+  const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),P=FEDIT;if(!f||!P)return;const v=feVals(),lib=libById(P.base),vn=String(P.vn||'').trim();
   if(!v.lines.some(l=>+l.g>0)){toast('En az bir renge gram gir');return}
   const same=lib&&Math.abs(((+lib.h||0)+(+lib.m||0)/60)-(v.h+v.m/60))<1e-6,last=f.recs[0];let where='';
   if(last){const rec=last.r,col=last.kind==='o'?'orders':'sales',li=libFind(rec.item);
     let mix=rec.mix?JSON.parse(JSON.stringify(rec.mix)):(li?defaultMix(li).filter(x=>!(rec.mixOff||[]).includes(x.pid)):[]);
     let pt=mix.find(x=>x.pid===P.pid);if(!pt){pt={pid:P.pid,name:lib?lib.name:'Ürün',per:1,lines:[]};mix.push(pt)}
-    pt.lines=v.lines;if(same){delete pt.h;delete pt.m}else{pt.h=v.h;pt.m=v.m}
+    pt.lines=v.lines;if(vn){pt.vn=vn;pt.name=`${lib?lib.name:pt.name.split(' · ')[0]} · ${vn}`}else if(pt.vn){delete pt.vn;pt.name=lib?lib.name:pt.name.split(' · ')[0]}if(same){delete pt.h;delete pt.m}else{pt.h=v.h;pt.m=v.m}
     put(col,{...rec,mix,t:Date.now()});where=`${f.name} · son ${last.kind==='o'?'sipariş':'satış'}`}
   else{saveFirm(g,FMK,m=>{m.spec=m.spec||{};m.spec[P.pid]=same?{lines:v.lines}:{lines:v.lines,h:v.h,m:v.m}},f.name);where=f.name}
   if(P.std&&lib){const fils=v.lines.map(l=>{const cid=lineCid(l),k=r2(calcKg(cid,cid?null:l.want)||+lib.kg||+rates().kg||0);return cid?{c:cid,g:l.g,kg:k}:{c:'',want:l.want,g:l.g,kg:k}}),gs=r2(fils.reduce((a,x)=>a+x.g,0)),c0=fils.find(x=>x.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series);
     const nr={...lib,fils,g:gs,kg:gs?r2(fils.reduce((a,x)=>a+x.g*x.kg,0)/gs):lib.kg,h:v.h,m:v.m,color:c0?c0.c:'',series:xx?xx.id:lib.series,brand:xx?xx.brand:lib.brand,t:Date.now()},pc=partCost(nr,fils);nr.cost=r2(pc.cost);nr.price=r2(pc.price);put('library',nr);where+=' + standart ürün'}
-  FEDIT=null;renderFirm();toast(`Kaydedildi · ${where}`);
+  if(!P.keep){FEDIT=null;renderFirm();toast(`Kaydedildi · ${where}`)}
 }
-$('dFirm').addEventListener('input',e=>{if(!FEDIT)return;const t=e.target;let hit=true;if(t.matches('[data-feg]'))FEDIT.lines[+t.dataset.feg].g=num(t.value)||0;else if(t.matches('[data-feh]'))FEDIT.h=Math.max(0,Math.round(num(t.value)||0));else if(t.matches('[data-fem]'))FEDIT.m=Math.max(0,Math.round(num(t.value)||0));else hit=false;if(hit&&$('feSum'))$('feSum').innerHTML=feSumTxt()});
+/* Çeşit ayır / birleştir: firmanın son kaydındaki parça listesinde */
+function feMix(fn){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),last=f&&f.recs[0];if(!last)return false;const rec=last.r,col=last.kind==='o'?'orders':'sales',li=libFind(rec.item);
+  const mix=rec.mix?JSON.parse(JSON.stringify(rec.mix)):(li?defaultMix(li).filter(x=>!(rec.mixOff||[]).includes(x.pid)):[]);const r=fn(mix);if(r===false)return false;put(col,{...rec,mix,t:Date.now()});return r}
+function feSplit(){const P=FEDIT;if(!P)return;P.keep=true;feSave();P.keep=false;const lib=libById(P.base),bn=lib?lib.name:'Ürün';let nid='';
+  const ok=feMix(mix=>{const i=mix.findIndex(x=>x.pid===P.pid),pt=mix[i];if(!pt||(+pt.per||1)<2)return false;pt.per=(+pt.per||1)-1;
+    const n=mix.filter(x=>pBase(x)===P.base).length+1;if(!pt.vn){pt.vn='1. çeşit';pt.name=`${bn} · ${pt.vn}`}
+    nid=`${P.base}~${uid().slice(-5)}`;const nv={pid:nid,base:P.base,vn:`${n}. çeşit`,name:`${bn} · ${n}. çeşit`,per:1,lg:pt.lg,lines:JSON.parse(JSON.stringify(pt.lines||[]))};if(pt.h!=null){nv.h=pt.h;nv.m=pt.m}mix.splice(i+1,0,nv)});
+  if(ok===false){toast('Ayırmak için bu firmada bir sipariş olmalı');return}
+  FEDIT=null;feStart(nid);toast('Yeni çeşit eklendi · rengini, gramını ve adını değiştir');setTimeout(()=>{const i=document.querySelector('[data-fevn]');if(i){i.focus();i.select()}},60)}
+function feMerge(){const P=FEDIT;if(!P)return;const lib=libById(P.base);
+  feMix(mix=>{const i=mix.findIndex(x=>x.pid===P.pid),pt=mix[i];if(!pt)return false;const b=mix.find(x=>x.pid===P.base);
+    if(b){b.per=(+b.per||1)+(+pt.per||1);mix.splice(i,1);const left=mix.filter(x=>pBase(x)===P.base);if(left.length===1&&left[0].vn){delete left[0].vn;left[0].name=lib?lib.name:left[0].name}}
+    else{pt.pid=P.base;delete pt.base;delete pt.vn;pt.name=lib?lib.name:pt.name}});
+  FEDIT=null;renderFirm();toast('Çeşit ana ürünle birleştirildi')}
+$('dFirm').addEventListener('input',e=>{if(!FEDIT)return;const t=e.target;let hit=true;if(t.matches('[data-feg]'))FEDIT.lines[+t.dataset.feg].g=num(t.value)||0;else if(t.matches('[data-feh]'))FEDIT.h=Math.max(0,Math.round(num(t.value)||0));else if(t.matches('[data-fem]'))FEDIT.m=Math.max(0,Math.round(num(t.value)||0));else if(t.matches('[data-fevn]')){FEDIT.vn=t.value;return}else hit=false;if(hit&&$('feSum'))$('feSum').innerHTML=feSumTxt()});
 $('dFirm').addEventListener('change',e=>{if(FEDIT&&e.target.matches('[data-festd]'))FEDIT.std=e.target.checked});
 $('dFirm').addEventListener('keydown',e=>{if(!FEDIT)return;if(e.key==='Enter'&&e.target.closest('.fe')&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();feSave()}});
 $('dCalc').addEventListener('close',()=>{try{if($('dFirm').open)renderFirm()}catch(e){}});
@@ -8496,6 +8525,8 @@ $('dFirm').addEventListener('click',e=>{
     const dl=e.target.closest('[data-fedel]');if(dl){FEDIT.lines.splice(+dl.dataset.fedel,1);renderFirm();return}
     if(e.target.closest('[data-fecancel]')){FEDIT=null;renderFirm();return}
     if(e.target.closest('[data-fesave]')){feSave();return}
+    if(e.target.closest('[data-fesplit]')){feSplit();return}
+    if(e.target.closest('[data-femerge]')){feMerge();return}
     if(e.target.closest('[data-fecalc]')){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),last=f&&f.recs[0];FEDIT=null;renderFirm();calcFor(g.name,last?(last.kind==='s'?'s:':'id:')+last.r.id:'');return}
   }
   const pi=e.target.closest('[data-pimg]');if(pi){openPaint(FMG,FMK,pi.dataset.pimg);return}
@@ -8567,7 +8598,7 @@ async function tmfParse(buf){
 /* ---------- Boyama penceresi (Bambu Studio renk boyama mantığı) ---------- */
 let PNT=null;
 async function three(){const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');let B=null;try{B=await import('three-mesh-bvh')}catch(e){console.warn('bvh',e)}return{T,OrbitControls,B}}
-function paintCtx(gid,fk,pid){const g=libById(gid),f=g&&grpFirms(g).find(x=>x.key===fk),p=f&&f.parts.find(x=>x.pid===pid),m=(g&&g.firms&&g.firms[fk])||{},lib=libById(pid);return{g,f,p,m,lib}}
+function paintCtx(gid,fk,pid){const g=libById(gid),f=g&&grpFirms(g).find(x=>x.key===fk),p=f&&f.parts.find(x=>x.pid===pid),m=(g&&g.firms&&g.firms[fk])||{},lib=libById(p?pBase(p):pid);return{g,f,p,m,lib}}
 function partModelRef(gid,fk,pid){const{m,lib}=paintCtx(gid,fk,pid);return (m.models&&m.models[pid])||(lib&&lib.model)||null}
 function partPal(p){const ln=(p&&p.lines||[]).filter(l=>lineCid(l)||l.want);return ln.map(l=>{const cid=lineCid(l),c=cid&&invGet(cid);return{hex:hexOfCid(cid,l.want)||'#C9C2FF',cid:cid||'',name:c?c.name:l.want.col}})}
 function depotPal(){const st=stockMap(),seen=new Set();return invOf('color').map(c=>({c,g:st[c.id]||0,hex:nameHex(c.name)})).filter(x=>x.hex).sort((a,b)=>b.g-a.g).filter(x=>{const k=x.hex.toLowerCase()+lc(x.c.name);if(seen.has(k))return false;seen.add(k);return true}).map(x=>({hex:x.hex,cid:x.c.id,name:filName(x.c.id)||x.c.name,g:x.g}))}
@@ -8583,7 +8614,7 @@ async function openPaint(gid,fk,pid){
   PNT={gid,fk,pid,tool:'circle',ci:0,size:2,hgt:2,ang:30,edge:true,gapA:1,sec:0,lockV:false,lockH:false,hview:false,spin:0,erase:false,add:null,keys:false,pal,undo:[],scope:'firm',dirty:false};
   let sp=null;const vr=m.vis&&m.vis[pid];if(vr&&!vr.photo){try{const b=await modelGet(vr.id);sp=b&&b.paint||null}catch(e){}}
   if(sp&&sp.pal){let a=sp.pal.map(x=>({...x}));if(sp.v!==2&&a[0]&&!a[0].cid&&a[0].name==='Boyanmamış')a=a.slice(1);if(a.length)PNT.pal=a.slice(0,PN_MAXF)}
-  $('pnBody').innerHTML=`<div class="pn-h"><button type="button" class="pn-ib" data-pnclose aria-label="Kapat" title="Kapat">‹</button><div class="pn-tt"><b>${esc(shortName(lib||p,g))}</b><small>${esc(f.name)} · Renk boyama</small></div><span class="sp"></span>
+  $('pnBody').innerHTML=`<div class="pn-h"><button type="button" class="pn-ib" data-pnclose aria-label="Kapat" title="Kapat">‹</button><div class="pn-tt"><b>${esc(shortName(p,g))}</b><small>${esc(f.name)} · Renk boyama</small></div><span class="sp"></span>
     <label class="pn-hb" title="3MF ya da STL yükle"><input type="file" id="pnFile" accept=".stl,.3mf" hidden><span>⤒</span><em>Model yükle</em></label>
     <label class="pn-hb" title="Bunun yerine fotoğraf koy"><input type="file" id="pnPhoto" accept="image/*" hidden><span>📷</span><em>Fotoğraf</em></label>
     ${m.vis&&m.vis[pid]?'<button type="button" class="pn-hb" data-pimgdel title="Görseli kaldır"><span>🗑</span><em>Kaldır</em></button>':''}
