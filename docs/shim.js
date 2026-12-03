@@ -63,18 +63,24 @@ const COLMAP=new Map(),SUBS=new Map();let CH=null,LOADING=null;
 function snapOf(c){const m=COLMAP.get(c)||new Map();const docs=[...m.entries()].map(([id,d])=>({id,data:()=>d}));return{metadata:{fromCache:false},size:docs.length,docs}}
 function emit(c){(SUBS.get(c)||[]).forEach(cb=>{try{cb(snapOf(c))}catch(e){console.error(e)}})}
 async function loadAll(){
-  const all=[];for(let from=0;;from+=1000){const{data,error}=await sb.from('docs').select('col,id,data').range(from,from+999);if(error)throw error;all.push(...data);if(data.length<1000)break}
+  const all=[];for(let from=0;;from+=1000){const{data,error}=await sb.from('docs').select('col,id,data').neq('col','models').range(from,from+999);if(error)throw error;all.push(...data);if(data.length<1000)break}
   COLMAP.clear();all.forEach(r=>{if(!COLMAP.has(r.col))COLMAP.set(r.col,new Map());COLMAP.get(r.col).set(r.id,r.data)});
 }
 function realtime(){
   if(CH)return;
   CH=sb.channel('docs-'+USER.id).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'owner=eq.'+USER.id},p=>{
-    const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.col)return;
+    const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.col||r.col==='models')return;
     if(!COLMAP.has(r.col))COLMAP.set(r.col,new Map());
     if(p.eventType==='DELETE')COLMAP.get(r.col).delete(r.id);else COLMAP.get(r.col).set(r.id,r.data);emit(r.col);
   }).subscribe(s=>{if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')setTimeout(()=>{try{sb.removeChannel(CH)}catch(e){}CH=null;realtime()},5000)});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll().then(()=>[...SUBS.keys()].forEach(emit)).catch(()=>{})});
 }
+/* 3D modeller gibi büyük dosyalar: açılışta yüklenmez, gerektiğinde tek tek çekilir */
+window.__atlBlob={
+  async get(id){await auth();const{data,error}=await sb.from('docs').select('data').eq('owner',USER.id).eq('col','models').eq('id',id).maybeSingle();if(error)throw error;return data?data.data:null},
+  async set(id,data){await auth();const{error}=await sb.from('docs').upsert({owner:USER.id,col:'models',id,data,updated_at:new Date().toISOString()},{onConflict:'owner,col,id'});if(error)throw error},
+  async del(id){await auth();const{error}=await sb.from('docs').delete().match({owner:USER.id,col:'models',id});if(error)throw error}
+};
 const err=(code,message)=>Object.assign(new Error(message||code),{code});
 const DB={
   doc(){return{collection(c){return{
