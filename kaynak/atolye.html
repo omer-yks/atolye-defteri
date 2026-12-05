@@ -1314,6 +1314,29 @@ details.pk-sub .pk-ptile{background:var(--soft)}
 .hs-lh{display:flex;align-items:center;gap:10px}.hs-lh b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hs-bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.hs-bar i{display:block;height:100%;border-radius:6px;background:var(--accent);transition:width .6s cubic-bezier(.2,.9,.3,1)}
 .hs-lf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;color:var(--mute)}
+.hs-bar2{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;justify-content:space-between;margin:6px 2px 14px}
+.hs-fl{display:flex;gap:6px;flex-wrap:wrap}
+.hs-fl .chipbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:background .2s,border-color .2s,color .2s}
+.hs-fl .chipbtn small{color:var(--mute);font-weight:700}.hs-fl .chipbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hs-fl .chipbtn.on small{color:inherit;opacity:.7}
+.hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 20px}
+.hc{display:grid;gap:5px;min-width:0;outline:none;border-radius:16px;cursor:default}
+.hc[data-hsrec]{cursor:pointer}
+.hc.anim{animation:fadeUp .45s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(min(var(--i),16) * 30ms)}
+.hc-th{position:relative;aspect-ratio:4/3;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,var(--surface));border:2px solid transparent;display:grid;place-items:center;overflow:hidden;transition:border-color .2s,transform .25s}
+.hc:hover .hc-th,.hc:focus-visible .hc-th{border-color:var(--accent)}
+.hc[data-hsrec]:hover .hc-th{transform:translateY(-2px)}
+.hc-th img{width:100%;height:100%;object-fit:contain}
+.hc-th .fm-art{width:62%;display:grid;place-items:center}.hc-th .fm-art svg{width:100%;height:auto;max-height:150px}
+.hc-bd{position:absolute;left:0;top:0;background:rgba(110,110,118,.85);color:#fff;font-size:.74rem;font-weight:700;padding:5px 10px;border-radius:12px 0 10px 0}
+.hc-sw{position:absolute;right:8px;bottom:8px;display:flex}.hc-sw i{width:14px;height:14px;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.hc-pg{position:absolute;left:10px;right:10px;bottom:10px;height:6px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden}.hc-pg i{display:block;height:100%;background:#F5A524;border-radius:inherit;transition:width .6s}
+.hc-n{font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.hc-ic{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:4px}
+.hc-m{display:flex;gap:4px 12px;flex-wrap:wrap;color:var(--mute);font-size:.82rem}
+.hc-f{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--mute)}
+.hc-r{font-weight:800}.hc-r.ok{color:#16A34A}.hc-r.bad{color:#DC2626}.hc-r.run{color:#E08A00}
+.hc-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.hc-b .btn{min-height:30px;padding:3px 10px;font-size:.78rem}.hc-b .chip{font-size:.72rem}
+@media (max-width:640px){.hg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.hc-n{font-size:.88rem}.hc-m,.hc-f{font-size:.74rem}.hc-f{flex-direction:column;gap:0}}
 .hs-sum{margin:4px 2px 0;font-size:.9rem;color:var(--mute)}.hs-sum b{color:var(--ink)}
 .hj{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:14px;padding:12px 14px;outline:none}
 .hj[data-hsrec]{cursor:pointer;transition:box-shadow .2s}.hj[data-hsrec]:hover,.hj[data-hsrec]:focus-visible{box-shadow:0 0 0 2px var(--accent-soft)}
@@ -3632,8 +3655,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.51',VERDATE='29 Kasım 2026';
+const VERSION='2.52',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.52',['Yazdırma geçmişi Bambu Studio’daki gibi: kart ızgarası (görsel, ad, süre, gram, yazıcı, plaka, tarih, Başarılı / İptal Edildi / Yazdırılıyor). Menüde Baskılar’ın hemen altında. Üstte süzgeç: Tümü · Başarılı · İptal/hata · Deftere yazılmayan.','Deftere yazılmış baskılarda, o firmaya 3D boyadığın ürün görseli kartta görünür; yoksa ürünün filament renklerinde çizimi.']],
   ['2.51',['Boyamada “Tümünü boya”: modelin tamamı seçili filamentle bir tıkta boyanır.','Bambu Studio’daki gibi döndürme: soldaki araç çubuğundan Döndür (R) → X/Y/Z halkalarını sürükle ya da açı yaz, ±90° düğmeleri; Yüzeye yasla (F) → düz bir yüzeye tıkla, o yüzey plakaya yatar. Duruş görselle birlikte kaydedilir; “Döndürmeyi sıfırla” ile ilk hâline döner.']],
   ['2.50',['Çeşitler: aynı ürünün farklı kopyaları ayrı tutulur (ör. 2 logodan biri kalemlik, biri stand için; sarısı farklı). Firma sayfasında ürünü ✎ ile aç → “1 tanesini ayrı çeşit yap”; ya da sipariş girerken Renk ve filament’te “⑂ Ayır”. Her çeşidin adı, rengi, gramı, süresi, ölçü notu ve görseli ayrı; üretim ve maliyet çeşit çeşit sayılır.']],
   ['2.49',['Firma sayfasında her ürünün yanında ✎: rengi (filament türü), gramı ve süreyi düzenle; maliyet anında hesaplanır. Kaydedince o firmanın son siparişine işlenir; istersen “standart ürüne de uygula”. “Hesaplayıcıda aç” ile tam hesaplayıcıya geçilir.','Bir kerelik: Kurumsal Set’in standart ürünleri (Kalemlik, Not Kağıtlığı, Logo, Telefon Standı) Beyaz Smart PLA ve temel hesap ayarlarına çekildi; Logo 15 g. Süreler değişmedi, maliyetler yeniden hesaplandı. Firmaların kendi renkleri olduğu gibi kaldı.']],
@@ -3797,8 +3821,8 @@ const PAGES=[
   ['expenses','Masraflar','M3 7h18v12a1 1 0 01-1 1H4a1 1 0 01-1-1zM3 7l2-3h14l2 3M16 13h2'],
   ['library','Kütüphane','M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5zM4 19.5A2.5 2.5 0 006.5 22H20v-5M9 7h7M9 11h5'],
   ['prints','Baskılar','M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5'],
-  ['depot','Depo','M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1zM7 21v-8h10v8M7 17h10'],
   ['history','Yazdırma geçmişi','M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2'],
+  ['depot','Depo','M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1zM7 21v-8h10v8M7 17h10'],
   ['settings','Ayarlar','M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z']
 ];
 const ECATS=['Filament','Elektrik','Kargo / Paket','Ekipman','Diğer'];
@@ -10521,7 +10545,7 @@ async function sbPull(){
 setInterval(()=>{if(document.visibilityState!=='hidden')sbPull()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-SBP.at>30000)sbPull()});
 /* ---------- Yazdırma geçmişi sayfası ---------- */
-const HIST={jobs:null,at:0,busy:false,err:''};let HSANIM=false;
+const HIST={jobs:null,at:0,busy:false,err:''};let HSANIM=false,HSF='all',HSN=30;
 /* Yazıcı geçmişi defterde ortak tutulur: eklentiyi okuyan her bilgisayar (Mac, Asus) yazar; telefon dahil her yerden görünür */
 const PH_ID='printer_hist';
 const phDoc=()=>S.settings.find(x=>x.id===PH_ID)||{id:PH_ID,jobs:[],last:null};
@@ -10585,20 +10609,41 @@ function renderHistory(){
   const L=[...M.values()].sort((a,b)=>(b.end||b.start)-(a.end||a.start));
   if(HIST.busy&&!L.length){$('hsList').innerHTML='<div class="soon"><b>Yazdırma geçmişi okunuyor…</b></div>';return}
   if(!L.length){$('hsList').innerHTML=`<div class="soon"><b>Henüz yazıcıdan gelen baskı yok.</b><p>${st&&st.connected?'Eklenti çalışmaya başladığından beri biten baskı olmamış. Yazıcıda baskı başlayınca burada görünür.':'Yazıcıya bağlanınca biten baskılar burada listelenir. Daha eskileri için ana sayfadaki “Bambu’dan baskı aktar” kutusuna yazdırma geçmişinin ekran görüntüsünü bırakabilirsin.'}</p></div>`;return}
-  const tot=L.reduce((a,x)=>a+x.sec,0),gr=L.reduce((a,x)=>a+x.grams,0),inB=L.filter(x=>x.rec).length,t=todayISO();
-  const byDay=new Map();L.forEach(x=>{const d=iso(new Date(x.end||x.start));if(!byDay.has(d))byDay.set(d,[]);byDay.get(d).push(x)});
-  let i=0;
-  $('hsList').innerHTML=`<p class="hs-sum"><b>${L.length} baskı</b> · ${hrs(tot)}${gr?` · ${fmtG(gr)}`:''} · ${inB===L.length?'hepsi deftere yazıldı':`<b>${L.length-inB}</b> tanesi deftere yazılmadı`}</p>`+[...byDay.entries()].map(([d,xs])=>`<section class="prday"><div class="prday-h"><h3>${d===t?'Bugün':d===addDays(t,-1)?'Dün':new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(D(d))}</h3><span>${xs.length} baskı · ${hrs(xs.reduce((a,x)=>a+x.sec,0))}</span><i></i></div>
-    ${xs.map(x=>{const [rc,rt]=hsRes(x.res),r=x.rec,o=r&&r.orderId&&S.orders.find(y=>y.id===r.orderId);
-      const book=r?(r.run?'<span class="chip today">Sonucu bekliyor</span>':`<span class="chip info">Deftere yazıldı${o?' · '+esc(o.cust||''):''}</span>`):'<span class="chip">Deftere yazılmadı</span>';
-      return `<div class="hj${anim?' anim':''}" style="--i:${i++}"${r?` data-hsrec="${esc(r.id)}" role="button" tabindex="0"`:''}>
-        <span class="hj-c">${(x.hex.length?x.hex:['']).slice(0,4).map(h=>`<i style="background:${h?esc(h.slice(0,9)):'var(--line-2)'}"></i>`).join('')}</span>
-        <span class="hj-m"><b>${esc(x.name)}</b><small>${x.start?hsHM(x.start):'?'}${x.end?' – '+hsHM(x.end):''} · ${hrs(x.sec)}${x.grams?' · '+fmtG(x.grams):''}${x.late?' · bilgisayar kapalıyken bitti':''}</small></span>
-        <span class="hj-a"><span class="chip ${rc}">${rt}</span>${book}${!r&&x.j?`<button type="button" class="btn soft" data-hsadd="${esc(x.id)}">Deftere ekle</button>`:''}</span></div>`}).join('')}</section>`).join('');
+  const tot=L.reduce((a,x)=>a+x.sec,0),gr=L.reduce((a,x)=>a+x.grams,0),inB=L.filter(x=>x.rec).length;
+  // Bambu Studio’daki gibi kart ızgarası
+  const pname=(()=>{const pr=(st&&st.printer)||(LS&&LS.printer);return pr?[pr.name,pr.model&&`(${pr.model})`].filter(Boolean).join(''):''})();
+  const live=st&&st.connected&&st.job&&st.state!=='idle'&&st.state!=='finished'?st.job:null;
+  const resOf=x=>{const a=String(x.res||'').toLowerCase();return a.includes('fail')?['bad','Başarısız']:a.includes('cancel')||a.includes('iptal')?['bad','İptal Edildi']:['ok','Başarılı']};
+  const F=HSF||'all',pass=x=>F==='all'?true:F==='ok'?resOf(x)[0]==='ok':F==='bad'?resOf(x)[0]==='bad':!x.rec;
+  const LL=L.filter(pass),shown=LL.slice(0,HSN);
+  const ymd=ms=>{const d=new Date(ms);return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+  const plateOf=n=>{const m=/plate[_ ]?(\d+)/i.exec(n||'');return m?+m[1]:1};
+  const visOf=r=>{try{if(!r||!r.orderId)return null;const o=S.orders.find(y=>y.id===r.orderId);if(!o)return null;const g=libFind(o.item);if(!g||!g.firms)return null;const m=g.firms[lc(String(o.cust||'').trim())];const pid=r.part||r.lib;return m&&m.vis&&pid&&m.vis[pid]?m.vis[pid].id:null}catch(e){return null}};
+  const dur=sec=>sec>=3600?`${(sec/3600).toFixed(1).replace('.',',')} sa`:`${Math.max(1,Math.round(sec/60))} dk`;
+  const th=(name,hex,vid)=>`<div class="hc-th">${vid?`<img data-vis="${esc(vid)}" alt="" hidden>`:''}<div class="fm-art">${prodArt(name,hex.length?hex:['#8E97A8'],'')}</div>`;
+  const hcard=(x,k)=>{const [rc,rt]=resOf(x),r=x.rec,o=r&&r.orderId&&S.orders.find(y=>y.id===r.orderId);
+    return `<article class="hc${anim?' anim':''}" style="--i:${k}"${r?` data-hsrec="${esc(r.id)}" role="button" tabindex="0"`:''} aria-label="${esc(x.name)}">
+      ${th(x.name,x.hex,visOf(r))}<span class="hc-bd">Plaka ${plateOf(x.name)}</span>${x.hex.length?`<span class="hc-sw">${x.hex.slice(0,4).map(h=>`<i style="background:${esc(h.slice(0,9))}"></i>`).join('')}</span>`:''}</div>
+      <b class="hc-n" title="${esc(x.name)}">${esc(x.name)}</b>
+      <div class="hc-m"><span><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${dur(x.sec)}</span>${x.grams?`<span>${fmtG(x.grams)}</span>`:''}${pname?`<span><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>${esc(pname)}</span>`:''}</div>
+      <div class="hc-f"><span>${x.start||x.end?ymd(x.start||x.end):''}</span><b class="hc-r ${rc}">${rt}</b></div>
+      <div class="hc-b">${r?(r.run?'<span class="chip today">Sonucu bekliyor</span>':`<span class="chip info">Deftere yazıldı${o?' · '+esc(o.cust||''):''}</span>`):(x.j?`<button type="button" class="btn soft" data-hsadd="${esc(x.id)}">Deftere ekle</button>`:'<span class="chip">Deftere yazılmadı</span>')}</div></article>`};
+  const liveCard=live?`<article class="hc live"><div class="hc-th">${`<div class="fm-art">${prodArt(live.name||'',['#8E97A8'],'')}</div>`}<span class="hc-bd">Plaka ${plateOf(live.name)}</span><div class="hc-pg"><i style="width:${Math.max(0,Math.min(100,+live.percent||0))}%"></i></div></div>
+      <b class="hc-n" title="${esc(live.name||'Baskı')}">${esc(live.name||'Baskı')}</b>
+      <div class="hc-m"><span>%${Math.round(+live.percent||0)}</span>${live.remainingMin>0?`<span><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${hm(live.remainingMin/60)} kaldı</span>`:''}${pname?`<span><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>${esc(pname)}</span>`:''}</div>
+      <div class="hc-f"><span>${live.endsAt?'bitiş '+fmtClock(new Date(live.endsAt)):''}</span><b class="hc-r run">${st.state==='paused'?'Duraklatıldı':'Yazdırılıyor'}</b></div></article>`:'';
+  const fb=(k,l,n)=>`<button type="button" class="chipbtn${F===k?' on':''}" data-hsf="${k}" aria-pressed="${F===k}">${l}<small>${n}</small></button>`;
+  $('hsList').innerHTML=`<div class="hs-bar2"><p class="hs-sum"><b>${L.length} baskı</b> · ${hrs(tot)}${gr?` · ${fmtG(gr)}`:''} · ${inB===L.length?'hepsi deftere yazıldı':`<b>${L.length-inB}</b> tanesi deftere yazılmadı`}</p>
+    <div class="hs-fl" role="group" aria-label="Süz">${fb('all','Tümü',L.length)}${fb('ok','Başarılı',L.filter(x=>resOf(x)[0]==='ok').length)}${fb('bad','İptal / hata',L.filter(x=>resOf(x)[0]==='bad').length)}${fb('nob','Deftere yazılmayan',L.length-inB)}</div></div>
+    <div class="hg">${F==='all'?liveCard:''}${shown.map((x,k)=>hcard(x,k)).join('')||'<p class="hs-sum">Bu süzgeçte baskı yok.</p>'}</div>
+    ${LL.length>shown.length?`<div class="more"><button type="button" class="btn" data-hsmore>Daha fazla göster (${LL.length-shown.length})</button></div>`:''}`;
+  try{loadVis($('hsList'))}catch(e){}
 }
 $('hsRefresh').addEventListener('click',()=>{prnConnect();histLoad();sbPull();toast('Yazıcı yeniden okunuyor')});
 $('hsStatus').addEventListener('click',e=>{if(e.target.closest('#hsConn')){prnConnect();histLoad()}});
 $('hsList').addEventListener('click',e=>{
+  const hf=e.target.closest('[data-hsf]');if(hf){HSF=hf.dataset.hsf;HSN=30;HSANIM=true;renderHistory();return}
+  if(e.target.closest('[data-hsmore]')){HSN+=30;renderHistory();return}
   const a=e.target.closest('[data-hsadd]');if(a){const j=(HIST.jobs||[]).find(x=>x.id===a.dataset.hsadd)||SBP.jobs.find(x=>x.id===a.dataset.hsadd)||(phDoc().jobs||[]).find(x=>x.id===a.dataset.hsadd);if(!j)return;
     if(S.prints.some(p=>p.pjob===j.id)){toast('Bu baskı zaten defterde');return}
     const rec=prnNewRec(j,0);rec.pdone=+j.endedAt||Date.now();rec.pres=j.result||'';if(j.endedAt&&j.startedAt)rec.sec=Math.max(60,Math.round((j.endedAt-j.startedAt)/1000));
