@@ -2256,6 +2256,12 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .pn-fa i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
 .pn-ft{flex-wrap:wrap;gap:6px}.pn-ft .pn-bt{padding:6px 9px}
 @media (max-width:760px){.pn-mt{top:auto;bottom:56px;grid-auto-flow:column}}
+.pn-oi{position:absolute;left:12px;bottom:56px;display:flex;align-items:flex-start;gap:10px;background:rgba(35,35,39,.94);border-radius:8px;border-left:6px solid var(--pg);padding:9px 10px 10px 14px;color:#EDEDF0;font-size:.86rem;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pnIn .3s;max-width:calc(100% - 380px)}
+.pn-oi.min{border-left:0;padding:0;background:transparent;box-shadow:none}
+.pn-oit{display:grid;min-width:0}.pn-oit span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn-oit b{font-weight:500}
+.pn-oix{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#4A4A52;color:#E6E6E9;cursor:pointer;font-size:.95rem;transition:background .2s}.pn-oix:hover{background:#5A5A62}
+.pn-oib{width:34px;height:34px;border:0;border-radius:8px;background:rgba(35,35,39,.85);color:#E6E6E9;font-size:1.05rem;cursor:pointer}
+@media (max-width:760px){.pn-oi{max-width:calc(100% - 24px);font-size:.76rem;bottom:52px}.pn-mt{bottom:auto;top:12px;right:12px;left:auto}.pn-sc{top:62px}}
 .pn-bl{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;pointer-events:none;max-width:calc(100% - 380px)}
 .pn-bl>*{pointer-events:auto}
 .pn-fb{width:34px;height:34px;border:0;border-radius:8px;background:rgba(35,35,39,.85);color:#E6E6E9;font-size:1rem;cursor:pointer}
@@ -3655,8 +3661,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.52',VERDATE='29 Kasım 2026';
+const VERSION='2.53',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.53',['Boyama ekranında Bambu’daki gibi nesne bilgisi: ad, boyut (X × Y × Z mm), hacim (mm³) ve üçgen sayısı; döndürünce boyut güncellenir. ✕ ile küçültülür.','Daha ayrıntılı modeller açılır: 2 milyon üçgene, 150 MB dosyaya kadar.']],
   ['2.52',['Yazdırma geçmişi Bambu Studio’daki gibi: kart ızgarası (görsel, ad, süre, gram, yazıcı, plaka, tarih, Başarılı / İptal Edildi / Yazdırılıyor). Menüde Baskılar’ın hemen altında. Üstte süzgeç: Tümü · Başarılı · İptal/hata · Deftere yazılmayan.','Deftere yazılmış baskılarda, o firmaya 3D boyadığın ürün görseli kartta görünür; yoksa ürünün filament renklerinde çizimi.']],
   ['2.51',['Boyamada “Tümünü boya”: modelin tamamı seçili filamentle bir tıkta boyanır.','Bambu Studio’daki gibi döndürme: soldaki araç çubuğundan Döndür (R) → X/Y/Z halkalarını sürükle ya da açı yaz, ±90° düğmeleri; Yüzeye yasla (F) → düz bir yüzeye tıkla, o yüzey plakaya yatar. Duruş görselle birlikte kaydedilir; “Döndürmeyi sıfırla” ile ilk hâline döner.']],
   ['2.50',['Çeşitler: aynı ürünün farklı kopyaları ayrı tutulur (ör. 2 logodan biri kalemlik, biri stand için; sarısı farklı). Firma sayfasında ürünü ✎ ile aç → “1 tanesini ayrı çeşit yap”; ya da sipariş girerken Renk ve filament’te “⑂ Ayır”. Her çeşidin adı, rengi, gramı, süresi, ölçü notu ve görseli ayrı; üretim ve maliyet çeşit çeşit sayılır.']],
@@ -8658,6 +8665,7 @@ async function openPaint(gid,fk,pid){
     <button type="button" class="pn-hb" data-pnclose><em>Vazgeç</em><span class="pn-xm">✕</span></button><button type="button" class="pn-ok" data-psave>Kaydet</button></div>
   <div class="pn-m"><div class="pn-vw"><div class="pn-c" id="pnCanvas"><div class="pn-load" id="pnLoad"><div><i class="pn-spin"></i>Yükleniyor…</div></div></div>
     <div class="pn-mt" id="pnModes" role="toolbar" aria-label="Araçlar" hidden><button type="button" data-pmode="paint" title="Renk boyama (N)" aria-label="Renk boyama"><svg viewBox="0 0 24 24">${PN_IC.fill}</svg></button><button type="button" data-pmode="rot" title="Döndür (R)" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg></button><button type="button" data-pmode="lay" title="Yüzeye yasla (F)" aria-label="Yüzeye yasla"><svg viewBox="0 0 24 24"><path d="M5 15 12 8l7 7z"/><path d="M3 19h18"/></svg></button></div>
+    <div class="pn-oi" id="pnObj" hidden></div>
     <div class="pn-bl"><button type="button" class="pn-fb" data-pundo title="Geri al (⌘Z)" aria-label="Geri al">↶</button><button type="button" class="pn-fb" data-preset title="Görünümü sıfırla (0)" aria-label="Görünümü sıfırla">⟲</button><span id="pnInfo"></span></div>
     <div class="pn-sc" id="pnScope" hidden>Yeni model kimin için?<button type="button" data-pscope="firm">Sadece ${esc(f.name)}</button><button type="button" data-pscope="all">Tüm firmalar</button></div></div>
     <div class="pn-p" id="pnPanel" hidden></div></div>`;
@@ -8765,12 +8773,16 @@ async function pnShow(geo0,ref,sp){
   // Üçgen verisi + plakaya oturtma (her döndürmeden sonra yeniden)
   const pa=bg.attributes.position.array,cen=new Float32Array(nt*3),nrm=new Float32Array(nt*3),ar=new Float32Array(nt);
   const place=()=>{bg.computeBoundingBox();const b0=bg.boundingBox,c=new T.Vector3();b0.getCenter(c);bg.translate(-c.x,-b0.min.y,-c.z);bg.computeVertexNormals();bg.computeBoundingBox();bg.computeBoundingSphere();
-    bb.copy(bg.boundingBox);hy=(bb.max.y-bb.min.y)/2;R=bg.boundingSphere.radius||1;C0.set(0,hy,0);holder.position.copy(C0);mesh.position.set(0,-hy,0);
+    bb.copy(bg.boundingBox);hy=(bb.max.y-bb.min.y)/2;if(typeof objPaint==='function')try{objPaint()}catch(e){}R=bg.boundingSphere.radius||1;C0.set(0,hy,0);holder.position.copy(C0);mesh.position.set(0,-hy,0);
     for(let t=0;t<nt;t++){const o=t*9;for(let k=0;k<3;k++)cen[t*3+k]=(pa[o+k]+pa[o+3+k]+pa[o+6+k])/3;const ax=pa[o+3]-pa[o],ay=pa[o+4]-pa[o+1],az=pa[o+5]-pa[o+2],bx=pa[o+6]-pa[o],by=pa[o+7]-pa[o+1],bz=pa[o+8]-pa[o+2];let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1;ar[t]=l/2;nrm[t*3]=nx/l;nrm[t*3+1]=ny/l;nrm[t*3+2]=nz/l}
     cam.near=R/200;cam.far=R*60;cam.updateProjectionMatrix();
     const fs=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z),S=Math.max(40,Math.ceil(fs*1.7/10)*10);pl.scale.set(S,S,1);if(gr){plate.remove(gr);gr.geometry.dispose()}gr=new T.GridHelper(S,S/10,0x606068,0x4C4C53);gr.position.y=-.02;plate.add(gr);
     if(bg.computeBoundsTree)try{bg.computeBoundsTree()}catch(e){console.warn(e)}};
-  place();home();
+  const OBJ=(()=>{const P0=geo0.pos,I0=geo0.idx;let v=0;for(let t=0;t<I0.length;t+=3){const a=I0[t]*3,b=I0[t+1]*3,c=I0[t+2]*3;v+=P0[a]*(P0[b+1]*P0[c+2]-P0[b+2]*P0[c+1])-P0[a+1]*(P0[b]*P0[c+2]-P0[b+2]*P0[c])+P0[a+2]*(P0[b]*P0[c+1]-P0[b+1]*P0[c])}return{vol:Math.abs(v)/6,tris:I0.length/3}})();
+  const objPaint=()=>{const el=$('pnObj');if(!el)return;let off=false;try{off=localStorage.getItem('atl-pn-objoff')==='1'}catch(e){}
+    const f4=v=>String(+v.toFixed(4)).replace('.',','),sx=bb.max.x-bb.min.x,sy=bb.max.z-bb.min.z,sz=bb.max.y-bb.min.y;el.hidden=false;el.classList.toggle('min',off);
+    el.innerHTML=off?`<button type="button" class="pn-oib" data-pobj title="Nesne bilgisi" aria-label="Nesne bilgisini göster">ⓘ</button>`:`<div class="pn-oit"><span>Nesne adı: <b>${esc(ref.name||'Model')}</b></span><span>Boyut: <b>${f4(sx)} x ${f4(sy)} x ${f4(sz)} mm</b></span><span>Hacim: <b>${f4(+OBJ.vol.toFixed(1))} mm³</b></span><span>Üçgenler: <b>${OBJ.tris}</b></span></div><button type="button" class="pn-oix" data-pobj title="Gizle" aria-label="Nesne bilgisini gizle">✕</button>`};
+  place();home();objPaint();
   const rotBy=dq=>{bg.applyQuaternion(dq);Q.premultiply(dq).normalize();place();ctl.target.copy(C0);ctl.update();hov=null;if(typeof pvClear==='function')pvClear();PNT.dirty=true;$('pnPanel')&&pnPanel()};
   // Döndürme halkaları (Bambu: X kırmızı, Y yeşil, Z mavi — Z yukarı)
   let tcx=null,tch=null;if(TC){try{tcx=new TC(cam,rd.domElement);tcx.setMode('rotate');tcx.setSpace('local');tcx.setRotationSnap(null);tcx.attach(piv);tch=tcx.getHelper?tcx.getHelper():tcx;sc.add(tch);tcx.size=1.9;{const rm=[];tch.traverse(o=>{if(o.name==='E'||o.name==='XYZE')rm.push(o)});rm.forEach(o=>o.parent&&o.parent.remove(o))}tcx.enabled=false;tch.visible=false;
@@ -8840,7 +8852,7 @@ async function pnShow(geo0,ref,sp){
     removeFil(i){pushU();for(let t=0;t<nt;t++){if(face[t]===i)face[t]=0;else if(face[t]>i)face[t]--}PNT.pal.splice(i,1);PNT.ci=Math.min(PNT.ci,PNT.pal.length-1);mkLin();pvClear();all();PNT.dirty=true},
     clear(){pushU();face.fill(0);pvClear();all();PNT.dirty=true},
     fillAll(){const ci=PNT.erase?0:PNT.ci;pushU();face.fill(ci);pvClear();all();PNT.dirty=true},
-    setMode,rotAxis(ax,deg){const v={x:[1,0,0],y:[0,0,-1],z:[0,1,0]}[ax];if(!v||!deg)return;rotBy(new T.Quaternion().setFromAxisAngle(new T.Vector3(...v),deg*Math.PI/180))},
+    obj:()=>objPaint(),setMode,rotAxis(ax,deg){const v={x:[1,0,0],y:[0,0,-1],z:[0,1,0]}[ax];if(!v||!deg)return;rotBy(new T.Quaternion().setFromAxisAngle(new T.Vector3(...v),deg*Math.PI/180))},
     rotReset(){if(Q.angleTo(new T.Quaternion())<1e-6)return;rotBy(Q.clone().invert());Q.identity()},
     rotDeg(){const e=new T.Euler().setFromQuaternion(new T.Quaternion(-Math.SQRT1_2,0,0,Math.SQRT1_2).invert().multiply(Q).multiply(new T.Quaternion(-Math.SQRT1_2,0,0,Math.SQRT1_2)),'XYZ');return[e.x,e.y,e.z].map(a=>Math.round(a*180/Math.PI)+0)},
     gap(){pushU();const n=gapFill();if(n){PNT.dirty=true;toast(`${nf.format(n)} küçük boşluk dolduruldu`)}else{PNT.undo.pop();toast('Doldurulacak boşluk bulunamadı')}},
@@ -8850,15 +8862,15 @@ async function pnShow(geo0,ref,sp){
       sc.background=BGC;plate.visible=true;if(tch)tch.visible=tv;PNT.sec=s0;PNT.hview=hv;rd.setSize(ow,oh);cam.aspect=ow/oh;cam.updateProjectionMatrix();cam.position.copy(pc);ctl.target.copy(pt);setView();return u},
     data(){return{v:2,model:ref.id,n:nt,rot:Q.toArray().map(x=>+x.toFixed(6)),d:rleEnc(face),pal:PNT.pal.map(c=>({hex:c.hex,cid:c.cid,name:c.name}))}},
     dispose(){alive=false;ro.disconnect();ctl.dispose();try{tcx&&tcx.detach();tcx&&tcx.dispose()}catch(e){}try{bg.disposeBoundsTree&&bg.disposeBoundsTree()}catch(e){}bg.dispose();mat.dispose();rd.dispose();rd.domElement.remove()}};
-  $('pnInfo').innerHTML=`${esc(ref.name||'Model')} · ${nf.format(nt)} yüzey<span class="pn-hn"> · ${PN_COARSE?'modele dokun: boya · boşlukta kaydır: döndür':'sol tık: boya · Shift: sil · boşlukta sürükle: döndür'}</span>`;
+  $('pnInfo').innerHTML=`<span class="pn-hn">${PN_COARSE?'modele dokun: boya · boşlukta kaydır: döndür':'sol tık: boya · Shift: sil · boşlukta sürükle: döndür'}</span>`;
   PNT.mode='paint';pnPanel();setView();PNT.ready=true;
 }
 function pnSync(k){const P=PNT,r=document.querySelector(`#pnPanel [data-pk="${k}"]`),n=document.querySelector(`#pnPanel [data-pn="${k}"]`);if(r)r.value=P[k];if(n)n.value=pnFmt(P[k],PN_SL[k][4])+(k==='spin'?' °/s':'')}
 async function pnLoadFile(file){
-  if(!file||!PNT)return;if(file.size>40*1024*1024){toast('Dosya çok büyük (en fazla 40 MB)');return}
+  if(!file||!PNT)return;if(file.size>150*1024*1024){toast('Dosya çok büyük (en fazla 150 MB)');return}
   if(PNT.view){PNT.view.dispose();PNT.view=null}PNT.ready=false;$('pnPanel').hidden=true;$('pnCanvas').innerHTML='<div class="pn-load" id="pnLoad"><div><i class="pn-spin"></i>Model okunuyor…</div></div>';
   try{const buf=await file.arrayBuffer(),geo=/\.3mf$/i.test(file.name)?await tmfParse(buf):stlParse(buf),nt=geo.idx.length/3;
-    if(nt>400000)throw new Error(`Model çok ayrıntılı (${nf.format(nt)} üçgen). Bambu Studio’da “Basitleştir” ile 400 binin altına indirip tekrar dene.`);
+    if(nt>2000000)throw new Error(`Model çok ayrıntılı (${nf.format(nt)} üçgen). Bambu Studio’da “Basitleştir” ile 2 milyonun altına indirip tekrar dene.`);
     const pack=await geoPack(geo.pos,geo.idx),id='m'+uid(),ref={id,name:file.name.replace(/\.(stl|3mf)$/i,''),nt,t:Date.now()};
     $('pnLoad').innerHTML='<div><i class="pn-spin"></i>Kaydediliyor…</div>';const ok=await modelPut(id,pack);if(!ok)toast('Model bu cihaza kaydedildi; buluta yüklenemedi (bağlantı?)');
     PNT.newRef=ref;PNT.dirty=true;PNT.undo=[];await pnShow(geo,ref,null);toast(`${ref.name} yüklendi`)}
@@ -8888,6 +8900,7 @@ $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
   if(e.target.closest('[data-pdel]')){if(P.pal.length<2||!P.view)return;const i=P.ci;P.view.removeFil(i);P.add=null;pnPanel();toast(`${i+1}. filament kaldırıldı · o bölgeler 1. filamente döndü`);return}
   const d=e.target.closest('[data-pdep]');if(d){const x=depotPal().find(z=>z.cid===d.dataset.pdep);if(x)pnPick(x.hex,x.cid,x.name);return}
   if(e.target.closest('[data-pgap]')){P.view&&P.view.gap();return}
+  if(e.target.closest('[data-pobj]')){let off=false;try{off=localStorage.getItem('atl-pn-objoff')==='1';localStorage.setItem('atl-pn-objoff',off?'0':'1')}catch(er){}const el=$('pnObj');if(el&&P.view)P.view.obj();return}
   const md=e.target.closest('[data-pmode]');if(md){P.view&&P.view.setMode(md.dataset.pmode);return}
   if(e.target.closest('[data-pall]')){P.view&&P.view.fillAll();toast(`Tamamı ${P.erase?'1. filamentle':`${P.ci+1}. filamentle (${P.pal[P.ci].name})`} boyandı · ⌘Z ile geri al`);return}
   const ro=e.target.closest('[data-prot]');if(ro){const[k,d]=ro.dataset.prot.split(':');P.view&&P.view.rotAxis(k,+d);return}
