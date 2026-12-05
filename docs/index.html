@@ -2168,6 +2168,29 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .fm-b:hover{background:rgba(255,255,255,.26)}.fm-b:active{transform:scale(.97)}.fm-b.pri{background:#fff;color:#4B3BEF}.fm-b.pri:hover{background:#F1EFFF}
 .fm-x{width:38px;height:38px;padding:0;justify-content:center}
 .fm-in{padding:20px 24px 24px;display:grid;gap:18px}
+.fm-kc{position:relative;cursor:pointer;transition:transform .25s,box-shadow .25s;outline:none}
+.fm-kc:hover,.fm-kc:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 22%,transparent)}
+.fm-kb{position:absolute;left:50%;top:-13px;transform:translate(-50%,4px);background:var(--ink);color:var(--bg);font-size:.76rem;font-weight:700;white-space:nowrap;padding:5px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.fm-kc:hover .fm-kb,.fm-kc:focus-visible .fm-kb{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.fm-kb{opacity:1;transform:translate(-50%,0)}}
+.fm-k{padding-top:6px}
+.cddlg{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border-radius:22px;overflow:auto}
+#cdBody{display:grid;gap:14px;padding:22px 24px 20px}
+.cd-h{display:flex;align-items:flex-start;gap:12px}.cd-h>div{flex:1}.cd-h h2{margin:0;font-family:var(--f-display);font-size:1.5rem}.cd-h .date{margin:0}
+.cd-h .x{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--ink)}
+.cd-q{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;justify-self:start}
+.cd-q button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:.84rem;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.cd-q button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.cd-g{display:grid;gap:10px}
+.cd-p{border:1px solid var(--line);border-radius:16px;padding:12px 14px;animation:fadeUp .4s both;animation-delay:calc(var(--i)*60ms)}
+.cd-ph{display:flex;align-items:center;gap:8px}.cd-ph .sp{flex:1}.cd-pt{font-family:var(--f-display);font-size:1.1rem}
+.cd-pm{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mute);font-size:.82rem;margin:4px 0 6px}.cd-pm .df{color:#B7791F;font-weight:700}
+.cd-rows{display:grid;gap:2px;border-top:1px dashed var(--line);padding-top:6px}
+.cd-r{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.88rem;padding:3px 0}.cd-r>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.cd-r small{color:var(--mute)}.cd-r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-u{color:var(--mute);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.cd-r.mute{color:var(--mute)}.cd-r.mute b{color:var(--ink);font-weight:600}
+.cd-sum{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:16px;padding:14px 16px}.cd-sum h3{margin:0 0 6px;font-size:.95rem}.cd-sum hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.cd-r.big b{font-family:var(--f-display);font-size:1.25rem}.cd-r.win{background:#4B3BEF;color:#fff;border-radius:12px;padding:8px 12px;margin-top:6px}.cd-r.win small{color:rgba(255,255,255,.78)}.cd-r.neg b{color:var(--late)}
+.cd-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cd-f .sp{flex:1}
+@media (max-width:640px){#cdBody{padding:18px 14px}.cd-f .help{width:100%}}
 .fm-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .fm-k div{background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-radius:16px;padding:13px 15px;min-width:0;animation:fadeUp .4s both;animation-delay:calc(var(--i)*50ms)}
 .fm-k small{display:block;color:var(--mute);font-size:.8rem}.fm-k b{display:block;font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -3495,6 +3518,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 
 <!-- Müşteri -->
 <dialog id="dFirm" class="fmdlg" aria-labelledby="fmName"><div id="fmBody"></div></dialog>
+<dialog id="dCostD" class="cddlg" aria-labelledby="cdTitle"><div id="cdBody"></div></dialog>
 <dialog id="dPaint" class="pndlg" aria-label="3D görünüm ve boyama"><div id="pnBody"></div></dialog>
 <dialog id="dCust" aria-labelledby="dCustT">
   <form method="dialog" id="fCust" novalidate>
@@ -3657,14 +3681,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.53-1796495334"></script>
+<script src="shim.js?v=2.54-1796496376"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.53',VERDATE='29 Kasım 2026';
+const VERSION='2.54',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.54',['Firma sayfasında “Set maliyeti” kartının üstüne gelince “Maliyeti görüntüle”: setteki her ürün için renkler ve gramları, baskı süresi, elektrik, aşınma, bakım, işçilik, hata payı; altta toplam, fiyat ve kâr. 1 set ya da son siparişin adedi için. Oradan hesaplayıcıya da geçilir.']],
   ['2.53',['Boyama ekranında Bambu’daki gibi nesne bilgisi: ad, boyut (X × Y × Z mm), hacim (mm³) ve üçgen sayısı; döndürünce boyut güncellenir. ✕ ile küçültülür.','Daha ayrıntılı modeller açılır: 2 milyon üçgene, 150 MB dosyaya kadar.']],
   ['2.52',['Yazdırma geçmişi Bambu Studio’daki gibi: kart ızgarası (görsel, ad, süre, gram, yazıcı, plaka, tarih, Başarılı / İptal Edildi / Yazdırılıyor). Menüde Baskılar’ın hemen altında. Üstte süzgeç: Tümü · Başarılı · İptal/hata · Deftere yazılmayan.','Deftere yazılmış baskılarda, o firmaya 3D boyadığın ürün görseli kartta görünür; yoksa ürünün filament renklerinde çizimi.']],
   ['2.51',['Boyamada “Tümünü boya”: modelin tamamı seçili filamentle bir tıkta boyanır.','Bambu Studio’daki gibi döndürme: soldaki araç çubuğundan Döndür (R) → X/Y/Z halkalarını sürükle ya da açı yaz, ±90° düğmeleri; Yüzeye yasla (F) → düz bir yüzeye tıkla, o yüzey plakaya yatar. Duruş görselle birlikte kaydedilir; “Döndürmeyi sıfırla” ile ilk hâline döner.']],
@@ -8497,7 +8522,7 @@ function renderFirm(anim){
       <button type="button" class="mt fm-sp" data-fedit="${esc(p.pid)}" title="Düzenle">${pc?[pc.g?fmtG(pc.g):'',pc.hrs?hm(pc.hrs):'',pc.cost?tl(pc.cost):''].filter(Boolean).join(' · '):'gram ve süre gir'} <span class="fm-pen">✎</span></button>
       <input class="fm-tag" data-ftag="${esc(p.pid)}" value="${esc(f.tags[p.pid]||'')}" placeholder="✎ ölçü / ölçek · ör. 56 mm, %107" aria-label="${esc(sn(p))} için ölçü notu">`}</div></div>`};
   $('fmBody').innerHTML=`<div class="fm-hero"><div class="fm-top"><span class="fav" style="background:${firmCol(f.name)}">${esc(firmIni(f.name))}</span><div><h3 id="fmName">${esc(f.name)}</h3><p>${[esc(g.name),f.nO?`${f.nO} sipariş`:'',f.nS?`${f.nS} satış`:'',f.n?`${nf.format(f.sets)} set`:'henüz sipariş yok',f.first?`ilk ${fmtDay(f.first)}`:'',f.last&&f.last!==f.first?`son ${fmtDay(f.last)}`:''].filter(Boolean).join(' · ')}</p></div><span class="sp"></span><button type="button" class="fm-b pri" data-fnew="${esc(f.key)}">＋ Sipariş</button><button type="button" class="fm-b fm-x" data-fclose aria-label="Kapat">✕</button></div></div>
-    <div class="fm-in"><div class="fm-k">${kp.map((k,i)=>`<div style="--i:${i}" class="${i===3?(f.profit<0?'neg':'win'):''}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
+    <div class="fm-in"><div class="fm-k">${kp.map((k,i)=>i===0&&f.setCost!=null?`<div style="--i:${i}" class="fm-kc" data-fcost role="button" tabindex="0" aria-label="Set maliyetini ayrıntılı görüntüle"><span class="fm-kb">Maliyeti görüntüle ›</span><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`:`<div style="--i:${i}" class="${i===3?(f.profit<0?'neg':'win'):''}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
       <div class="fm-p">${f.parts.map(card).join('')||'<div class="gf-empty">Bu firmanın siparişinde ürün bilgisi yok.</div>'}</div>
       ${f.missing.length?`<div class="fm-miss">Bu firmada yok: ${f.missing.map(m=>`<span class="fpi">${partIcon(m.name)} ${esc(sn(m))}</span>`).join('')}</div>`:''}
       <div class="fm-row"><div><div class="fm-sh">📌 Önemli noktalar</div><div class="fm-nt">${f.notes.map(n=>`<div class="fm-n"><span>${esc(n.t)}</span><button type="button" data-fndel="${esc(n.id)}" aria-label="Notu sil">✕</button></div>`).join('')}
@@ -8505,6 +8530,34 @@ function renderFirm(anim){
         <div><div class="fm-sh">🧾 Siparişler</div>${f.recs.length?f.recs.map(x=>`<button type="button" class="fm-o" data-fref="${x.kind==='s'?'s':'o'}:${x.r.id}"><i class="${x.kind==='s'||x.r.status==='done'?'done':''}"></i><b>${nf.format(+x.r.qty||1)} set</b><small>${x.d?fmtDay(x.d):''} · ${x.kind==='s'?'satış':x.r.status==='done'?'teslim edildi':'açık'}</small><span class="sp"></span><b>${tl(x.kind==='o'?+x.r.price||0:+x.r.amt||0)}</b></button>`).join(''):'<div class="gf-empty">Henüz sipariş yok.</div>'}</div></div></div>`;
   paintTints($('fmBody'));loadVis($('fmBody'));if(!anim)$('fmBody').querySelectorAll('.fm-k div,.fm-pc,.fm-n').forEach(x=>x.style.animation='none');
 }
+/* Firma: set maliyet dökümü (hesaplayıcıdaki gibi, parça parça) */
+let CDQ=1;
+function openCostD(){CDQ=1;renderCostD(true);$('dCostD').showModal()}
+function renderCostD(anim){
+  const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK);if(!f){$('dCostD').close();return}
+  const sn=p=>shortName(p,g),r0=rates(),c=costOfParts(f.parts.map(p=>({...p,target:+p.per||1})));if(!c){$('cdBody').innerHTML='<p class="help">Hesaplanacak parça yok.</p>';return}
+  const last=f.recs[0],lq=last?Math.max(1,+last.r.qty||1):1,q=CDQ,K=[['el','Elektrik'],['wear','Yazıcı aşınması'],['maint','Bakım ve temizlik'],['lab','İşçilik ve paketleme']];
+  const A={fil:0,fail:0,H:0,G:0,el:0,wear:0,maint:0,lab:0};
+  const parts=c.rows.map((x,i)=>{const lib=x.lib||{},base=(x.p.h!=null||x.p.m!=null)?{...lib,h:+x.p.h||0,m:+x.p.m||0}:lib,V=k=>base[k]!=null&&base[k]!==''?+base[k]:+r0[k]||0,n=x.cnt*q,pc=x.pc;
+    const ex=K.map(([k])=>pc.hrs*V(k)),fail=pc.fil*V('fail')/100;A.fil+=pc.fil*n;A.fail+=fail*n;A.H+=pc.hrs*n;A.G+=pc.g*n;K.forEach(([k],j)=>A[k]+=ex[j]*n);
+    return `<section class="cd-p" style="--i:${anim?i:0}"><div class="cd-ph"><span>${partIcon(x.p.name)}</span><b>${esc(sn(x.p))}</b><span class="chip info">sette ×${nf.format(x.cnt)}</span><span class="sp"></span><b class="cd-pt">${tl(pc.cost*n)}</b></div>
+      <div class="cd-pm"><span>${fmtG(pc.g)} filament</span><span>${pc.hrs?hm(pc.hrs):'süre yok'} baskı</span><span>1 adet ${tl(pc.cost)}</span>${n>1?`<span><b>${nf.format(n)} adet:</b> ${fmtG(pc.g*n)} · ${hm(pc.hrs*n)}</span>`:''}${x.p.h!=null||x.p.m!=null?'<span class="df">bu firmaya özel süre</span>':''}</div>
+      <div class="cd-rows"><small class="cd-u">1 adet için</small>${x.fils.map(fl=>{const cc=fl.c&&invGet(fl.c),xs=cc&&invGet(cc.series),nm=cc?cc.name:fl.want?fl.want.col:'Renk seçilmedi';return `<div class="cd-r"><span>${swatch(nm)}${esc(nm)}${xs?` <small>${esc(xs.name)}</small>`:fl.want?' <small>depoda yok</small>':''}<small> · ${fmtG(fl.g)} × ${tl(fl.kg)}/kg</small></span><b>${tl(fl.g/1000*fl.kg)}</b></div>`}).join('')}
+        ${K.map(([k,l],j)=>`<div class="cd-r mute"><span>${l}<small> · ${pc.hrs?hm(pc.hrs):'0'} × ${tl(V(k))}/sa</small></span><b>${tl(ex[j])}</b></div>`).join('')}
+        <div class="cd-r mute"><span>Hata payı<small> · filamentin %${nf.format(V('fail'))}</small></span><b>${tl(fail)}</b></div></div></section>`}).join('');
+  const price=f.setPrice||0,cost=c.cost,prof=price-cost,row=(l,v,sub,cls)=>`<div class="cd-r${cls?' '+cls:''}"><span>${l}${sub?`<small> · ${sub}</small>`:''}</span><b>${tl(v)}</b></div>`;
+  $('cdBody').innerHTML=`<header class="cd-h"><div><p class="date">${esc(f.name)} · ${esc(g.name)}</p><h2 id="cdTitle">Maliyet dökümü</h2></div><button type="button" class="x" data-cdclose aria-label="Kapat">✕</button></header>
+    ${lq>1?`<div class="cd-q" role="group" aria-label="Kaç set için"><button type="button" data-cdq="1" aria-pressed="${q===1}">1 set</button><button type="button" data-cdq="${lq}" aria-pressed="${q===lq}">${nf.format(lq)} set · son sipariş</button></div>`:''}
+    <div class="cd-g">${parts}</div>
+    <section class="cd-sum"><h3>${q>1?`${nf.format(q)} set`:'Set başı'} gider dökümü</h3>
+      ${row('Filament',A.fil,`toplam ${fmtG(A.G)}`)}${K.map(([k,l])=>row(l,A[k],`${hm(A.H)}`)).join('')}${row('Hata payı',A.fail)}
+      <hr>${row(q>1?'Toplam maliyet':'Set maliyeti',cost*q,`${fmtG(A.G)} · ${hm(A.H)} baskı`,'big')}
+      ${price?row(q>1?'Satış':'Set fiyatı',price*q,'',''):''}${price?`<div class="cd-r ${prof<0?'neg':'win'}"><span>Kâr<small> · maliyet üzerine %${cost>0?nf.format(Math.round(prof/cost*100)):0}</small></span><b>${prof<0?'−':''}${tl(Math.abs(prof*q))}</b></div>`:''}</section>
+    <footer class="cd-f"><span class="help">Süre ve gramı firma kartındaki ✎ ile değiştirebilirsin.</span><span class="sp"></span><button type="button" class="btn" data-cdcalc>Hesaplayıcıda aç ›</button><button type="button" class="btn primary" data-cdclose>Tamam</button></footer>`;
+}
+$('dCostD').addEventListener('click',e=>{if(e.target===$('dCostD')||e.target.closest('[data-cdclose]')){$('dCostD').close();return}
+  const q=e.target.closest('[data-cdq]');if(q){CDQ=+q.dataset.cdq||1;renderCostD(false);return}
+  if(e.target.closest('[data-cdcalc]')){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),last=f&&f.recs[0];$('dCostD').close();calcFor(g.name,last?(last.kind==='s'?'s:':'id:')+last.r.id:'')}});
 /* Firma kartında ürün düzenleme: filament, gram, süre */
 let FEDIT=null;
 function feStart(pid){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),p=f&&f.parts.find(x=>x.pid===pid);if(!p)return;const lib=libById(pBase(p))||{};
@@ -8553,7 +8606,7 @@ function feMerge(){const P=FEDIT;if(!P)return;const lib=libById(P.base);
   FEDIT=null;renderFirm();toast('Çeşit ana ürünle birleştirildi')}
 $('dFirm').addEventListener('input',e=>{if(!FEDIT)return;const t=e.target;let hit=true;if(t.matches('[data-feg]'))FEDIT.lines[+t.dataset.feg].g=num(t.value)||0;else if(t.matches('[data-feh]'))FEDIT.h=Math.max(0,Math.round(num(t.value)||0));else if(t.matches('[data-fem]'))FEDIT.m=Math.max(0,Math.round(num(t.value)||0));else if(t.matches('[data-fevn]')){FEDIT.vn=t.value;return}else hit=false;if(hit&&$('feSum'))$('feSum').innerHTML=feSumTxt()});
 $('dFirm').addEventListener('change',e=>{if(FEDIT&&e.target.matches('[data-festd]'))FEDIT.std=e.target.checked});
-$('dFirm').addEventListener('keydown',e=>{if(!FEDIT)return;if(e.key==='Enter'&&e.target.closest('.fe')&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();feSave()}});
+$('dFirm').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-fcost]')){e.preventDefault();openCostD();return}if(!FEDIT)return;if(e.key==='Enter'&&e.target.closest('.fe')&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();feSave()}});
 $('dCalc').addEventListener('close',()=>{try{if($('dFirm').open)renderFirm()}catch(e){}});
 function firmNewOrder(gid,key){
   const g=libById(gid);if(!g)return;const f=grpFirms(g).find(x=>x.key===key);if($('dFirm').open)$('dFirm').close();
@@ -8564,6 +8617,7 @@ function firmNewOrder(gid,key){
   if(f&&f.notes.length)toast('📌 '+f.notes.map(n=>n.t).join(' · '));
 }
 $('dFirm').addEventListener('click',e=>{
+  if(e.target.closest('[data-fcost]')){openCostD();return}
   const fe=e.target.closest('[data-fedit]');if(fe){feStart(fe.dataset.fedit);return}
   if(FEDIT){
     const pk=e.target.closest('[data-fepick]');if(pk){const j=+pk.dataset.fepick,l=FEDIT.lines[j];openPickAll(`${j+1}. renk`,l.c,l.want,r=>{if(!FEDIT)return;l.c=r.c||'';if(r.want&&!r.c)l.want=r.want;else delete l.want;renderFirm()});return}
