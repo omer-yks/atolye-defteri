@@ -2170,14 +2170,15 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .fm-in{padding:20px 24px 24px;display:grid;gap:18px}
 .fm-kc{position:relative;cursor:pointer;transition:transform .25s,box-shadow .25s;outline:none}
 .fm-kc:hover,.fm-kc:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 22%,transparent)}
-.fm-kb{position:absolute;left:50%;top:-13px;transform:translate(-50%,4px);background:var(--ink);color:var(--bg);font-size:.76rem;font-weight:700;white-space:nowrap;padding:5px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;box-shadow:0 6px 16px rgba(0,0,0,.18)}
-.fm-kc:hover .fm-kb,.fm-kc:focus-visible .fm-kb{opacity:1;transform:translate(-50%,0)}
-@media (hover:none){.fm-kb{opacity:1;transform:translate(-50%,0)}}
+.fm-kb{position:absolute;left:50%;top:-15px;transform:translate(-50%,4px);display:flex;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:2}
+.fm-kb button{border:0;background:var(--ink);color:var(--bg);font:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;padding:5px 11px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .2s,background .2s}.fm-kb button:hover{transform:translateY(-1px)}.fm-kb button[data-fcalc]{background:var(--accent);color:#fff}
+.fm-kc:hover .fm-kb,.fm-kc:focus-visible .fm-kb{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+@media (hover:none){.fm-kb{opacity:1;transform:translate(-50%,0);pointer-events:auto}}
 .fm-k{padding-top:6px}
 .cddlg{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border-radius:22px;overflow:auto}
 #cdBody{display:grid;gap:14px;padding:22px 24px 20px}
 .cd-h{display:flex;align-items:flex-start;gap:12px}.cd-h>div{flex:1}.cd-h h2{margin:0;font-family:var(--f-display);font-size:1.5rem}.cd-h .date{margin:0}
-.cd-h .x{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--ink)}
+.cd-h .cd-calc{min-height:36px;padding:6px 14px;font-size:.84rem}.cd-h .x{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--ink)}
 .cd-q{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;justify-self:start}
 .cd-q button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:.84rem;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.cd-q button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .cd-g{display:grid;gap:10px}
@@ -2190,7 +2191,7 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .cd-sum{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:16px;padding:14px 16px}.cd-sum h3{margin:0 0 6px;font-size:.95rem}.cd-sum hr{border:0;border-top:1px solid var(--line);margin:8px 0}
 .cd-r.big b{font-family:var(--f-display);font-size:1.25rem}.cd-r.win{background:#4B3BEF;color:#fff;border-radius:12px;padding:8px 12px;margin-top:6px}.cd-r.win small{color:rgba(255,255,255,.78)}.cd-r.neg b{color:var(--late)}
 .cd-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cd-f .sp{flex:1}
-@media (max-width:640px){#cdBody{padding:18px 14px}.cd-f .help{width:100%}}
+@media (max-width:640px){#cdBody{padding:18px 14px}.cd-h{flex-wrap:wrap}.cd-h .cd-calc{order:3;width:100%}.cd-f .help{width:100%}}
 .fm-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .fm-k div{background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-radius:16px;padding:13px 15px;min-width:0;animation:fadeUp .4s both;animation-delay:calc(var(--i)*50ms)}
 .fm-k small{display:block;color:var(--mute);font-size:.8rem}.fm-k b{display:block;font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -3681,14 +3682,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.54-1796496376"></script>
+<script src="shim.js?v=2.55-1796537388"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.54',VERDATE='29 Kasım 2026';
+const VERSION='2.55',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.55',['Set maliyeti kartında “Maliyeti görüntüle”nin yanında “Hesapla ›”: doğrudan maliyet hesaplamaya gider. Maliyet dökümünün başlığında da “Maliyet hesaplama ›” düğmesi var.']],
   ['2.54',['Firma sayfasında “Set maliyeti” kartının üstüne gelince “Maliyeti görüntüle”: setteki her ürün için renkler ve gramları, baskı süresi, elektrik, aşınma, bakım, işçilik, hata payı; altta toplam, fiyat ve kâr. 1 set ya da son siparişin adedi için. Oradan hesaplayıcıya da geçilir.']],
   ['2.53',['Boyama ekranında Bambu’daki gibi nesne bilgisi: ad, boyut (X × Y × Z mm), hacim (mm³) ve üçgen sayısı; döndürünce boyut güncellenir. ✕ ile küçültülür.','Daha ayrıntılı modeller açılır: 2 milyon üçgene, 150 MB dosyaya kadar.']],
   ['2.52',['Yazdırma geçmişi Bambu Studio’daki gibi: kart ızgarası (görsel, ad, süre, gram, yazıcı, plaka, tarih, Başarılı / İptal Edildi / Yazdırılıyor). Menüde Baskılar’ın hemen altında. Üstte süzgeç: Tümü · Başarılı · İptal/hata · Deftere yazılmayan.','Deftere yazılmış baskılarda, o firmaya 3D boyadığın ürün görseli kartta görünür; yoksa ürünün filament renklerinde çizimi.']],
@@ -8522,7 +8524,7 @@ function renderFirm(anim){
       <button type="button" class="mt fm-sp" data-fedit="${esc(p.pid)}" title="Düzenle">${pc?[pc.g?fmtG(pc.g):'',pc.hrs?hm(pc.hrs):'',pc.cost?tl(pc.cost):''].filter(Boolean).join(' · '):'gram ve süre gir'} <span class="fm-pen">✎</span></button>
       <input class="fm-tag" data-ftag="${esc(p.pid)}" value="${esc(f.tags[p.pid]||'')}" placeholder="✎ ölçü / ölçek · ör. 56 mm, %107" aria-label="${esc(sn(p))} için ölçü notu">`}</div></div>`};
   $('fmBody').innerHTML=`<div class="fm-hero"><div class="fm-top"><span class="fav" style="background:${firmCol(f.name)}">${esc(firmIni(f.name))}</span><div><h3 id="fmName">${esc(f.name)}</h3><p>${[esc(g.name),f.nO?`${f.nO} sipariş`:'',f.nS?`${f.nS} satış`:'',f.n?`${nf.format(f.sets)} set`:'henüz sipariş yok',f.first?`ilk ${fmtDay(f.first)}`:'',f.last&&f.last!==f.first?`son ${fmtDay(f.last)}`:''].filter(Boolean).join(' · ')}</p></div><span class="sp"></span><button type="button" class="fm-b pri" data-fnew="${esc(f.key)}">＋ Sipariş</button><button type="button" class="fm-b fm-x" data-fclose aria-label="Kapat">✕</button></div></div>
-    <div class="fm-in"><div class="fm-k">${kp.map((k,i)=>i===0&&f.setCost!=null?`<div style="--i:${i}" class="fm-kc" data-fcost role="button" tabindex="0" aria-label="Set maliyetini ayrıntılı görüntüle"><span class="fm-kb">Maliyeti görüntüle ›</span><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`:`<div style="--i:${i}" class="${i===3?(f.profit<0?'neg':'win'):''}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
+    <div class="fm-in"><div class="fm-k">${kp.map((k,i)=>i===0&&f.setCost!=null?`<div style="--i:${i}" class="fm-kc" data-fcost role="button" tabindex="0" aria-label="Set maliyetini ayrıntılı görüntüle"><span class="fm-kb"><button type="button" data-fcost tabindex="-1">Maliyeti görüntüle</button><button type="button" data-fcalc tabindex="-1" title="Maliyet hesaplama (hesaplayıcı)">Hesapla ›</button></span><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`:`<div style="--i:${i}" class="${i===3?(f.profit<0?'neg':'win'):''}"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
       <div class="fm-p">${f.parts.map(card).join('')||'<div class="gf-empty">Bu firmanın siparişinde ürün bilgisi yok.</div>'}</div>
       ${f.missing.length?`<div class="fm-miss">Bu firmada yok: ${f.missing.map(m=>`<span class="fpi">${partIcon(m.name)} ${esc(sn(m))}</span>`).join('')}</div>`:''}
       <div class="fm-row"><div><div class="fm-sh">📌 Önemli noktalar</div><div class="fm-nt">${f.notes.map(n=>`<div class="fm-n"><span>${esc(n.t)}</span><button type="button" data-fndel="${esc(n.id)}" aria-label="Notu sil">✕</button></div>`).join('')}
@@ -8546,14 +8548,14 @@ function renderCostD(anim){
         ${K.map(([k,l],j)=>`<div class="cd-r mute"><span>${l}<small> · ${pc.hrs?hm(pc.hrs):'0'} × ${tl(V(k))}/sa</small></span><b>${tl(ex[j])}</b></div>`).join('')}
         <div class="cd-r mute"><span>Hata payı<small> · filamentin %${nf.format(V('fail'))}</small></span><b>${tl(fail)}</b></div></div></section>`}).join('');
   const price=f.setPrice||0,cost=c.cost,prof=price-cost,row=(l,v,sub,cls)=>`<div class="cd-r${cls?' '+cls:''}"><span>${l}${sub?`<small> · ${sub}</small>`:''}</span><b>${tl(v)}</b></div>`;
-  $('cdBody').innerHTML=`<header class="cd-h"><div><p class="date">${esc(f.name)} · ${esc(g.name)}</p><h2 id="cdTitle">Maliyet dökümü</h2></div><button type="button" class="x" data-cdclose aria-label="Kapat">✕</button></header>
+  $('cdBody').innerHTML=`<header class="cd-h"><div><p class="date">${esc(f.name)} · ${esc(g.name)}</p><h2 id="cdTitle">Maliyet dökümü</h2></div><button type="button" class="btn primary cd-calc" data-cdcalc>Maliyet hesaplama ›</button><button type="button" class="x" data-cdclose aria-label="Kapat">✕</button></header>
     ${lq>1?`<div class="cd-q" role="group" aria-label="Kaç set için"><button type="button" data-cdq="1" aria-pressed="${q===1}">1 set</button><button type="button" data-cdq="${lq}" aria-pressed="${q===lq}">${nf.format(lq)} set · son sipariş</button></div>`:''}
     <div class="cd-g">${parts}</div>
     <section class="cd-sum"><h3>${q>1?`${nf.format(q)} set`:'Set başı'} gider dökümü</h3>
       ${row('Filament',A.fil,`toplam ${fmtG(A.G)}`)}${K.map(([k,l])=>row(l,A[k],`${hm(A.H)}`)).join('')}${row('Hata payı',A.fail)}
       <hr>${row(q>1?'Toplam maliyet':'Set maliyeti',cost*q,`${fmtG(A.G)} · ${hm(A.H)} baskı`,'big')}
       ${price?row(q>1?'Satış':'Set fiyatı',price*q,'',''):''}${price?`<div class="cd-r ${prof<0?'neg':'win'}"><span>Kâr<small> · maliyet üzerine %${cost>0?nf.format(Math.round(prof/cost*100)):0}</small></span><b>${prof<0?'−':''}${tl(Math.abs(prof*q))}</b></div>`:''}</section>
-    <footer class="cd-f"><span class="help">Süre ve gramı firma kartındaki ✎ ile değiştirebilirsin.</span><span class="sp"></span><button type="button" class="btn" data-cdcalc>Hesaplayıcıda aç ›</button><button type="button" class="btn primary" data-cdclose>Tamam</button></footer>`;
+    <footer class="cd-f"><span class="help">Süre ve gramı firma kartındaki ✎ ile değiştirebilirsin.</span><span class="sp"></span><button type="button" class="btn" data-cdcalc>Hesaplayıcıda aç ›</button><button type="button" class="btn" data-cdclose>Tamam</button></footer>`;
 }
 $('dCostD').addEventListener('click',e=>{if(e.target===$('dCostD')||e.target.closest('[data-cdclose]')){$('dCostD').close();return}
   const q=e.target.closest('[data-cdq]');if(q){CDQ=+q.dataset.cdq||1;renderCostD(false);return}
@@ -8617,6 +8619,7 @@ function firmNewOrder(gid,key){
   if(f&&f.notes.length)toast('📌 '+f.notes.map(n=>n.t).join(' · '));
 }
 $('dFirm').addEventListener('click',e=>{
+  if(e.target.closest('[data-fcalc]')){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),last=f&&f.recs[0];calcFor(g.name,last?(last.kind==='s'?'s:':'id:')+last.r.id:'');return}
   if(e.target.closest('[data-fcost]')){openCostD();return}
   const fe=e.target.closest('[data-fedit]');if(fe){feStart(fe.dataset.fedit);return}
   if(FEDIT){
