@@ -579,6 +579,46 @@ dialog[open] .dlg-b>*:nth-child(n+7){animation-delay:.4s}
 .quick button[aria-pressed="true"]{background:var(--dc1);border-color:var(--dc1);color:#fff}
 .csum{position:sticky;top:0;display:grid;gap:12px;min-width:0}
 .cfils{display:grid;gap:8px}
+.cmode{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cmseg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px}
+.cmseg button{border:0;background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:.9rem;color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.cmseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#dCalc.grp .cmode{display:none!important}
+.cset{display:none!important}
+#dCalc.setm .cset{display:grid!important;animation:prfIn .3s ease}
+#dCalc.setm .cnoset{display:none!important}
+#dCalc.setm.norow .cfs,#dCalc.setm.norow #cSetDet{display:none!important}
+#dCalc.setm #cToSale{display:none}
+#dCalc.setm{width:min(1240px,calc(100vw - 32px))}
+#dCalc.setm .dlg-b.calc{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+@media (max-width:760px){#dCalc.setm .dlg-b.calc{grid-template-columns:1fr}}
+.cst{display:grid;gap:5px;grid-column:1/-1;container-type:inline-size}
+.csd{display:inline-flex;gap:2px;margin-right:7px;vertical-align:-1px}.csd .swt{margin:0}
+.cst-r{display:grid;grid-template-columns:44px minmax(70px,1fr) 92px minmax(96px,1.4fr) 50px 74px 66px 72px 26px;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:6px 8px;background:var(--surface);cursor:pointer;transition:border-color .2s,background .2s,transform .2s;animation:fadeUp .35s both}
+.cst-r:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.cst-r.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.cst-r:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cst-hd{display:grid;grid-template-columns:44px minmax(70px,1fr) 92px minmax(96px,1.4fr) 50px 74px 66px 72px 26px;gap:8px;padding:0 8px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cst-th{width:44px;height:34px;border-radius:10px;overflow:hidden;background:#2B2D34;display:grid;place-items:center}
+.cst-th img{width:100%;height:100%;object-fit:cover}
+.cst-th i{width:60%;height:58%;border-radius:45%;display:block}
+.cst-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cst-q{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);justify-self:start}
+.cst-q button{border:0;background:transparent;width:28px;height:28px;font-size:1rem;color:var(--mute);cursor:pointer}.cst-q button:hover{background:var(--soft);color:var(--ink)}
+.cst-q b{min-width:24px;text-align:center}
+.cst-c{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:.84rem;min-width:0}.cst-c span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.cst-c .swt{margin:0}
+.cst-c .miss{color:#B7791F;font-weight:700}
+.cst-r>span:not(.cst-th):not(.cst-q):not(.cst-c),.cst-r>b{font-size:.86rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cst-x{border:0;background:transparent;color:var(--mute);width:28px;height:28px;border-radius:8px;cursor:pointer}.cst-x:hover{background:var(--soft);color:var(--late)}
+.cst-busy{color:var(--mute);font-size:.82rem;display:inline-flex;gap:6px;align-items:center}.cst-busy:before{content:"";width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:pnspin .8s linear infinite}
+.cst-e{grid-column:1/-1;border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--mute);font-size:.9rem;line-height:1.5}
+.cst-a{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.cst-a small{color:var(--mute);font-weight:600;margin-left:4px}
+.cset-d{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:18px;padding:14px 16px 4px;background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.cset-d .cst-da{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#dCalc.setm .cfs{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-top:0;border-radius:0 0 18px 18px;padding:4px 16px 14px;margin-top:-18px;background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+#dCalc.setm .cset-d{border-radius:18px 18px 0 0;border-bottom:0}
+@container (max-width:660px){.cst-hd{display:none}.cst-r{grid-template-columns:46px minmax(0,1fr) auto 28px;grid-template-areas:"t n q x" "t c c c" "t m m m";row-gap:3px}.cst-th{grid-area:t;width:46px;height:46px}.cst-n{grid-area:n}.cst-q{grid-area:q}.cst-x{grid-area:x}.cst-c{grid-area:c}.cst-r .cst-mm{grid-area:m;display:flex!important;gap:10px;color:var(--mute);font-size:.8rem}.cst-r>.cst-g,.cst-r>.cst-t,.cst-r>.cst-u,.cst-r>.cst-tt{display:none}}
+.cst-mm{display:none!important}
 #dCalc.grp .csx{display:none!important}
 #cGrp{display:none}
 #dCalc.grp #cGrp{display:grid}
@@ -3233,13 +3273,16 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
           <div id="cImpOut" class="w" style="display:contents"></div>
         </div>
         <div class="sec">
-          <span class="sec-h">Ürün</span>
-          <div class="f"><label for="cName">Ürün adı</label><input id="cName" list="libList" autocomplete="off" placeholder="ör. Kalemlik"></div>
-          <div class="f"><label for="cQty">Adet</label><input id="cQty" inputmode="numeric" value="1"></div>
-          <div class="f w csx"><label for="cGroup">Grup</label><select id="cGroup"></select><span class="help">Bir gruba eklersen kütüphanede o grubun başlığı altında görünür.</span></div>
+          <span class="sec-h">Ürün <em>tek mi, set mi?</em></span>
+          <div class="f w cmode" id="cModeBox"><div class="cmseg" role="group" aria-label="Tek ürün mü, set mi?"><button type="button" data-cmode="one" aria-pressed="true">Tek ürün</button><button type="button" data-cmode="set" aria-pressed="false">Set</button></div><span class="help" id="cModeHelp">Set: birden çok farklı ürünü (ör. 7 farklı kuş) birlikte hesapla</span></div>
+          <div class="f"><label for="cName" id="cNameL">Ürün adı</label><input id="cName" list="libList" autocomplete="off" placeholder="ör. Kalemlik"></div>
+          <div class="f"><label for="cQty" id="cQtyL">Adet</label><input id="cQty" inputmode="numeric" value="1"></div>
+          <div class="f w csx cnoset"><label for="cGroup">Grup</label><select id="cGroup"></select><span class="help">Bir gruba eklersen kütüphanede o grubun başlığı altında görünür.</span></div>
         </div>
         <div class="sec" id="cGrp"></div>
-        <div class="sec csx">
+        <div class="sec cset" id="cSet"></div>
+        <div class="sec cset cset-d" id="cSetDet"></div>
+        <div class="sec csx cfs">
           <span class="sec-h">Filament ve süre <em>1 adet için</em></span>
           <div class="f w"><span class="lab" id="cTypeL">Filament türü</span><div class="cats" id="cTypes" role="group" aria-labelledby="cTypeL"></div></div>
           <div class="f w"><span class="lab">Renkler ve gramlar</span><div class="cfils" id="cFils"></div><div class="cftot" id="cFilTot" aria-live="polite"></div><span class="help" id="cInvHint">Depoya filament ekleyince renkler buradan seçilir; satışta kullanılan gram depodan düşer.</span></div>
@@ -3261,7 +3304,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
         <div class="sec csx">
           <span class="sec-h">Kâr ve fiyat</span>
           <div class="f"><label for="cMargin">Kâr marjı (%)</label><input id="cMargin" inputmode="decimal"></div>
-          <div class="f"><label for="cOwn">Benim satış fiyatım (₺)</label><input id="cOwn" inputmode="decimal" placeholder="Boşsa önerilen fiyat"></div>
+          <div class="f"><label for="cOwn" id="cOwnL">Benim satış fiyatım (₺)</label><input id="cOwn" inputmode="decimal" placeholder="Boşsa önerilen fiyat"></div>
           <div class="quick w" id="cQuick" role="group" aria-label="Hazır kâr marjları"></div>
         </div>
       </div>
@@ -3682,14 +3725,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.55-1796537388"></script>
+<script src="shim.js?v=2.56-1796538410"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.55',VERDATE='29 Kasım 2026';
+const VERSION='2.56',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.56',['Hesapla’da “Tek ürün / Set”: Set’i seçince setteki farklı ürünler tablo olarak hesaplanır (ör. Kuş Seti: 7 farklı kuş).','Her ekran görüntüsü 1 ürün: birden çok görüntü bırak ya da yapıştır, her biri ayrı satır olur; gram, renk ve süre yapay zekâyla okunur.','Satıra dokununca altta o ürünün tüm ayarları açılır (ad, sette kaç adet, renkler, gram, süre, görüntüyü değiştir). Sağda set içeriği, set maliyeti, fiyat ve kâr.','Kaydedince her ürün kütüphaneye ayrı ürün, set de onları içeren grup olarak kaydolur.']],
   ['2.55',['Set maliyeti kartında “Maliyeti görüntüle”nin yanında “Hesapla ›”: doğrudan maliyet hesaplamaya gider. Maliyet dökümünün başlığında da “Maliyet hesaplama ›” düğmesi var.']],
   ['2.54',['Firma sayfasında “Set maliyeti” kartının üstüne gelince “Maliyeti görüntüle”: setteki her ürün için renkler ve gramları, baskı süresi, elektrik, aşınma, bakım, işçilik, hata payı; altta toplam, fiyat ve kâr. 1 set ya da son siparişin adedi için. Oradan hesaplayıcıya da geçilir.']],
   ['2.53',['Boyama ekranında Bambu’daki gibi nesne bilgisi: ad, boyut (X × Y × Z mm), hacim (mm³) ve üçgen sayısı; döndürünce boyut güncellenir. ✕ ile küçültülür.','Daha ayrıntılı modeller açılır: 2 milyon üçgene, 150 MB dosyaya kadar.']],
@@ -5521,7 +5565,7 @@ async function cImpFiles(list,append){
   plates.forEach((p,i)=>{p.label=`${i+1}. tabla`});
   const sel=new Set(prev?[...prev.sel]:[]);for(let i=prev?prev.plates.length:0;i<plates.length;i++)sel.add(i);
   const one=plates.length===1;
-  CIMP={plates,sel,n:prev?prev.n:(one?Math.max(1,(plates[0].objects||[]).length||1):1)};
+  CIMP={plates,sel,n:prev?prev.n:(CSET?1:(one?Math.max(1,(plates[0].objects||[]).length||1):1))};
   cImpApply(!prev);
   if(prev&&got.length)toast(`${got.length} tabla eklendi, toplama katıldı`);
   if(errs.length)toast(errs[0]);
@@ -5553,10 +5597,11 @@ function cImpApply(first){
   const sec=S0.sec/n;$('cH').value=String(Math.floor(sec/3600));$('cM').value=String(Math.round(sec%3600/60));
   const m0=use.find(m=>m.cid),c=m0&&invGet(m0.cid),x=c&&invGet(c.series);
   if(x){ctype=x.type||'PLA';paintTypes()}else{const t=(use[0]&&use[0].x.type||'').toUpperCase();const ft=FTYPES.find(y=>t.startsWith(y));if(ft){ctype=ft;paintTypes()}}
-  if(first&&!$('cName').value.trim()){const P=S0.ps[0]||{};const nm=(P.name||(P.objects||[])[0]||'').replace(/\.(stl|3mf|step|stp|obj)$/i,'').replace(/_/g,' ').trim();if(nm)$('cName').value=nm}
+  if(first&&CSET){const P=S0.ps[0]||{},r=CSET.rows[CSET.sel],nm=(P.name||(P.objects||[])[0]||'').replace(/\.(stl|3mf|step|stp|obj)$/i,'').replace(/_/g,' ').trim();if(r&&nm&&!r.name)r.name=nm}
+  else if(first&&!$('cName').value.trim()){const P=S0.ps[0]||{};const nm=(P.name||(P.objects||[])[0]||'').replace(/\.(stl|3mf|step|stp|obj)$/i,'').replace(/_/g,' ').trim();if(nm)$('cName').value=nm}
   paintCFils();calcNow();paintCImp();
   $('dCalc').dataset.dirty='1';
-  if(first)toast(S0.ps.length>1?`${S0.ps.length} tabla birleştirildi; gram, renk ve süre aktarıldı`:'Gram, renk ve süre hesaba aktarıldı');
+  if(first&&!CSET)toast(S0.ps.length>1?`${S0.ps.length} tabla birleştirildi; gram, renk ve süre aktarıldı`:'Gram, renk ve süre hesaba aktarıldı');
 }
 function paintCImp(){
   const n=Math.max(1,CIMP.n||1),S0=CIMP.sum,multi=CIMP.plates.length>1;
@@ -5575,10 +5620,10 @@ function paintCImp(){
     <div class="cimp-x"><span>${S0.list.some(m=>!m.cid)?'Eşleşmeyen rengi aşağıdaki listeden kendin seç.':'Renkler depondakilerle eşleştirildi; aşağıda değiştirebilirsin.'}${multi?' Tablaya dokunarak toplamdan çıkarabilirsin.':''}</span><span style="display:flex;gap:14px"><button type="button" id="cImpMore">+ Tabla ekle</button><button type="button" id="cImpAgain">Baştan başla</button></span></div>
   </div>`;
 }
-$('cImpFile').addEventListener('change',e=>{const fs=[...(e.target.files||[])];e.target.value='';cImpFiles(fs,$('cImpFile').dataset.append==='1');$('cImpFile').dataset.append=''});
+$('cImpFile').addEventListener('change',e=>{const fs=[...(e.target.files||[])];e.target.value='';if(CSET){setImport(fs);$('cImpFile').dataset.append='';return}cImpFiles(fs,$('cImpFile').dataset.append==='1');$('cImpFile').dataset.append=''});
 ['dragenter','dragover'].forEach(ev=>$('cImpDrop').addEventListener(ev,e=>{e.preventDefault();$('cImpDrop').classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>$('cImpDrop').addEventListener(ev,e=>{e.preventDefault();$('cImpDrop').classList.remove('over')}));
-$('cImpDrop').addEventListener('drop',e=>{if(e.dataTransfer.files&&e.dataTransfer.files.length)cImpFiles(e.dataTransfer.files,false)});
+$('cImpDrop').addEventListener('drop',e=>{if(e.dataTransfer.files&&e.dataTransfer.files.length){if(CSET)setImport(e.dataTransfer.files);else cImpFiles(e.dataTransfer.files,false)}});
 $('cImpOut').addEventListener('dragover',e=>{if(CIMP)e.preventDefault()});
 $('cImpOut').addEventListener('drop',e=>{if(CIMP&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();cImpFiles(e.dataTransfer.files,true)}});
 $('cImpOut').addEventListener('click',e=>{
@@ -5602,6 +5647,7 @@ function partCost(p,fils){
   return{cost,price,fil,hrs,g};
 }
 function enterGroup(g){
+  if(CSET)setExit(false);
   const items=(g.items||[]).map(x=>({p:libById(x.id),q:+x.q||1})).filter(x=>x.p&&!x.p.set);
   CGRP={g,parts:items.map(x=>({p:x.p,q:x.q,fils:partFils(x.p)})),own:+g.own>0?inStr(g.own):'',off:[],drop:false};
   editLib=null;$('dCalc').classList.add('grp');
@@ -5696,17 +5742,120 @@ $('cGrp').addEventListener('click',e=>{
   const bk=e.target.closest('[data-cgback]');if(bk){CGRP.off=CGRP.off.filter(x=>x!==bk.dataset.cgback);if(!CGRP.off.length)CGRP.drop=false;renderGroup(false);calcNow();return}
   const ed=e.target.closest('[data-cgedit]');if(ed){const pt=CGRP.parts[+ed.dataset.cgedit];const g=saveGroup();if(!g)return;CRET=g.id;const part=libById(pt.p.id);exitGroup();editLib=part;fillCalc(part);$('cBack').hidden=false;$('cBack').querySelector('span').textContent=g.name;toast('Grup kaydedildi; ürünü düzenliyorsun')}
 });
-$('dCalc').addEventListener('close',()=>{try{if($('dOrder').open&&OTAB==='cost')renderCost()}catch(e){}});
+$('dCalc').addEventListener('close',()=>{try{if(CSET)setExit(false)}catch(e){}try{if($('dOrder').open&&OTAB==='cost')renderCost()}catch(e){}});
 $('cBack').addEventListener('click',()=>{const g=CRET&&libById(CRET);if(!g)return;const rec=saveCalc();if(!rec)return;CRET=null;$('cBack').hidden=true;$('cName').value=g.name;enterGroup(g);toast(`${rec.name} kaydedildi`)});
 
 /* Maliyet kutusundaki “Detay”: ürünü Hesaplayıcı’da açar (grup ise grup görünümüyle) */
+/* Hesapla: SET modu — birden çok farklı ürün; her ekran görüntüsü 1 ürün */
+let CSET=null;
+const csN=v=>{const x=num(String(v==null?'':v));return isNaN(x)?0:x};
+function csRow(o){const r0=rates();return{id:'r'+uid(),name:'',q:1,fils:[{c:'',g:'',kg:inStr(r0.kg)}],h:'',m:'',type:ctype||r0.type,thumb:'',fname:'',busy:false,err:'',...o}}
+function csPull(){const C=CSET;if(!C||C.sel<0)return;const r=C.rows[C.sel];if(!r||r.busy&&!C.importing)return;r.fils=CFILS.map(f=>({...f}));r.h=$('cH').value;r.m=$('cM').value;r.type=ctype;if(r.err&&!C.importing&&(CFILS.some(f=>csN(f.g)>0)||csN(r.h)||csN(r.m)))r.err=''}
+function csPush(i){const C=CSET;C.sel=i;const r=C.rows[i];
+  if(r){CFILS=(r.fils&&r.fils.length?r.fils:[{c:'',g:'',kg:inStr(rates().kg)}]).map(f=>({...f}));ctype=r.type||ctype;paintTypes();paintCFils();$('cH').value=r.h||'';$('cM').value=r.m||''}
+  csDet();calcNow()}
+function csRates(v){return{el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,fail:v.fail,margin:v.margin}}
+function csCost(r,R){const fils=(r.fils||[]).map(f=>({c:f.c,want:f.want,g:csN(f.g),kg:csN(f.kg)})).filter(f=>f.g>0);return partCost({...R,h:csN(r.h),m:csN(r.m)},fils)}
+function csCols(r){return(r.fils||[]).filter(f=>f.c||f.want||f.hint).map(f=>{const c=f.c&&invGet(f.c),nm=c?c.name:f.want?f.want.col:f.hint;return c||f.want?`<span>${swatch(nm)}${esc(nm)}</span>`:`<span class="miss"><i class="swt"></i>${esc(nm)} · renk seç</span>`}).join('<span class="mt">+</span>')}
+function csHex(r){const h=(r.fils||[]).map(f=>hexOfCid(f.c,f.want)).filter(Boolean);return h.length?h:['#8E97A8']}
+function csTable(){const C=CSET;if(!C)return;const v=calcVals(),R=csRates(v),parts=C.rows.reduce((a,r)=>a+(+r.q||1),0);
+  $('cSet').innerHTML=`<span class="sec-h">Setteki ürünler <em>${C.rows.length?`${C.rows.length} ürün · ${parts} parça · satıra dokun → ayrıntı`:'her ekran görüntüsü 1 ürün'}</em></span>
+  <div class="cst">${C.rows.length?`<div class="cst-hd" aria-hidden="true"><span></span><span>Ürün</span><span>Sette</span><span>Renk</span><span>Gram</span><span>Süre</span><span>1 adet</span><span>Toplam</span><span></span></div>`+C.rows.map((r,i)=>{const pc=csCost(r,R),hx=csHex(r),q=+r.q||1;
+    return `<div class="cst-r${i===C.sel?' on':''}" data-csel="${i}" role="button" tabindex="0" aria-pressed="${i===C.sel}" aria-label="${esc(r.name||`${i+1}. ürün`)}" style="animation-delay:${Math.min(i,10)*30}ms">
+      <span class="cst-th">${r.thumb?`<img src="${r.thumb}" alt="">`:`<i style="background:${hx.length>1?`linear-gradient(135deg,${hx.join(',')})`:hx[0]}"></i>`}</span>
+      <b class="cst-n">${esc(r.name||`${i+1}. ürün`)}</b>
+      <span class="cst-q"><button type="button" data-csq="${i}:-1" aria-label="Azalt">−</button><b>${q}</b><button type="button" data-csq="${i}:1" aria-label="Artır">+</button></span>
+      <span class="cst-c">${r.busy?'<span class="cst-busy">okunuyor…</span>':r.err?`<span class="miss">${esc(r.err)}</span>`:csCols(r)||'<span class="mt">renk yok</span>'}</span>
+      <span class="cst-g">${pc.g?fmtG(pc.g):'—'}</span><span class="cst-t">${pc.hrs?hm(pc.hrs):'—'}</span><b class="cst-u">${tl(pc.cost)}</b><b class="cst-tt">${tl(pc.cost*q)}</b>
+      <span class="cst-mm">${pc.g?fmtG(pc.g):'—'} · ${pc.hrs?hm(pc.hrs):'süre yok'} · <b>${tl(pc.cost*q)}</b></span>
+      <button type="button" class="cst-x" data-csdel="${i}" aria-label="${esc(r.name||'Satırı')} sil">✕</button></div>`}).join(''):`<div class="cst-e">Yukarıdaki alana <b>ekran görüntülerini</b> bırak ya da ⌘V ile yapıştır: her görüntü setteki bir ürün olur.<br>Görüntün yoksa “Elle satır ekle”.</div>`}
+    <div class="cst-a"><label class="btn"><input type="file" id="csFile" accept=".3mf,.gcode,.gco,image/png,image/jpeg,image/webp" multiple hidden>⤒ Ekran görüntüsü ekle<small>her biri 1 satır</small></label><button type="button" class="btn" data-csadd>＋ Elle satır ekle</button></div></div>`;
+  $('dCalc').classList.toggle('norow',!(C.sel>=0&&C.rows[C.sel]))}
+function csDet(){const C=CSET;if(!C)return;const r=C.rows[C.sel];if(!r){$('cSetDet').innerHTML='';$('dCalc').classList.add('norow');return}$('dCalc').classList.remove('norow');
+  $('cSetDet').innerHTML=`<span class="sec-h"><span><span id="csDetT">${esc(r.name||`${C.sel+1}. ürün`)}</span> · ayrıntı</span><em>${r.fname?`${esc(r.fname)} okundu`:'elle girildi'}</em></span>
+    <div class="f"><label for="csName">Ürün adı</label><input id="csName" data-nodirty value="${esc(r.name)}" placeholder="ör. Serçe" autocomplete="off"></div>
+    <div class="f"><span class="lab">Sette kaç adet?</span><span class="cst-q" style="height:44px"><button type="button" data-csq="${C.sel}:-1" aria-label="Azalt" style="height:42px;width:40px">−</button><b id="csQ">${+r.q||1}</b><button type="button" data-csq="${C.sel}:1" aria-label="Artır" style="height:42px;width:40px">+</button></span></div>
+    <div class="cst-da"><label class="btn ghost"><input type="file" id="csRe" accept=".3mf,.gcode,.gco,image/png,image/jpeg,image/webp" hidden>⟳ ${r.fname?'Görüntüyü değiştir':'Ekran görüntüsünden oku'}</label><button type="button" class="btn ghost" data-csdel="${C.sel}">Satırı sil</button></div>`}
+function csSum(v){const C=CSET,R=csRates(v),sets=Math.max(1,+v.qty||1),M=sets>1,Q=nf.format(sets),rows=C.rows.map(r=>({r,q:+r.q||1,pc:csCost(r,R)}));
+  const cost=rows.reduce((a,x)=>a+x.pc.cost*x.q,0),sug=rows.reduce((a,x)=>a+x.pc.price*x.q,0),price=v.own>0?v.own:sug,prof=price-cost,G=rows.reduce((a,x)=>a+x.pc.g*x.q,0),H=rows.reduce((a,x)=>a+x.pc.hrs*x.q,0),F=rows.reduce((a,x)=>a+x.pc.fil*x.q,0),parts=rows.reduce((a,x)=>a+x.q,0);
+  const row=(l,val,sub)=>`<div class="crow"><span>${l}${sub?`<small>${sub}</small>`:''}</span><b>${tl(val)}</b></div>`,ht=H?hm(H):'süre yok';
+  $('cSum').innerHTML=`<div class="cbox"><h4>Set içeriği · ${parts} parça</h4>${rows.length?rows.map(x=>`<div class="crow"><span><span class="csd">${csHex(x.r).map(h=>`<i class="swt" style="background:${h}"></i>`).join('')}</span>${esc(x.r.name||'Ürün')}${x.q>1?` ×${x.q}`:''}<small>${fmtG(x.pc.g*x.q)} · ${x.pc.hrs?hm(x.pc.hrs):'süre yok'}${x.q>1?' × '+x.q:''}</small></span><b>${tl(x.pc.cost*x.q)}</b></div>`).join(''):'<p class="help" style="margin:0">Henüz ürün yok.</p>'}</div>
+    <div class="cbox"><h4>${M?`Gider dökümü · ${Q} set`:'Set başı gider'}</h4>${row('Filament gideri',F*sets,`toplam ${fmtG(G*sets)}`)}${row('Elektrik',H*R.el*sets,`${ht} × ${tl(R.el)}`)}${row('Yazıcı aşınması',H*R.wear*sets,`${ht} × ${tl(R.wear)}`)}${row('Bakım ve temizlik',H*R.maint*sets,`${ht} × ${tl(R.maint)}`)}${row('İşçilik ve paketleme',H*R.lab*sets,`${ht} × ${tl(R.lab)}`)}${row(`Hata payı (%${R.fail})`,F*R.fail/100*sets,'filament üzerinden')}</div>
+    <div class="cres"><div class="crow"><span>${M?'Toplam maliyet':'Set maliyeti'}<small>${M?`${Q} set · set başı ${tl(cost)}`:`${fmtG(G)} filament · ${ht} baskı`}</small></span><b>${tl(cost*sets)}</b></div>
+      <div class="crow"><span>Önerilen set fiyatı<small>%${nf.format(R.margin)} kâr ile</small></span><b>${tl(sug*sets)}</b></div>
+      ${v.own>0?`<div class="crow"><span>Senin set fiyatın</span><b>${tl(v.own*sets)}</b></div>`:''}<hr>
+      <div class="cprofit"><span>Kâr (${M?`${Q} set`:'1 set'})${cost>0?`<br>maliyet üzerine %${Math.round(prof/cost*100)}`:''}</span><b class="${prof<0?'neg':'pos'}">${prof<0?'−':''}${tl(Math.abs(prof*sets))}</b></div></div>`}
+function csCalc(){csPull();const v=calcVals(),f=$('cFail'),C=CSET,r=C.rows[C.sel];
+  f.style.setProperty('--p',(v.fail/50*100)+'%');$('cFailV').textContent='%'+v.fail;
+  $('cQuick').innerHTML=[25,50,75,100].map(n=>`<button type="button" data-mg="${n}" aria-pressed="${v.margin===n}">%${n}</button>`).join('');
+  showErr('cErr',v.bad?'Sayı alanlarına yalnızca rakam yaz, ör. 120 ya da 0,52.':'');
+  if(r)paintCFilTot({...v,qty:(+r.q||1)*Math.max(1,v.qty||1)});csTable();csSum(v)}
+const CIMP_TXT={};
+function paintMode(){const on=!!CSET,b=$('cImpDrop').querySelector('.t');if(!CIMP_TXT.b&&b){CIMP_TXT.b=b.querySelector('b').innerHTML;CIMP_TXT.s=b.querySelector('small').innerHTML}
+  document.querySelectorAll('[data-cmode]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.cmode==='set')===on));
+  if(on)$('cName').removeAttribute('list');else $('cName').setAttribute('list','libList');
+  $('cNameL').textContent=on?'Set adı':'Ürün adı';$('cName').placeholder=on?'ör. Kuş Seti':'ör. Kalemlik';$('cQtyL').textContent=on?'Kaç set':'Adet';$('cOwnL').textContent=on?'Set fiyatım (₺)':'Benim satış fiyatım (₺)';
+  if(b){b.querySelector('b').innerHTML=on?'Ekran görüntülerini buraya bırak':CIMP_TXT.b;b.querySelector('small').innerHTML=on?'Her görüntü setteki <b>bir ürün</b> olur, içinde birkaç parça olsa da. Birden çok seç ya da <b>⌘V</b> ile yapıştır.':CIMP_TXT.s}
+  $('dCalc').classList.toggle('setm',on);if(!on)$('dCalc').classList.remove('norow');
+  if(!CGRP&&!editLib){$('dCalcT').textContent=on?($('cName').value.trim()||'Set hesapla'):'Hesapla';$('dCalcTs').textContent=on?'Setteki her ürünü ayrı hesapla, seti kütüphanene kaydet':'Ürünün maliyetini çıkar, kütüphanene kaydet'}}
+function setEnter(){if(CSET||CGRP)return;const nm=$('cName').value.trim(),has=!!nm||CFILS.some(f=>csN(f.g)>0||f.c)||csN($('cH').value)>0||csN($('cM').value)>0;
+  CSET={rows:[],sel:-1,importing:false};if(has)CSET.rows.push(csRow({name:editLib?editLib.name:nm,fils:CFILS.map(f=>({...f})),h:$('cH').value,m:$('cM').value,type:ctype}));
+  editLib=null;$('cEditBtns').hidden=true;$('cName').value='';cImpReset();paintMode();if(CSET.rows.length)csPush(0);else{CSET.sel=-1;csDet();calcNow()}$('cName').focus()}
+function setExit(keep){if(!CSET)return;csPull();const r=keep?CSET.rows[CSET.sel]:null;CSET=null;$('cSet').innerHTML='';$('cSetDet').innerHTML='';paintMode();if(keep)$('cName').value=r?r.name:'';cImpReset();calcNow()}
+async function setImport(list){const C=CSET;if(!C)return;const files=[...(list||[])].filter(cImpOk);if(!files.length){toast('Ekran görüntüsü (PNG/JPG) ya da .gcode.3mf / .gcode dosyası seç');return}
+  if(C.importing){toast('Önceki görüntüler okunuyor, biraz bekle');return}
+  csPull();C.importing=true;const start=C.rows.length,rows=files.map(f=>csRow({fname:f.name,busy:true}));C.rows.push(...rows);calcNow();
+  for(let k=0;k<files.length;k++){const f=files[k],r=rows[k],i=C.rows.indexOf(r);if(i<0)continue;
+    if(/^image\//.test(f.type))imgResize(f,220).then(u=>{r.thumb=u;if(CSET===C)csTable()}).catch(()=>{});
+    CFILS=[{c:'',g:'',kg:inStr(rates().kg)}];$('cH').value='';$('cM').value='';C.sel=i;CIMP=null;
+    await cImpFiles([f],false);
+    if(CSET!==C)return;r.busy=false;if(CIMP){r.fils=CFILS.map(x=>({...x}));r.h=$('cH').value;r.m=$('cM').value;r.type=ctype}else{const em=$('cImpOut').querySelector('.err');r.err=em?em.textContent.replace(/^.*?: /,'').slice(0,70):'okunamadı · elle gir'}
+    CIMP=null;$('cImpOut').innerHTML='';$('cImpDrop').hidden=false;csTable()}
+  C.importing=false;csPush(start);toast(files.length>1?`${files.length} ürün eklendi · her satırı kontrol et`:'Ürün eklendi');$('dCalc').dataset.dirty='1'}
+async function setReimport(f){const C=CSET;if(!C||!f)return;const r=C.rows[C.sel];if(!r)return;if(C.importing){toast('Görüntüler okunuyor, biraz bekle');return}
+  csPull();C.importing=true;r.busy=true;r.err='';csTable();if(/^image\//.test(f.type))imgResize(f,220).then(u=>{r.thumb=u;if(CSET===C)csTable()}).catch(()=>{});
+  CIMP=null;await cImpFiles([f],false);if(CSET!==C)return;r.busy=false;if(CIMP){r.fname=f.name;r.fils=CFILS.map(x=>({...x}));r.h=$('cH').value;r.m=$('cM').value;r.type=ctype}else r.err='okunamadı';
+  CIMP=null;$('cImpOut').innerHTML='';$('cImpDrop').hidden=false;C.importing=false;csPush(C.rows.indexOf(r));toast('Görüntü okundu, değerler güncellendi')}
+function saveSet(){
+  const C=CSET;csPull();const v=calcVals();if(v.bad){showErr('cErr','Sayı alanlarına yalnızca rakam yaz, ör. 120 ya da 0,52.');return null}
+  if(C.importing){showErr('cErr','Görüntüler okunuyor, bitince kaydet.');return null}
+  const name=$('cName').value.trim();if(!name){showErr('cErr','Setin adını yaz (ör. Kuş Seti).');$('cName').focus();return null}
+  const other=libFind(name);if(other&&!other.set){showErr('cErr',`“${name}” kütüphanede bir ürünün adı; sete farklı bir ad ver.`);$('cName').focus();return null}
+  if(!C.rows.length){showErr('cErr','Sete en az bir ürün ekle.');return null}
+  const R=csRates(v),items=[],seen=new Set();
+  C.rows.forEach((r,i)=>{let nm=(r.name||'').trim()||`${name} ${i+1}`;let ex=libFind(nm);if(ex&&ex.set){nm=`${nm} (${name})`;ex=libFind(nm)}
+    if(seen.has(lc(nm))){const it=items.find(x=>libById(x.id)&&lc(libById(x.id).name)===lc(nm));if(it){it.q+=+r.q||1;return}}seen.add(lc(nm));
+    const fils=(r.fils||[]).map(f=>({c:f.c||'',want:f.c?undefined:f.want,g:csN(f.g),kg:csN(f.kg)})).filter(f=>f.g>0||f.c||f.want).map(f=>f.c||!f.want?{c:f.c,g:f.g,kg:f.kg}:{c:'',want:f.want,g:f.g,kg:f.kg});
+    const pc=partCost({...R,h:csN(r.h),m:csN(r.m)},fils),c0=fils.find(f=>f.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series),base=ex&&!ex.set?ex:{id:uid(),acc:ACC};
+    const rec={...base,name:nm,type:r.type||'PLA',brand:xx?xx.brand:'',series:xx?xx.id:'',color:c0?c0.c:'',fils,g:r2(pc.g),kg:pc.g?r2(pc.fil/pc.g*1000):(fils[0]?fils[0].kg:0),h:csN(r.h),m:csN(r.m),...R,own:+base.own||0,cost:r2(pc.cost),price:r2(pc.price),t:Date.now()};
+    put('library',rec);items.push({id:rec.id,q:+r.q||1})});
+  const gb=other&&other.set?other:{id:uid(),acc:ACC,set:true,t0:Date.now()},g={...gb,name,items,own:v.own>0?v.own:0};const cp=libCostPrice(g);g.cost=r2(cp.cost);g.price=r2(cp.price);put('library',g);
+  const r0=rates(),nr={id:ACC,acc:ACC,el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,fail:v.fail,margin:v.margin};if(['el','wear','maint','lab','fail','margin'].some(k=>String(r0[k])!==String(nr[k])))put('settings',{...(S.settings.find(x=>x.id===ACC)||{}),...nr});
+  return g}
+$('cModeBox').addEventListener('click',e=>{const b=e.target.closest('[data-cmode]');if(!b)return;const m=b.dataset.cmode;
+  if(m==='set'){setEnter();return}if(!CSET)return;if(CSET.rows.length>1&&!confirm(`Setteki ${CSET.rows.length} ürün kapatılacak; seçili ürün tek ürün olarak kalır. Devam?`))return;setExit(true)});
+$('cSet').addEventListener('click',e=>{const C=CSET;if(!C)return;
+  const q=e.target.closest('[data-csq]');if(q){const[i,d]=q.dataset.csq.split(':').map(Number),r=C.rows[i];if(r){r.q=Math.max(1,(+r.q||1)+d);calcNow();const qb=$('csQ');if(qb&&i===C.sel)qb.textContent=r.q;$('dCalc').dataset.dirty='1'}return}
+  const dl=e.target.closest('[data-csdel]');if(dl){csDel(+dl.dataset.csdel);return}
+  if(e.target.closest('[data-csadd]')){if(C.importing){toast('Görüntüler okunuyor, biraz bekle');return}csPull();C.rows.push(csRow({}));csPush(C.rows.length-1);setTimeout(()=>{const i=$('csName');if(i)i.focus()},50);return}
+  if(e.target.closest('label,input'))return;
+  const r=e.target.closest('[data-csel]');if(r){if(C.importing){toast('Görüntüler okunuyor, biraz bekle');return}const i=+r.dataset.csel;if(i===C.sel)return;csPull();csPush(i);const d=$('cSetDet');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('cSet').addEventListener('keydown',e=>{const r=e.target.closest('[data-csel]');if(r&&(e.key==='Enter'||e.key===' ')&&e.target===r){e.preventDefault();r.click()}});
+$('cSet').addEventListener('change',e=>{if(e.target.id==='csFile'){const fs=[...(e.target.files||[])];e.target.value='';setImport(fs)}});
+function csDel(i){const C=CSET,r=C&&C.rows[i];if(!r||C.importing)return;csPull();C.rows.splice(i,1);const sel=C.rows.length?Math.min(C.sel>i?C.sel-1:C.sel,C.rows.length-1):-1;$('dCalc').dataset.dirty='1';
+  if(sel>=0)csPush(sel);else{C.sel=-1;csDet();calcNow()}toastUndo(`${r.name||'Ürün'} setten çıkarıldı`,()=>{if(CSET!==C)return;csPull();C.rows.splice(i,0,r);csPush(i)})}
+$('cSetDet').addEventListener('click',e=>{const C=CSET;if(!C)return;const q=e.target.closest('[data-csq]');if(q){const[i,d]=q.dataset.csq.split(':').map(Number),r=C.rows[i];if(r){r.q=Math.max(1,(+r.q||1)+d);$('csQ').textContent=r.q;calcNow()}return}
+  const dl=e.target.closest('[data-csdel]');if(dl){csDel(+dl.dataset.csdel)}});
+$('cSetDet').addEventListener('input',e=>{const C=CSET;if(!C||e.target.id!=='csName')return;const r=C.rows[C.sel];if(!r)return;r.name=e.target.value;const t=$('csDetT');if(t)t.textContent=r.name||`${C.sel+1}. ürün`});
+$('cSetDet').addEventListener('change',e=>{if(e.target.id==='csRe'){const f=e.target.files&&e.target.files[0];e.target.value='';setReimport(f)}});
+
 function calcFor(name,src){const li=libFind(name);
   let parts=null,qty=1;try{
     if(src==='o'){parts=oDlgParts();qty=oMulti()?1:(num($('oQty').value)||1)}
     else if(src&&src.startsWith('s:')){const x=S.sales.find(y=>y.id===src.slice(2));if(x){qty=+x.qty||1;parts=prodPartsOf({item:x.item,qty,mix:x.mix})}}
     else if(src&&src.startsWith('id:')){const o=S.orders.find(y=>y.id===src.slice(3));if(o){qty=+o.qty||1;parts=prodPartsOf(o)}}
   }catch(e){parts=null}
-  const open=it=>{exitGroup();CRET=null;$('cBack').hidden=true;editLib=it||null;cImpReset();fillCalc(editLib);$('cQty').value=Math.max(1,Math.round(qty));$('dCalc').showModal()};
+  const open=it=>{setExit(false);exitGroup();CRET=null;$('cBack').hidden=true;editLib=it||null;cImpReset();fillCalc(editLib);$('cQty').value=Math.max(1,Math.round(qty));$('dCalc').showModal()};
   if(!li){open(null);$('cName').value=name||'';toast('Bu ürün kütüphanede yok; burada hesaplayıp kaydedebilirsin');return}
   if(!li.set){open(li);calcNow();return}
   open(null);$('cName').value=li.name;enterGroup(li);
@@ -5716,7 +5865,7 @@ function calcFor(name,src){const li=libFind(name);
     renderGroup(false);calcNow();toast('Siparişteki renk, gram ve adetle açıldı · kaydetmezsen kütüphane değişmez')}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-calcgo]');if(b){e.preventDefault();calcFor(b.dataset.calcgo,b.dataset.calcsrc||'')}});
-function openCalc(it){exitGroup();CRET=null;$('cBack').hidden=true;editLib=it||null;cImpReset();$('cQty').value=1;fillCalc(editLib);$('dCalc').showModal();if(!it)$('cName').focus()}
+function openCalc(it){setExit(false);exitGroup();CRET=null;$('cBack').hidden=true;editLib=it||null;cImpReset();$('cQty').value=1;fillCalc(editLib);$('dCalc').showModal();if(!it)$('cName').focus()}
 function calcVals(){
   const fr=CFILS.map(f=>({c:f.c,want:f.c?null:f.want||null,hint:f.hint||'',g:String(f.g).trim()?num(f.g):0,kg:String(f.kg).trim()?num(f.kg):0}));
   const fbad=fr.some(f=>isNaN(f.g)||isNaN(f.kg));
@@ -5747,6 +5896,7 @@ function paintCFilTot(v){
 }
 function calcNow(){
   if(CGRP){renderGroupSum();return}
+  if(CSET){csCalc();return}
   const v=calcVals(),f=$('cFail');paintCFilTot(v);
   f.style.setProperty('--p',(v.fail/50*100)+'%');$('cFailV').textContent='%'+v.fail;
   $('cQuick').innerHTML=[25,50,75,100].map(n=>`<button type="button" data-mg="${n}" aria-pressed="${v.margin===n}">%${n}</button>`).join('');
@@ -5776,7 +5926,9 @@ function calcNow(){
     </div>`;
 }
 $('fCalc').addEventListener('input',e=>{if(e.target.id==='cName')return;calcNow()});
+$('cName').addEventListener('input',()=>{if(CSET)$('dCalcT').textContent=$('cName').value.trim()||'Set hesapla'});
 $('cName').addEventListener('change',()=>{
+  if(CSET)return;
   const it=libFind($('cName').value);
   if(it&&it.set){if(!CGRP||CGRP.g.id!==it.id){CRET=null;$('cBack').hidden=true;enterGroup(it);toast(`${it.name} grubu yüklendi`)}return}
   if(CGRP){const nm=$('cName').value;exitGroup();const q=$('cQty').value;fillCalc(it&&!it.set?it:null);$('cName').value=it?it.name:nm;$('cQty').value=q;editLib=it||null;calcNow();return}
@@ -5833,6 +5985,7 @@ function saveCalc(){
   editLib=rec;return rec;
 }
 $('fCalc').addEventListener('submit',e=>{e.preventDefault();
+  if(CSET){const n=CSET.rows.length,g=saveSet();if(!g)return;$('dCalc').close();toast(`${g.name} ve ${n} ürünü kütüphaneye kaydedildi`);return}
   if(CGRP){const g=saveGroup();if(!g)return;$('dCalc').close();toast(`${g.name} ve ürünleri kaydedildi`);return}
   const rec=saveCalc();if(!rec)return;
   if(CRET){const g=libById(CRET);CRET=null;$('cBack').hidden=true;if(g){$('cName').value=g.name;enterGroup(g);toast(`${rec.name} kaydedildi`);return}}
@@ -5840,6 +5993,7 @@ $('fCalc').addEventListener('submit',e=>{e.preventDefault();
 $('cToBuy').addEventListener('click',()=>{
   const q=Math.max(1,Math.round(num($('cQty').value)||1));let name=$('cName').value.trim(),fils=[];
   if(CGRP){name=CGRP.g.name;CGRP.parts.filter(pt=>!CGRP.off.includes(pt.p.id)).forEach(pt=>pt.fils.forEach(f=>{if(+f.g>0&&(f.c||f.want))fils.push(f.c?{c:f.c,g:r2(f.g*pt.q)}:{c:'',want:f.want,g:r2(f.g*pt.q)})}))}
+  else if(CSET){csPull();CSET.rows.forEach(r=>(r.fils||[]).forEach(f=>{const g=csN(f.g)*(+r.q||1);if(g>0&&(f.c||f.want))fils.push(f.c?{c:f.c,g:r2(g)}:{c:'',want:f.want,g:r2(g)})}))}
   else calcVals().fils.forEach(f=>{if(f.g>0&&(f.c||f.want))fils.push(f.c?{c:f.c,g:f.g}:{c:'',want:f.want,g:f.g})});
   if(!name){showErr('cErr','Alınacaklara eklemek için ürün adını yaz.');$('cName').focus();return}
   if(!fils.length){showErr('cErr','Önce renk ve gram gir.');return}
@@ -10410,7 +10564,7 @@ function renderLists(){
 }
 /* Ekran görüntüsü yapıştırma: odak nerede olursa olsun açık pencereye gider */
 const PASTE={
-  dCalc:fs=>cImpFiles(fs,!!CIMP),
+  dCalc:fs=>CSET?setImport(fs):cImpFiles(fs,!!CIMP),
   dPrint:fs=>{if($('prDrop').hidden){toast('Önce bu baskıyı kaydet ya da kapat, sonra yeni görüntüyü yapıştır');return}handlePrFiles(fs)},
   dCat:fs=>{if(!CT.s){toast('Önce renklerini ekleyeceğin ürünü seç');return}CT.bulk=true;const d=$('ctBody').querySelector('.ct-bulk');if(d)d.open=true;catShot(fs[0])},
   dPChk:fs=>addCkImgs(fs),
