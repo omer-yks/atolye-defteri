@@ -2222,6 +2222,16 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .cd-h .cd-calc{min-height:36px;padding:6px 14px;font-size:.84rem}.cd-h .x{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--ink)}
 .cd-q{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;justify-self:start}
 .cd-q button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:.84rem;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.cd-q button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.cd-sel{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
+.cd-selh{display:flex;align-items:baseline;gap:10px}.cd-selh small{color:var(--mute)}.cd-selh .sp{flex:1}
+.cd-os{display:flex;flex-wrap:wrap;gap:8px}
+.cd-o{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px 8px 10px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s;user-select:none}
+.cd-o:hover{transform:translateY(-1px)}.cd-o.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.cd-o input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.cd-no{width:24px;height:24px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:.82rem}.cd-o.on .cd-no{background:var(--accent);color:#fff}
+.cd-ot{display:grid;line-height:1.25}.cd-ot b{font-size:.9rem}.cd-ot small{color:var(--mute);font-size:.76rem}
+.cd-oa{border:0;background:var(--soft);color:var(--mute);width:26px;height:26px;border-radius:8px;cursor:pointer;font-weight:800;margin-left:2px}.cd-oa:hover{background:var(--accent);color:#fff}
+.ccwrap{display:grid;gap:12px}
 .cd-g{display:grid;gap:10px}
 .cd-p{border:1px solid var(--line);border-radius:16px;padding:12px 14px;animation:fadeUp .4s both;animation-delay:calc(var(--i)*60ms)}
 .cd-ph{display:flex;align-items:center;gap:8px}.cd-ph .sp{flex:1}.cd-pt{font-family:var(--f-display);font-size:1.1rem}
@@ -3726,14 +3736,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.57-1796559589"></script>
+<script src="shim.js?v=2.58-1796560979"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.57',VERDATE='29 Kasım 2026';
+const VERSION='2.58',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.58',['Müşteri penceresindeki Maliyet sekmesi ve firma sayfasındaki maliyet dökümü: “Hangi siparişler?” ile müşterinin bütün siparişleri numaralı listelenir; istediklerini işaretle (ör. 1 ve 2, ya da hepsi), yalnızca seçtiklerinin maliyeti parça parça, toplam gram, süre, satış ve kârla gösterilir. › ile bir siparişi tek başına açabilirsin.']],
   ['2.57',['Siparişte ve satışta “Renk ve filament” başlığında “Hepsine aynı filament”: bir filament seç, bütün parçalar (ör. 7 kuş) o filamente geçer; gramlar korunur, geri alınabilir.','Hesapla’daki Set modunda da aynı düğme var.']],
   ['2.56',['Hesapla’da “Tek ürün / Set”: Set’i seçince setteki farklı ürünler tablo olarak hesaplanır (ör. Kuş Seti: 7 farklı kuş).','Her ekran görüntüsü 1 ürün: birden çok görüntü bırak ya da yapıştır, her biri ayrı satır olur; gram, renk ve süre yapay zekâyla okunur.','Satıra dokununca altta o ürünün tüm ayarları açılır (ad, sette kaç adet, renkler, gram, süre, görüntüyü değiştir). Sağda set içeriği, set maliyeti, fiyat ve kâr.','Kaydedince her ürün kütüphaneye ayrı ürün, set de onları içeren grup olarak kaydolur.']],
   ['2.55',['Set maliyeti kartında “Maliyeti görüntüle”nin yanında “Hesapla ›”: doğrudan maliyet hesaplamaya gider. Maliyet dökümünün başlığında da “Maliyet hesaplama ›” düğmesi var.']],
@@ -8089,6 +8100,7 @@ function smixSave(now){clearTimeout(SMIXT);const run=()=>{SMIXT=null;if(!SMIXC||
 function cdPaint(){
   const box=$('cdTabs').querySelector('.seg');box.querySelectorAll('[data-cdt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cdt===CDTAB));placeInd(box);
   const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info);$('cdPane').hidden=info;
+  if(!info&&CUR&&CDTAB==='cost'&&cdItems(CUR).length>1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,true);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
   if(!info&&CUR){const L=cdItems(CUR);let it=L.find(x=>x.k===CDSEL);if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!CUR.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];if(it)CDSEL=it.k}
     if(it&&it.o){const tb=CDTAB;CDTAB='info';openOrderFromCust(it.o.id,tb);return}}
   smixHome();
@@ -8159,12 +8171,15 @@ function cdPayView(it,c){
     <p class="help" style="margin:0">Eklediğin ödeme o günün kazancına yazılır ve siparişe hemen kaydedilir.</p>`;
 }
 function cpSave(oid,mut){const o=S.orders.find(x=>x.id===oid);if(!o)return null;const prod=JSON.parse(JSON.stringify(o.prod||{log:[],step:{}}));if(!prod.log)prod.log=[];mut(prod);const rec={...o,prod};put('orders',rec);return rec}
-function cpRefresh(anim){if(!CUR)return;smixHome();const c=custAll().find(x=>x.key===CUR.key);if(c)CUR=c;cdBadges(CUR);if(CDTAB!=='info'){const it=CDTAB==='prod'?cdCurItem():{},cx0=anim&&anim.dir&&it.o?prodCx($('cdPane'),it.o.id):null;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.toggle('live',!!anim&&!anim.fresh);cdProdAnim(anim,cx0);cdMaybeMount()}}
+function cpRefresh(anim){if(!CUR)return;smixHome();const c=custAll().find(x=>x.key===CUR.key);if(c)CUR=c;cdBadges(CUR);if(CDTAB==='cost'&&cdItems(CUR).length>1){const sc=$('dCust').scrollTop;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,false);$('dCust').scrollTop=sc;return}if(CDTAB!=='info'){const it=CDTAB==='prod'?cdCurItem():{},cx0=anim&&anim.dir&&it.o?prodCx($('cdPane'),it.o.id):null;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.toggle('live',!!anim&&!anim.fresh);cdProdAnim(anim,cx0);cdMaybeMount()}}
 function cdProdAnim(anim,cx0){const it=cdCurItem();if(it.x){if(CDTAB==='prod')prodAnimate($('cdPane'),'s:'+it.x.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'spay:'+it.x.id,{fresh:anim&&anim.fresh});return}if(!it.o)return;if(CDTAB==='prod')prodAnimate($('cdPane'),it.o.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'cpay:'+it.o.id,{fresh:anim&&anim.fresh,bumpTxt:anim&&anim.bumpTxt})}
 function cdBadges(c){const op=c.orders.filter(o=>o.status!=='done');let d=0,tt=0;op.forEach(o=>{const pg=prodProgress(S.orders.find(x=>x.id===o.id)||o);d+=pg.done;tt+=pg.target});$('cdTProd').textContent=tt?`${nf.format(d)}/${nf.format(tt)}`:'';$('cdTPay').textContent=c.free?'':c.owed>0.009?tl(c.owed):(c.orders.some(o=>+o.price>0)||c.sales.length?'✓':'')}
 function cpPart(k){const [oid,pid]=k.split('|'),o=S.orders.find(x=>x.id===oid);return{o,oid,pid,p:o&&prodPartsOf(o).find(x=>x.pid===pid)}}
 function cdCurItem(){const v=$('cdPane').querySelector('.cdview');const k=v&&v.dataset.cdk||'';return k.startsWith('o:')?{o:S.orders.find(x=>x.id===k.slice(2))}:k.startsWith('s:')?{x:S.sales.find(x=>x.id===k.slice(2))}:{}}
+$('cdPane').addEventListener('change',e=>{const t=e.target.closest('[data-ccr]');if(!t||!CCS)return;if(t.checked)CCS.add(t.dataset.ccr);else CCS.delete(t.dataset.ccr);cpRefresh()});
 function cpClick(e){
+  if(e.target.closest('[data-ccall]')){const L=ccItems(CUR),all=L.map(x=>x.k);CCS=CCS&&CCS.size===all.length?new Set(all.slice(-1)):new Set(all);cpRefresh();return true}
+  const co=e.target.closest('[data-ccopen]');if(co){e.preventDefault();const k=co.dataset.ccopen;if(k.startsWith('o:'))openOrderFromCust(k.slice(2),'cost');else{$('dCust').close();openSlRef(k)}return true}
   const ed=e.target.closest('[data-cdedit]');if(ed){const k=ed.dataset.cdedit;$('dCust').close();if(k.startsWith('o:')){openOrderById(k.slice(2));setTimeout(()=>{const b=$('oTabs').querySelector('[data-otab="cost"]');if(b)b.click()},60)}else openSlRef(k);return true}
   const sel=e.target.closest('[data-cdsel]');if(sel){CDSEL=sel.dataset.cdsel;CPFAIL=null;if(CDSEL.startsWith('o:')){const tb=CDTAB;CDTAB='info';openOrderFromCust(CDSEL.slice(2),tb);return true}cpRefresh({fresh:true});return true}
   const cs=e.target.closest('[data-cpsel]');if(cs){const it=cdCurItem();if(!it.o&&!it.x)return true;const key=it.o?it.o.id:'s:'+it.x.id,cur=PSEL[key],pid=cs.dataset.cpsel;if(pid===cur)return true;const bs=[...cs.parentNode.querySelectorAll('[data-cpsel]')],dir=bs.findIndex(b=>b.dataset.cpsel===pid)>bs.findIndex(b=>b.dataset.cpsel===cur)?1:-1;PSEL[key]=pid;PMORE[key]=null;CPFAIL=null;cpRefresh({dir});return true}
@@ -8695,32 +8710,57 @@ function renderFirm(anim){
   paintTints($('fmBody'));loadVis($('fmBody'));if(!anim)$('fmBody').querySelectorAll('.fm-k div,.fm-pc,.fm-n').forEach(x=>x.style.animation='none');
 }
 /* Firma: set maliyet dökümü (hesaplayıcıdaki gibi, parça parça) */
-let CDQ=1;
-function openCostD(){CDQ=1;renderCostD(true);$('dCostD').showModal()}
+let CDQ=1,CDS=null;
+function openCostD(){CDQ=1;CDS=null;renderCostD(true);$('dCostD').showModal()}
+/* Seçili kayıtların (sipariş/satış) maliyetini parça parça toplar. srcs: [{parts,qty,price}] */
+function costAgg(srcs,sn,anim,title){
+  const r0=rates(),K=[['el','Elektrik'],['wear','Yazıcı aşınması'],['maint','Bakım ve temizlik'],['lab','İşçilik ve paketleme']];
+  const P=new Map(),A={fil:0,fail:0,H:0,G:0,el:0,wear:0,maint:0,lab:0,cost:0};let sets=0,sold=0;
+  srcs.forEach(s=>{sets+=s.qty;sold+=s.price;let c=null;try{c=costOfParts(s.parts)}catch(e){}if(!c)return;
+    c.rows.forEach(x=>{const lib=x.lib||{},base=(x.p.h!=null||x.p.m!=null)?{...lib,h:+x.p.h||0,m:+x.p.m||0}:lib,V=k=>base[k]!=null&&base[k]!==''?+base[k]:+r0[k]||0,n=+x.cnt||0,pc=x.pc;
+      let a=P.get(x.p.pid);if(!a){a={p:x.p,n:0,cost:0,g:0,hrs:0,fil:0,fail:0,ex:[0,0,0,0],lines:new Map(),ov:false,nolib:!x.lib};P.set(x.p.pid,a)}
+      a.n+=n;a.cost+=pc.cost*n;a.g+=pc.g*n;a.hrs+=pc.hrs*n;a.fil+=pc.fil*n;a.fail+=pc.fil*V('fail')/100*n;a.rate=K.map(([k])=>V(k));a.failP=V('fail');if(x.p.h!=null||x.p.m!=null)a.ov=true;
+      K.forEach(([k],j)=>a.ex[j]+=pc.hrs*V(k)*n);
+      x.fils.forEach(fl=>{const cc=fl.c&&invGet(fl.c),xs=cc&&invGet(cc.series),nm=cc?cc.name:fl.want?fl.want.col:'Renk seçilmedi',key=(fl.c||'w:'+nm);let L=a.lines.get(key);if(!L){L={nm,ser:xs?xs.name:fl.want?'depoda yok':'',g:0,cost:0,kg:fl.kg};a.lines.set(key,L)}L.g+=fl.g*n;L.cost+=fl.g/1000*fl.kg*n;L.kg=fl.kg})})});
+  P.forEach(a=>{A.fil+=a.fil;A.fail+=a.fail;A.H+=a.hrs;A.G+=a.g;A.cost+=a.cost;K.forEach(([k],j)=>A[k]+=a.ex[j])});
+  const list=[...P.values()],multi=sets>1;
+  const parts=list.length?list.map((a,i)=>`<section class="cd-p" style="--i:${anim?i:0}"><div class="cd-ph"><span>${partIcon(a.p.name)}</span><b>${esc(sn(a.p))}</b><span class="chip info">${multi?`toplam ${nf.format(a.n)} adet`:`×${nf.format(a.n)}`}</span><span class="sp"></span><b class="cd-pt">${tl(a.cost)}</b></div>
+      <div class="cd-pm"><span>${fmtG(a.g)} filament</span><span>${a.hrs?hm(a.hrs):'süre yok'} baskı</span>${a.n>1?`<span>1 adet ${tl(a.cost/a.n)} · ${fmtG(a.g/a.n)} · ${a.hrs?hm(a.hrs/a.n):'—'}</span>`:''}${a.ov?'<span class="df">bu firmaya özel süre</span>':''}${a.nolib?'<span class="df">kütüphanede yok · sadece filament</span>':''}</div>
+      <div class="cd-rows">${[...a.lines.values()].map(L=>`<div class="cd-r"><span>${swatch(L.nm)}${esc(L.nm)}${L.ser?` <small>${esc(L.ser)}</small>`:''}<small> · ${fmtG(L.g)} × ${tl(L.kg)}/kg</small></span><b>${tl(L.cost)}</b></div>`).join('')}
+        ${K.map(([k,l],j)=>`<div class="cd-r mute"><span>${l}<small> · ${a.hrs?hm(a.hrs):'0'} × ${tl(a.rate[j])}/sa</small></span><b>${tl(a.ex[j])}</b></div>`).join('')}
+        <div class="cd-r mute"><span>Hata payı<small> · filamentin %${nf.format(a.failP)}</small></span><b>${tl(a.fail)}</b></div></div></section>`).join(''):'<p class="help">Seçili sipariş yok. Yukarıdan en az birini işaretle.</p>';
+  const prof=sold-A.cost,row=(l,v,sub,cls)=>`<div class="cd-r${cls?' '+cls:''}"><span>${l}${sub?`<small> · ${sub}</small>`:''}</span><b>${tl(v)}</b></div>`;
+  const sum=list.length?`<section class="cd-sum"><h3>${title||`${nf.format(sets)} set`} · gider dökümü</h3>
+      ${row('Filament',A.fil,`toplam ${fmtG(A.G)}`)}${K.map(([k,l])=>row(l,A[k],`${hm(A.H)}`)).join('')}${row('Hata payı',A.fail)}
+      <hr>${row(multi?'Toplam maliyet':'Maliyet',A.cost,`${fmtG(A.G)} · ${hm(A.H)} baskı`,'big')}${multi?row(`${srcs.length>1?'Set başı ortalama':'1 adet'}`,A.cost/sets,''):''}
+      ${sold?row(multi?'Satış':'Fiyat',sold):''}${sold?`<div class="cd-r ${prof<0?'neg':'win'}"><span>Kâr<small> · maliyet üzerine %${A.cost>0?nf.format(Math.round(prof/A.cost*100)):0}</small></span><b>${prof<0?'−':''}${tl(Math.abs(prof))}</b></div>`:''}</section>`:'';
+  return `<div class="cd-g">${parts}</div>${sum}`}
+/* Kayıt seçici: items [{id,label,sub,on}] */
+function costPick(items,selN,attr,allAttr,extra){return `<section class="cd-sel"><div class="cd-selh"><b>Hangi siparişler?</b><small>${selN===items.length?'hepsi seçili':`${selN} / ${items.length} seçili`}</small><span class="sp"></span><button type="button" class="lnk" ${allAttr}>${selN===items.length?'Yalnız sonuncu':'Hepsini seç'}</button></div>
+    <div class="cd-os">${items.map((x,i)=>`<label class="cd-o${x.on?' on':''}"><input type="checkbox" ${attr}="${esc(x.id)}"${x.on?' checked':''}><span class="cd-no">${i+1}</span><span class="cd-ot"><b>${x.label}</b><small>${x.sub}</small></span>${extra?extra(x):''}</label>`).join('')}</div></section>`}
 function renderCostD(anim){
   const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK);if(!f){$('dCostD').close();return}
-  const sn=p=>shortName(p,g),r0=rates(),c=costOfParts(f.parts.map(p=>({...p,target:+p.per||1})));if(!c){$('cdBody').innerHTML='<p class="help">Hesaplanacak parça yok.</p>';return}
-  const last=f.recs[0],lq=last?Math.max(1,+last.r.qty||1):1,q=CDQ,K=[['el','Elektrik'],['wear','Yazıcı aşınması'],['maint','Bakım ve temizlik'],['lab','İşçilik ve paketleme']];
-  const A={fil:0,fail:0,H:0,G:0,el:0,wear:0,maint:0,lab:0};
-  const parts=c.rows.map((x,i)=>{const lib=x.lib||{},base=(x.p.h!=null||x.p.m!=null)?{...lib,h:+x.p.h||0,m:+x.p.m||0}:lib,V=k=>base[k]!=null&&base[k]!==''?+base[k]:+r0[k]||0,n=x.cnt*q,pc=x.pc;
-    const ex=K.map(([k])=>pc.hrs*V(k)),fail=pc.fil*V('fail')/100;A.fil+=pc.fil*n;A.fail+=fail*n;A.H+=pc.hrs*n;A.G+=pc.g*n;K.forEach(([k],j)=>A[k]+=ex[j]*n);
-    return `<section class="cd-p" style="--i:${anim?i:0}"><div class="cd-ph"><span>${partIcon(x.p.name)}</span><b>${esc(sn(x.p))}</b><span class="chip info">sette ×${nf.format(x.cnt)}</span><span class="sp"></span><b class="cd-pt">${tl(pc.cost*n)}</b></div>
-      <div class="cd-pm"><span>${fmtG(pc.g)} filament</span><span>${pc.hrs?hm(pc.hrs):'süre yok'} baskı</span><span>1 adet ${tl(pc.cost)}</span>${n>1?`<span><b>${nf.format(n)} adet:</b> ${fmtG(pc.g*n)} · ${hm(pc.hrs*n)}</span>`:''}${x.p.h!=null||x.p.m!=null?'<span class="df">bu firmaya özel süre</span>':''}</div>
-      <div class="cd-rows"><small class="cd-u">1 adet için</small>${x.fils.map(fl=>{const cc=fl.c&&invGet(fl.c),xs=cc&&invGet(cc.series),nm=cc?cc.name:fl.want?fl.want.col:'Renk seçilmedi';return `<div class="cd-r"><span>${swatch(nm)}${esc(nm)}${xs?` <small>${esc(xs.name)}</small>`:fl.want?' <small>depoda yok</small>':''}<small> · ${fmtG(fl.g)} × ${tl(fl.kg)}/kg</small></span><b>${tl(fl.g/1000*fl.kg)}</b></div>`}).join('')}
-        ${K.map(([k,l],j)=>`<div class="cd-r mute"><span>${l}<small> · ${pc.hrs?hm(pc.hrs):'0'} × ${tl(V(k))}/sa</small></span><b>${tl(ex[j])}</b></div>`).join('')}
-        <div class="cd-r mute"><span>Hata payı<small> · filamentin %${nf.format(V('fail'))}</small></span><b>${tl(fail)}</b></div></div></section>`}).join('');
-  const price=f.setPrice||0,cost=c.cost,prof=price-cost,row=(l,v,sub,cls)=>`<div class="cd-r${cls?' '+cls:''}"><span>${l}${sub?`<small> · ${sub}</small>`:''}</span><b>${tl(v)}</b></div>`;
+  const sn=p=>shortName(p,g),recs=f.recs.slice().reverse(),ids=new Set(recs.map(x=>x.r.id));if(!CDS)CDS=new Set(ids);[...CDS].forEach(id=>{if(!ids.has(id))CDS.delete(id)});
+  const sel=recs.filter(x=>CDS.has(x.r.id)),priceOf=x=>x.kind==='o'?(+x.r.price||0):(+x.r.amt||0),stOf=x=>x.kind==='s'?'satış':x.r.status==='done'?'teslim edildi':'devam ediyor';
+  const srcs=recs.length?sel.map(x=>({parts:prodPartsOf(x.r),qty:+x.r.qty||1,price:priceOf(x)})):[{parts:f.parts.map(p=>({...p,target:+p.per||1})),qty:1,price:0}];
+  const sets=srcs.reduce((a,x)=>a+x.qty,0);
+  const pick=recs.length>1?costPick(recs.map(x=>({id:x.r.id,on:CDS.has(x.r.id),label:`${nf.format(+x.r.qty||1)} set · ${tl(priceOf(x))}`,sub:`${x.d?fmtDay(x.d):''} · ${stOf(x)}`})),sel.length,'data-cdr','data-cdall'):'';
   $('cdBody').innerHTML=`<header class="cd-h"><div><p class="date">${esc(f.name)} · ${esc(g.name)}</p><h2 id="cdTitle">Maliyet dökümü</h2></div><button type="button" class="btn primary cd-calc" data-cdcalc>Maliyet hesaplama ›</button><button type="button" class="x" data-cdclose aria-label="Kapat">✕</button></header>
-    ${lq>1?`<div class="cd-q" role="group" aria-label="Kaç set için"><button type="button" data-cdq="1" aria-pressed="${q===1}">1 set</button><button type="button" data-cdq="${lq}" aria-pressed="${q===lq}">${nf.format(lq)} set · son sipariş</button></div>`:''}
-    <div class="cd-g">${parts}</div>
-    <section class="cd-sum"><h3>${q>1?`${nf.format(q)} set`:'Set başı'} gider dökümü</h3>
-      ${row('Filament',A.fil,`toplam ${fmtG(A.G)}`)}${K.map(([k,l])=>row(l,A[k],`${hm(A.H)}`)).join('')}${row('Hata payı',A.fail)}
-      <hr>${row(q>1?'Toplam maliyet':'Set maliyeti',cost*q,`${fmtG(A.G)} · ${hm(A.H)} baskı`,'big')}
-      ${price?row(q>1?'Satış':'Set fiyatı',price*q,'',''):''}${price?`<div class="cd-r ${prof<0?'neg':'win'}"><span>Kâr<small> · maliyet üzerine %${cost>0?nf.format(Math.round(prof/cost*100)):0}</small></span><b>${prof<0?'−':''}${tl(Math.abs(prof*q))}</b></div>`:''}</section>
+    ${pick}${costAgg(srcs,sn,anim,recs.length>1?`${sel.length===recs.length?'Bütün siparişler':`${sel.length} sipariş`} · ${nf.format(sets)} set`:`${nf.format(sets)} set`)}
     <footer class="cd-f"><span class="help">Süre ve gramı firma kartındaki ✎ ile değiştirebilirsin.</span><span class="sp"></span><button type="button" class="btn" data-cdcalc>Hesaplayıcıda aç ›</button><button type="button" class="btn" data-cdclose>Tamam</button></footer>`;
 }
+/* Müşteri penceresi · Maliyet: birden çok sipariş/satış seçilip toplam maliyet */
+let CCS=null,CCK='';
+function ccItems(c){return cdItems(c).slice().sort((a,b)=>(a.d||'')<(b.d||'')?-1:(a.d||'')>(b.d||'')?1:0)}
+function ccCostHTML(c,anim){
+  const L=ccItems(c);if(CCK!==c.name){CCK=c.name;CCS=null}const keys=new Set(L.map(x=>x.k));if(!CCS)CCS=new Set(keys);[...CCS].forEach(k=>{if(!keys.has(k))CCS.delete(k)});
+  const sel=L.filter(x=>CCS.has(x.k)),priceOf=x=>x.o?(+x.o.price||0):(+x.x.amt||0);
+  const srcs=sel.map(x=>{const r=x.o||x.x;return{parts:prodPartsOf(r),qty:+r.qty||1,price:c.free?0:priceOf(x)}}),sets=srcs.reduce((a,x)=>a+x.qty,0);
+  const pick=costPick(L.map(x=>({id:x.k,k:x.k,on:CCS.has(x.k),label:`${esc(x.t)} · ${tl(priceOf(x))}`,sub:`${x.d?fmtDay(x.d):''} · ${x.st}`})),sel.length,'data-ccr','data-ccall',x=>`<button type="button" class="cd-oa" data-ccopen="${esc(x.k)}" title="Bu kaydı tek başına aç">›</button>`);
+  return `<div class="ccwrap">${pick}${costAgg(srcs,p=>p.name,anim,`${sel.length===L.length?'Bütün siparişler':`${sel.length} kayıt`} · ${nf.format(sets)} adet`)}</div>`}
+$('dCostD').addEventListener('change',e=>{const t=e.target.closest('[data-cdr]');if(!t||!CDS)return;if(t.checked)CDS.add(t.dataset.cdr);else CDS.delete(t.dataset.cdr);const sc=$('dCostD').scrollTop;renderCostD(false);$('dCostD').scrollTop=sc});
 $('dCostD').addEventListener('click',e=>{if(e.target===$('dCostD')||e.target.closest('[data-cdclose]')){$('dCostD').close();return}
-  const q=e.target.closest('[data-cdq]');if(q){CDQ=+q.dataset.cdq||1;renderCostD(false);return}
+  if(e.target.closest('[data-cdall]')){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK);if(!f)return;const all=f.recs.map(x=>x.r.id);CDS=CDS&&CDS.size===all.length?new Set(all.slice(0,1)):new Set(all);renderCostD(false);return}
   if(e.target.closest('[data-cdcalc]')){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),last=f&&f.recs[0];$('dCostD').close();calcFor(g.name,last?(last.kind==='s'?'s:':'id:')+last.r.id:'')}});
 /* Firma kartında ürün düzenleme: filament, gram, süre */
 let FEDIT=null;
