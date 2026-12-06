@@ -2222,6 +2222,31 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .cd-h .cd-calc{min-height:36px;padding:6px 14px;font-size:.84rem}.cd-h .x{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--ink)}
 .cd-q{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;justify-self:start}
 .cd-q button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:.84rem;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.cd-q button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.ps{border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 4%,var(--surface)),var(--surface))}
+.ps-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ps-h>div:first-child{display:grid;line-height:1.2}
+.ps-k{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}.ps-h b{font-size:1rem}
+.ps-q{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;gap:2px}
+.ps-q button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:.78rem;font-weight:700;color:var(--mute);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.ps-q button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.ps-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.ps-c{position:relative;display:grid;gap:3px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 9px;background:var(--surface);cursor:pointer;user-select:none;opacity:.62;transition:opacity .25s,border-color .25s,transform .25s,box-shadow .25s}
+.ps-c.anim{animation:fadeUp .4s both;animation-delay:calc(var(--i)*40ms)}
+.ps-c:hover{opacity:.9;transform:translateY(-2px)}
+.ps-c.on{opacity:1;border-color:var(--accent);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 16%,transparent)}
+.ps-c:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.ps-t{display:flex;align-items:center;gap:6px}
+.ps-no{font-weight:800;font-size:.76rem;color:var(--mute)}
+.ps-st{font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 8px}.ps-st.done{background:#E3F6EA;color:#15803D}.ps-st.open{background:#FFF3D6;color:#A16207}.ps-st.sale{background:#E6EEFF;color:#2F5BD3}
+:root[data-theme="dark"] .ps-st.done{background:#173B26;color:#7EE2A2}:root[data-theme="dark"] .ps-st.open{background:#3D3015;color:#F7CB6B}:root[data-theme="dark"] .ps-st.sale{background:#1B2A4D;color:#9DB8FF}
+.ps-ck{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.ps-ck svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s ease .05s}
+.ps-c.on .ps-ck{background:var(--accent);border-color:var(--accent);transform:scale(1.08)}.ps-c.on .ps-ck svg{stroke-dashoffset:0}
+.ps-a{font-family:var(--f-display);font-size:1.25rem;font-weight:800;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums}
+.ps-m{font-size:.8rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-f{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:var(--mute)}
+.ps-open{border:0;background:transparent;color:var(--accent);font:inherit;font-weight:800;font-size:.74rem;cursor:pointer;padding:2px 0}.ps-open:hover{text-decoration:underline}
+.ps-s{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.8rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}.ps-s b{color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .cd-sel{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
 .cd-selh{display:flex;align-items:baseline;gap:10px}.cd-selh small{color:var(--mute)}.cd-selh .sp{flex:1}
 .cd-os{display:flex;flex-wrap:wrap;gap:8px}
@@ -3736,14 +3761,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.58-1796560979"></script>
+<script src="shim.js?v=2.59-1796561174"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.58',VERDATE='29 Kasım 2026';
+const VERSION='2.59',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.59',['Maliyette sipariş seçimi yenilendi: her sipariş kart (#numara, durum, tutar, tarih, yuvarlak onay); üstte Tümü · Teslim edilen · Bekleyen · Sonuncu hızlı seçimi; altta seçilenlerin özeti.']],
   ['2.58',['Müşteri penceresindeki Maliyet sekmesi ve firma sayfasındaki maliyet dökümü: “Hangi siparişler?” ile müşterinin bütün siparişleri numaralı listelenir; istediklerini işaretle (ör. 1 ve 2, ya da hepsi), yalnızca seçtiklerinin maliyeti parça parça, toplam gram, süre, satış ve kârla gösterilir. › ile bir siparişi tek başına açabilirsin.']],
   ['2.57',['Siparişte ve satışta “Renk ve filament” başlığında “Hepsine aynı filament”: bir filament seç, bütün parçalar (ör. 7 kuş) o filamente geçer; gramlar korunur, geri alınabilir.','Hesapla’daki Set modunda da aynı düğme var.']],
   ['2.56',['Hesapla’da “Tek ürün / Set”: Set’i seçince setteki farklı ürünler tablo olarak hesaplanır (ör. Kuş Seti: 7 farklı kuş).','Her ekran görüntüsü 1 ürün: birden çok görüntü bırak ya da yapıştır, her biri ayrı satır olur; gram, renk ve süre yapay zekâyla okunur.','Satıra dokununca altta o ürünün tüm ayarları açılır (ad, sette kaç adet, renkler, gram, süre, görüntüyü değiştir). Sağda set içeriği, set maliyeti, fiyat ve kâr.','Kaydedince her ürün kütüphaneye ayrı ürün, set de onları içeren grup olarak kaydolur.']],
@@ -8178,7 +8204,7 @@ function cpPart(k){const [oid,pid]=k.split('|'),o=S.orders.find(x=>x.id===oid);r
 function cdCurItem(){const v=$('cdPane').querySelector('.cdview');const k=v&&v.dataset.cdk||'';return k.startsWith('o:')?{o:S.orders.find(x=>x.id===k.slice(2))}:k.startsWith('s:')?{x:S.sales.find(x=>x.id===k.slice(2))}:{}}
 $('cdPane').addEventListener('change',e=>{const t=e.target.closest('[data-ccr]');if(!t||!CCS)return;if(t.checked)CCS.add(t.dataset.ccr);else CCS.delete(t.dataset.ccr);cpRefresh()});
 function cpClick(e){
-  if(e.target.closest('[data-ccall]')){const L=ccItems(CUR),all=L.map(x=>x.k);CCS=CCS&&CCS.size===all.length?new Set(all.slice(-1)):new Set(all);cpRefresh();return true}
+  const ccq=e.target.closest('[data-ccq]');if(ccq){CCS=pickQuick(CCPI,ccq.dataset.ccq);cpRefresh();return true}
   const co=e.target.closest('[data-ccopen]');if(co){e.preventDefault();const k=co.dataset.ccopen;if(k.startsWith('o:'))openOrderFromCust(k.slice(2),'cost');else{$('dCust').close();openSlRef(k)}return true}
   const ed=e.target.closest('[data-cdedit]');if(ed){const k=ed.dataset.cdedit;$('dCust').close();if(k.startsWith('o:')){openOrderById(k.slice(2));setTimeout(()=>{const b=$('oTabs').querySelector('[data-otab="cost"]');if(b)b.click()},60)}else openSlRef(k);return true}
   const sel=e.target.closest('[data-cdsel]');if(sel){CDSEL=sel.dataset.cdsel;CPFAIL=null;if(CDSEL.startsWith('o:')){const tb=CDTAB;CDTAB='info';openOrderFromCust(CDSEL.slice(2),tb);return true}cpRefresh({fresh:true});return true}
@@ -8710,7 +8736,7 @@ function renderFirm(anim){
   paintTints($('fmBody'));loadVis($('fmBody'));if(!anim)$('fmBody').querySelectorAll('.fm-k div,.fm-pc,.fm-n').forEach(x=>x.style.animation='none');
 }
 /* Firma: set maliyet dökümü (hesaplayıcıdaki gibi, parça parça) */
-let CDQ=1,CDS=null;
+let CDQ=1,CDS=null,CDPI=[];
 function openCostD(){CDQ=1;CDS=null;renderCostD(true);$('dCostD').showModal()}
 /* Seçili kayıtların (sipariş/satış) maliyetini parça parça toplar. srcs: [{parts,qty,price}] */
 function costAgg(srcs,sn,anim,title){
@@ -8735,32 +8761,39 @@ function costAgg(srcs,sn,anim,title){
       <hr>${row(multi?'Toplam maliyet':'Maliyet',A.cost,`${fmtG(A.G)} · ${hm(A.H)} baskı`,'big')}${multi?row(`${srcs.length>1?'Set başı ortalama':'1 adet'}`,A.cost/sets,''):''}
       ${sold?row(multi?'Satış':'Fiyat',sold):''}${sold?`<div class="cd-r ${prof<0?'neg':'win'}"><span>Kâr<small> · maliyet üzerine %${A.cost>0?nf.format(Math.round(prof/A.cost*100)):0}</small></span><b>${prof<0?'−':''}${tl(Math.abs(prof))}</b></div>`:''}</section>`:'';
   return `<div class="cd-g">${parts}</div>${sum}`}
-/* Kayıt seçici: items [{id,label,sub,on}] */
-function costPick(items,selN,attr,allAttr,extra){return `<section class="cd-sel"><div class="cd-selh"><b>Hangi siparişler?</b><small>${selN===items.length?'hepsi seçili':`${selN} / ${items.length} seçili`}</small><span class="sp"></span><button type="button" class="lnk" ${allAttr}>${selN===items.length?'Yalnız sonuncu':'Hepsini seç'}</button></div>
-    <div class="cd-os">${items.map((x,i)=>`<label class="cd-o${x.on?' on':''}"><input type="checkbox" ${attr}="${esc(x.id)}"${x.on?' checked':''}><span class="cd-no">${i+1}</span><span class="cd-ot"><b>${x.label}</b><small>${x.sub}</small></span>${extra?extra(x):''}</label>`).join('')}</div></section>`}
+/* Kayıt seçici: items [{id,on,amount,qty,unit,date,st,stc,title}] · q: hızlı seçim özniteliği */
+function costPick(items,attr,qAttr,extra,anim){const sel=items.filter(x=>x.on),n=sel.length,mode=n===items.length?'all':items.filter(x=>x.stc==='done').length&&sel.every(x=>x.stc==='done')&&items.filter(x=>x.stc==='done').every(x=>x.on)?'done':items.filter(x=>x.stc==='open').length&&sel.every(x=>x.stc==='open')&&items.filter(x=>x.stc==='open').every(x=>x.on)?'open':n===1&&items[items.length-1].on?'last':'';
+  const qb=(k,l)=>`<button type="button" ${qAttr}="${k}" aria-pressed="${mode===k}">${l}</button>`,hasDone=items.some(x=>x.stc==='done'),hasOpen=items.some(x=>x.stc==='open');
+  return `<section class="ps"><div class="ps-h"><div><span class="ps-k">Siparişler</span><b>${n===items.length?'Hepsi seçili':`${n} / ${items.length} seçili`}</b></div><div class="ps-q" role="group" aria-label="Hızlı seçim">${qb('all','Tümü')}${hasDone&&hasOpen?qb('done','Teslim edilen')+qb('open','Bekleyen'):''}${qb('last','Sonuncu')}</div></div>
+    <div class="ps-g">${items.map((x,i)=>`<label class="ps-c${x.on?' on':''}${anim?' anim':''}" style="--i:${i}"><input type="checkbox" ${attr}="${esc(x.id)}"${x.on?' checked':''} class="sr-only"><span class="ps-t"><span class="ps-no">#${i+1}</span><span class="ps-st ${x.stc}">${x.st}</span><span class="ps-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+      <span class="ps-a">${tl(x.amount)}</span><span class="ps-m">${esc(x.title)}</span><span class="ps-f"><span>${x.date}</span>${extra?extra(x):''}</span></label>`).join('')}</div>
+    <div class="ps-s"><span><b>${n}</b> sipariş</span><span><b>${nf.format(sel.reduce((a,x)=>a+x.qty,0))}</b> ${items[0]&&items[0].unit||'adet'}</span><span>satış <b>${tl(sel.reduce((a,x)=>a+x.amount,0))}</b></span></div></section>`}
+function pickQuick(items,k){const L=items;return new Set((k==='all'?L:k==='done'?L.filter(x=>x.stc==='done'):k==='open'?L.filter(x=>x.stc==='open'):L.slice(-1)).map(x=>x.id))}
 function renderCostD(anim){
   const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK);if(!f){$('dCostD').close();return}
   const sn=p=>shortName(p,g),recs=f.recs.slice().reverse(),ids=new Set(recs.map(x=>x.r.id));if(!CDS)CDS=new Set(ids);[...CDS].forEach(id=>{if(!ids.has(id))CDS.delete(id)});
   const sel=recs.filter(x=>CDS.has(x.r.id)),priceOf=x=>x.kind==='o'?(+x.r.price||0):(+x.r.amt||0),stOf=x=>x.kind==='s'?'satış':x.r.status==='done'?'teslim edildi':'devam ediyor';
   const srcs=recs.length?sel.map(x=>({parts:prodPartsOf(x.r),qty:+x.r.qty||1,price:priceOf(x)})):[{parts:f.parts.map(p=>({...p,target:+p.per||1})),qty:1,price:0}];
   const sets=srcs.reduce((a,x)=>a+x.qty,0);
-  const pick=recs.length>1?costPick(recs.map(x=>({id:x.r.id,on:CDS.has(x.r.id),label:`${nf.format(+x.r.qty||1)} set · ${tl(priceOf(x))}`,sub:`${x.d?fmtDay(x.d):''} · ${stOf(x)}`})),sel.length,'data-cdr','data-cdall'):'';
+  const PI=recs.map(x=>({id:x.r.id,on:CDS.has(x.r.id),amount:priceOf(x),qty:+x.r.qty||1,unit:'set',date:x.d?fmtDay(x.d):'',title:`${nf.format(+x.r.qty||1)} set · ${g.name}`,st:stOf(x),stc:x.kind==='s'?'sale':x.r.status==='done'?'done':'open'}));CDPI=PI;
+  const pick=recs.length>1?costPick(PI,'data-cdr','data-cdq2',null,anim):'';
   $('cdBody').innerHTML=`<header class="cd-h"><div><p class="date">${esc(f.name)} · ${esc(g.name)}</p><h2 id="cdTitle">Maliyet dökümü</h2></div><button type="button" class="btn primary cd-calc" data-cdcalc>Maliyet hesaplama ›</button><button type="button" class="x" data-cdclose aria-label="Kapat">✕</button></header>
     ${pick}${costAgg(srcs,sn,anim,recs.length>1?`${sel.length===recs.length?'Bütün siparişler':`${sel.length} sipariş`} · ${nf.format(sets)} set`:`${nf.format(sets)} set`)}
     <footer class="cd-f"><span class="help">Süre ve gramı firma kartındaki ✎ ile değiştirebilirsin.</span><span class="sp"></span><button type="button" class="btn" data-cdcalc>Hesaplayıcıda aç ›</button><button type="button" class="btn" data-cdclose>Tamam</button></footer>`;
 }
 /* Müşteri penceresi · Maliyet: birden çok sipariş/satış seçilip toplam maliyet */
-let CCS=null,CCK='';
+let CCS=null,CCK='',CCPI=[];
 function ccItems(c){return cdItems(c).slice().sort((a,b)=>(a.d||'')<(b.d||'')?-1:(a.d||'')>(b.d||'')?1:0)}
 function ccCostHTML(c,anim){
   const L=ccItems(c);if(CCK!==c.name){CCK=c.name;CCS=null}const keys=new Set(L.map(x=>x.k));if(!CCS)CCS=new Set(keys);[...CCS].forEach(k=>{if(!keys.has(k))CCS.delete(k)});
   const sel=L.filter(x=>CCS.has(x.k)),priceOf=x=>x.o?(+x.o.price||0):(+x.x.amt||0);
   const srcs=sel.map(x=>{const r=x.o||x.x;return{parts:prodPartsOf(r),qty:+r.qty||1,price:c.free?0:priceOf(x)}}),sets=srcs.reduce((a,x)=>a+x.qty,0);
-  const pick=costPick(L.map(x=>({id:x.k,k:x.k,on:CCS.has(x.k),label:`${esc(x.t)} · ${tl(priceOf(x))}`,sub:`${x.d?fmtDay(x.d):''} · ${x.st}`})),sel.length,'data-ccr','data-ccall',x=>`<button type="button" class="cd-oa" data-ccopen="${esc(x.k)}" title="Bu kaydı tek başına aç">›</button>`);
+  const PI=L.map(x=>{const r=x.o||x.x;return{id:x.k,on:CCS.has(x.k),amount:priceOf(x),qty:+r.qty||1,unit:'adet',date:x.d?fmtDay(x.d):'',title:x.t,st:x.o?(x.o.status==='done'?'Teslim edildi':'Bekliyor'):'Satış',stc:x.o?(x.o.status==='done'?'done':'open'):'sale'}});CCPI=PI;
+  const pick=costPick(PI,'data-ccr','data-ccq',x=>`<button type="button" class="ps-open" data-ccopen="${esc(x.id)}" title="Bu siparişi tek başına aç">Aç ›</button>`,anim);
   return `<div class="ccwrap">${pick}${costAgg(srcs,p=>p.name,anim,`${sel.length===L.length?'Bütün siparişler':`${sel.length} kayıt`} · ${nf.format(sets)} adet`)}</div>`}
 $('dCostD').addEventListener('change',e=>{const t=e.target.closest('[data-cdr]');if(!t||!CDS)return;if(t.checked)CDS.add(t.dataset.cdr);else CDS.delete(t.dataset.cdr);const sc=$('dCostD').scrollTop;renderCostD(false);$('dCostD').scrollTop=sc});
 $('dCostD').addEventListener('click',e=>{if(e.target===$('dCostD')||e.target.closest('[data-cdclose]')){$('dCostD').close();return}
-  if(e.target.closest('[data-cdall]')){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK);if(!f)return;const all=f.recs.map(x=>x.r.id);CDS=CDS&&CDS.size===all.length?new Set(all.slice(0,1)):new Set(all);renderCostD(false);return}
+  const q2=e.target.closest('[data-cdq2]');if(q2){CDS=pickQuick(CDPI,q2.dataset.cdq2);const sc=$('dCostD').scrollTop;renderCostD(false);$('dCostD').scrollTop=sc;return}
   if(e.target.closest('[data-cdcalc]')){const g=libById(FMG),f=g&&grpFirms(g).find(x=>x.key===FMK),last=f&&f.recs[0];$('dCostD').close();calcFor(g.name,last?(last.kind==='s'?'s:':'id:')+last.r.id:'')}});
 /* Firma kartında ürün düzenleme: filament, gram, süre */
 let FEDIT=null;
