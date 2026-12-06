@@ -769,6 +769,7 @@ dialog[open] .dlg-b>*:nth-child(n+7){animation-delay:.4s}
 .mix.mixinfo{border:0;padding:0;animation:none}
 .mix.mixinfo>.mix-h,.mix.mixinfo>.mpart,.mix.mixinfo>.mfoot,.mix.mixinfo>.k{display:none}
 .mix-go{display:none;justify-self:start;font-size:.84rem}.mix.mixinfo>.mix-go{display:inline-flex}
+.mall{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:background .2s}.mall:hover{background:var(--accent-soft)}.mall .swt{background:conic-gradient(#E53935,#F5A524,#2FA84F,#3E7BFA,#9C4DCC,#E53935)!important}
 .mix-h{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
 .mix-h b{font-weight:700}
 .mix-h span{font-size:.78rem;color:var(--mute)}
@@ -3725,14 +3726,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.56-1796538410"></script>
+<script src="shim.js?v=2.57-1796559589"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.56',VERDATE='29 Kasım 2026';
+const VERSION='2.57',VERDATE='29 Kasım 2026';
 const CHANGES=[
+  ['2.57',['Siparişte ve satışta “Renk ve filament” başlığında “Hepsine aynı filament”: bir filament seç, bütün parçalar (ör. 7 kuş) o filamente geçer; gramlar korunur, geri alınabilir.','Hesapla’daki Set modunda da aynı düğme var.']],
   ['2.56',['Hesapla’da “Tek ürün / Set”: Set’i seçince setteki farklı ürünler tablo olarak hesaplanır (ör. Kuş Seti: 7 farklı kuş).','Her ekran görüntüsü 1 ürün: birden çok görüntü bırak ya da yapıştır, her biri ayrı satır olur; gram, renk ve süre yapay zekâyla okunur.','Satıra dokununca altta o ürünün tüm ayarları açılır (ad, sette kaç adet, renkler, gram, süre, görüntüyü değiştir). Sağda set içeriği, set maliyeti, fiyat ve kâr.','Kaydedince her ürün kütüphaneye ayrı ürün, set de onları içeren grup olarak kaydolur.']],
   ['2.55',['Set maliyeti kartında “Maliyeti görüntüle”nin yanında “Hesapla ›”: doğrudan maliyet hesaplamaya gider. Maliyet dökümünün başlığında da “Maliyet hesaplama ›” düğmesi var.']],
   ['2.54',['Firma sayfasında “Set maliyeti” kartının üstüne gelince “Maliyeti görüntüle”: setteki her ürün için renkler ve gramları, baskı süresi, elektrik, aşınma, bakım, işçilik, hata payı; altta toplam, fiyat ve kâr. 1 set ya da son siparişin adedi için. Oradan hesaplayıcıya da geçilir.']],
@@ -5221,7 +5223,7 @@ function renderMix(k){
   const MS=mstOf(k);
   if(MS&&!MS.init){MS.init=true;if(!M.parts.some(pt=>pt.lines.some(l=>l.c||(l.want&&l.want.col))))M.parts.forEach(pt=>MS.show.add(pt.pid))}
   const shownN=MS?M.parts.filter(pt=>MS.show.has(pt.pid)).length:M.parts.length;
-  box.innerHTML=`<div class="mix-h"><b>Renk ve filament</b><span>gramı 1 adet için yaz</span></div>
+  box.innerHTML=`<div class="mix-h"><b>Renk ve filament</b><span>gramı 1 adet için yaz</span>${M.parts.length>1?`<button type="button" class="mall" data-mall title="Bütün parçaları tek filamente çek; gramlar korunur">${swatch('')}Hepsine aynı filament</button>`:''}</div>
     <div class="mcw" data-mcard></div>
     ${shownN?`<div class="mshown"><span>${nf.format(shownN)} parça açık</span><button type="button" class="lnk" data-mhideall>Hepsini gizle</button></div>`:''}
     ${noDepot?'<span class="k" style="font-size:.84rem;color:var(--mute)">Depoda henüz filament yok. Renk seçerken “Depoda yok · alınacak” ile fiyat listendeki ürünlerden seçebilirsin.</span>':''}
@@ -5456,6 +5458,9 @@ function fcalcBuy(k){
   box.addEventListener('click',e=>{
     const qe=e.target.closest('[data-mqe]');if(qe){const i=+qe.dataset.mqe;MQE[k]=MQE[k]===i?-1:i;renderMix(k);const f=box.querySelector(MQE[k]===i?`[data-mper="${i}"][data-d="1"]`:`[data-mqe="${i}"]`);if(f)f.focus();return}
     const pp=e.target.closest('[data-mper]');if(pp){const pt=MIX[k]&&MIX[k].parts[+pp.dataset.mper];if(!pt)return;pt.per=Math.max(1,(+pt.per||1)+(+pp.dataset.d));renderMix(k);dirty();return}
+    if(e.target.closest('[data-mall]')){const M=MIX[k];if(!M)return;openPickAll(`Bütün parçalar (${M.parts.length}) için filament`,'',null,r=>{if(!r||(!r.c&&!r.want))return;const snap=JSON.parse(JSON.stringify(M.parts));
+      M.parts.forEach(pt=>{const g=r2(pt.lines.reduce((a,l)=>a+(num(l.g)||0),0));pt.lines=[r.c?{c:r.c,g}:{c:'',want:r.want,g}]});renderMix(k);dirty();
+      const c=r.c&&invGet(r.c),nm=c?c.name:r.want?r.want.col:'';toastUndo(`${M.parts.length} parçanın hepsi ${nm} yapıldı · gramlar korundu`,()=>{M.parts=snap;renderMix(k)})});return}
     const sp=e.target.closest('[data-msplit]');if(sp){const M=MIX[k],i=+sp.dataset.msplit,pt=M&&M.parts[i];if(!pt||(+pt.per||1)<2)return;const b=pBase(pt),li=libById(b),bn=li?li.name:pt.name.split(' · ')[0];pt.per=(+pt.per||1)-1;if(!pt.vn){pt.vn='1. çeşit';pt.name=`${bn} · ${pt.vn}`}const n=M.parts.filter(x=>pBase(x)===b).length+1;
       const nid=`${b}~${uid().slice(-5)}`,MSx=mstOf(k);if(MSx)MSx.show.add(nid);M.parts.splice(i+1,0,{pid:nid,base:b,vn:`${n}. çeşit`,name:`${bn} · ${n}. çeşit`,per:1,lg:pt.lg,lines:JSON.parse(JSON.stringify(pt.lines||[]))});renderMix(k);dirty();toast('Ayrı çeşit eklendi · rengini ve adını değiştir');const inp=box.querySelector(`[data-mvn="${i+1}"]`);if(inp){inp.focus();inp.select()}return}
     const mg=e.target.closest('[data-mmerge]');if(mg){const M=MIX[k],i=+mg.dataset.mmerge,pt=M&&M.parts[i];if(!pt||!pt.base)return;const b=pt.base,li=libById(b),base=M.parts.find(x=>x.pid===b);if(base){base.per=(+base.per||1)+(+pt.per||1);M.parts.splice(i,1);const left=M.parts.filter(x=>pBase(x)===b);if(left.length===1&&left[0].vn){delete left[0].vn;left[0].name=li?li.name:left[0].name}}else{pt.pid=b;delete pt.base;delete pt.vn;pt.name=li?li.name:pt.name}renderMix(k);dirty();toast('Çeşit birleştirildi');return}
@@ -5769,7 +5774,7 @@ function csTable(){const C=CSET;if(!C)return;const v=calcVals(),R=csRates(v),par
       <span class="cst-g">${pc.g?fmtG(pc.g):'—'}</span><span class="cst-t">${pc.hrs?hm(pc.hrs):'—'}</span><b class="cst-u">${tl(pc.cost)}</b><b class="cst-tt">${tl(pc.cost*q)}</b>
       <span class="cst-mm">${pc.g?fmtG(pc.g):'—'} · ${pc.hrs?hm(pc.hrs):'süre yok'} · <b>${tl(pc.cost*q)}</b></span>
       <button type="button" class="cst-x" data-csdel="${i}" aria-label="${esc(r.name||'Satırı')} sil">✕</button></div>`}).join(''):`<div class="cst-e">Yukarıdaki alana <b>ekran görüntülerini</b> bırak ya da ⌘V ile yapıştır: her görüntü setteki bir ürün olur.<br>Görüntün yoksa “Elle satır ekle”.</div>`}
-    <div class="cst-a"><label class="btn"><input type="file" id="csFile" accept=".3mf,.gcode,.gco,image/png,image/jpeg,image/webp" multiple hidden>⤒ Ekran görüntüsü ekle<small>her biri 1 satır</small></label><button type="button" class="btn" data-csadd>＋ Elle satır ekle</button></div></div>`;
+    <div class="cst-a"><label class="btn"><input type="file" id="csFile" accept=".3mf,.gcode,.gco,image/png,image/jpeg,image/webp" multiple hidden>⤒ Ekran görüntüsü ekle<small>her biri 1 satır</small></label><button type="button" class="btn" data-csadd>＋ Elle satır ekle</button>${C.rows.length>1?'<button type="button" class="btn" data-csall>🎨 Hepsine aynı filament</button>':''}</div></div>`;
   $('dCalc').classList.toggle('norow',!(C.sel>=0&&C.rows[C.sel]))}
 function csDet(){const C=CSET;if(!C)return;const r=C.rows[C.sel];if(!r){$('cSetDet').innerHTML='';$('dCalc').classList.add('norow');return}$('dCalc').classList.remove('norow');
   $('cSetDet').innerHTML=`<span class="sec-h"><span><span id="csDetT">${esc(r.name||`${C.sel+1}. ürün`)}</span> · ayrıntı</span><em>${r.fname?`${esc(r.fname)} okundu`:'elle girildi'}</em></span>
@@ -5837,6 +5842,9 @@ $('cModeBox').addEventListener('click',e=>{const b=e.target.closest('[data-cmode
 $('cSet').addEventListener('click',e=>{const C=CSET;if(!C)return;
   const q=e.target.closest('[data-csq]');if(q){const[i,d]=q.dataset.csq.split(':').map(Number),r=C.rows[i];if(r){r.q=Math.max(1,(+r.q||1)+d);calcNow();const qb=$('csQ');if(qb&&i===C.sel)qb.textContent=r.q;$('dCalc').dataset.dirty='1'}return}
   const dl=e.target.closest('[data-csdel]');if(dl){csDel(+dl.dataset.csdel);return}
+  if(e.target.closest('[data-csall]')){if(C.importing){toast('Görüntüler okunuyor, biraz bekle');return}csPull();openPickAll(`Setteki ${C.rows.length} ürün için filament`,'',null,r=>{if(!r||(!r.c&&!r.want)||CSET!==C)return;const snap=C.rows.map(x=>JSON.parse(JSON.stringify(x.fils)));const kg=inStr(calcKg(r.c,r.c?null:r.want)||rates().kg);
+      C.rows.forEach(x=>{const g=r2((x.fils||[]).reduce((a,f)=>a+csN(f.g),0));x.fils=[r.c?{c:r.c,g:inStr(g),kg}:{c:'',want:r.want,g:inStr(g),kg}];x.err=''});csPush(C.sel>=0?C.sel:0);$('dCalc').dataset.dirty='1';
+      const c=r.c&&invGet(r.c);toastUndo(`${C.rows.length} ürünün hepsi ${c?c.name:r.want.col} yapıldı · gramlar korundu`,()=>{if(CSET!==C)return;C.rows.forEach((x,i)=>x.fils=snap[i]);csPush(C.sel)})});return}
   if(e.target.closest('[data-csadd]')){if(C.importing){toast('Görüntüler okunuyor, biraz bekle');return}csPull();C.rows.push(csRow({}));csPush(C.rows.length-1);setTimeout(()=>{const i=$('csName');if(i)i.focus()},50);return}
   if(e.target.closest('label,input'))return;
   const r=e.target.closest('[data-csel]');if(r){if(C.importing){toast('Görüntüler okunuyor, biraz bekle');return}const i=+r.dataset.csel;if(i===C.sel)return;csPull();csPush(i);const d=$('cSetDet');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'})}});
