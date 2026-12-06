@@ -2250,23 +2250,44 @@ td.c-who .exlk{display:flex;width:max-content}
 .lk-sum{border-radius:14px;padding:11px 14px;background:var(--soft);font-size:.82rem;color:var(--mute);line-height:1.45;transition:background .3s}
 .lk-sum.on{background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--ink)}
 @media (max-width:560px){.lk-r{grid-template-columns:auto minmax(0,1fr)}.lk-sw{grid-column:1 / -1}}
-.cf-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cf-k>div{border-radius:16px;background:var(--soft);padding:12px 14px;display:grid;gap:2px}
-.cf-k small{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.cf-k b{font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums}.cf-k span{font-size:.78rem;color:var(--mute)}
-.cf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-top:12px}
-.cf-c{border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px;align-content:start;background:var(--surface)}
-.cf-c.anim{animation:fadeUp .45s both;animation-delay:calc(var(--i)*60ms)}
-.cf-h{display:flex;align-items:center;gap:10px}.cf-h>div{display:grid;flex:1;min-width:0}.cf-h small{color:var(--mute);font-size:.76rem}
-.cf-av{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent)}
-.cf-a{font-family:var(--f-display);font-size:1.1rem;font-variant-numeric:tabular-nums}
-.cf-o{border-radius:14px;background:var(--soft);padding:10px 12px;display:grid;gap:8px}
-.cf-oh{display:flex;align-items:center;gap:8px}.cf-on{flex:1;min-width:0;font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cf-r{display:grid;grid-template-columns:auto minmax(0,1fr) 70px auto;align-items:center;gap:10px}
-.cf-n{display:grid;min-width:0}.cf-n b{font-size:.84rem}.cf-n small{font-size:.72rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cf-bar{height:6px;border-radius:99px;background:var(--surface);overflow:hidden}.cf-bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .6s cubic-bezier(.2,.9,.3,1)}
-.cf-v{display:grid;text-align:right;font-variant-numeric:tabular-nums}.cf-v b{font-size:.86rem}.cf-v small{font-size:.7rem;color:var(--mute)}
-.cf-empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:26px 10px}.cf-empty>span{font-size:2rem}.cf-empty p{margin:0;max-width:440px;color:var(--mute);font-size:.86rem;line-height:1.5}
-@media (max-width:560px){.cf-k{grid-template-columns:1fr}.cf-g{grid-template-columns:1fr}}
+.cfdlg{width:min(1000px,calc(100vw - 24px))}
+.cfdlg .dlg-b.cf-b{grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.cf-side{display:grid;gap:10px;position:sticky;top:0}
+.cf-new{display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px dashed color-mix(in srgb,var(--accent) 50%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--accent);border-radius:14px;padding:11px;font:inherit;font-weight:800;font-size:.84rem;cursor:pointer;transition:background .25s,transform .25s}
+.cf-new svg{width:16px;height:16px}.cf-new:hover{background:color-mix(in srgb,var(--accent) 12%,var(--surface));transform:translateY(-1px)}
+.cf-ls{display:grid;gap:6px}
+.cf-li{display:flex;align-items:center;gap:10px;border:1.5px solid transparent;background:transparent;border-radius:14px;padding:8px 10px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);transition:background .25s,border-color .25s,box-shadow .25s}
+.cf-li.anim{animation:fadeUp .4s both;animation-delay:calc(var(--i)*45ms)}
+.cf-li:hover{background:var(--soft)}.cf-li.on{background:var(--surface);border-color:var(--accent);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 14%,transparent)}
+.cf-lt{display:grid;gap:2px;flex:1;min-width:0}.cf-lt b{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cf-lt small{font-size:.74rem;color:var(--mute)}
+.cf-mb{height:4px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:3px}.cf-li.on .cf-mb{background:color-mix(in srgb,var(--accent) 12%,var(--soft))}.cf-mb i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.cf-av{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent)}
+.cf-av.lg{width:46px;height:46px;border-radius:15px;font-size:1.2rem}
+.cf-det{display:grid;gap:12px;min-width:0}
+.cf-dh{display:flex;align-items:center;gap:12px}.cf-dh h4{margin:0;font-family:var(--f-display);font-size:1.3rem}.cf-dh small{color:var(--mute)}
+.cf-ss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cf-s{border-radius:14px;background:var(--soft);padding:10px 12px;display:grid;gap:1px}
+.cf-s small{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.cf-s b{font-family:var(--f-display);font-size:1.15rem;font-variant-numeric:tabular-nums}.cf-s span{font-size:.72rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-o{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:10px;background:var(--surface)}
+.cf-o.anim{animation:fadeUp .45s both;animation-delay:calc(var(--i)*60ms + 80ms)}
+.cf-oh{display:flex;align-items:center;gap:8px}.cf-on{flex:1;min-width:0;font-size:.88rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-r{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(60px,110px) 92px 26px;align-items:center;gap:12px}
+.cf-r .swt{width:20px;height:20px}
+.cf-n{display:grid;gap:3px;min-width:0}.cf-n b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cf-n b small{font-weight:500;color:var(--mute);font-size:.74rem}
+.cf-src{display:flex;gap:5px;flex-wrap:wrap}.cf-src em{font-style:normal;font-size:.68rem;font-weight:700;border-radius:999px;padding:1px 8px}.cf-src .b{background:#E6EEFF;color:#2F5BD3}.cf-src .r{background:#E3F6EA;color:#15803D}
+.cf-bar{height:7px;border-radius:99px;background:var(--soft);overflow:hidden}.cf-bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.cf-v{display:grid;text-align:right;font-variant-numeric:tabular-nums}.cf-v b{font-size:.9rem}.cf-v small{font-size:.7rem;color:var(--mute)}
+.cf-rel{width:26px;height:26px;border-radius:50%;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}.cf-rel .ic{width:14px;height:14px}.cf-rel:hover{background:#FDE8E8;color:#C0392B}
+.cf-add{border-radius:18px;padding:14px;display:grid;gap:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface));border:1.5px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.cf-ah{display:grid}.cf-ah b{font-size:.95rem}.cf-ah small{font-size:.76rem;color:var(--mute)}
+.cf-af{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 120px;gap:10px}
+.cf-af label{display:grid;gap:4px;min-width:0}.cf-af label>span:first-child{font-size:.72rem;font-weight:700;color:var(--mute)}
+.cf-af select,.cf-gi{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 11px;font:inherit;font-size:.86rem;color:var(--ink);min-width:0}
+.cf-gi{display:flex;align-items:center;gap:4px;padding:0 11px 0 0}.cf-gi input{flex:1;min-width:0;border:0;background:transparent;padding:9px 11px;font:inherit;font-weight:700;text-align:right;outline:none}.cf-gi em{font-style:normal;color:var(--mute)}
+.cf-ab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cf-hint{font-size:.8rem;color:var(--mute);margin:0}.cf-hint b{color:var(--ink)}
+.cf-empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:30px 10px}.cf-empty>span{font-size:2rem}.cf-empty p{margin:0;max-width:440px;color:var(--mute);font-size:.86rem;line-height:1.5}
+.cf-foot{margin:0;padding:0 20px 18px}
+@media (max-width:720px){.cfdlg .dlg-b.cf-b{grid-template-columns:1fr}.cf-side{position:static}.cf-ls{display:flex;overflow-x:auto;gap:8px;padding-bottom:2px}.cf-li{flex:none;min-width:200px;background:var(--soft)}.cf-ss{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-af{grid-template-columns:1fr}.cf-r{grid-template-columns:auto minmax(0,1fr) 84px 26px}.cf-bar{grid-column:2 / -1;grid-row:2}}
 .ps{border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 4%,var(--surface)),var(--surface))}
 .ps-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ps-h>div:first-child{display:grid;line-height:1.2}
 .ps-k{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}.ps-h b{font-size:1rem}
@@ -3808,14 +3829,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.60-1796562102"></script>
+<script src="shim.js?v=2.61-1796562348"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.60',VERDATE='6 Aralık 2026';
+const VERSION='2.61',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.61',['Depo → Müşterilerim yeni tasarım: solda müşteriler, sağda seçilen müşterinin siparişleri ve renkleri','Depodaki mevcut filament bir siparişe ayrılabiliyor (“Depodan filament ayır”): sipariş, filament ve gram seç; ihtiyaç kadarı kendiliğinden yazılır','Her renkte satın alınan ve depodan ayrılan ayrı etiketle görünür; depodan ayrılan tek dokunuşla geri alınır']],
   ['2.60',['Filament alımı siparişe bağlanabiliyor: Masraflar\'da alımın altındaki “Siparişe bağla” ya da Malzeme aldım\'da satırın “Kime” kısmı; renk renk farklı siparişe bağlanabilir','Siparişe bağlı alım o siparişin gideri olur; o siparişin baskılarında aynı rengin filamenti tekrar masraf sayılmaz (çift sayım bitti)','Bağlı filament depoda o siparişe ayrılır, teslimde artan genel stoğa döner','Depo → Müşterilerim: müşteri müşteri alınan, basılan ve kalan filament']],
   ['2.59',['Maliyette sipariş seçimi yenilendi: her sipariş kart (#numara, durum, tutar, tarih, yuvarlak onay); üstte Tümü · Teslim edilen · Bekleyen · Sonuncu hızlı seçimi; altta seçilenlerin özeti.']],
   ['2.58',['Müşteri penceresindeki Maliyet sekmesi ve firma sayfasındaki maliyet dökümü: “Hangi siparişler?” ile müşterinin bütün siparişleri numaralı listelenir; istediklerini işaretle (ör. 1 ve 2, ya da hepsi), yalnızca seçtiklerinin maliyeti parça parça, toplam gram, süre, satış ve kârla gösterilir. › ile bir siparişi tek başına açabilirsin.']],
@@ -10028,36 +10050,80 @@ $('dLink').addEventListener('click',e=>{if(e.target.closest('[data-lkclose]'))$(
 $('dLink').addEventListener('submit',e=>{e.preventDefault();let n=0;lkMoves().forEach(m=>{const v=LKX.sel[m.id]||'';if((m.oid||'')!==v){const r={...m};if(v)r.oid=v;else delete r.oid;put('inv',r);n++}});
   $('dLink').close();const k=lkMoves().filter(m=>m.oid).length;toast(n?(k?`✓ ${k} filament siparişe bağlandı`:'✓ Alım genel stoğa alındı'):'Değişiklik yok');
   if(PAGE==='expenses')renderExpenses();else if(PAGE==='depot')renderDepot();if($('dCF').open)renderCF(false)});
-/* ---------- Depo · Müşterilerim (müşteri için alınan filament) ---------- */
+/* ---------- Depo · Müşterilerim (müşteri için alınan + depodan ayrılan filament) ---------- */
+let CFS={sel:null,add:null};
 function cfData(){
   const LM=linkMap().m,by=new Map();
-  mine('orders').forEach(o=>{const vs=LM[o.id];if(!vs||!vs.length)return;
+  mine('orders').forEach(o=>{const vs=LM[o.id]||[],res=o.reserved||{},rk=Object.keys(res).filter(c=>+res[c]>0.5);if(!vs.length&&!rk.length)return;
     const used={},U=u=>{const k=gkeyCid(u.c);used[k]=(used[k]||0)+(+u.g||0)};((o.prod&&o.prod.log)||[]).forEach(l=>logUses(o,l).forEach(U));deliveryUses(o).forEach(U);
-    const cols=new Map();vs.forEach(v=>{const gk=gkeyCid(v.color),y=cols.get(gk)||{gk,c:v.color,g:0,a:0,d:''};y.g+=+v.g||0;y.a+=+v.price||0;if((v.date||'')>y.d)y.d=v.date||'';cols.set(gk,y)});
-    const L=[...cols.values()].map(y=>({...y,u:Math.min(y.g,used[y.gk]||0)})).sort((a,b)=>b.g-a.g);
-    const k=o.cust||'Müşterisiz',c=by.get(k)||{k,os:[],a:0,g:0,u:0,left:0};
-    const done=o.status==='done',g=L.reduce((a,y)=>a+y.g,0),u=L.reduce((a,y)=>a+y.u,0);
-    c.os.push({o,L,g,u,a:L.reduce((x,y)=>x+y.a,0),done});c.a+=L.reduce((x,y)=>x+y.a,0);c.g+=g;c.u+=u;if(!done)c.left+=g-u;by.set(k,c)});
-  return [...by.values()].sort((a,b)=>b.left-a.left||b.a-a.a);
+    const cols=new Map(),R=(c)=>{const gk=gkeyCid(c);let y=cols.get(gk);if(!y){y={gk,c,buy:0,a:0,res:0,rc:[]};cols.set(gk,y)}return y};
+    vs.forEach(v=>{const y=R(v.color);y.buy+=+v.g||0;y.a+=+v.price||0});
+    rk.forEach(c=>{const y=R(c);y.res+=+res[c];y.rc.push(c)});
+    const done=o.status==='done',L=[...cols.values()].map(y=>{const al=y.buy+y.res;return{...y,al,u:Math.min(al,used[y.gk]||0)}}).sort((a,b)=>b.al-a.al);
+    const k=o.cust||'Müşterisiz',c=by.get(k)||{k,os:[],a:0,buy:0,res:0,u:0,left:0,val:0};
+    const x={o,L,done,buy:0,res:0,u:0,a:0};L.forEach(y=>{x.buy+=y.buy;x.res+=y.res;x.u+=y.u;x.a+=y.a;c.val+=y.res/1000*(colorKg(y.c)||0)});
+    c.os.push(x);c.a+=x.a;c.buy+=x.buy;c.res+=x.res;c.u+=x.u;if(!done)c.left+=Math.max(0,x.buy+x.res-x.u);by.set(k,c)});
+  const C=[...by.values()];C.forEach(c=>c.os.sort((a,b)=>(a.done-b.done)||((b.o.created||'')>(a.o.created||'')?1:-1)));
+  return C.sort((a,b)=>b.left-a.left||b.a-a.a);
 }
-function openCF(){renderCF(true);$('dCF').showModal()}
+function openCF(){CFS={sel:null,add:null};renderCF(true);$('dCF').showModal()}
+function cfAvail(){const st=stockMap();return invOf('color').map(c=>({c,g:Math.max(0,st[c.id]||0)})).filter(x=>x.g>0.5)}
+function cfAddHTML(){
+  const A=CFS.add,op=lkOrders().filter(o=>o.status!=='done');
+  if(!op.length)return `<div class="cf-add"><p class="cf-hint">Bekleyen sipariş yok. Filament ayırmak için önce bir sipariş aç.</p><div class="cf-ab"><button type="button" class="btn" data-cfaddx>Kapat</button></div></div>`;
+  if(!A.oid||!op.some(o=>o.id===A.oid))A.oid=(op.find(o=>(o.cust||'Müşterisiz')===CFS.sel)||op[0]).id;
+  const o=S.orders.find(x=>x.id===A.oid),need=o?orderNeeds(o):new Map(),cov=o?orderCovered(o):{},av=cfAvail();
+  const want=new Set([...need.keys()]);av.sort((a,b)=>(want.has(gkeyCid(b.c.id))-want.has(gkeyCid(a.c.id)))||b.g-a.g);
+  if(!A.c||!av.some(x=>x.c.id===A.c))A.c=av[0]?av[0].c.id:'';
+  const ax=av.find(x=>x.c.id===A.c),gk=A.c?gkeyCid(A.c):'',nr=need.get(gk),rem=nr?Math.max(0,nr.need-(cov[gk]||0)):0;
+  if(A.g==null||A.auto){A.g=ax?Math.round(Math.min(ax.g,rem||ax.g)):0;A.auto=true}
+  const ogrp=(()=>{const m=new Map();op.forEach(x=>{const k=x.cust||'Müşterisiz';(m.get(k)||m.set(k,[]).get(k)).push(x)});return [...m.entries()].map(([k,L])=>`<optgroup label="${esc(k)}">${L.map(x=>`<option value="${x.id}"${x.id===A.oid?' selected':''}>${esc(lkOrdLbl(x).replace(/^[^·]*· /,''))}</option>`).join('')}</optgroup>`).join('')})();
+  return `<div class="cf-add"><div class="cf-ah"><b>Depodan filament ayır</b><small>Depodaki filament bu siparişe ayrılır, başka işlere verilmez</small></div>
+    <div class="cf-af"><label><span>Sipariş</span><select data-cfa="oid">${ogrp}</select></label>
+    <label><span>Filament</span><select data-cfa="c">${av.length?av.map(x=>`<option value="${x.c.id}"${x.c.id===A.c?' selected':''}>${esc(filName(x.c.id))} · ${fmtG(x.g)} boşta${want.has(gkeyCid(x.c.id))?' · siparişte var':''}</option>`).join(''):'<option value="">Depoda boşta filament yok</option>'}</select></label>
+    <label class="g"><span>Gram</span><span class="cf-gi"><input data-cfa="g" inputmode="decimal" value="${A.g?esc(inStr(A.g)):''}" placeholder="0"><em>g</em></span></label></div>
+    <div class="cf-ab">${rem>0.5?`<span class="cf-hint">Bu renk için sipariş ihtiyacı <b>${fmtG(rem)}</b>${ax&&ax.g<rem?` · depoda ${fmtG(ax.g)} var`:''}</span>`:nr?'<span class="cf-hint">Bu rengin ihtiyacı zaten karşılanmış</span>':'<span class="cf-hint">Bu renk siparişin karışımında yok</span>'}<span style="flex:1"></span><button type="button" class="btn" data-cfaddx>Vazgeç</button><button type="button" class="btn primary" data-cfaddok${ax?'':' disabled'}>Ayır</button></div></div>`;
+}
 function renderCF(anim){
-  const C=cfData(),A=C.reduce((x,c)=>x+c.a,0),G=C.reduce((x,c)=>x+c.g,0),U=C.reduce((x,c)=>x+c.u,0),Lf=C.reduce((x,c)=>x+c.left,0);
+  const C=cfData();if(!CFS.sel||!C.some(c=>c.k===CFS.sel))CFS.sel=C[0]?C[0].k:null;
   const X='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  const body=!C.length?`<div class="cf-empty"><span>🧵</span><b>Henüz müşteriye özel filament yok</b><p>Bir müşteri için filament aldığında Masraflar'daki alımda <b>Siparişe bağla</b>'ya dokun ya da Malzeme aldım'da satırın <b>Kime</b> kısmından siparişi seç. Burada müşteri müşteri görünür.</p><button type="button" class="btn soft" data-cfgo>Masraflar'a git</button></div>`
-    :`<div class="cf-k"><div><small>Müşteriler için alınan</small><b>${tl(A)}</b><span>${fmtG(G)}</span></div><div><small>Basıldı</small><b>${fmtG(U)}</b><span>%${G?Math.round(U/G*100):0}</span></div><div><small>Ayrılmış kalan</small><b>${fmtG(Lf)}</b><span>bekleyen siparişlerde</span></div></div>
-      <div class="cf-g">${C.map((c,ci)=>`<section class="cf-c${anim?' anim':''}" style="--i:${ci}"><div class="cf-h"><span class="cf-av">${esc((c.k.trim()[0]||'?').toLocaleUpperCase('tr'))}</span><div><b>${esc(c.k)}</b><small>${c.os.length} sipariş · ${fmtG(c.g)} alındı</small></div><b class="cf-a">${tl(c.a)}</b></div>
-        ${c.os.map(x=>`<div class="cf-o"><div class="cf-oh"><span class="cf-on">${esc(lkOrdLbl(x.o).replace(/^[^·]*· /,''))}</span><span class="ps-st ${x.done?'done':'open'}">${x.done?'Teslim edildi':'Bekliyor'}</span><button type="button" class="ps-open" data-cfo="${x.o.id}">Aç ›</button></div>
-          ${x.L.map(y=>{const c0=invGet(y.c),pc=y.g?y.u/y.g*100:0,left=y.g-y.u;return `<div class="cf-r">${c0?swatch(c0.name):'<i class="swt"></i>'}<span class="cf-n"><b>${esc(c0?c0.name:'Renk')}</b><small>${esc(filName(y.c).replace(c0?' '+c0.name:'',''))}</small></span><span class="cf-bar" title="${fmtG(y.u)} basıldı"><i style="width:${pc.toFixed(1)}%"></i></span><span class="cf-v">${x.done?(left>0.5?`<b>${fmtG(left)}</b><small>stoğa döndü</small>`:'<b class="okc">bitti</b><small>tamamı basıldı</small>'):`<b>${fmtG(Math.max(0,left))}</b><small>kaldı · ${fmtG(y.g)}</small>`}</span></div>`}).join('')}</div>`).join('')}</section>`).join('')}</div>
-      <p class="ct-note">Bağlı alım o siparişin gideri olarak yazılır, o renklerin filamenti baskıda tekrar masraf sayılmaz. Bekleyen siparişin filamenti başka işlere verilmez; sipariş teslim edilince artan genel stoğa döner.</p>`;
-  $('cfBody').innerHTML=`<form method="dialog"><div class="dlg-h"><div><h3 id="cfT">Müşterilerim</h3><p>Müşteriler için aldığın filamentler</p></div><button type="button" class="x" data-cfclose aria-label="Kapat">${X}</button></div><div class="dlg-b">${body}</div></form>`;
+  const av=k=>esc((String(k).trim()[0]||'?').toLocaleUpperCase('tr')),c=C.find(x=>x.k===CFS.sel);
+  const list=C.length?`<div class="cf-ls">${C.map((x,i)=>{const al=x.buy+x.res,pc=al?Math.min(100,x.u/al*100):0;return `<button type="button" class="cf-li${x.k===CFS.sel?' on':''}${anim?' anim':''}" style="--i:${i}" data-cfsel="${esc(x.k)}"><span class="cf-av">${av(x.k)}</span><span class="cf-lt"><b>${esc(x.k)}</b><small>${x.left>0.5?`${fmtG(x.left)} ayrılmış`:'tamamı basıldı'}</small><span class="cf-mb"><i style="width:${pc.toFixed(1)}%"></i></span></span></button>`}).join('')}</div>`:'';
+  const add=`<button type="button" class="cf-new" data-cfadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Depodan filament ayır</button>`;
+  let det;
+  if(!c)det=`<div class="cf-empty"><span>🧵</span><b>Henüz müşteriye ayrılmış filament yok</b><p>Depondaki filamenti bir siparişe ayırabilir ya da Masraflar'daki bir alımı <b>Siparişe bağla</b> ile o müşteriye yazabilirsin.</p></div>`;
+  else{
+    const st=(l,s,u)=>`<div class="cf-s"><small>${l}</small><b>${s}</b><span>${u}</span></div>`;
+    det=`<div class="cf-dh"><span class="cf-av lg">${av(c.k)}</span><div><h4>${esc(c.k)}</h4><small>${c.os.length} sipariş</small></div></div>
+      <div class="cf-ss">${st('Satın alınan',c.buy?fmtG(c.buy):'—',c.a?tl(c.a):'bu müşteri için alım yok')}${st('Depodan ayrılan',c.res?fmtG(c.res):'—',c.val?'≈ '+tl(c.val):'')}${st('Basıldı',fmtG(c.u),`%${c.buy+c.res?Math.round(c.u/(c.buy+c.res)*100):0}`)}${st('Kalan',fmtG(c.left),'bekleyen siparişlerde')}</div>
+      ${c.os.map((x,oi)=>`<div class="cf-o${anim?' anim':''}" style="--i:${oi}"><div class="cf-oh"><span class="cf-on">${esc(lkOrdLbl(x.o).replace(/^[^·]*· /,''))}</span><span class="ps-st ${x.done?'done':'open'}">${x.done?'Teslim edildi':'Bekliyor'}</span><button type="button" class="ps-open" data-cfo="${x.o.id}">Aç ›</button></div>
+        ${x.L.map(y=>{const c0=invGet(y.c),left=y.al-y.u,pb=y.al?y.u/y.al*100:0,src=[y.buy?`<em class="b">satın alındı ${fmtG(y.buy)}</em>`:'',y.res?`<em class="r">depodan ${fmtG(y.res)}</em>`:''].join('');
+          return `<div class="cf-r">${c0?swatch(c0.name):'<i class="swt"></i>'}<span class="cf-n"><b>${esc(c0?c0.name:'Renk')} <small>${esc(filName(y.c).replace(c0?' '+c0.name:'',''))}</small></b><span class="cf-src">${src}</span></span>
+            <span class="cf-bar" title="${fmtG(y.u)} / ${fmtG(y.al)} basıldı"><i style="width:${pb.toFixed(1)}%"></i></span>
+            <span class="cf-v">${x.done?(left>0.5?`<b>${fmtG(left)}</b><small>stoğa döndü</small>`:'<b class="okc">bitti</b><small>tamamı basıldı</small>'):`<b>${fmtG(Math.max(0,left))}</b><small>kaldı / ${fmtG(y.al)}</small>`}</span>
+            ${!x.done&&y.res>0.5?`<button type="button" class="cf-rel" data-cfrel="${x.o.id}|${y.gk}" title="Depodan ayrılanı geri al">${X}</button>`:'<span></span>'}</div>`}).join('')}</div>`).join('')}`;
+  }
+  $('cfBody').innerHTML=`<form method="dialog"><div class="dlg-h"><div><h3 id="cfT">Müşterilerim</h3><p>Müşteriler için alınan ve depodan ayrılan filament</p></div><button type="button" class="x" data-cfclose aria-label="Kapat">${X}</button></div>
+    <div class="dlg-b cf-b"><aside class="cf-side">${add}${list}</aside><div class="cf-det">${CFS.add?cfAddHTML():''}${det}</div></div>
+    <p class="ct-note cf-foot">Satın alınan: alım o siparişin gideri olur, baskıda tekrar sayılmaz. Depodan ayrılan: sadece o siparişe ayrılır, maliyeti baskıda sayılır. Teslimde artan genel stoğa döner.</p></form>`;
 }
 $('cfOpen').addEventListener('click',openCF);
 $('dCF').addEventListener('click',e=>{
   if(e.target.closest('[data-cfclose]')){$('dCF').close();return}
+  const sb=e.target.closest('[data-cfsel]');if(sb){CFS.sel=sb.dataset.cfsel;renderCF(false);return}
+  if(e.target.closest('[data-cfadd]')){CFS.add=CFS.add?null:{};renderCF(false);const f=$('dCF').querySelector('.cf-add');if(f&&!REDUCE())f.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});return}
+  if(e.target.closest('[data-cfaddx]')){CFS.add=null;renderCF(false);return}
+  if(e.target.closest('[data-cfaddok]')){const A=CFS.add,o=S.orders.find(x=>x.id===A.oid),g=+A.g||0,ax=cfAvail().find(x=>x.c.id===A.c);
+    if(!o||!ax)return;if(!(g>0)){toast('Kaç gram ayıracağını yaz');return}if(g>ax.g+0.5){toast(`Depoda boşta ${fmtG(ax.g)} var`);return}
+    const res={...(o.reserved||{})};res[A.c]=r2((+res[A.c]||0)+g);put('orders',{...o,reserved:res});CFS.add=null;CFS.sel=o.cust||'Müşterisiz';renderCF(false);toast(`✓ ${fmtG(g)} ${filName(A.c)} · ${o.cust||'sipariş'} için ayrıldı`);if(PAGE==='depot')renderDepot();return}
+  const rl=e.target.closest('[data-cfrel]');if(rl){const [oid,gk]=rl.dataset.cfrel.split('|'),o=S.orders.find(x=>x.id===oid);if(!o)return;const prev=o.reserved||{},res={...prev};let g=0;Object.keys(res).forEach(c=>{if(gkeyCid(c)===gk){g+=+res[c]||0;delete res[c]}});
+    put('orders',{...o,reserved:Object.keys(res).length?res:null});renderCF(false);if(PAGE==='depot')renderDepot();toastUndo(`${fmtG(g)} genel stoğa döndü`,()=>{put('orders',{...S.orders.find(x=>x.id===oid),reserved:prev});if($('dCF').open)renderCF(false)});return}
   if(e.target.closest('[data-cfgo]')){$('dCF').close();EXCAT='Filament';EXSRC='buy';location.hash='#expenses';return}
   const o=e.target.closest('[data-cfo]');if(o){const x=S.orders.find(y=>y.id===o.dataset.cfo);if(x){$('dCF').close();openOrder(x)}}
 });
+$('dCF').addEventListener('change',e=>{const k=e.target.dataset.cfa;if(!k||!CFS.add)return;if(k==='oid'){CFS.add={oid:e.target.value}}else if(k==='c'){CFS.add.c=e.target.value;CFS.add.auto=true;CFS.add.g=null}renderCF(false)});
+$('dCF').addEventListener('input',e=>{if(e.target.dataset.cfa==='g'&&CFS.add){CFS.add.g=num(e.target.value)||0;CFS.add.auto=false}});
+
 /* ---------- Alınacaklar ---------- */
 const fkey=(cid,want)=>cid?'c:'+cid:want?'w:'+lc((want.b||'')+'|'+(want.s||'')+'|'+(want.col||'')):'';
 function fInfo(cid,want){
