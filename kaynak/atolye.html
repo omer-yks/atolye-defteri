@@ -2311,7 +2311,12 @@ td.c-who .exlk{display:flex;width:max-content}
 .cf-rel{width:26px;height:26px;border-radius:50%;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}.cf-rel .ic{width:14px;height:14px}.cf-rel:hover{background:#FDE8E8;color:#C0392B}
 .cf-add{border-radius:18px;padding:14px;display:grid;gap:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface));border:1.5px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
 .cf-ah{display:grid}.cf-ah b{font-size:.95rem}.cf-ah small{font-size:.76rem;color:var(--mute)}
-.cf-af{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 120px;gap:10px}
+.cf-af{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 120px;gap:10px;align-items:start}.cf-af select,.cf-af .cf-gi,.cf-fp .fpick{box-sizing:border-box;height:46px;min-height:46px}.cf-af select{padding-top:0;padding-bottom:0}
+.cf-fp{display:grid;gap:4px;min-width:0}.cf-fp>span{font-size:.72rem;font-weight:700;color:var(--mute)}.cf-fp .fpick{min-height:42px;border-radius:12px}
+.cf-ch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cf-ch>span{font-size:.72rem;font-weight:700;color:var(--mute);margin-right:2px}
+.cf-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px 4px 5px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cf-chip .swt{width:18px;height:18px}.cf-chip small{color:var(--mute);font-size:.7rem}.cf-chip:hover{transform:translateY(-1px);border-color:var(--accent)}
+.cf-chip.on{border-color:var(--accent);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 18%,transparent)}.cf-chip.out{opacity:.55}
 .cf-af label{display:grid;gap:4px;min-width:0}.cf-af label>span:first-child{font-size:.72rem;font-weight:700;color:var(--mute)}
 .cf-af select,.cf-gi{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 11px;font:inherit;font-size:.86rem;color:var(--ink);min-width:0}
 .cf-gi{display:flex;align-items:center;gap:4px;padding:0 11px 0 0}.cf-gi input{flex:1;min-width:0;border:0;background:transparent;padding:9px 11px;font:inherit;font-weight:700;text-align:right;outline:none}.cf-gi em{font-style:normal;color:var(--mute)}
@@ -3865,8 +3870,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.62',VERDATE='6 Aralık 2026';
+const VERSION='2.63',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.63',['Depodan filament ayır: filament artık uygulamanın filament seçme ekranından seçiliyor (marka marka, renk kutucuklu, aramalı)','Siparişte kullanılan renkler kısayol olarak altta; tek dokunuşla seçilir']],
   ['2.62',['Masraflar → Baskı maliyeti kartının üstünde “Detayları görüntüle”: maliyet firma firma, her firmanın baskıları tek tek','Her baskının maliyeti elle girilebiliyor (ör. 0 ya da 100 ₺); boş bırakınca otomatik hesaba döner','Firma için tek dokunuşla “Maliyet yok” ya da “Otomatiğe döndür”']],
   ['2.61',['Depo → Müşterilerim yeni tasarım: solda müşteriler, sağda seçilen müşterinin siparişleri ve renkleri','Depodaki mevcut filament bir siparişe ayrılabiliyor (“Depodan filament ayır”): sipariş, filament ve gram seç; ihtiyaç kadarı kendiliğinden yazılır','Her renkte satın alınan ve depodan ayrılan ayrı etiketle görünür; depodan ayrılan tek dokunuşla geri alınır']],
   ['2.60',['Filament alımı siparişe bağlanabiliyor: Masraflar\'da alımın altındaki “Siparişe bağla” ya da Malzeme aldım\'da satırın “Kime” kısmı; renk renk farklı siparişe bağlanabilir','Siparişe bağlı alım o siparişin gideri olur; o siparişin baskılarında aynı rengin filamenti tekrar masraf sayılmaz (çift sayım bitti)','Bağlı filament depoda o siparişe ayrılır, teslimde artan genel stoğa döner','Depo → Müşterilerim: müşteri müşteri alınan, basılan ve kalan filament']],
@@ -10145,15 +10151,17 @@ function cfAddHTML(){
   if(!A.oid||!op.some(o=>o.id===A.oid))A.oid=(op.find(o=>(o.cust||'Müşterisiz')===CFS.sel)||op[0]).id;
   const o=S.orders.find(x=>x.id===A.oid),need=o?orderNeeds(o):new Map(),cov=o?orderCovered(o):{},av=cfAvail();
   const want=new Set([...need.keys()]);av.sort((a,b)=>(want.has(gkeyCid(b.c.id))-want.has(gkeyCid(a.c.id)))||b.g-a.g);
-  if(!A.c||!av.some(x=>x.c.id===A.c))A.c=av[0]?av[0].c.id:'';
-  const ax=av.find(x=>x.c.id===A.c),gk=A.c?gkeyCid(A.c):'',nr=need.get(gk),rem=nr?Math.max(0,nr.need-(cov[gk]||0)):0;
+  if(!A.c||!invGet(A.c))A.c=av[0]?av[0].c.id:'';
+  const ax=av.find(x=>x.c.id===A.c)||(A.c&&invGet(A.c)?{c:invGet(A.c),g:0}:null),gk=A.c?gkeyCid(A.c):'',nr=need.get(gk),rem=nr?Math.max(0,nr.need-(cov[gk]||0)):0;
   if(A.g==null||A.auto){A.g=ax?Math.round(Math.min(ax.g,rem||ax.g)):0;A.auto=true}
   const ogrp=(()=>{const m=new Map();op.forEach(x=>{const k=x.cust||'Müşterisiz';(m.get(k)||m.set(k,[]).get(k)).push(x)});return [...m.entries()].map(([k,L])=>`<optgroup label="${esc(k)}">${L.map(x=>`<option value="${x.id}"${x.id===A.oid?' selected':''}>${esc(lkOrdLbl(x).replace(/^[^·]*· /,''))}</option>`).join('')}</optgroup>`).join('')})();
   return `<div class="cf-add"><div class="cf-ah"><b>Depodan filament ayır</b><small>Depodaki filament bu siparişe ayrılır, başka işlere verilmez</small></div>
     <div class="cf-af"><label><span>Sipariş</span><select data-cfa="oid">${ogrp}</select></label>
-    <label><span>Filament</span><select data-cfa="c">${av.length?av.map(x=>`<option value="${x.c.id}"${x.c.id===A.c?' selected':''}>${esc(filName(x.c.id))} · ${fmtG(x.g)} boşta${want.has(gkeyCid(x.c.id))?' · siparişte var':''}</option>`).join(''):'<option value="">Depoda boşta filament yok</option>'}</select></label>
+    <div class="cf-fp"><span>Filament</span>${fpickBtn(A.c,'data-cfpick','Ayrılacak filament')}</div>
     <label class="g"><span>Gram</span><span class="cf-gi"><input data-cfa="g" inputmode="decimal" value="${A.g?esc(inStr(A.g)):''}" placeholder="0"><em>g</em></span></label></div>
-    <div class="cf-ab">${rem>0.5?`<span class="cf-hint">Bu renk için sipariş ihtiyacı <b>${fmtG(rem)}</b>${ax&&ax.g<rem?` · depoda ${fmtG(ax.g)} var`:''}</span>`:nr?'<span class="cf-hint">Bu rengin ihtiyacı zaten karşılanmış</span>':'<span class="cf-hint">Bu renk siparişin karışımında yok</span>'}<span style="flex:1"></span><button type="button" class="btn" data-cfaddx>Vazgeç</button><button type="button" class="btn primary" data-cfaddok${ax?'':' disabled'}>Ayır</button></div></div>`;
+    ${(()=>{const ch=[...need.values()].map(r=>{const id=r.cid&&invGet(r.cid)?r.cid:(groupCids(r.gk)[0]||'');const a=av.find(x=>gkeyCid(x.c.id)===r.gk);return id?{id:a?a.c.id:id,g:a?a.g:0,rem:Math.max(0,r.need-(cov[r.gk]||0))}:null}).filter(Boolean);
+      return ch.length?`<div class="cf-ch"><span>Siparişteki renkler</span>${ch.map(x=>{const c0=invGet(x.id);return `<button type="button" class="cf-chip${x.id===A.c?' on':''}${x.g<=0.5?' out':''}" data-cfc="${x.id}">${swatch(c0.name)}<b>${esc(c0.name)}</b><small>${x.g>0.5?fmtG(x.g)+' boşta':'depoda yok'}</small></button>`}).join('')}</div>`:''})()}
+    <div class="cf-ab">${rem>0.5?`<span class="cf-hint">Bu renk için sipariş ihtiyacı <b>${fmtG(rem)}</b>${ax&&ax.g<rem?` · depoda ${fmtG(ax.g)} var`:''}</span>`:nr?'<span class="cf-hint">Bu rengin ihtiyacı zaten karşılanmış</span>':'<span class="cf-hint">Bu renk siparişin karışımında yok</span>'}<span style="flex:1"></span><button type="button" class="btn" data-cfaddx>Vazgeç</button><button type="button" class="btn primary" data-cfaddok${ax&&ax.g>0.5?'':' disabled'}>Ayır</button></div></div>`;
 }
 function renderCF(anim){
   const C=cfData();if(!CFS.sel||!C.some(c=>c.k===CFS.sel))CFS.sel=C[0]?C[0].k:null;
@@ -10184,6 +10192,8 @@ $('dCF').addEventListener('click',e=>{
   const sb=e.target.closest('[data-cfsel]');if(sb){CFS.sel=sb.dataset.cfsel;renderCF(false);return}
   if(e.target.closest('[data-cfadd]')){CFS.add=CFS.add?null:{};renderCF(false);const f=$('dCF').querySelector('.cf-add');if(f&&!REDUCE())f.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});return}
   if(e.target.closest('[data-cfaddx]')){CFS.add=null;renderCF(false);return}
+  if(e.target.closest('[data-cfpick]')&&CFS.add){const A=CFS.add;openPickCb('Siparişe ayrılacak filament',A.c,id=>{A.c=id;A.auto=true;A.g=null;renderCF(false);const b=$('dCF').querySelector('[data-cfpick]');if(b&&!REDUCE())b.animate([{boxShadow:'0 0 0 4px var(--accent-soft)'},{boxShadow:'0 0 0 0 transparent'}],{duration:700})});return}
+  const ch=e.target.closest('[data-cfc]');if(ch&&CFS.add){CFS.add.c=ch.dataset.cfc;CFS.add.auto=true;CFS.add.g=null;renderCF(false);return}
   if(e.target.closest('[data-cfaddok]')){const A=CFS.add,o=S.orders.find(x=>x.id===A.oid),g=+A.g||0,ax=cfAvail().find(x=>x.c.id===A.c);
     if(!o||!ax)return;if(!(g>0)){toast('Kaç gram ayıracağını yaz');return}if(g>ax.g+0.5){toast(`Depoda boşta ${fmtG(ax.g)} var`);return}
     const res={...(o.reserved||{})};res[A.c]=r2((+res[A.c]||0)+g);put('orders',{...o,reserved:res});CFS.add=null;CFS.sel=o.cust||'Müşterisiz';renderCF(false);toast(`✓ ${fmtG(g)} ${filName(A.c)} · ${o.cust||'sipariş'} için ayrıldı`);if(PAGE==='depot')renderDepot();return}
