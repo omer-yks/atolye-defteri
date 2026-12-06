@@ -2233,6 +2233,25 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 td.c-who .exlk{display:flex;width:max-content}
 .lfor{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin-top:-2px}
 .lfor svg{width:15px;height:15px;flex:none}.lfor span{font-weight:700}
+.opk-w{position:relative;display:block;flex:1;min-width:0;max-width:440px}
+.opk-b{width:100%;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 10px 6px 12px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,box-shadow .2s}
+.opk-b:hover{border-color:var(--accent)}.opk-b[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.opk-b.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.opk-t{display:grid;flex:1;min-width:0;line-height:1.25}.opk-t b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.opk-t small{font-size:.72rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.opk-t em{font-style:normal;color:var(--accent);font-weight:700}
+.opk-c{width:16px;height:16px;color:var(--mute);flex:none;transition:transform .25s}.opk-b[aria-expanded="true"] .opk-c{transform:rotate(180deg)}
+.opk-pop{position:absolute;right:0;top:calc(100% + 6px);width:max(100%,340px);max-width:calc(100vw - 40px);z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(20,20,40,.18);padding:8px;display:grid;gap:6px;transform-origin:top right}
+.opk-pop.up{top:auto;bottom:calc(100% + 6px);transform-origin:bottom right}
+.opk-q{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:11px;padding:0 10px}.opk-q svg{width:16px;height:16px;color:var(--mute);flex:none}
+.opk-q input{flex:1;min-width:0;border:0;background:transparent;padding:9px 0;font:inherit;font-size:.86rem;outline:none;color:var(--ink)}
+.opk-l{max-height:300px;overflow:auto;display:grid;gap:1px;overscroll-behavior:contain}
+.opk-g{display:flex;align-items:center;gap:8px;padding:8px 6px 4px;font-size:.78rem;font-weight:800;color:var(--ink);position:sticky;top:0;background:var(--surface);z-index:1}.opk-g small{margin-left:auto;font-weight:600;color:var(--mute)}
+.cf-av.sm{width:22px;height:22px;border-radius:7px;font-size:.7rem}
+.opk-i{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:10px;padding:7px 8px 7px 36px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s}
+.opk-i:first-child{padding-left:8px}.opk-gs{width:22px;text-align:center}
+.opk-i:hover,.opk-i.act{background:var(--soft)}.opk-i.sel{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}.opk-i.sel .opk-t b{color:var(--accent)}
+.opk-e{padding:14px;text-align:center;font-size:.82rem;color:var(--mute)}
+.lk-r:has(.opk-pop),.iline:has(.opk-pop),.lk-all:has(.opk-pop){z-index:50}.lk-l{position:relative;z-index:2}.lk-sum{position:relative;z-index:1}.ilines:has(.opk-pop){position:relative;z-index:40}.lk-all{position:relative}
+.lk-sw .opk-w{max-width:none}.lk-all .opk-w{max-width:none}
 .lfor select{flex:1;min-width:0;max-width:420px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;color:var(--ink)}
 .lfor.on{color:var(--accent)}.lfor.on select{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));font-weight:600}
 #dInv.free .lfor{display:none}
@@ -2271,7 +2290,7 @@ td.c-who .exlk{display:flex;width:max-content}
 .lk-all{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .lk-all select,.lk-sw select{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 12px;font:inherit;font-size:.86rem;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink)}
 .lk-l{display:grid;gap:8px}
-.lk-r{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--surface);transition:border-color .25s,box-shadow .25s,background .25s}
+.lk-r{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--surface);transition:border-color .25s,box-shadow .25s,background .25s}
 .lk-r.anim{animation:fadeUp .4s both;animation-delay:calc(var(--i)*40ms)}
 .lk-r .swt{width:22px;height:22px}
 .lk-r.on{border-color:var(--accent);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 14%,transparent)}
@@ -3870,8 +3889,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.63',VERDATE='6 Aralık 2026';
+const VERSION='2.64',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.64',['Siparişe bağlarken sipariş artık yazdıkça süzülen listeden seçiliyor; müşteri müşteri gruplu, teslim edilmiş eski siparişler de var','Hesap düzeltildi: müşterinin maliyetine alım tutarı değil, baskıda kullanılan filament ve bakım girer; bağlı alım iki kez sayılmaz']],
   ['2.63',['Depodan filament ayır: filament artık uygulamanın filament seçme ekranından seçiliyor (marka marka, renk kutucuklu, aramalı)','Siparişte kullanılan renkler kısayol olarak altta; tek dokunuşla seçilir']],
   ['2.62',['Masraflar → Baskı maliyeti kartının üstünde “Detayları görüntüle”: maliyet firma firma, her firmanın baskıları tek tek','Her baskının maliyeti elle girilebiliyor (ör. 0 ya da 100 ₺); boş bırakınca otomatik hesaba döner','Firma için tek dokunuşla “Maliyet yok” ya da “Otomatiğe döndür”']],
   ['2.61',['Depo → Müşterilerim yeni tasarım: solda müşteriler, sağda seçilen müşterinin siparişleri ve renkleri','Depodaki mevcut filament bir siparişe ayrılabiliyor (“Depodan filament ayır”): sipariş, filament ve gram seç; ihtiyaç kadarı kendiliğinden yazılır','Her renkte satın alınan ve depodan ayrılan ayrı etiketle görünür; depodan ayrılan tek dokunuşla geri alınır']],
@@ -4205,12 +4225,10 @@ let XFIL=false;try{XFIL=localStorage.getItem('ad-xfil')==='1'}catch(e){}
 /* Üretim maliyeti: üretildiği gün masrafa yazılır (Üretim sekmesi / baskılar); teslimde üretimi girilmemiş adetler teslim günü */
 function prodEvents(){
   const out=[];
-  const LM=linkMap().m;
-  mine('orders').forEach(o=>{let C=null;try{C=orderCost(o)}catch(e){}const unit={},LV=LM[o.id]||[],LG=new Set(LV.map(v=>gkeyCid(v.color)));(C?C.rows:[]).forEach(r=>{unit[r.p.pid]=r.pc.cost-(LG.size?(+r.pc.fil||0)*linkCovFrac(r,LG):0)});
-    {const bd=new Map();LV.forEach(v=>{const d=v.date||o.created||'';bd.set(d,(bd.get(d)||0)+(+v.price||0))});bd.forEach((a,d)=>{if(d&&a>0)out.push({d,cust:o.cust||'Müşterisiz',oid:o.id,name:'Siparişe özel filament',n:0,cost:a,buy:true})})}const parts=prodPartsOf(o),log=(o.prod&&o.prod.log)||[],cust=o.cust||'Müşterisiz';
+  mine('orders').forEach(o=>{let C=null;try{C=orderCost(o)}catch(e){}const unit={};(C?C.rows:[]).forEach(r=>{unit[r.p.pid]=r.pc.cost});const parts=prodPartsOf(o),log=(o.prod&&o.prod.log)||[],cust=o.cust||'Müşterisiz';
     log.forEach(l=>{if(!l.d)return;const nm=l.name||(parts.find(p=>p.pid===l.part)||{}).name||o.item||'Ürün';
       if(l.ok){const u=unit[l.part];if(u==null)return;out.push({d:l.d,cust,oid:o.id,name:nm,n:+l.n||0,cost:u*(+l.n||0)})}
-      else{const fc=(l.uses||[]).filter(x=>!LG.has(gkeyCid(x.c))).reduce((a,x)=>a+(+x.g||0)/1000*colorKg(x.c),0)||((unit[l.part]||0)*(+l.n||0));if(fc>0)out.push({d:l.d,cust,oid:o.id,name:nm,n:+l.n||0,cost:fc,fire:true})}});
+      else{const fc=(l.uses||[]).reduce((a,x)=>a+(+x.g||0)/1000*colorKg(x.c),0)||((unit[l.part]||0)*(+l.n||0));if(fc>0)out.push({d:l.d,cust,oid:o.id,name:nm,n:+l.n||0,cost:fc,fire:true})}});
     if(o.status==='done'&&o.doneAt)parts.forEach(p=>{const made=log.filter(l=>l.ok&&l.part===p.pid).reduce((a,l)=>a+(+l.n||0),0),rest=Math.max(0,p.target-made),u=unit[p.pid];if(rest>0&&u!=null)out.push({d:o.doneAt,cust,oid:o.id,name:p.name,n:rest,cost:u*rest,atDone:true})});
   });
   return out;
@@ -7881,8 +7899,8 @@ const catColor=c=>{if(CATC[c])return CATC[c];let h=0;for(const ch of lc(c))h=(h*
 /* ---------- Baskı maliyeti (Masraflar) ---------- */
 function prCostParts(p){const c=prCostRaw(p);if(p.costOv==null||p.costOv==='')return c;const ov=+p.costOv||0,t=c.fil+c.el+c.wm+c.lab;if(t>0.0001){const f=ov/t;return{fil:c.fil*f,el:c.el*f,wm:c.wm*f,lab:c.lab*f,ov:true}}return{fil:ov,el:0,wm:0,lab:0,ov:true}}
 function prCostRaw(p){
-  const r=rates(),k0=+r.kg||0,F=p.fil||[],LG=p.orderId?linkGks(p.orderId):null;let fil=0,fg=0;
-  F.forEach(f=>{const g=+f.g||0;fg+=g;if(LG&&f.c&&LG.has(gkeyCid(f.c)))return;fil+=g/1000*((f.c?calcKg(f.c):0)||k0)});
+  const r=rates(),k0=+r.kg||0,F=p.fil||[];let fil=0,fg=0;
+  F.forEach(f=>{const g=+f.g||0;fg+=g;fil+=g/1000*((f.c?calcKg(f.c):0)||k0)});
   fil+=Math.max(0,(+p.grams||0)-fg)/1000*k0;
   const h=(+p.sec||0)/3600;return{fil,el:h*(+r.el||0),wm:h*((+r.wear||0)+(+r.maint||0)),lab:h*(+r.lab||0)};
 }
@@ -9723,7 +9741,7 @@ function lineHTML(l,i){
     ${inp('unit','Makara fiyatı (₺)','inputmode="decimal" placeholder="0"').replace('class="f"','class="f uprice"')}
     <button type="button" class="ldel" data-del="${i}" aria-label="${i+1}. satırı sil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="lsum" id="lsum${i}"></div>
-    <label class="lfor${l.oid?' on':''}" for="loid${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg><span>Kime</span><select id="loid${i}" data-k="oid">${lkOpts(l.oid)}</select></label>
+    <div class="lfor${l.oid?' on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg><span>Kime</span>${opkBtn(l.oid,`data-loid="${i}"`)}</div>
   </div>`;
 }
 function lineInfo(i){
@@ -9862,6 +9880,7 @@ $('iLines').addEventListener('keydown',e=>{
 });
 $('iLines').addEventListener('input',e=>{if(e.target.dataset.cbx!=null&&document.activeElement===e.target)cbxOpen(e.target)});
 $('iLines').addEventListener('click',e=>{
+  const ob=e.target.closest('button[data-loid]');if(ob){const i=+ob.dataset.loid;opkOpen(ob,LINES[i].oid||'',null,id=>{LINES[i].oid=id;const w=ob.closest('.lfor');w.classList.toggle('on',!!id);ob.outerHTML=opkBtn(id,`data-loid="${i}"`).replace(/^<span class="opk-w">|<\/span>$/g,'');saveDraft()});return}
   const d=e.target.closest('[data-del]');if(!d)return;
   const i=+d.dataset.del;
   if(LINES.length===1)LINES=[newLine()];else LINES.splice(i,1);
@@ -10089,6 +10108,38 @@ $('dPrC').addEventListener('click',e=>{
 $('dPrC').addEventListener('change',e=>{const id=e.target.dataset.prcin;if(!id)return;const raw=e.target.value.trim();if(!raw){prcSet(id,null)}else{const v=num(raw);if(isNaN(v)||v<0){toast('Tutar için sayı yaz, ör. 100');e.target.value='';return}prcSet(id,r2(v))}
   const y=e.target.closest('.prc-g');const sc=$('dPrC').querySelector('.dlg-b').scrollTop;renderPrC(false);$('dPrC').querySelector('.dlg-b').scrollTop=sc;if(PAGE==='expenses')renderExpenses();toast(raw?`Baskı maliyeti ${tl(num(raw))} yapıldı`:'Otomatik maliyete döndü')});
 $('dPrC').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.prcin){e.preventDefault();e.target.blur()}});
+/* ---------- Sipariş seçici: yazdıkça süzer, müşteri müşteri, teslim edilenler dahil ---------- */
+let OPK=null;
+function opkLbl(oid){const o=oid&&S.orders.find(x=>x.id===oid);return o?`<span class="opk-t"><b>${esc(o.cust||'Müşterisiz')}</b><small>${esc(lkOrdLbl(o).replace(/^[^·]*· /,''))} · ${o.status==='done'?'teslim edildi':'bekliyor'}</small></span>`:oid==='__'?'<span class="opk-t"><b>Karışık</b><small>satırlar farklı</small></span>':'<span class="opk-t"><b>Genel stok</b><small>bir müşteriye ait değil</small></span>'}
+function opkBtn(oid,attr){return `<span class="opk-w"><button type="button" class="opk-b${oid&&oid!=='__'?' on':''}" ${attr}>${opkLbl(oid)}<svg class="opk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></span>`}
+function opkClose(){if(OPK){OPK.el.remove();OPK.btn.setAttribute('aria-expanded','false');OPK=null}}
+function opkOpen(btn,cur,gk,cb){
+  if(OPK&&OPK.btn===btn){opkClose();return}opkClose();
+  const el=document.createElement('div');el.className='opk-pop';el.innerHTML=`<label class="opk-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Müşteri ya da ürün yaz…" aria-label="Sipariş ara" data-nodirty autocomplete="off"></label><div class="opk-l" role="listbox"></div>`;
+  btn.parentElement.appendChild(el);btn.setAttribute('aria-expanded','true');
+  OPK={el,btn,cur,gk,cb,i:0};opkPaint();const q=el.querySelector('input');setTimeout(()=>q.focus(),10);
+  const r=el.getBoundingClientRect(),dl=btn.closest('dialog');if(dl){const dr=dl.getBoundingClientRect();if(r.bottom>dr.bottom-8&&r.height<btn.getBoundingClientRect().top-dr.top)el.classList.add('up')}
+  if(!REDUCE())el.animate([{opacity:0,transform:'translateY(-4px) scale(.98)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
+}
+function opkPaint(){
+  const q=lc(OPK.el.querySelector('input').value.trim()),U=OPK.gk?new Set(mine('orders').filter(o=>lkUses(o,OPK.gk)).map(o=>o.id)):new Set();
+  const m=new Map();mine('orders').forEach(o=>{const k=o.cust||'Müşterisiz';if(q&&!lc(k+' '+lkOrdLbl(o)).includes(q))return;const g=m.get(k)||{k,os:[],last:'',open:0,use:0};g.os.push(o);if((o.created||'')>g.last)g.last=o.created||'';if(o.status!=='done')g.open++;if(U.has(o.id))g.use++;m.set(k,g)});
+  const G=[...m.values()].sort((a,b)=>(b.use>0)-(a.use>0)||(b.open>0)-(a.open>0)||(b.last>a.last?1:-1));G.forEach(g=>g.os.sort((a,b)=>(a.status==='done')-(b.status==='done')||((b.created||'')>(a.created||'')?1:-1)));
+  const L=[];if(!q||'genel stok'.includes(q))L.push({id:'',h:`<span class="opk-gs">📦</span><span class="opk-t"><b>Genel stok</b><small>bir müşteriye ait değil</small></span>`});
+  let html='',n=0;const it=x=>{const i=n++;L.push(x);return `<button type="button" class="opk-i${x.id===OPK.cur?' sel':''}${i===OPK.i?' act':''}" data-opki="${i}" role="option">${x.h}</button>`};
+  if(L.length){const g0=L.pop();html+=it(g0)}
+  G.forEach(g=>{html+=`<div class="opk-g"><span class="cf-av sm">${esc((g.k.trim()[0]||'?').toLocaleUpperCase('tr'))}</span>${esc(g.k)}<small>${g.os.length} sipariş</small></div>`;
+    g.os.forEach(o=>{html+=it({id:o.id,h:`<span class="opk-t"><b>${esc(lkOrdLbl(o).replace(/^[^·]*· /,''))}</b><small>${o.created?fmtFull(o.created):''}${U.has(o.id)?' · <em>bu rengi kullanıyor</em>':''}</small></span><span class="ps-st ${o.status==='done'?'done':'open'}">${o.status==='done'?'Teslim edildi':'Bekliyor'}</span>`})})});
+  OPK.L=L;if(OPK.i>=L.length)OPK.i=Math.max(0,L.length-1);
+  OPK.el.querySelector('.opk-l').innerHTML=html||'<div class="opk-e">Bu aramaya uyan sipariş yok</div>';
+}
+function opkPick(i){const x=OPK&&OPK.L[i];if(!x)return;const cb=OPK.cb;opkClose();cb(x.id)}
+document.addEventListener('input',e=>{if(OPK&&OPK.el.contains(e.target)){OPK.i=0;opkPaint()}});
+document.addEventListener('keydown',e=>{if(!OPK||!OPK.el.contains(e.target))return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const b=OPK.btn;opkClose();b.focus();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();OPK.i=Math.max(0,Math.min(OPK.L.length-1,OPK.i+(e.key==='ArrowDown'?1:-1)));opkPaint();const a=OPK.el.querySelector('.opk-i.act');if(a)a.scrollIntoView({block:'nearest'});return}
+  if(e.key==='Enter'){e.preventDefault();opkPick(OPK.i)}},true);
+document.addEventListener('click',e=>{if(!OPK)return;const it=e.target.closest('[data-opki]');if(it&&OPK.el.contains(it)){e.stopPropagation();opkPick(+it.dataset.opki);return}if(!OPK.el.contains(e.target)&&!OPK.btn.contains(e.target))opkClose()},true);
 /* ---------- Siparişe bağla (filament alımı) ---------- */
 function lkOrders(){return mine('orders').slice().sort((a,b)=>((a.status==='done')-(b.status==='done'))||((b.created||'')>(a.created||'')?1:(b.created||'')<(a.created||'')?-1:0))}
 function lkOrdLbl(o){const it=Array.isArray(o.lines)&&o.lines.length>1?`${o.lines.length} ürün`:`${o.item||'Ürün'}${+o.qty>1?` ×${nf.format(o.qty)}`:''}`;return `${o.cust||'Müşterisiz'} · ${it}`}
@@ -10113,9 +10164,9 @@ function renderLink(anim){
   const X='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $('lkBody').innerHTML=`<form method="dialog" id="fLink"><div class="dlg-h"><div><h3 id="lkT">Bu alım kime ait?</h3><p>${e?fmtFull(e.date)+' · ':''}${fmtG(G)} filament${e?' · '+tl(e.amt):''}</p></div><button type="button" class="x" data-lkclose aria-label="Kapat">${X}</button></div>
     <div class="dlg-b lk-b">
-      <div class="lk-all"><span>Hepsini</span><select data-lkall aria-label="Bütün satırları şu siparişe bağla">${allSame==null?'<option value="__" selected>Karışık</option>':''}${lkOpts(allSame==null?'__':allSame)}</select></div>
-      <div class="lk-l">${ms.map((m,i)=>{const c=invGet(m.color),v=LKX.sel[m.id],gk=gkeyCid(m.color);return `<div class="lk-r${v?' on':''}${anim?' anim':''}" style="--i:${i}">${c?swatch(c.name):'<i class="swt"></i>'}<span class="lk-n"><b>${esc(c?c.name:'Silinmiş renk')}</b><small>${esc(filName(m.color).replace(c?' '+c.name:'',''))} · ${fmtG(+m.g||0)}${+m.price?' · '+tl(+m.price):''}</small></span><span class="lk-sw"><select data-lkm="${m.id}" aria-label="${esc(c?c.name:'')} kime ait">${lkOpts(v,gk)}</select></span></div>`}).join('')}</div>
-      <div class="lk-sum${lk.length?' on':''}">${lk.length?`<b>${tl(la)}</b> siparişin gideri olarak yazılır: ${[...by.entries()].map(([k,a])=>`${esc(k)} ${tl(a)}`).join(', ')}. Bu siparişlerin baskılarında o renklerin filamenti tekrar masraf sayılmaz; filament depoda o siparişe ayrılır.`:'Hepsi genel stokta. Alım, filament alımı olarak yazılır; baskılarda kullanılan filament ürün maliyetine girer.'}</div>
+      <div class="lk-all"><span>Hepsini</span>${opkBtn(allSame==null?'__':allSame,'data-lkall aria-label="Bütün satırları şu siparişe bağla"')}</div>
+      <div class="lk-l">${ms.map((m,i)=>{const c=invGet(m.color),v=LKX.sel[m.id],gk=gkeyCid(m.color);return `<div class="lk-r${v?' on':''}${anim?' anim':''}" style="--i:${i}">${c?swatch(c.name):'<i class="swt"></i>'}<span class="lk-n"><b>${esc(c?c.name:'Silinmiş renk')}</b><small>${esc(filName(m.color).replace(c?' '+c.name:'',''))} · ${fmtG(+m.g||0)}${+m.price?' · '+tl(+m.price):''}</small></span><span class="lk-sw">${opkBtn(v,`data-lkm="${m.id}" data-gk="${esc(gk)}" aria-label="${esc(c?c.name:'')} kime ait"`)}</span></div>`}).join('')}</div>
+      <div class="lk-sum${lk.length?' on':''}">${lk.length?`<b>${tl(la)}</b> şu siparişler için alındı: ${[...by.entries()].map(([k,a])=>`${esc(k)} ${tl(a)}`).join(', ')}. Müşterinin maliyetine alım tutarı değil, baskıda kullanılan filament ve bakım girer; böylece hiçbir şey iki kez sayılmaz. Bekleyen siparişlerde filament o siparişe ayrılır.`:'Hepsi genel stokta. Müşterilerin maliyetine baskıda kullanılan filament girer, alım tutarı iki kez sayılmaz.'}</div>
     </div>
     <div class="dlg-f"><div class="l"></div><div class="r"><button type="button" class="btn" data-lkclose>Vazgeç</button><button type="submit" class="btn primary">Kaydet</button></div></div></form>`;
 }
@@ -10123,7 +10174,11 @@ $('dLink').addEventListener('change',e=>{
   const a=e.target.closest('[data-lkall]');if(a){if(a.value==='__')return;lkMoves().forEach(m=>LKX.sel[m.id]=a.value);renderLink(false);return}
   const m=e.target.closest('[data-lkm]');if(m){LKX.sel[m.dataset.lkm]=m.value;renderLink(false)}
 });
-$('dLink').addEventListener('click',e=>{if(e.target.closest('[data-lkclose]'))$('dLink').close()});
+$('dLink').addEventListener('click',e=>{if(e.target.closest('[data-lkclose]')){$('dLink').close();return}
+  const a=e.target.closest('button[data-lkall]');if(a){const ms=lkMoves(),v=LKX.sel[ms[0].id];opkOpen(a,ms.every(m=>LKX.sel[m.id]===v)?v:'__',null,id=>{ms.forEach(m=>LKX.sel[m.id]=id);renderLink(false)});return}
+  const b=e.target.closest('button[data-lkm]');if(b){const id0=b.dataset.lkm;opkOpen(b,LKX.sel[id0]||'',b.dataset.gk||null,id=>{LKX.sel[id0]=id;renderLink(false)});return}
+});
+$('dLink').addEventListener('close',opkClose);$('dInv').addEventListener('close',opkClose);
 $('dLink').addEventListener('submit',e=>{e.preventDefault();let n=0;lkMoves().forEach(m=>{const v=LKX.sel[m.id]||'';if((m.oid||'')!==v){const r={...m};if(v)r.oid=v;else delete r.oid;put('inv',r);n++}});
   $('dLink').close();const k=lkMoves().filter(m=>m.oid).length;toast(n?(k?`✓ ${k} filament siparişe bağlandı`:'✓ Alım genel stoğa alındı'):'Değişiklik yok');
   if(PAGE==='expenses')renderExpenses();else if(PAGE==='depot')renderDepot();if($('dCF').open)renderCF(false)});
@@ -10184,7 +10239,7 @@ function renderCF(anim){
   }
   $('cfBody').innerHTML=`<form method="dialog"><div class="dlg-h"><div><h3 id="cfT">Müşterilerim</h3><p>Müşteriler için alınan ve depodan ayrılan filament</p></div><button type="button" class="x" data-cfclose aria-label="Kapat">${X}</button></div>
     <div class="dlg-b cf-b"><aside class="cf-side">${add}${list}</aside><div class="cf-det">${CFS.add?cfAddHTML():''}${det}</div></div>
-    <p class="ct-note cf-foot">Satın alınan: alım o siparişin gideri olur, baskıda tekrar sayılmaz. Depodan ayrılan: sadece o siparişe ayrılır, maliyeti baskıda sayılır. Teslimde artan genel stoğa döner.</p></form>`;
+    <p class="ct-note cf-foot">Satın alınan ve depodan ayrılan filament o müşteriye ayrılır. Müşterinin maliyetine alım tutarı değil, baskıda kullanılan filament girer; iki kez sayılmaz. Teslimde artan genel stoğa döner.</p></form>`;
 }
 $('cfOpen').addEventListener('click',openCF);
 $('dCF').addEventListener('click',e=>{
