@@ -3889,8 +3889,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.64',VERDATE='6 Aralık 2026';
+const VERSION='2.65',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.65',['Yazdırma geçmişi sıfırlanabiliyor: sıfırlama anından önceki yazıcı kayıtları gizlenir']],
   ['2.64',['Siparişe bağlarken sipariş artık yazdıkça süzülen listeden seçiliyor; müşteri müşteri gruplu, teslim edilmiş eski siparişler de var','Hesap düzeltildi: müşterinin maliyetine alım tutarı değil, baskıda kullanılan filament ve bakım girer; bağlı alım iki kez sayılmaz']],
   ['2.63',['Depodan filament ayır: filament artık uygulamanın filament seçme ekranından seçiliyor (marka marka, renk kutucuklu, aramalı)','Siparişte kullanılan renkler kısayol olarak altta; tek dokunuşla seçilir']],
   ['2.62',['Masraflar → Baskı maliyeti kartının üstünde “Detayları görüntüle”: maliyet firma firma, her firmanın baskıları tek tek','Her baskının maliyeti elle girilebiliyor (ör. 0 ya da 100 ₺); boş bırakınca otomatik hesaba döner','Firma için tek dokunuşla “Maliyet yok” ya da “Otomatiğe döndür”']],
@@ -11188,8 +11189,8 @@ const phBy=()=>{const u=navigator.userAgent||'';return /Windows/i.test(u)?'Windo
 function phSlim(j){return{id:String(j.id),name:String(j.name||'Baskı').slice(0,120),startedAt:+j.startedAt||0,endedAt:+j.endedAt||0,durationSec:Math.round(+j.durationSec||0),result:String(j.result||''),grams:r2(+j.grams||0),filaments:(Array.isArray(j.filaments)?j.filaments:[]).slice(0,8).map(f=>({color:String(f.color||'').slice(0,9),type:String(f.type||'').slice(0,12),grams:r2(+f.grams||0)})),late:!!j.late}}
 function phMerge(jobs){
   if(!phCan()||!Array.isArray(jobs)||!jobs.length)return;
-  const d=phDoc(),L=(d.jobs||[]).slice();let ch=false;
-  jobs.forEach(j=>{if(!j||!j.id||!j.endedAt)return;const x=phSlim(j);
+  const d=phDoc(),L=(d.jobs||[]).slice(),HF=+d.from||0;let ch=false;
+  jobs.forEach(j=>{if(!j||!j.id||!j.endedAt||(HF&&+j.endedAt<HF))return;const x=phSlim(j);
     let k=L.findIndex(y=>y.id===x.id);if(k<0)k=L.findIndex(y=>y.name===x.name&&Math.abs(y.startedAt-x.startedAt)<120000);
     if(k<0){L.push(x);ch=true}else if(JSON.stringify(L[k])!==JSON.stringify({...x,id:L[k].id})){L[k]={...x,id:L[k].id};ch=true}});
   if(ch)put('settings',{...d,id:PH_ID,jobs:L.sort((a,b)=>b.endedAt-a.endedAt).slice(0,300),t:Date.now()});
@@ -11239,6 +11240,7 @@ function renderHistory(){
   (phDoc().jobs||[]).forEach(j=>{if(!j||!j.id||M.has(j.id))return;if([...M.values()].some(y=>y.name===j.name&&Math.abs(y.start-j.startedAt)<120000))return;
     M.set(j.id,{id:j.id,j,name:j.name||'Baskı',start:+j.startedAt||0,end:+j.endedAt||0,sec:+j.durationSec||((+j.endedAt&&+j.startedAt)?(j.endedAt-j.startedAt)/1000:0),res:j.result,grams:+j.grams||(j.filaments||[]).reduce((a,f)=>a+(+f.grams||0),0),hex:(j.filaments||[]).map(f=>f.color).filter(Boolean),late:!!j.late})});
   mine('prints').filter(p=>p.pjob).forEach(p=>{const x=M.get(p.pjob);if(x){x.rec=p;return}if(p.run&&!p.pdone)return;const st0=runStart(p).getTime();M.set(p.pjob,{id:p.pjob,name:p.file||p.name,start:st0,end:+p.pdone||(st0+(+p.sec||0)*1000),sec:+p.sec||0,res:p.pres||(p.ok===false?'failed':''),grams:+p.grams||0,hex:(p.fil||[]).map(f=>f.hex||(f.c&&invGet(f.c)?nameHex(invGet(f.c).name):'')).filter(Boolean),rec:p})});
+  {const HF=+(phDoc().from||0);if(HF)[...M.keys()].forEach(k=>{const x=M.get(k);if((x.end||x.start||0)<HF&&!S.prints.some(p=>p.pjob===k))M.delete(k)})}
   M.forEach(x=>{if(!x.rec)x.rec=S.prints.find(p=>p.pjob===x.id)});
   const L=[...M.values()].sort((a,b)=>(b.end||b.start)-(a.end||a.start));
   if(HIST.busy&&!L.length){$('hsList').innerHTML='<div class="soon"><b>Yazdırma geçmişi okunuyor…</b></div>';return}
