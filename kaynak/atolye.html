@@ -2312,6 +2312,21 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .gf-s:focus-within{box-shadow:inset 0 0 0 1.5px var(--accent)}.gf-s svg{width:17px;height:17px;color:var(--mute);flex:none}
 .gf-s input{flex:1;border:0;background:transparent;font:inherit;color:var(--ink);padding:11px 0;outline:none;min-width:0}
 .gf-s kbd{font:700 .7rem var(--f-body,sans-serif);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute);background:var(--surface)}
+.gf-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:8px}
+.gf-l>.gf-empty{grid-column:1/-1}
+.gfc{display:grid;grid-template-rows:1fr auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s;animation:fadeUp .35s both;animation-delay:calc(var(--i)*45ms)}
+.gfc:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 10px 24px rgba(20,30,50,.07);transform:translateY(-1px)}
+.gfc-b{display:grid;gap:12px;align-content:start;border:0;background:none;padding:16px 16px 14px;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.gfc-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
+.gfc-n{min-width:0;display:grid;gap:2px}.gfc-n b{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gfc-n small{color:var(--mute);font-size:.78rem}
+.gfc-d{color:var(--mute);font-size:.76rem;white-space:nowrap;align-self:start;margin-top:3px}
+.gfc-cl{display:flex;align-items:center;gap:8px;min-width:0;font-size:.82rem;color:var(--ink)}.gfc-cl .sws{display:flex;flex:none}.gfc-cl .sws .swt+.swt{margin-left:-5px;box-shadow:0 0 0 2px var(--surface)}.gfc-cl>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfc-cl .mt{color:var(--mute)}
+.gfc-nt{font-size:.78rem;color:var(--mute);background:var(--soft);border-radius:8px;padding:6px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfc-f{display:flex;align-items:center;gap:6px;padding:10px 12px 10px 16px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--surface))}
+.gfc-m{display:grid;margin-right:auto;line-height:1.2}.gfc-m small{font-size:.7rem;color:var(--mute)}.gfc-m b{font-variant-numeric:tabular-nums;font-size:.92rem}
+.gfc-a{border:0;background:transparent;border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;font-weight:700;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.gfc-a:hover{background:var(--soft);color:var(--ink)}
+.gfc-a.pri{color:var(--accent)}.gfc-a.pri:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .gfr{border-radius:14px;transition:background .25s}
 .gfr+.gfr{border-top:1px solid var(--line)}.gfr.open,.gfr.open+.gfr{border-top-color:transparent}
 .gfr.open{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
@@ -4084,8 +4099,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.99',VERDATE='6 Aralık 2026';
+const VERSION='3.00',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.00',['Kütüphane → Firmalar sadeleşti: her firma ayrı bir kart (ad, sipariş/set, son tarih, renkler, önemli not, set maliyeti); karta dokununca firma detayı açılır, altta ＋ Sipariş']],
   ['2.99',['3D boyamada altın gerçek altın gibi: altın, gümüş, bronz, bakır ve silk filamentler parlak (metalik) görünür; turuncu durmaz','Filament eklerken “Metalik” satırı: Altın, Gümüş, Bronz, Bakır (depoda varsa o filament seçilir)','Altın rengi her yerde biraz daha altın tonunda']],
   ['2.98',['Müşteri bilgilerinde “Sık aldıkları”nın altında “Ürünleri”: kütüphanedeki setin bu müşteriye özel parçaları görseli/3D’si ve renkleriyle, tek sırada (maliyet yok); görsele dokununca 3D görünüm açılır']],
   ['2.97',['Sipariş → Maliyet: çok parçalı siparişlerde parça düğmeleri sığmayınca pencere sağa taşıyordu; düğmeler artık alt satıra geçiyor, ekran tam görünüyor']],
@@ -9310,20 +9326,16 @@ function partDiff(p){const lib=libById(pBase(p));if(!lib)return false;const a=pa
 const FOPEN={},FQ={},FADD={};
 function grpFirmsHTML(g){
   const all=grpFirms(g),q=lc(FQ[g.id]||'').trim(),L=q?all.filter(f=>q.split(/\s+/).every(w=>f.hay.includes(w))):all,op=FOPEN[g.id];
-  const row=f=>{const o=op===f.key,sn=p=>shortName(p,g);
-    return `<div class="gfr${o?' open':''}" data-fk="${esc(f.key)}"><button type="button" class="gfr-h" data-fopen="${esc(f.key)}" aria-expanded="${o}">
-      <span class="fav" style="background:${firmCol(f.name)}">${esc(firmIni(f.name))}</span>
-      <span class="gfr-n"><b>${esc(f.name)}</b><small>${f.nO?`${f.nO} sipariş`:''}${f.nO&&f.nS?' · ':''}${f.nS?`${f.nS} satış`:''}${f.n?` · ${nf.format(f.sets)} set`:'henüz sipariş yok'}</small></span>
-      <span class="gfr-p">${f.parts.map(p=>`<span class="fpi">${partIcon(p.name)} ${esc(sn(p))}${(+p.per||1)>1?` ×${nf.format(+p.per)}`:''}</span>`).join('')}</span>
-      <span class="gfr-c"><span class="sws">${f.cols.slice(0,5).map(c=>swatch(c.n)).join('')}</span><small>${f.notes[0]?'📌 '+esc(f.notes[0].t):''}</small></span>
-      <span class="gfr-m">${f.setCost!=null?`<b>${tl(f.setCost)}</b><small style="display:block">set</small>`:''}</span>
-      <span class="gfr-d">${f.last?fmtDay(f.last):''}</span></button>
-      ${o?`<div class="gfr-x"><div class="gfr-xg">${f.parts.map(p=>{const t=f.tags[p.pid];return `<div>${partIcon(p.name)} ${esc(sn(p))} · ${partLineTxt(p).map(n=>swatch(n)+esc(n)).join(' ')||'renk seçilmedi'}${t?` · <em>${esc(t)}</em>`:''}</div>`}).join('')}</div>
-        <div class="gfr-xf"><span class="m">toplam satış <b>${tl(f.sold)}</b> · kazanç <b class="${f.profit<0?'late':'ok'}">${f.profit<0?'−':''}${tl(Math.abs(f.profit))}</b></span><span class="sp"></span><button type="button" class="btn" data-fnew="${esc(f.key)}">＋ Sipariş</button><button type="button" class="btn primary" data-fdet="${esc(f.key)}">Detaylı görüntüle ›</button></div></div>`:''}</div>`};
+  const row=(f,i)=>{const meta=[f.nO?`${f.nO} sipariş`:'',f.nS?`${f.nS} satış`:'',f.n?`${nf.format(f.sets)} set`:'henüz sipariş yok'].filter(Boolean).join(' · '),cn=f.cols.slice(0,4);
+    return `<div class="gfc" data-fk="${esc(f.key)}" style="--i:${i}"><button type="button" class="gfc-b" data-fdet="${esc(f.key)}" aria-label="${esc(f.name)} firmasını aç">
+      <span class="gfc-top"><span class="fav" style="background:${firmCol(f.name)}">${esc(firmIni(f.name))}</span><span class="gfc-n"><b>${esc(f.name)}</b><small>${meta}</small></span><span class="gfc-d">${f.last?fmtDay(f.last):''}</span></span>
+      <span class="gfc-cl">${cn.length?`<span class="sws">${cn.map(c=>swatch(c.n)).join('')}</span><span>${cn.map(c=>esc(c.n)).join(' · ')}${f.cols.length>4?` +${f.cols.length-4}`:''}</span>`:'<span class="mt">renk yok</span>'}</span>
+      ${f.notes[0]?`<span class="gfc-nt">${esc(f.notes[0].t)}</span>`:''}</button>
+      <div class="gfc-f"><span class="gfc-m"><small>Set maliyeti</small><b>${f.setCost!=null?tl(f.setCost):'—'}</b></span><button type="button" class="gfc-a" data-fnew="${esc(f.key)}">＋ Sipariş</button><button type="button" class="gfc-a pri" data-fdet="${esc(f.key)}">Aç ›</button></div></div>`};
   return `<div class="gfirms" data-gf="${g.id}"><div class="gf-h"><h3>Firmalar</h3><span class="n">${all.length} firma</span><span class="sp"></span><button type="button" class="btn" data-fadd="${g.id}">＋ Firma</button></div>
     ${FADD[g.id]?`<div class="fm-add" style="margin-bottom:10px"><input data-fname="${g.id}" placeholder="Firma adı · ör. Yıldız Optik" aria-label="Yeni firma adı"><button type="button" class="btn primary" data-faddok="${g.id}">Ekle</button></div>`:''}
     ${all.length>3||q?`<label class="gf-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input data-fq="${g.id}" value="${esc(FQ[g.id]||'')}" placeholder="Firma, ürün, renk ya da not ara… ör. 56 mm" aria-label="Firmalarda ara"><kbd>/</kbd></label>`:''}
-    <div class="gf-l">${L.length?L.map(row).join(''):`<div class="gf-empty">${q?'Aramaya uyan firma yok.':'Bu grupla henüz sipariş yok. Sipariş girdikçe firmalar burada kendiliğinden oluşur.'}</div>`}</div></div>`;
+    <div class="gf-l">${L.length?L.map((f,i)=>row(f,i)).join(''):`<div class="gf-empty">${q?'Aramaya uyan firma yok.':'Bu grupla henüz sipariş yok. Sipariş girdikçe firmalar burada kendiliğinden oluşur.'}</div>`}</div></div>`;
 }
 function firmCreate(gid){const i=document.querySelector(`[data-fname="${gid}"]`),nm=i?i.value.trim():'',g0=libById(gid);if(!g0)return;if(!nm){i&&i.focus();return}const k=lc(nm);FADD[gid]=false;if(!grpFirms(g0).some(f=>f.key===k))saveFirm(g0,k,()=>{},nm);FOPEN[gid]=k;setTimeout(()=>{refreshGF(gid);openFirm(gid,k)},0)}
 function refreshGF(gid){const box=document.querySelector(`.gfirms[data-gf="${gid}"]`),g=libById(gid);if(!box||!g)return;const q=box.querySelector('[data-fq]'),had=q&&document.activeElement===q,pos=q?q.selectionStart:0;box.outerHTML=grpFirmsHTML(g);if(had){const n=document.querySelector(`[data-fq="${gid}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}}}
