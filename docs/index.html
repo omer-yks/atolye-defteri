@@ -2060,6 +2060,18 @@ kbd{display:inline-block;font:600 .78rem/1.2 var(--f-body);padding:2px 6px;borde
 .ak.done{background:var(--ok-bg);border-color:transparent}
 .ak.skip{opacity:.6}
 .ak-s{flex:1;min-width:0}.ak-s b{display:block;font-size:.88rem}.ak-s small{display:block;color:var(--mute);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px;display:grid;gap:8px;margin-top:6px;animation:fadeUp .35s both}
+.pc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pc-h b{font-size:.9rem}.pc-h a{font-size:.74rem;color:var(--accent);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pc-l{display:grid;gap:4px}
+.pc-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto 74px;align-items:center;gap:10px;border-radius:11px;padding:7px 10px;cursor:pointer;transition:background .2s}
+.pc-r:hover{background:var(--soft)}.pc-r.on{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.pc-r input{width:16px;height:16px;accent-color:var(--accent)}
+.pc-n{display:grid;min-width:0;line-height:1.25}.pc-n b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc-n small{font-size:.72rem;color:var(--mute)}.pc-n em{font-style:normal;color:var(--late)}
+.pc-m{font-size:.8rem;color:var(--mute);font-variant-numeric:tabular-nums}.pc-a{color:var(--mute);font-size:.8rem}.pc-s{font-size:.88rem;font-variant-numeric:tabular-nums}
+.pc-d{justify-self:end;font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums}.pc-d.up{background:#FDE8E8;color:#C0392B}.pc-d.dn{background:var(--ok-bg);color:var(--ok)}.pc-d.ok{background:var(--soft);color:var(--mute)}.pc-d.new{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.pc-x summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--mute);padding:4px 2px}
+.pc-f{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px;font-size:.8rem;color:var(--mute)}.pc-ok{color:var(--ok);font-weight:700}
+@media (max-width:560px){.pc-r{grid-template-columns:auto minmax(0,1fr) auto 64px}.pc-m,.pc-a{display:none}}
 .ak-l{border:0;background:var(--surface);border-radius:9px;padding:6px 10px;font-weight:700;font-size:.8rem;color:var(--ink);cursor:pointer}
 .ak.done .ak-l{background:color-mix(in srgb,var(--surface) 80%,transparent)}
 .ak-all{justify-self:start;min-height:38px}
@@ -3926,14 +3938,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.72-1796727787"></script>
+<script src="shim.js?v=2.73-1796727985"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.72',VERDATE='6 Aralık 2026';
+const VERSION='2.73',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.73',['Asistan link okuyabiliyor: “şu linkten filament fiyatlarımı kontrol et” dersen sayfayı açar, ürünleri fiyat listenle karşılaştırır','Karşılaştırma kartında farklı olanlar işaretli gelir; “Fiyat listesine yaz” ile güncellenir, geri alınabilir; listede olmayanlar istenirse eklenir']],
   ['2.72',['Sipariş ve satışta müşteri adı yazarken kayıtlı müşterilerin kartlarla çıkar (baş harfler, kaç kayıt, son alışveriş, alacak); ok tuşları ve Enter ile seçilir','Müşteriler sayfasındaki kayıtlı müşteriler de önerilerde (sıfırlama sonrası boş liste sorunu)']],
   ['2.71',['Depoda olmayan (katalogdan seçilen) filament artık sayılıyor: o renk Depo\'da kendiliğinden açılır, kullanılan miktar eksi stok olarak düşer','Eski üretim kayıtlarında ve baskılarda eksik kalan bu renkler tamamlandı (ör. logodaki Kırmızı ve Sarı); renk kullanımında hepsi görünür']],
   ['2.70',['Hareketler, Depo stok dağılımı, müşteri sıralaması ve filament kaynağı seçicilerindeki üst üste binen düğmeler düzeltildi']],
@@ -7442,7 +7455,7 @@ function askOpenRef(a){
 let ASK={day:'',msgs:[],busy:false,ctl:null,live:'',tab:'chat'};
 const askDocId=d=>`${ACC}_chat_${d}`;
 function askLoad(){const d=todayISO();if(ASK.day===d&&ASK.acc===ACC)return;ASK.day=d;ASK.acc=ACC;const doc=S.notes.find(x=>x.id===askDocId(d));ASK.msgs=doc&&Array.isArray(doc.msgs)?JSON.parse(JSON.stringify(doc.msgs)):[]}
-function askSave(){const d=ASK.day||todayISO();put('notes',{id:askDocId(d),acc:ACC,d,kind:'chat',msgs:ASK.msgs.slice(-40).map(m=>({r:m.r,t:m.t,err:!!m.err,charts:m.charts||[],acts:(m.acts||[]).map(a=>({id:a.id,tur:a.tur,st:a.st,v:a.v,note:a.note||'',sum:a.sum||''}))})),t:Date.now()})}
+function askSave(){const d=ASK.day||todayISO();put('notes',{id:askDocId(d),acc:ACC,d,kind:'chat',msgs:ASK.msgs.slice(-40).map(m=>({r:m.r,t:m.t,err:!!m.err,charts:m.charts||[],acts:(m.acts||[]).map(a=>({id:a.id,tur:a.tur,st:a.st,v:a.v,note:a.note||'',sum:a.sum||''})),...(m.pc?{pc:m.pc}:{})})),t:Date.now()})}
 /* ---- Bağlam (her mesajda güncel veri) ---- */
 function askContext(){
   const t=todayISO(),cal=[];for(let i=-7;i<=30;i++){const d=addDays(t,i);cal.push(`${d} ${GUNLER[D(d).getDay()]}${i===0?' (bugün)':i===-1?' (dün)':i===1?' (yarın)':''}`)}
@@ -7647,9 +7660,11 @@ async function askSend(text){
   ASK.msgs.push({r:'u',t:text});$('askIn').value='';askGrow();
   const sample=await askSample();
   if(!sample){ASK.msgs.push({r:'a',t:'Yapay zekâ kullanılamıyor. Ayarlar > Yapay zekâ bölümünden Gemini anahtarını gir; Bugün ve Notlar sekmeleri yine kullanılabilir.',acts:[],err:true});askSave();askRender(true);return}
+  const urls=(text.match(/https?:\/\/[^\s<>"')]+/gi)||[]).slice(0,4);
+  if(urls.length&&sample.web&&(/fiyat|filament|kontrol|karşılaştır|güncel|liste/i.test(text)||urls.length===text.split(/\s+/).length)){await priceCheck(text,urls,sample);return}
   ASK.busy=true;ASK.live='';const ctl=new AbortController();ASK.ctl=ctl;askRender(true);paintComposer();
   try{
-    const r=await sample(askTurns(text),{cache:false,signal:ctl.signal,modelTier:'default',onText:({text})=>{ASK.live=askVisible(text);paintLive()}});
+    const r=await sample(askTurns(text),{cache:false,signal:ctl.signal,modelTier:'default',web:urls.length>0,onText:({text})=>{ASK.live=askVisible(text);paintLive()}});
     const p=askParse(r.text),acts=p.acts.map(normAct).filter(Boolean);
     let charts=(p.charts||[]).map(normChart).filter(Boolean).slice(0,3);
     if(!charts.length)charts=autoCharts(text);
@@ -7743,11 +7758,48 @@ function askWelcome(){
   const sug=[l?`Bugün 3 ${l.name} bastım, 11 saat sürdü`:'Bugün 3 kalemlik bastım, 11 saat sürdü',s?`Ahmet Yılmaz 10 ${s.name} istedi, teslim cuma. Hesaplayıcıda da aç`:'Ahmet Yılmaz 10 set istedi, teslim cuma',c?`${c.name.split(' ')[0]}'den 2000 TL ödeme aldım`:'Bugün 2000 TL ödeme aldım','Bugün neler yaptım, özetle'];
   return `<div class="ask-hi"><span class="ask-hi-i" aria-hidden="true">✨</span><b>Bugün neler yaptın?</b><p>Anlat, uygulamaya ben işleyeyim: baskı, sipariş, satış, ödeme, masraf… Her değişikliği önce kart olarak gösteririm; sen düzeltip onaylarsın. Onaylamadığın hiçbir şey kaydedilmez.</p><div class="ask-sug">${sug.map(x=>`<button type="button" data-asksug="${esc(x)}">${esc(x)}</button>`).join('')}</div>${DICT_KEY?`<p class="ask-dict">🎤 Konuşarak anlatmak istersen: yazı kutusuna tıkla, ${DICT_KEY} ${PLAT==='win'?'tuşlarına bas':'bas'}.</p>`:''}</div>`;
 }
+/* ---------- Asistan: linkten filament fiyatı kontrolü ---------- */
+function pcMine(){return prices().map(p=>({id:p.id,brand:p.brand||'',line:p.series||p.fam||'',type:p.type||'',w:+p.w||1000,unit:+p.unit||0}))}
+async function priceCheck(text,urls,sample){
+  ASK.busy=true;ASK.live='Sayfayı açıp filamentleri okuyorum…';const ctl=new AbortController();ASK.ctl=ctl;askRender(true);paintComposer();
+  const mine=pcMine();
+  const prompt=`Şu sayfa(lar)ı aç ve oku: ${urls.join(' ')}
+Sayfadaki 3D yazıcı filamenti ürünlerini çıkar. Ürün sayfası değil liste/koleksiyon sayfasıysa listede görünen bütün ürünleri al.
+Her ürün için: marka (brand), ürün serisi (line; ör. "Smart PLA", "Eco xPla", "Army PLA", "Stone PLA"), tür (type; PLA, PETG…), makara ağırlığı gram (weight_g; 1 kg = 1000), sayfadaki güncel satış fiyatı TL (price_try; indirim varsa indirimli fiyat, sadece sayı), indirimsiz fiyat varsa (old_price_try), stokta mı (in_stock: true/false/null), sayfadaki tam ad (name).
+Benim fiyat listemdeki ürünler (id | marka | seri | tür | gram):
+${mine.map(m=>`${m.id} | ${m.brand} | ${m.line} | ${m.type} | ${m.w}`).join('\n')||'(boş)'}
+Her ürün bu listedekilerden biriyle aynı ürünse (aynı marka, seri ve ağırlık) "match" alanına onun id'sini yaz, değilse null.
+Aynı seri farklı renklerde aynı fiyattaysa tek satır yaz. Uydurma; sayfada göremediğin fiyatı yazma.
+Cevabı yalnızca şu biçimde, bir \`\`\`json bloğu içinde ver:
+{"page":"sayfa başlığı","items":[{"brand":"","line":"","type":"","weight_g":1000,"price_try":0,"old_price_try":null,"in_stock":null,"name":"","match":null}]}`;
+  try{
+    const j=await sample.web(prompt,{json:true,signal:ctl.signal});
+    const items=(j&&Array.isArray(j.items)?j.items:[]).filter(x=>x&&+x.price_try>0).slice(0,60);
+    const used=new Set(),rows=[],extra=[];
+    items.forEach(x=>{let m=x.match&&mine.find(y=>y.id===x.match);
+      if(!m)m=mine.find(y=>lc(y.brand)===lc(x.brand||'')&&lc(y.line)===lc(x.line||'')&&Math.abs(y.w-(+x.weight_g||1000))<60);
+      const sw=+x.weight_g||1000,site=r2(+x.price_try);
+      if(m&&!used.has(m.id)){used.add(m.id);const scaled=r2(site/sw*m.w);rows.push({id:m.id,name:`${m.brand} ${m.line}`,w:m.w,sw,site:scaled,raw:site,mine:m.unit,old:+x.old_price_try||0,stock:x.in_stock,on:Math.abs(scaled-m.unit)>0.5})}
+      else if(!m)extra.push({brand:x.brand||'',line:x.line||x.name||'',type:x.type||'PLA',w:sw,site,old:+x.old_price_try||0,stock:x.in_stock,name:x.name||'',on:false})});
+    const ch=rows.filter(r=>Math.abs(r.site-r.mine)>0.5).length;
+    ASK.msgs.push({r:'a',t:!items.length?'Sayfada fiyatlı filament bulamadım. Linkin herkese açık bir ürün ya da liste sayfası olduğundan emin olur musun?':`${esc(j.page||'Sayfa')} okundu: ${items.length} ürün. ${rows.length?`Fiyat listendeki ${rows.length} üründen ${ch?`**${ch} tanesinin fiyatı farklı**`:'hepsi güncel'}.`:'Fiyat listende eşleşen ürün yok.'}${extra.length?` Listende olmayan ${extra.length} ürün de var.`:''}`,acts:[],pc:items.length?{u:urls[0],rows,extra,done:false}:null,err:!items.length});
+  }catch(e){const c=e&&e.code;
+    ASK.msgs.push({r:'a',t:c==='cancelled'?'(durduruldu)':c==='not_granted'?'Gemini anahtarı girilmemiş. Ayarlar → Yapay zekâ bölümüne anahtarını gir.':c==='rate_limited'?'Kullanım sınırına gelindi, biraz sonra tekrar dene.':c==='bad_json'?'Sayfayı açtım ama ürünleri düzgün okuyamadım. Bir kez daha dener misin?':`Sayfaya ulaşamadım (${esc(e&&e.message||'bilinmeyen hata')}). Link herkese açık mı?`,acts:[],err:true,...(c!=='cancelled'&&c!=='not_granted'?{retry:text}:{})})}
+  finally{ASK.busy=false;ASK.ctl=null;ASK.live='';askSave();askRender(true);paintComposer()}
+}
+function pcCard(m,i){const P=m.pc;if(!P)return '';
+  const row=(r,k,ex)=>{const d=r.site-(ex?0:r.mine),up=d>0;return `<label class="pc-r${r.on?' on':''}${ex?' ex':''}"><input type="checkbox" data-pcr="${i}|${ex?'e':'r'}|${k}"${r.on?' checked':''}${P.done?' disabled':''}><span class="pc-n"><b>${esc(ex?`${r.brand} ${r.line}`:r.name)}</b><small>${fmtG(r.w)}${!ex&&r.sw!==r.w?` · sitede ${fmtG(r.sw)} ${tl(r.raw)}`:''}${r.stock===false?' · <em>stokta yok</em>':''}${r.old>r.raw?` · <s>${tl(r.old)}</s>`:''}</small></span>
+    ${ex?'<span class="pc-m">listede yok</span>':`<span class="pc-m">${tl(r.mine)}</span>`}<span class="pc-a">→</span><b class="pc-s">${tl(r.site)}</b>${ex?'<span class="pc-d new">yeni</span>':Math.abs(d)<=0.5?'<span class="pc-d ok">aynı</span>':`<span class="pc-d ${up?'up':'dn'}">${up?'+':'−'}${tl(Math.abs(d))}</span>`}</label>`};
+  const n=P.rows.filter(r=>r.on).length+P.extra.filter(r=>r.on).length;
+  return `<div class="pc"><div class="pc-h"><b>Fiyat karşılaştırması</b><a href="${esc(P.u)}" target="_blank" rel="noopener">${esc(P.u.replace(/^https?:\/\//,'').slice(0,48))}</a></div>
+    ${P.rows.length?`<div class="pc-l">${P.rows.map((r,k)=>row(r,k,false)).join('')}</div>`:''}
+    ${P.extra.length?`<details class="pc-x"${P.rows.length?'':' open'}><summary>Fiyat listende olmayan ${P.extra.length} ürün · istersen ekle</summary><div class="pc-l">${P.extra.map((r,k)=>row(r,k,true)).join('')}</div></details>`:''}
+    <div class="pc-f">${P.done?`<span class="pc-ok">✓ ${P.done} fiyat listene yazıldı</span>`:`<span>${n?`${n} ürün seçili`:'Değiştirmek istediklerini işaretle'}</span><button type="button" class="btn primary" data-pcapply="${i}"${n?'':' disabled'}>Fiyat listesine yaz</button>`}</div></div>`}
 function askRender(scroll){
   const log=$('askLog');if(!log)return;paintClear();
   if(!ASK.msgs.length&&!ASK.busy){log.innerHTML=askWelcome();return}
   log.innerHTML=ASK.msgs.map((m,i)=>m.r==='u'?`<div class="am u" data-mi="${i}"><div class="ab">${esc(m.t)}</div></div>`
-    :`<div class="am a${m.err?' err':''}" data-mi="${i}"><div class="ab">${fmtMsg(m.t)}${m.retry?`<button type="button" class="ak-l" data-askretry="${i}">Tekrar gönder</button>`:''}</div>${(m.charts||[]).length?`<div class="acs">${m.charts.map((c,ci)=>chartBlock(c,i,ci)).join('')}</div>`:''}${(m.acts||[]).length?`<div class="aks">${m.acts.map(akCard).join('')}<button type="button" class="btn primary ak-all" data-akall="${i}" hidden></button></div>`:''}</div>`).join('')
+    :`<div class="am a${m.err?' err':''}" data-mi="${i}"><div class="ab">${fmtMsg(m.t)}${m.retry?`<button type="button" class="ak-l" data-askretry="${i}">Tekrar gönder</button>`:''}</div>${m.pc?pcCard(m,i):''}${(m.charts||[]).length?`<div class="acs">${m.charts.map((c,ci)=>chartBlock(c,i,ci)).join('')}</div>`:''}${(m.acts||[]).length?`<div class="aks">${m.acts.map(akCard).join('')}<button type="button" class="btn primary ak-all" data-akall="${i}" hidden></button></div>`:''}</div>`).join('')
     +(ASK.busy?`<div class="am a live"><div class="ab" id="askLive">${ASK.live?fmtMsg(ASK.live):'<span class="dots" aria-label="Düşünüyor"><i></i><i></i><i></i></span> <span class="think">Düşünüyor…</span>'}</div></div>`:'');
   ASK.msgs.forEach(m=>{if((m.acts||[]).length)paintAll(m)});paintCharts();paintClear();
   if(scroll)requestAnimationFrame(()=>{const b=$('askBody');b.scrollTop=b.scrollHeight});
@@ -7776,6 +7828,7 @@ $('askLog').addEventListener('input',e=>{
 });
 $('askLog').addEventListener('change',e=>{
   setTimeout(()=>{delete $('dAsk').dataset.dirty},0);
+  const pr=e.target.closest('[data-pcr]');if(pr){const [i,t,k]=pr.dataset.pcr.split('|'),m=ASK.msgs[+i];if(!m||!m.pc)return;const r=(t==='e'?m.pc.extra:m.pc.rows)[+k];if(r){r.on=pr.checked;askSave();const box=pr.closest('.pc');box.outerHTML=pcCard(m,+i)}return}
   const card=e.target.closest('[data-ak]');if(!card)return;const f=askFind(card.dataset.ak);if(!f)return;
   const k=e.target.dataset.af;
   if(k==='urun'&&f.a.tur==='baski'){const li=fuzzyLib(f.a.v.urun,false);const cs=li?bmCands(li.id):[];if(!cs.some(x=>x.o.id===f.a.v.siparis))f.a.v.siparis=cs[0]?cs[0].o.id:''}
@@ -7787,6 +7840,11 @@ $('askLog').addEventListener('change',e=>{
 $('askLog').addEventListener('click',e=>{
   const ct=e.target.closest('[data-cht]');if(ct){const ac=ct.closest('[data-ch]');if(ac){const [mi,ci]=ac.dataset.ch.split(':').map(Number),c=ASK.msgs[mi]&&ASK.msgs[mi].charts&&ASK.msgs[mi].charts[ci];if(c){c.tip=ct.dataset.cht;askSave();ac.outerHTML=chartBlock(c,mi,ci);paintCharts()}}return}
   const sg=e.target.closest('[data-asksug]');if(sg){$('askIn').value=sg.dataset.asksug;askGrow();$('askIn').focus();return}
+  const pa=e.target.closest('[data-pcapply]');if(pa){const i=+pa.dataset.pcapply,m=ASK.msgs[i];if(!m||!m.pc||m.pc.done)return;const t=todayISO(),prev=[];let n=0;
+    m.pc.rows.filter(r=>r.on).forEach(r=>{const p=invGet(r.id);if(p){prev.push({...p});put('inv',{...p,unit:r.site,date:t,src:m.pc.u});n++}});
+    const made=[];m.pc.extra.filter(r=>r.on).forEach(r=>{const rec={id:uid(),acc:ACC,kind:'price',brand:r.brand,fam:r.line,series:r.line,spool:true,type:r.type||'PLA',w:r.w,unit:r.site,date:t,src:m.pc.u,t:Date.now()};put('inv',rec);made.push(rec.id);n++});
+    m.pc.done=n;askSave();askRender(false);
+    toastUndo(`✓ ${n} fiyat güncellendi`,()=>{prev.forEach(p=>put('inv',p));made.forEach(id=>remove('inv',id));m.pc.done=false;askSave();askRender(false)});return}
   const rt=e.target.closest('[data-askretry]');if(rt){const m=ASK.msgs[+rt.dataset.askretry];if(m&&m.retry){const t=m.retry;ASK.msgs.splice(+rt.dataset.askretry,1);const u=ASK.msgs[ASK.msgs.length-1];if(u&&u.r==='u'&&u.t===t)ASK.msgs.pop();askSend(t)}return}
   const ok=e.target.closest('[data-akok]');if(ok){const f=askFind(ok.dataset.akok);if(f&&akApply(f.a)){if(f.a.tur!=='ac'){askSave();akRerender(f.a.id);akSiblings(f.a.id);toast(`✓ ${AKT[f.a.tur].ad}: ${f.a.sum}`)}else askSave()}return}
   const no=e.target.closest('[data-akno]');if(no){const f=askFind(no.dataset.akno);if(f){f.a.st='vazgec';askSave();akRerender(f.a.id)}return}

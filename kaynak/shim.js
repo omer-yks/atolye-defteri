@@ -145,13 +145,13 @@ async function aiModels(key){
     LS('atl-gemini-models',JSON.stringify({k:key.slice(-6),t:Date.now(),m:L.slice(0,8)}));return L.slice(0,8)}catch(e){return[]}
 }
 function gErr(status,t){let m='';try{m=JSON.parse(t).error.message||''}catch(e){m=t||''}return String(m).replace(/\s+/g,' ').slice(0,220)}
-async function gem(contents,{stream,json,signal,onText,A,temp}){
+async function gem(contents,{stream,json,signal,onText,A,temp,web}){
   const key=aiKey();if(!key)throw err('not_granted','Gemini anahtarı girilmemiş');
   const found=await aiModels(key);
   const models=[MODEL_OK,...found,...AI_MODELS].filter((m,i,a)=>m&&a.indexOf(m)===i);let last=null,rate=null;
   for(const model of models){
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:${stream?'streamGenerateContent?alt=sse':'generateContent'}`;
-    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:8192,...(json?{responseMimeType:'application/json'}:{})}})})}
+    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web?16384:8192,...(json&&!web?{responseMimeType:'application/json'}:{})}})})}
     catch(e){if(e&&e.name==='AbortError')throw err('cancelled');throw err('upstream_error','İnternet bağlantısı yok gibi görünüyor.')}
     if(!r.ok){const t=await r.text().catch(()=>''),msg=gErr(r.status,t);
       if((r.status===400||r.status===401||r.status===403)&&/API key|API_KEY|PERMISSION_DENIED.*key|unregistered callers/i.test(t))throw err('not_granted','Gemini anahtarı geçersiz: '+msg);
@@ -169,11 +169,16 @@ async function gem(contents,{stream,json,signal,onText,A,temp}){
   throw rate||last||err('model_unavailable','Hesabında kullanılabilir Gemini modeli bulunamadı');
 }
 function sample(input,opts){opts=opts||{};const A=aliasMap();return(async()=>{const C=await toContents(input,opts.images,A);
-  try{const t=await gem(C,{stream:true,signal:opts.signal,onText:opts.onText,A});return{text:unmask(t,A),truncated:false}}
+  try{const t=await gem(C,{stream:true,signal:opts.signal,onText:opts.onText,A,web:!!opts.web});return{text:unmask(t,A),truncated:false}}
   catch(e){if(e&&e.text)e.text=unmask(e.text,A);throw e}})()}
 sample.json=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await toContents(input,opts.images,A);
   const t=unmask(await gem(C,{stream:false,json:true,signal:opts.signal,A}),A);
   try{return JSON.parse(t)}catch(e){const m=/[\[{][\s\S]*[\]}]/.exec(t);if(m)return JSON.parse(m[0]);throw err('bad_json','Yapay zekânın cevabı okunamadı')}};
+/* Link okuma: Gemini sayfayı kendi tarafında açar (url_context); cevap JSON olarak ayrıştırılır */
+sample.web=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await toContents(input,null,A);
+  const t=unmask(await gem(C,{stream:false,signal:opts.signal,A,web:true,temp:0.1}),A);
+  if(!opts.json)return{text:t};const m=/```(?:json)?\s*([\s\S]*?)```/.exec(t),raw=m?m[1]:((/[\[{][\s\S]*[\]}]/.exec(t)||[])[0]||'');
+  try{return JSON.parse(raw)}catch(e){throw err('bad_json','Sayfadaki bilgiler okunamadı')}};
 sample.limits=async()=>({maxInputBytes:4e6,images:{maxCount:8,maxBytes:7e6,types:['image/png','image/jpeg','image/webp']},modelTiers:['quick','default','complex']});
 /* ---------- Sesle yazma: mikrofon kaydı → Gemini ile yazıya dökme (Brave ve masaüstü uygulamasında da çalışır) ---------- */
 async function toWav(blob){
