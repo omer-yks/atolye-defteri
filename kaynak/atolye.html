@@ -2535,6 +2535,17 @@ td.c-who .exlk{display:flex;width:max-content}
 .fm-k div{background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-radius:16px;padding:13px 15px;min-width:0;animation:fadeUp .4s both;animation-delay:calc(var(--i)*50ms)}
 .fm-k small{display:block;color:var(--mute);font-size:.8rem}.fm-k b{display:block;font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fm-k div.win{background:#4B3BEF;color:#fff}.fm-k div.win small{color:rgba(255,255,255,.78)}.fm-k div.neg{background:#FDE9EA}.fm-k div.neg b{color:var(--late)}
+.cdp{display:grid;gap:8px}.cdp+.cdp{margin-top:12px}
+.cdp-g{font-weight:700;font-size:.9rem}.cdp-g small{font-weight:500;color:var(--mute);font-size:.78rem;margin-left:6px}
+.cdp-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin}
+.cdp-c{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;animation:fadeUp .4s both;animation-delay:calc(var(--i)*60ms);transition:box-shadow .2s,transform .2s}
+.cdp-c:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,30,50,.09)}
+.cdp-im.fm-im{height:130px}.cdp-im .fm-art svg{height:108px}.cdp-im img{max-height:108px}.cdp-im img.vis{max-height:122px}
+.cdp-3d{position:absolute;top:8px;right:8px;font-size:.66rem;font-weight:800;letter-spacing:.04em;background:rgba(20,25,40,.7);color:#fff;border-radius:99px;padding:2px 8px}
+.cdp-t{padding:10px 12px 12px;display:grid;gap:6px;align-content:start;font-size:.84rem}
+.cdp-h{display:flex;align-items:flex-start;gap:6px;min-width:0}.cdp-h b{font-size:.92rem;line-height:1.25;min-width:0;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cdp-cl{display:grid;gap:4px}.cdp-cl span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdp-cl small{color:var(--mute)}
+.cdp-t .fm-tg{justify-self:start}
 .fm-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .fm-pc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);animation:fadeUp .45s both;animation-delay:calc(var(--i)*70ms)}
 .fm-pc.diff{border-color:#F0CF7A}
@@ -3919,6 +3930,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       <div class="f w cdinfo cdnew"><label for="cdNote">Not</label><input id="cdNote" autocomplete="off" placeholder="Adres, Instagram, sevdiği renkler…"></div>
       <label class="cd-free w cdinfo cdnew"><input type="checkbox" id="cdFree"><span><b>Ücret almıyorum (aile, yakın)</b><small>Bu kişinin işlerinde sadece maliyet görünür; kazanç, satış tablosu ve grafiklere girmez.</small></span></label>
       <div class="cdsec cdinfo" id="cdFav"></div>
+      <div class="cdsec cdinfo" id="cdProds"></div>
       <div class="cdsec cdinfo" id="cdHist"></div>
       <div class="cdsec cdpane" id="cdPane" hidden></div>
       <p class="err" id="cdErr" hidden></p>
@@ -4071,8 +4083,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.97',VERDATE='6 Aralık 2026';
+const VERSION='2.98',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.98',['Müşteri bilgilerinde “Sık aldıkları”nın altında “Ürünleri”: kütüphanedeki setin bu müşteriye özel parçaları görseli/3D’si ve renkleriyle, tek sırada (maliyet yok); görsele dokununca 3D görünüm açılır']],
   ['2.97',['Sipariş → Maliyet: çok parçalı siparişlerde parça düğmeleri sığmayınca pencere sağa taşıyordu; düğmeler artık alt satıra geçiyor, ekran tam görünüyor']],
   ['2.96',['Müşteri penceresinde Not ve “Ücret almıyorum” yalnızca yeni müşteri oluştururken görünür']],
   ['2.95',['Alacaklar · Pano renkli: hiç ödenmedi kırmızı, kısmi ödendi turuncu, teslimde alınacak mavi, tahsil edildi yeşil']],
@@ -8653,6 +8666,18 @@ function cdPaint(){
   $('cdStats').hidden=!CUR||!info;$('cdTop').hidden=!CUR||!info;
   if(info){$('cdOpen').hidden=!$('cdOpen').innerHTML;$('cdFav').hidden=!$('cdFav').innerHTML;$('cdHist').hidden=!$('cdHist').innerHTML}
 }
+/* Müşteri bilgileri: aldığı ürünler (kütüphanedeki set kartları gibi, maliyetsiz, tek sıra) */
+function cdProdsHTML(c){
+  const k=lc(c.name),G=[],SEEN=new Set();
+  mine('library').forEach(g=>{if(!Array.isArray(g.items)||!g.items.length||SEEN.has(lc(g.name)))return;SEEN.add(lc(g.name));let f=null;try{f=grpFirms(g).find(x=>x.key===k&&x.recs.length)}catch(e){}if(f&&f.parts.length)G.push({g,f})});
+  if(!G.length)return '';
+  const card=(g,f,p,i)=>{const sn=shortName(p,g),lib=libById(p.pid)||libById(pBase(p)),ln=(p.lines||[]).filter(l=>lineCid(l)||l.want),hexes=ln.map(l=>hexOfCid(lineCid(l),l.want)).filter(Boolean),hx=hexes[0]||'';
+    const meta=(g.firms&&g.firms[f.key])||{},vr=meta.vis&&meta.vis[p.pid],art=`<span class="fm-art">${prodArt(p.name,hexes,firmIni(f.name))}</span>`,is3d=(vr&&!vr.photo)||partModelRef(g.id,f.key,p.pid);
+    return `<div class="cdp-c" style="--i:${i}"><button type="button" class="fm-im cdp-im" data-cdpimg="${esc(g.id)}|${esc(f.key)}|${esc(p.pid)}" aria-label="${esc(sn)} görselini aç">${vr?`<img class="vis${vr.photo?' ph':''}" data-vis="${esc(vr.id)}" alt="" hidden>`:''}${!vr&&lib&&lib.thumb?`<img data-tb="${lib.id}" data-hex="${esc(hx)}" src="${lib.thumb}" alt="">`:art}${is3d?'<span class="cdp-3d">3D</span>':''}</button>
+      <div class="cdp-t"><div class="cdp-h"><span aria-hidden="true">${partIcon(p.name)}</span><b>${esc(sn)}</b>${+p.per>1?`<span class="fm-q">×${nf.format(+p.per)}</span>`:''}</div>
+      <div class="cdp-cl">${ln.map(l=>{const cid=lineCid(l),cc=cid&&invGet(cid),x=cc&&invGet(cc.series),nm=cc?cc.name:l.want.col;return `<span>${swatch(nm)}${esc(nm)}${x?` <small>${esc(x.name)}</small>`:''}</span>`}).join('')||'<span class="mt">renk seçilmedi</span>'}</div>
+      ${f.tags[p.pid]?`<span class="fm-tg">${esc(f.tags[p.pid])}</span>`:''}</div></div>`};
+  return `<h4>Ürünleri</h4>${G.map(({g,f})=>`<div class="cdp"><div class="cdp-g">${esc(g.name)} <small>${f.parts.length} ürün · son sipariş ${f.last?fmtDay(f.last):''}</small></div><div class="cdp-row">${f.parts.map((p,i)=>card(g,f,p,i)).join('')}</div></div>`).join('')}`}
 function cdOrdList(c,tab){
   const os=cdOrders(c).slice().sort((a,b)=>(a.created||'')<(b.created||'')?-1:1),t=todayISO();
   return `<div class="col"><div class="col-h"><b>${tab==='prod'?'Üretim':'Ödeme'} · ${os.length} sipariş</b><small>Bir siparişe dokun, ${tab==='prod'?'üretimini':'ödemesini'} aç</small></div>${os.map((o0,i)=>{const o=S.orders.find(x=>x.id===o0.id)||o0,S_=ordProdSum(o),pr=+o.price||0,pd=paidOf(o),done=o.status==='done';
@@ -8796,6 +8821,7 @@ function openCust(key){
     const fav=[...m.values()].sort((a,b)=>b.q-a.q).slice(0,6);
     $('cdFav').innerHTML=fav.length?`<h4>Sık aldıkları</h4><div class="favs2">${fav.map(f=>`<span>${esc(f.n)} · ${nf.format(f.q)}</span>`).join('')}</div>`:'';
   }else $('cdFav').innerHTML='';
+  try{$('cdProds').innerHTML=c?cdProdsHTML(c):'';if(c){paintTints($('cdProds'));loadVis($('cdProds'))}}catch(e){$('cdProds').innerHTML=''}
   // geçmiş
   if(c){const rows=[...c.sales.map(x=>({d:x.date,w:x.item||'Satış',s:'Satış'+(+x.qty>1?` · ${nf.format(x.qty)} adet`:''),a:+x.amt||0,ref:'s:'+x.id})),...c.done.map(o=>({d:o.doneAt,w:o.item||'Sipariş',s:`Sipariş ${o.created?fmtDay(o.created):''} · teslim · ${nf.format(ordQty(o))} adet`,a:c.free?freeCostOfOrder(o):+o.price||0,ref:'o:'+o.id}))].map(r=>c.free&&r.ref.startsWith('s:')?{...r,a:+(c.sales.find(x=>'s:'+x.id===r.ref)||{}).cost||0}:r).sort((a,b)=>a.d<b.d?1:-1);
     const rs=rows.filter(r=>r.ref.startsWith('s:'));$('cdHist').innerHTML=rs.length?`<h4>${c.free?'Satışlar · maliyet':'Satışlar'}</h4>${rs.slice(0,12).map(r=>`<div class="cdrow" data-cdr="${r.ref}"><span class="chip">${r.d===t?'Bugün':fmtDay(r.d)}</span><span class="w">${esc(r.w)}<small>${esc(r.s)}</small></span><span class="a">${tl(r.a)}</span></div>`).join('')}${rs.length>12?`<small style="color:var(--mute)">ve ${rs.length-12} satış daha</small>`:''}`:'';
@@ -8833,6 +8859,7 @@ $('dCust').addEventListener('change',e=>{const t=e.target;if(t.matches('[data-ex
 $('dCust').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-cdprice]')){e.preventDefault();cdPriceSave(e.target);return}if(e.key==='Enter'&&e.target.matches('#cdPA,#cdPN')){e.preventDefault();($('cdPane').querySelector('[data-cdpadd].pri')||$('cdPane').querySelector('[data-cdpadd]')).click();return}if(e.key==='Enter'&&e.target.matches('.cdord')){$('dCust').close();openOrderById(e.target.dataset.cdo)}});
 $('dCust').addEventListener('close',()=>{if(SMIXT&&SMIXC)smixSave(true);smixHome()});
 $('dCust').addEventListener('click',e=>{
+  {const pi=e.target.closest('[data-cdpimg]');if(pi){const [gid,fk,pid]=pi.dataset.cdpimg.split('|');openPaint(gid,fk,pid);return}}
   if(CDTAB!=='info'&&cpClick(e))return;
   if(e.target.closest('[data-cdback]')){CDTAB='info';cdPaint();return}
   const o=e.target.closest('[data-cdo]');if(o){openOrderFromCust(o.dataset.cdo,'det');return}
