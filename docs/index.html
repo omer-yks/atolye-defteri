@@ -2255,6 +2255,12 @@ td.c-who .exlk{display:flex;width:max-content}
 .lfor select{flex:1;min-width:0;max-width:420px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;color:var(--ink)}
 .lfor.on{color:var(--accent)}.lfor.on select{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));font-weight:600}
 #dInv.free .lfor{display:none}
+.negv{color:var(--late)!important}
+.col-row.neg .amt{color:var(--late);font-weight:800}.col-row.neg .cbar i{background:var(--late)}
+.col-row .negt{display:block;font-size:.68rem;font-weight:700;color:var(--late);letter-spacing:.02em}
+.pk-tile.neg small{color:var(--late);font-weight:700}
+.dstat.negc{background:color-mix(in srgb,var(--late) 10%,var(--surface))}
+.dpop-r.neg em{color:var(--late)}
 .lkdlg{width:min(640px,calc(100vw - 24px))}
 .exc-kb{position:absolute;left:50%;top:-15px;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:3}
 .exc-kb button{border:0;background:var(--ink);color:var(--bg);font:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;padding:6px 13px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .2s}.exc-kb button:hover{transform:translateY(-1px)}
@@ -3885,14 +3891,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.65-1796681964"></script>
+<script src="shim.js?v=2.66-1796725154"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.65',VERDATE='6 Aralık 2026';
+const VERSION='2.66',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.66',['Depo eksiye düşebiliyor: stok girmeden kullanılan filament kırmızı “−10 kg · stok girilmedi” olarak görünür','Stok girince üstüne eklenir (−10 kg + 13 kg = 3 kg); marka, seri ve toplamlar da net gösterilir','Depo özetinde eksi varsa “Eksi stok” kartı çıkar']],
   ['2.65',['Yazdırma geçmişi sıfırlanabiliyor: sıfırlama anından önceki yazıcı kayıtları gizlenir']],
   ['2.64',['Siparişe bağlarken sipariş artık yazdıkça süzülen listeden seçiliyor; müşteri müşteri gruplu, teslim edilmiş eski siparişler de var','Hesap düzeltildi: müşterinin maliyetine alım tutarı değil, baskıda kullanılan filament ve bakım girer; bağlı alım iki kez sayılmaz']],
   ['2.63',['Depodan filament ayır: filament artık uygulamanın filament seçme ekranından seçiliyor (marka marka, renk kutucuklu, aramalı)','Siparişte kullanılan renkler kısayol olarak altta; tek dokunuşla seçilir']],
@@ -5241,7 +5248,7 @@ function openPick(k,i,j){
 }
 function pickTile(c,st,cur){
   const g=st[c.id]||0;
-  return `<button type="button" class="pk-tile${g<=0?' out':g<=200?' low':''}" data-pc="${c.id}" aria-pressed="${c.id===cur}">${swatch(c.name)}<b>${esc(c.name)}</b><small>${g<=0?'bitti':fmtG(g)}</small></button>`;
+  return `<button type="button" class="pk-tile${g<-0.5?' neg':g<=0?' out':g<=200?' low':''}" data-pc="${c.id}" aria-pressed="${c.id===cur}">${swatch(c.name)}<b>${esc(c.name)}</b><small>${g<-0.5?fmtG(g):g<=0?'bitti':fmtG(g)}</small></button>`;
 }
 let PKM='depot',PKW=null;const PKOPEN=new Set();
 function buyProducts(){
@@ -8117,13 +8124,13 @@ function renderEx2(X){
   if(anim&&vw==='ring'){const C=2*Math.PI*70;$('exView').querySelectorAll('circle.sg').forEach(c=>{c.setAttribute('stroke-dasharray',`0 ${C}`);c.setAttribute('stroke-dashoffset','0')});requestAnimationFrame(()=>requestAnimationFrame(()=>$('exView').querySelectorAll('circle.sg').forEach(c=>{c.setAttribute('stroke-dasharray',`${c.dataset.l} ${C}`);c.setAttribute('stroke-dashoffset',c.dataset.o)})))}
   // filament stoğu
   const st=stockMap(),cols=invOf('color'),moves=invOf('move');let sg=0,sv=0;const L=[];
-  cols.forEach(c=>{const g=Math.max(0,st[c.id]||0),bought=moves.some(m=>m.color===c.id&&m.reason==='buy');if(g>0){sg+=g;sv+=g/1000*(colorKg(c.id)||0)}if(g>0||bought)L.push({c,g})});
+  cols.forEach(c=>{const g=st[c.id]||0,bought=moves.some(m=>m.color===c.id&&m.reason==='buy');if(g>0){sg+=g;sv+=g/1000*(colorKg(c.id)||0)}if(g>0.5||g<-0.5||bought)L.push({c,g})});
   const since=addDays(t,-90),used=prs.filter(p=>p.date>=since).reduce((a,p)=>a+(+p.grams||0),0)+mine('orders').reduce((a,o)=>a+((o.prod&&o.prod.log)||[]).filter(l=>l.d>=since&&!l.print).reduce((x,l)=>x+(l.uses||[]).reduce((y,u)=>y+(+u.g||0),0),0),0);
   const perM=used/3,lastM=perM>0?sg/perM:null,lastTxt=lastM==null||sg<=0?'—':lastM<1?`~${Math.max(1,Math.round(lastM*30))} gün`:`~${nf.format(Math.round(lastM*10)/10)} ay`;
   const low=L.filter(x=>x.g<300).sort((a,b)=>a.g-b.g),top=L.filter(x=>x.g>=300).sort((a,b)=>b.g-a.g),show=[...top.slice(0,Math.max(1,4-Math.min(3,low.length))),...low.slice(0,3)],gmx=Math.max(...show.map(x=>x.g),1);
   $('exFilB').innerHTML=`<div class="box-h"><h2>Filament stoğu</h2><button type="button" class="exc-a" data-exgo2="depot" aria-label="Depoya git"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div>
     <div class="exst"><div><small>Depoda</small><b>${fmtG(sg)}</b></div><div><small>Değeri</small><b>${sv?'≈'+tl(Math.round(sv)):'—'}</b></div><div title="Son 3 aydaki baskı tüketimine göre"><small>Yeter</small><b>${lastTxt}</b></div></div>
-    <div class="exsl">${show.length?show.map((x,k)=>`<div class="exbar nob" style="--i:${k}"><div class="r"><span>${esc(filName(x.c.id)||x.c.name)}</span><b style="${x.g<300?'color:var(--late)':''}">${x.g<=1?'bitti':x.g<300?fmtG(x.g)+' · azaldı':fmtG(x.g)}</b></div><div class="t"><i style="width:${(x.g/gmx*100).toFixed(1)}%;background:${x.g<300?'var(--late)':'#7B6CF6'}"></i></div></div>`).join(''):'<div class="empty">Depoda filament yok.</div>'}</div>`;
+    <div class="exsl">${show.length?show.map((x,k)=>`<div class="exbar nob" style="--i:${k}"><div class="r"><span>${esc(filName(x.c.id)||x.c.name)}</span><b style="${x.g<300?'color:var(--late)':''}">${x.g<-0.5?fmtG(x.g)+' · stok girilmedi':x.g<=1?'bitti':x.g<300?fmtG(x.g)+' · azaldı':fmtG(x.g)}</b></div><div class="t"><i style="width:${Math.max(0,x.g/gmx*100).toFixed(1)}%;background:${x.g<300?'var(--late)':'#7B6CF6'}"></i></div></div>`).join(''):'<div class="empty">Depoda filament yok.</div>'}</div>`;
 }
 $('ex2').addEventListener('mouseover',e=>{const sv=$('exView').querySelector('.exring svg');if(!sv)return;const r=e.target.closest('.exlg [data-lg]');if(!r){sv.classList.remove('hov');return}sv.classList.add('hov');sv.querySelectorAll('circle.sg').forEach(c=>c.classList.toggle('on',c.dataset.sg===r.dataset.lg))});
 $('ex2').addEventListener('click',e=>{
@@ -9556,23 +9563,24 @@ $('dCh').addEventListener('mousemove',e=>{
 $('dCh').addEventListener('mouseleave',()=>{const t=$('dTip');if(t)t.hidden=true});
 function renderDepot(){
   const st=stockMap(),bs=brands(),cols=invOf('color');
-  const tot=cols.reduce((a,c)=>a+Math.max(0,st[c.id]||0),0);
+  const tot=cols.reduce((a,c)=>a+(st[c.id]||0),0),negs=cols.filter(c=>(st[c.id]||0)<-0.5),negG=negs.reduce((a,c)=>a+(st[c.id]||0),0);
   let val=0;invOf('series').forEach(x=>{const p=seriesPrice(x.id);colorsOf(x.id).forEach(c=>{val+=Math.max(0,st[c.id]||0)/1000*p})});
   const low=cols.filter(c=>(st[c.id]||0)>0&&(st[c.id]||0)<=200).length,out=cols.filter(c=>(st[c.id]||0)<=0).length;
-  const info=cols.map(c=>{const x=invGet(c.series),b=x&&invGet(x.brand);return x&&b?{c,x,b,g:Math.max(0,st[c.id]||0)}:null}).filter(Boolean);
+  const info=cols.map(c=>{const x=invGet(c.series),b=x&&invGet(x.brand);return x&&b?{c,x,b,g:st[c.id]||0}:null}).filter(Boolean);
+  const gTxt=g=>g<-0.5?fmtG(g):g>0.5?fmtG(g):'bitti',gCls=g=>g<-0.5?'out neg':g>0.5?'':'out';
   const pr=(i,lead,title,sub,val,cls)=>`<div class="dpop-r ${cls||''}" style="--i:${i}">${lead}<span><b>${title}</b><small>${sub}</small></span><em>${val}</em></div>`;
   const pop=(h,rows,empty)=>`<div class="dpop" role="tooltip"><div class="dpop-h">${h}</div><div class="dpop-l">${rows.length?rows.join(''):`<div class="dpop-e">${empty}</div>`}</div></div>`;
-  const serRows=invOf('series').map(x=>{const b=invGet(x.brand),g=colorsOf(x.id).reduce((a,c)=>a+Math.max(0,st[c.id]||0),0);return b?{x,b,g,v:g/1000*seriesPrice(x.id)}:null}).filter(Boolean);
-  const pTot=pop('Seriye göre',serRows.filter(r=>r.g>0).sort((a,b)=>b.g-a.g).map((r,i)=>pr(i,markHTML(r.b.name),esc(r.x.name),esc(r.b.name)+' · '+colorsOf(r.x.id).filter(c=>(st[c.id]||0)>0).length+' renk',fmtG(r.g))),'Depoda filament yok.');
-  const pVal=pop('Değere göre',serRows.filter(r=>r.v>0).sort((a,b)=>b.v-a.v).map((r,i)=>pr(i,markHTML(r.b.name),esc(r.x.name),esc(r.b.name)+' · '+fmtG(r.g),tl(r.v))),'Değeri olan stok yok.');
-  const pCol=pop('Renkler · nereden',[...info].sort((a,b)=>b.g-a.g).map((o,i)=>pr(i,swatch(o.c.name),esc(o.c.name),esc(o.b.name+' · '+o.x.name),o.g>0?fmtG(o.g):'bitti',o.g>0?'':'out')),'Henüz renk yok.');
+  const serRows=invOf('series').map(x=>{const b=invGet(x.brand),g=colorsOf(x.id).reduce((a,c)=>a+(st[c.id]||0),0);return b?{x,b,g,v:g/1000*seriesPrice(x.id)}:null}).filter(Boolean);
+  const pTot=pop('Seriye göre',serRows.filter(r=>Math.abs(r.g)>0.5).sort((a,b)=>b.g-a.g).map((r,i)=>pr(i,markHTML(r.b.name),esc(r.x.name),esc(r.b.name)+' · '+colorsOf(r.x.id).filter(c=>(st[c.id]||0)>0).length+' renk',fmtG(r.g))),'Depoda filament yok.');
+  const pVal=pop('Değere göre',serRows.filter(r=>r.v>0&&r.g>0).sort((a,b)=>b.v-a.v).map((r,i)=>pr(i,markHTML(r.b.name),esc(r.x.name),esc(r.b.name)+' · '+fmtG(r.g),tl(r.v))),'Değeri olan stok yok.');
+  const pCol=pop('Renkler · nereden',[...info].sort((a,b)=>b.g-a.g).map((o,i)=>pr(i,swatch(o.c.name),esc(o.c.name),esc(o.b.name+' · '+o.x.name),gTxt(o.g),gCls(o.g))),'Henüz renk yok.');
   const lows=info.filter(o=>o.g<=200).sort((a,b)=>a.g-b.g);
-  const pLow=pop('200 g ve altı',lows.map((o,i)=>pr(i,swatch(o.c.name),esc(o.c.name),esc(o.b.name+' · '+o.x.name),o.g>0?fmtG(o.g):'bitti',o.g>0?'':'out')),'Azalan renk yok, her şey yolunda.');
+  const pLow=pop(negs.length?'Eksi stok · stok girilince kapanır':'200 g ve altı',lows.map((o,i)=>pr(i,swatch(o.c.name),esc(o.c.name),esc(o.b.name+' · '+o.x.name),gTxt(o.g),gCls(o.g))),'Azalan renk yok, her şey yolunda.');
   $('dStats').innerHTML=`
-    <div class="dstat" tabindex="0" data-pop><small>Toplam filament</small><b>${fmtG(tot)}</b><span>${bs.length} marka · ${invOf('series').length} seri</span>${pTot}</div>
+    <div class="dstat" tabindex="0" data-pop><small>Toplam filament</small><b class="${tot<-0.5?'negv':''}">${fmtG(tot)}</b><span>${bs.length} marka · ${invOf('series').length} seri</span>${pTot}</div>
     <div class="dstat" tabindex="0" data-pop><small>Stok değeri</small><b>${tl(val)}</b><span>alış fiyatlarına göre</span>${pVal}</div>
     <div class="dstat" tabindex="0" data-pop><small>Renk</small><b>${cols.length}</b><span>${cols.length-out} tanesi stokta</span>${pCol}</div>
-    <div class="dstat ${low||out?'warn':''}" tabindex="0" data-pop><small>Azalan</small><b>${low}</b><span>${out?`${out} renk bitti`:'200 g ve altı'}</span>${pLow}</div>`;
+    ${negs.length?`<div class="dstat warn negc" tabindex="0" data-pop><small>Eksi stok</small><b class="negv">${fmtG(negG)}</b><span>${negs.length} renk · stok girince kapanır</span>${pLow}</div>`:`<div class="dstat ${low||out?'warn':''}" tabindex="0" data-pop><small>Azalan</small><b>${low}</b><span>${out?`${out} renk bitti`:'200 g ve altı'}</span>${pLow}</div>`}`;
   if(!bs.length){
     $('dBrands').innerHTML=`<div class="soon"><b>Depon boş.</b><p>“Malzeme aldım” ile ilk filamentini ekle: marka, seri, renk ve kaç makara aldığın. Hesapla'da bu filamenti seçtiğin ürünler satıldıkça kullanılan gram depodan kendiliğinden düşer.</p></div>`;
     renderHist();renderDepotChart();
@@ -9580,34 +9588,34 @@ function renderDepot(){
   }
   $('dBrands').innerHTML=bs.map(b=>{
     const ss=seriesOf(b.id),bOpen=OPEN.has(b.id);
-    const bTot=ss.reduce((a,x)=>a+colorsOf(x.id).reduce((q,c)=>q+Math.max(0,st[c.id]||0),0),0);
+    const bTot=ss.reduce((a,x)=>a+colorsOf(x.id).reduce((q,c)=>q+(st[c.id]||0),0),0);
     return `<div class="brand-c">
       <div class="brand-head">${logoBtn(b.name)}<button type="button" class="brand-row" data-open="${b.id}" aria-expanded="${bOpen}">
         <span class="b-txt"><span class="b-name">${esc(b.name)}</span><span class="b-meta">${new Set(ss.map(x=>{const pe=findPrice(b.name,x.name);return lc(pe?famOf(pe):x.name)})).size} seri · ${ss.length} ürün · ${ss.reduce((a,x)=>a+colorsOf(x.id).length,0)} renk</span></span>
-        <span class="b-amt">${fmtG(bTot)}</span>${chev}
+        <span class="b-amt${bTot<-0.5?' negv':''}">${fmtG(bTot)}</span>${chev}
       </button><span class="acts"><button type="button" class="ibtn2" data-brand="${esc(b.name)}" title="Markayı düzenle" aria-label="${esc(b.name)} markasını düzenle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>
       <div class="fold ${bOpen?'open':''}"><div>${(()=>{
         const fams=[];ss.forEach(x=>{const fn=depFam(b,x);let f=fams.find(y=>lc(y.name)===lc(fn));if(!f){f={name:fn,items:[]};fams.push(f)}f.items.push(x)});
         const serBlock=(x,nested)=>{
         const cs=colorsOf(x.id).sort((a,c)=>(st[c.id]||0)-(st[a.id]||0)),sOpen=OPEN.has(x.id);
-        const sTot=cs.reduce((a,c)=>a+Math.max(0,st[c.id]||0),0),mx=Math.max(1000,...cs.map(c=>st[c.id]||0)),pk=seriesPrice(x.id);
+        const sTot=cs.reduce((a,c)=>a+(st[c.id]||0),0),mx=Math.max(1000,...cs.map(c=>Math.abs(st[c.id]||0))),pk=seriesPrice(x.id);
         return `<div class="ser${nested?' nested':''}">
           <div class="ser-head"><button type="button" class="ser-row" data-open="${x.id}" aria-expanded="${sOpen}">
             <span class="s-txt"><span class="s-name">${esc(x.name)}</span><span class="chip info">${esc(x.type||'PLA')}</span><span class="s-meta">${cs.length} renk${pk?` · ${tl(pk)}/kg`:''}</span></span>
-            <span class="b-amt">${fmtG(sTot)}</span>${chev}
+            <span class="b-amt${sTot<-0.5?' negv':''}">${fmtG(sTot)}</span>${chev}
           </button><span class="acts"><button type="button" class="ibtn2" data-dser="${x.id}" title="Ürünü düzenle" aria-label="${esc(x.name)} ürününü düzenle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>
           <div class="fold ${sOpen?'open':''}"><div><ul class="colors">${cs.map(c=>{
             const g=st[c.id]||0;
-            return `<li class="col-row ${g<=0?'out':g<=200?'low':''}" data-cid="${c.id}" tabindex="0" role="button">${swatch(c.name)}<span class="nm">${esc(c.name)}</span><span class="cbar"><i style="width:${Math.max(0,Math.min(100,g/mx*100)).toFixed(1)}%"></i></span><span class="amt">${fmtG(g)}</span></li>`}).join('')}
+            return `<li class="col-row ${g<-0.5?'neg':g<=0?'out':g<=200?'low':''}" data-cid="${c.id}" tabindex="0" role="button"${g<-0.5?` title="Kullanılan filament henüz stoğa girilmedi; ${fmtG(-g)} alım girince sıfırlanır"`:''}>${swatch(c.name)}<span class="nm">${esc(c.name)}${g<-0.5?'<small class="negt">stok girilmedi</small>':''}</span><span class="cbar"><i style="width:${Math.max(0,Math.min(100,Math.abs(g)/mx*100)).toFixed(1)}%"></i></span><span class="amt">${fmtG(g)}</span></li>`}).join('')}
             <li><button type="button" class="addcol" data-addto="${x.id}">+ Bu seriye renk / makara ekle</button></li></ul></div></div>
         </div>`};
         return fams.map(f=>{
           if(f.items.length===1&&lc(f.items[0].name)===lc(f.name))return serBlock(f.items[0],false);
           const fk='F:'+b.id+'|'+lc(f.name),fo=OPEN.has(fk);
-          const fTot=f.items.reduce((a,x)=>a+colorsOf(x.id).reduce((q,c)=>q+Math.max(0,st[c.id]||0),0),0);
+          const fTot=f.items.reduce((a,x)=>a+colorsOf(x.id).reduce((q,c)=>q+(st[c.id]||0),0),0);
           return `<div class="ser fam"><div class="ser-head"><button type="button" class="ser-row" data-open="${esc(fk)}" aria-expanded="${fo}">
             <span class="s-txt"><span class="s-name">${esc(f.name)}</span><span class="s-meta">${f.items.length} ürün · ${f.items.reduce((a,x)=>a+colorsOf(x.id).length,0)} renk</span></span>
-            <span class="b-amt">${fmtG(fTot)}</span>${chev}</button><span class="acts"><button type="button" class="ibtn2" data-dfam="${b.id}|${esc(f.name)}" title="Seriyi düzenle" aria-label="${esc(f.name)} serisini düzenle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>
+            <span class="b-amt${fTot<-0.5?' negv':''}">${fmtG(fTot)}</span>${chev}</button><span class="acts"><button type="button" class="ibtn2" data-dfam="${b.id}|${esc(f.name)}" title="Seriyi düzenle" aria-label="${esc(f.name)} serisini düzenle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>
             <div class="fold ${fo?'open':''}"><div>${f.items.map(x=>serBlock(x,true)).join('')}</div></div></div>`;
         }).join('');
       })()}</div></div>
@@ -9957,7 +9965,7 @@ function openColor(cid){
   const c=invGet(cid);if(!c)return;curColor=c;
   const x=invGet(c.series),b=x&&invGet(x.brand),g=stockMap()[cid]||0;
   $('dColorT').textContent=c.name;$('dColorTs').textContent=[b&&b.name,x&&x.name,x&&x.type].filter(Boolean).join(' · ');
-  $('kStock').textContent=fmtG(g);$('kStockSub').textContent=g<=0?'bitti':g<=200?'azaldı':'depoda';
+  $('kStock').textContent=fmtG(g);$('kStockSub').textContent=g<-0.5?'eksi · stok girilmedi':g<=0?'bitti':g<=200?'azaldı':'depoda';
   $('kAdj').value=Math.round(g);showErr('kErr','');resetDel('kDel');
   $('kName').value=c.name;KHEX='';paintKPal(true);
   const rows=[];
