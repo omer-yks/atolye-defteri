@@ -1868,6 +1868,25 @@ table:has(.exb){min-width:560px}
   .oc-acts{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:center}
 }
 /* Satışlar */
+.slwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.slwrap[hidden]{display:none}
+.slhd{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slv{margin-top:6px}.slv button{padding:7px 16px;display:inline-flex;align-items:center;gap:7px}
+.slv-n{background:#E5484D;color:#fff;border-radius:99px;font-size:.72rem;font-weight:800;padding:1px 7px;line-height:1.5}.slv-n[hidden]{display:none}
+.kpi.red .kpi-h{background:#F6A9AB}
+.due-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 170px 110px auto;align-items:center;gap:16px;padding:13px 18px;border-top:1px solid var(--line);box-shadow:inset 4px 0 0 var(--dc,transparent);cursor:pointer;transition:background .2s;animation:fadeUp .35s both;animation-delay:calc(var(--i)*40ms)}
+.due-r:hover{background:var(--soft)}
+.due-r.a0{--dc:#E0A100}.due-r.a1{--dc:#F08A3C}.due-r.a2{--dc:#E5484D}.due-r.pl{--dc:var(--info)}
+.due-n{display:grid;min-width:0}.due-n b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.due-n small{color:var(--mute);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.due-p{display:grid;gap:5px;min-width:0}.due-p small{color:var(--mute);font-size:.76rem}
+.due-bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--late) 18%,var(--surface));overflow:hidden}.due-bar i{display:block;height:100%;border-radius:99px;background:var(--ok);transition:width .5s ease}
+.due-d{font-size:.75rem;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap;justify-self:start}
+.due-hl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.due-d.a0{background:var(--today-bg);color:var(--today)}.due-d.a1{background:color-mix(in srgb,#F08A3C 18%,var(--surface));color:#B4561A}.due-d.a2{background:var(--late-bg);color:var(--late)}.due-d.pl{background:var(--info-bg);color:var(--info)}
+.due-a{font-family:var(--f-display);font-weight:700;font-size:1.05rem;white-space:nowrap;text-align:right;min-width:90px}.due-a.red{color:var(--late)}
+.due-b{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s}.due-b:hover{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.due-t{font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.due-e{padding:6px 18px 20px;color:var(--mute);font-size:.9rem}
+@media (max-width:760px){.due-r{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.due-n{order:1}.due-a{order:2}.due-d{order:3}.due-b{order:4;justify-self:end;padding:5px 12px}.due-p{order:5;grid-column:1/-1}}
 .slgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
 .leg span{display:inline-flex;align-items:center;gap:6px}
@@ -3332,9 +3351,10 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     <!-- SATIŞLAR -->
     <section class="page" id="pg-sales" hidden aria-labelledby="slTitle">
       <header class="head">
-        <div><p class="date" id="slAcc"></p><h1 id="slTitle">Satışlar</h1></div>
+        <div><p class="date" id="slAcc"></p><div class="slhd"><h1 id="slTitle">Satışlar</h1><div class="period seg slv" id="slView" role="tablist" aria-label="Satışlar ya da alacaklar"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-slv="sales" aria-selected="true">Satışlar</button><button type="button" role="tab" data-slv="due" aria-selected="false">Alacaklar<span class="slv-n" id="slDueN" hidden></span></button></div></div></div>
         <div class="actions"><button type="button" class="btn primary" id="slAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Satış</button></div>
       </header>
+      <div id="slMain" class="slwrap">
       <div class="overview">
         <div class="period seg" id="slPer" role="tablist" aria-label="Satış dönemi">
           <span class="seg-ind" aria-hidden="true"></span>
@@ -3366,6 +3386,8 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
         </div>
         <div class="more" id="slMore" hidden><button type="button" class="btn" id="slMoreBtn"></button></div>
       </section>
+      </div>
+      <div id="slDue" class="slwrap" hidden></div>
     </section>
 
     <!-- KÜTÜPHANE -->
@@ -4039,8 +4061,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.91',VERDATE='6 Aralık 2026';
+const VERSION='2.92',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.92',['Satışlar başlığının yanında “Satışlar | Alacaklar” seçici: Alacaklar ayrı bir görünüm','Alacaklar: teslim edilip ödemesi bekleyen siparişler (en eskisi üstte, kaç gündür beklediği, ne kadarı alındı) ve teslim edilmemiş siparişlerde planlanan ödemeler','Üstte bekleyen, planlanan, toplam alacak ve en uzun bekleyen; satıra dokun sipariş açılır, “Ödeme al” ödeme sekmesini açar','Alacaklar sekmesinde bekleyen sipariş sayısı kırmızı rozetle görünür']],
   ['2.91',['Ek maliyet · Filament: “＋ Renk ekle” ile birden çok filament; her rengin gramı ve tutarı ayrı, toplam kendiliğinden','Yeni tür “Hatalı ürün düzeltme”: sipariş, hatalı parça, kaç tane yeniden basılacağı ve neyin hatalı olduğu (renk, ölçü, baskı kusuru…); filament parçanın tarifinden gram × adet gelir, rengi değiştirilebilir; tutar otomatik','Harcanan filamentler depodan düşer, silince geri gelir']],
   ['2.90',['Ek maliyet · Filament: hangi filamentten kaç gram harcandığını seç; tutar o filamentin kg fiyatından kendiliğinden hesaplanır (istersen değiştirebilirsin)','Bu filament depodan düşer; ek maliyeti silince geri gelir','Listede rengi ve gramı görünür']],
   ['2.89',['Müşteri penceresinde teslim edilmiş sipariş kartları artık soluk gri değil, canlı yeşil; başlıkta “✓ Teslim edildi” etiketi']],
@@ -9056,7 +9079,37 @@ function slRange(p,t,rows){
   return{lo:bk[0].lo,hi:t,plo:null,phi:null,pl:'',bk};
 }
 function niceMax(v){if(v<=0)return 100;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p}
+let SLV=(()=>{try{return localStorage.getItem('ad-slv')==='due'?'due':'sales'}catch(e){return 'sales'}})(),SLVANIM=false;
+function dueData(){const t=todayISO(),A=[],B=[];moneyOrders().forEach(o=>{const pr=+o.price||0,rest=ordRest(o);if(!(pr>0)||rest<0.01)return;
+  if(o.status==='done'){const d=o.doneAt||o.due||o.created||t;A.push({o,rest,pd:paidOf(o),pr,d,days:Math.max(0,diffDays(t,d))})}else B.push({o,rest,pd:paidOf(o),pr,d:o.due||'',days:o.due?diffDays(o.due,t):null})});
+  A.sort((a,b)=>b.days-a.days||b.rest-a.rest);B.sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:b.rest-a.rest);return{A,B,t}}
+function slvPaint(){const D=dueData(),n=D.A.length,b=$('slDueN');if(b){b.hidden=!n;b.textContent=n}
+  $('slView').querySelectorAll('[data-slv]').forEach(x=>x.setAttribute('aria-selected',x.dataset.slv===SLV));placeInd($('slView'));
+  $('slTitle').textContent=SLV==='due'?'Alacaklar':'Satışlar';if(PAGE==='sales'&&$('topTitle'))$('topTitle').textContent=SLV==='due'?'Alacaklar':'Satışlar';$('slMain').hidden=SLV==='due';$('slDue').hidden=SLV!=='due';
+  const add=$('slAdd');if(add)add.hidden=SLV==='due';return D}
+function renderDue(D){
+  const {A,B}=D,sA=A.reduce((a,x)=>a+x.rest,0),sB=B.reduce((a,x)=>a+x.rest,0),cs=new Set([...A,...B].map(x=>lc(x.o.cust||''))),old=A[0];
+  const age=d=>d>30?'a2':d>7?'a1':'a0';
+  const row=(x,i,pl)=>{const o=x.o,cls=pl?'pl':age(x.days);
+    const dl=pl?(x.d?(x.days<0?`teslim ${-x.days} gün geçti`:x.days===0?'teslim bugün':`teslime ${x.days} gün`):'teslim tarihi yok'):(x.days===0?'bugün teslim edildi':`${x.days} gündür bekliyor`);
+    return `<div class="due-r ${cls}" data-dueo="${o.id}" style="--i:${i}" tabindex="0" role="button"><span class="due-n"><b>${esc(o.cust||'Müşterisiz')}</b><small>${esc(ordTitle(o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'tarih yok'):'teslim edildi '+fmtDay(x.d)}</small></span>
+      <span class="due-p"><small>${x.pd>0?`${tl(x.pd)} / ${tl(x.pr)} alındı`:`${tl(x.pr)} · hiç ödeme yok`}</small><span class="due-bar"><i style="width:${x.pr?Math.min(100,x.pd/x.pr*100).toFixed(1):0}%"></i></span></span>
+      <span class="due-d ${cls}">${dl}</span><b class="due-a${pl?'':' red'}">${tl(x.rest)}</b><button type="button" class="due-b" data-duepay="${o.id}">Ödeme al</button></div>`};
+  $('slDue').innerHTML=`<div class="kpis">
+    <div class="kpi red"><div class="kpi-h">Bekleyen alacak</div><div class="kpi-b"><div class="kpi-v" style="color:var(--late)">${tl(sA)}</div><div class="kpi-f"><span>${A.length} teslim edilmiş sipariş</span></div></div></div>
+    <div class="kpi yellow"><div class="kpi-h">Planlanan</div><div class="kpi-b"><div class="kpi-v">${tl(sB)}</div><div class="kpi-f"><span>${B.length} sipariş · teslimde alınacak</span></div></div></div>
+    <div class="kpi blue"><div class="kpi-h">Toplam alacak</div><div class="kpi-b"><div class="kpi-v">${tl(sA+sB)}</div><div class="kpi-f"><span>${cs.size} müşteri</span></div></div></div>
+    <div class="kpi orange"><div class="kpi-h">En uzun bekleyen</div><div class="kpi-b"><div class="kpi-v">${old?`${nf.format(old.days)} gün`:'—'}</div><div class="kpi-f"><span>${old?esc(old.o.cust||'Müşterisiz'):'bekleyen yok'}</span></div></div></div></div>
+    <section class="box"><div class="box-h"><div class="due-hl"><h2>Teslim edildi, ödemesi bekleniyor</h2><span class="note">en eskisi üstte</span></div><span class="due-t" style="color:var(--late)">${A.length?tl(sA):''}</span></div>${A.length?A.map((x,i)=>row(x,i,false)).join('')+'<div style="height:6px"></div>':'<p class="due-e">✓ Teslim edip ödemesini beklediğin sipariş yok.</p>'}</section>
+    <section class="box"><div class="box-h"><div class="due-hl"><h2>Ödemesi planlanan</h2><span class="note">henüz teslim edilmedi · teslim tarihine göre</span></div><span class="due-t">${B.length?tl(sB):''}</span></div>${B.length?B.map((x,i)=>row(x,i+A.length,true)).join('')+'<div style="height:6px"></div>':'<p class="due-e">Açık siparişlerde alınacak ödeme yok.</p>'}</section>`;
+  if(SLVANIM&&!REDUCE())$('slDue').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});SLVANIM=false}
+$('slView').addEventListener('click',e=>{const b=e.target.closest('[data-slv]');if(!b||b.dataset.slv===SLV)return;SLV=b.dataset.slv;try{localStorage.setItem('ad-slv',SLV)}catch(er){}SLVANIM=true;renderSales();
+  if(SLV==='sales'&&!REDUCE())$('slMain').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})});
+$('slDue').addEventListener('click',e=>{const pb=e.target.closest('[data-duepay]');if(pb){openOrderById(pb.dataset.duepay);if(OTAB!=='pay'){OTAB='pay';paintOTab()}return}
+  const r=e.target.closest('[data-dueo]');if(r)openOrderById(r.dataset.dueo)});
+$('slDue').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-dueo]')){e.preventDefault();openOrderById(e.target.dataset.dueo)}});
 function renderSales(){
+  {const D=slvPaint();if(SLV==='due'){renderDue(D);return}}
   const t=todayISO(),all=saleRowsAll(),R=slRange(SLP,t,all),anim=SLANIM&&!REDUCE();SLANIM=false;
   $('slPer').querySelectorAll('[data-slp]').forEach(b=>b.setAttribute('aria-selected',b.dataset.slp===SLP));placeInd($('slPer'));
   const rows=all.filter(r=>r.d>=R.lo&&r.d<=R.hi),prev=R.plo?all.filter(r=>r.d>=R.plo&&r.d<=R.phi):null;
