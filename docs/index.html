@@ -2593,6 +2593,7 @@ td.c-who .exlk{display:flex;width:max-content}
 .pn-dep{display:flex;flex-wrap:wrap;gap:6px}
 .pn-dc{width:24px;height:24px;border-radius:4px;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);cursor:pointer;transition:transform .15s}
 .pn-dc:hover{transform:scale(1.15)}
+.pn-mtl{background:linear-gradient(135deg,color-mix(in srgb,var(--h) 55%,#fff) 0%,var(--h) 45%,color-mix(in srgb,var(--h) 60%,#000) 100%)}
 .pn-cc{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.pn-cc input{width:28px;height:26px;border:0;padding:0;background:none;cursor:pointer}
 .pn-sec{padding:8px 14px 0}
 .pn-lb{color:#E6E6E9;margin-bottom:8px}
@@ -4079,14 +4080,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.98-1796749494"></script>
+<script src="shim.js?v=2.99-1796750289"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.98',VERDATE='6 Aralık 2026';
+const VERSION='2.99',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.99',['3D boyamada altın gerçek altın gibi: altın, gümüş, bronz, bakır ve silk filamentler parlak (metalik) görünür; turuncu durmaz','Filament eklerken “Metalik” satırı: Altın, Gümüş, Bronz, Bakır (depoda varsa o filament seçilir)','Altın rengi her yerde biraz daha altın tonunda']],
   ['2.98',['Müşteri bilgilerinde “Sık aldıkları”nın altında “Ürünleri”: kütüphanedeki setin bu müşteriye özel parçaları görseli/3D’si ve renkleriyle, tek sırada (maliyet yok); görsele dokununca 3D görünüm açılır']],
   ['2.97',['Sipariş → Maliyet: çok parçalı siparişlerde parça düğmeleri sığmayınca pencere sağa taşıyordu; düğmeler artık alt satıra geçiyor, ekran tam görünüyor']],
   ['2.96',['Müşteri penceresinde Not ve “Ücret almıyorum” yalnızca yeni müşteri oluştururken görünür']],
@@ -9634,6 +9636,8 @@ let PNT=null;
 async function three(){const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');let B=null,TC=null;try{B=await import('three-mesh-bvh')}catch(e){console.warn('bvh',e)}try{TC=(await import('three/addons/controls/TransformControls.js')).TransformControls}catch(e){console.warn('tc',e)}return{T,OrbitControls,B,TC}}
 function paintCtx(gid,fk,pid){const g=libById(gid),f=g&&grpFirms(g).find(x=>x.key===fk),p=f&&f.parts.find(x=>x.pid===pid),m=(g&&g.firms&&g.firms[fk])||{},lib=libById(p?pBase(p):pid);return{g,f,p,m,lib}}
 function partModelRef(gid,fk,pid){const{m,lib}=paintCtx(gid,fk,pid);return (m.models&&m.models[pid])||(lib&&lib.model)||null}
+const PN_MET=[['Altın','#DCB845'],['Gümüş','#C8CCD2'],['Bronz','#B0803A'],['Bakır','#C46A3E']];
+function pnMetal(c){const n=lc((c&&c.name)||''),cc=c&&c.cid&&invGet(c.cid),x=cc&&invGet(cc.series),sn=lc([x&&x.name,cc&&cc.name].filter(Boolean).join(' '));if(/altın|altin|gold|gümüş|gumus|silver|bronz|bakır|bakir|copper|metal/.test(n+' '+sn))return 1;if(/silk|ipek|parlak/.test(sn+' '+n))return .45;return 0}
 function partPal(p){const ln=(p&&p.lines||[]).filter(l=>lineCid(l)||l.want);return ln.map(l=>{const cid=lineCid(l),c=cid&&invGet(cid);return{hex:hexOfCid(cid,l.want)||'#C9C2FF',cid:cid||'',name:c?c.name:l.want.col}})}
 function depotPal(){const st=stockMap(),seen=new Set();return invOf('color').map(c=>({c,g:st[c.id]||0,hex:nameHex(c.name)})).filter(x=>x.hex).sort((a,b)=>b.g-a.g).filter(x=>{const k=x.hex.toLowerCase()+lc(x.c.name);if(seen.has(k))return false;seen.add(k);return true}).map(x=>({hex:x.hex,cid:x.c.id,name:filName(x.c.id)||x.c.name,g:x.g}))}
 const PN_MAXF=16,PN_COARSE=matchMedia('(pointer:coarse)').matches,PN_MAC=/Mac|iP(hone|ad)/.test(navigator.platform||navigator.userAgent);
@@ -9675,7 +9679,7 @@ function pnPanel(){
     <div class="pn-ft"><button type="button" class="pn-bt" data-preset-rot>Döndürmeyi sıfırla</button>${P.mode==='rot'?'<button type="button" class="pn-bt" data-pmode="lay">Yüzeye yasla (F)</button>':'<button type="button" class="pn-bt" data-pmode="rot">Döndür (R)</button>'}<span class="sp"></span><button type="button" class="pn-ok" data-pmode="paint">Boyamaya dön</button></div>`;
     el.hidden=false;const sc0=$('pnScope');if(sc0)sc0.hidden=!P.newRef;return}
   const t=P.tool,ck=(k,l)=>`<label><input type="checkbox" data-pc="${k}"${P[k]?' checked':''}>${l}</label>`;
-  const add=P.add?`<div class="pn-add"><small>${P.add.mode==='edit'?`${P.add.i+1}. filamentin rengini değiştir`:'Depodan filament ekle'}</small><div class="pn-dep">${depotPal().slice(0,30).map(c=>`<button type="button" class="pn-dc" data-pdep="${esc(c.cid)}" title="${esc(c.name)}${c.g?` · ${fmtG(c.g)}`:''}" style="background:${c.hex}"></button>`).join('')||'<small>Depoda renkli filament yok.</small>'}</div><label class="pn-cc"><input type="color" id="pnCustom" value="${P.add.mode==='edit'?P.pal[P.add.i].hex:'#7B6CF6'}">Özel renk</label></div>`:'';
+  const add=P.add?`<div class="pn-add"><small>${P.add.mode==='edit'?`${P.add.i+1}. filamentin rengini değiştir`:'Depodan filament ekle'}</small><div class="pn-dep">${depotPal().slice(0,30).map(c=>`<button type="button" class="pn-dc" data-pdep="${esc(c.cid)}" title="${esc(c.name)}${c.g?` · ${fmtG(c.g)}`:''}" style="background:${c.hex}"></button>`).join('')||'<small>Depoda renkli filament yok.</small>'}</div><small>Metalik</small><div class="pn-dep">${PN_MET.map(([n,h])=>`<button type="button" class="pn-dc pn-mtl" data-pmet="${n}" title="${n} (metalik)" style="--h:${h}"></button>`).join('')}</div><label class="pn-cc"><input type="color" id="pnCustom" value="${P.add.mode==='edit'?P.pal[P.add.i].hex:'#7B6CF6'}">Özel renk</label></div>`:'';
   el.innerHTML=`<div class="pn-fl"><div class="pn-flh"><span>Filamentler</span><button type="button" data-padd title="Filament ekle" aria-label="Filament ekle"${P.pal.length>=PN_MAXF?' disabled':''}>+</button><button type="button" data-pdel title="Seçili filamenti kaldır" aria-label="Seçili filamenti kaldır"${P.pal.length<2?' disabled':''}>−</button></div>
     <div class="pn-fs">${P.pal.map((c,i)=>`<button type="button" class="pn-f${i===P.ci&&!P.erase?' on':''}" data-pci="${i}" style="--c:${c.hex};color:${pnInk(c.hex)}" title="${esc(c.name)} · ${i<9?`kısayol ${i+1} · `:''}rengini değiştirmek için tekrar tıkla">${i+1}</button>`).join('')}${PN_COARSE?`<button type="button" class="pn-f pn-er${P.erase?' on':''}" data-perase title="Silgi" aria-label="Silgi">⌫</button>`:''}</div>${add}</div>
   <div class="pn-sec"><div class="pn-lb">Araç türü</div><div class="pn-tls" role="toolbar" aria-label="Araç türü">${PN_TOOLS.map(([k,l,d])=>`<button type="button" class="pn-tl${k===t?' on':''}" data-pt="${k}" title="${l} — ${d}" aria-label="${l}" aria-pressed="${k===t}"><svg viewBox="0 0 24 24">${PN_IC[k]}</svg></button>`).join('')}</div><div class="pn-tn">${PN_TOOLS.find(x=>x[0]===t)[1]}</div></div>
@@ -9740,12 +9744,15 @@ async function pnShow(geo0,ref,sp){
   // Modelin duruşu (Bambu’daki döndürme): Q birikmiş dönüş; kaydedilir
   const Q=new T.Quaternion(),r0=(sp&&sp.model===ref.id&&sp.rot)||ref.rot;if(Array.isArray(r0)&&r0.length===4){Q.fromArray(r0).normalize();bg.applyQuaternion(Q)}
   const bb=new T.Box3(),C0=new T.Vector3();let hy=1,R=1;bg.computeBoundingSphere();R=bg.boundingSphere.radius||1;
-  const col=new Float32Array(nt*9);bg.setAttribute('color',new T.BufferAttribute(col,3));
+  const col=new Float32Array(nt*9);bg.setAttribute('color',new T.BufferAttribute(col,3));const met=new Float32Array(nt*3);bg.setAttribute('metal',new T.BufferAttribute(met,1));
   let face=new Uint8Array(nt);if(sp&&sp.model===ref.id&&sp.n===nt&&sp.v===2)face=rleDec(sp.d,nt);
   const W=host.clientWidth||800,H=host.clientHeight||600,rd=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});rd.setPixelRatio(Math.min(2,devicePixelRatio));rd.setSize(W,H);rd.localClippingEnabled=true;host.appendChild(rd.domElement);rd.domElement.tabIndex=0;
   const BGC=new T.Color('#4E4E54'),sc=new T.Scene();sc.background=BGC;const cam=new T.PerspectiveCamera(32,W/H,R/200,R*60);sc.add(cam);
   sc.add(new T.HemisphereLight(0xffffff,0x3a3a40,1.25));const hl=new T.DirectionalLight(0xffffff,1.55);hl.position.set(.35,.5,1);cam.add(hl);hl.target.position.set(0,0,-1);cam.add(hl.target);
-  const clip=new T.Plane(new T.Vector3(0,0,-1),0),mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,clippingPlanes:[clip]}),mesh=new T.Mesh(bg,mat);
+  const clip=new T.Plane(new T.Vector3(0,0,-1),0),mat=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,clippingPlanes:[clip],specular:0x0d0d0d,shininess:18}),mesh=new T.Mesh(bg,mat);
+  // Metal/ipek filamentler (altın, gümüş, silk): üçgen başına parlaklık
+  mat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float metal;\nvarying float vMetal;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMetal=metal;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vMetal;').replace('#include <lights_phong_fragment>',T.ShaderChunk.lights_phong_fragment.replace('material.specularColor = specular;','material.specularColor = mix( specular, mix( diffuseColor.rgb, vec3( 1.0, 0.95, 0.78 ), 0.35 ) * 1.6 + 0.08, vMetal ); material.diffuseColor *= mix( 1.0, 0.8, vMetal );').replace('material.specularShininess = shininess;','material.specularShininess = mix( shininess, 26.0, vMetal );')).replace('#include <opaque_fragment>','outgoingLight += vMetal * diffuseColor.rgb * ( 0.10 + 0.55 * pow( max( normal.y, 0.0 ), 1.5 ) + 0.35 * pow( max( normal.z, 0.0 ), 10.0 ) );\n#include <opaque_fragment>')};
   // holder(Z yukarı eksenler) → piv (döndürme halkaları bunu çevirir) → inner → mesh
   const holder=new T.Group(),piv=new T.Group(),inner=new T.Group();holder.rotation.x=-Math.PI/2;inner.rotation.x=Math.PI/2;holder.add(piv);piv.add(inner);inner.add(mesh);sc.add(holder);
   if(B){try{T.Mesh.prototype.raycast=B.acceleratedRaycast;bg.computeBoundsTree=B.computeBoundsTree}catch(e){console.warn(e)}}
@@ -9782,9 +9789,9 @@ async function pnShow(geo0,ref,sp){
   let adj=null;const ADJ=()=>{if(adj)return adj;adj=new Int32Array(nt*3).fill(-1);const em=new Map(),K=4194304;for(let t=0;t<nt;t++)for(let e=0;e<3;e++){const a=geo.idx[t*3+e],b=geo.idx[t*3+(e+1)%3],k=a<b?a*K+b:b*K+a,o=em.get(k);if(o==null)em.set(k,t);else{for(let j=0;j<3;j++)if(adj[t*3+j]<0){adj[t*3+j]=o;break}for(let j=0;j<3;j++)if(adj[o*3+j]<0){adj[o*3+j]=t;break}}}return adj};
   let grp=null;const GRP=()=>{if(grp)return grp;const m=new Map();for(let t=0;t<nt;t++){const p=geo.par[t],l=m.get(p);if(l)l.push(t);else m.set(p,[t])}return grp=m};
   // Renkler
-  let lin=[];const tc=new T.Color(),mkLin=()=>{lin=PNT.pal.map(c=>{tc.set(c.hex);tc.r=.13+.87*tc.r;tc.g=.13+.87*tc.g;tc.b=.13+.87*tc.b;tc.convertSRGBToLinear();return[tc.r,tc.g,tc.b]})};mkLin();
+  let lin=[],metA=[];const tc=new T.Color(),mkLin=()=>{metA=PNT.pal.map(pnMetal);lin=PNT.pal.map(c=>{tc.set(c.hex);tc.r=.13+.87*tc.r;tc.g=.13+.87*tc.g;tc.b=.13+.87*tc.b;tc.convertSRGBToLinear();return[tc.r,tc.g,tc.b]})};mkLin();
   const wr=(t,c,k)=>{const o=t*9;for(let v=0;v<3;v++){col[o+v*3]=c[0]*k;col[o+v*3+1]=c[1]*k;col[o+v*3+2]=c[2]*k}};
-  const wrT=t=>wr(t,lin[face[t]]||lin[0],1),all=()=>{for(let t=0;t<nt;t++)wrT(t);bg.attributes.color.needsUpdate=true};all();
+  const wrT=t=>{wr(t,lin[face[t]]||lin[0],1);const m=metA[face[t]]||0;met[t*3]=met[t*3+1]=met[t*3+2]=m;bg.attributes.metal.needsUpdate=true},all=()=>{for(let t=0;t<nt;t++)wrT(t);bg.attributes.color.needsUpdate=true};all();
   let pv=null;const pvClear=()=>{if(pv){for(const t of pv)wrT(t);pv=null;bg.attributes.color.needsUpdate=true}},pvSet=(l,cc)=>{pvClear();pv=l;const c=cc||(PNT.erase?lin[0]:lin[PNT.ci]);for(const t of l){const o=lin[face[t]]||lin[0],m=[(o[0]+c[0])/2+.08,(o[1]+c[1])/2+.08,(o[2]+c[2])/2+.08];wr(t,m,1)}bg.attributes.color.needsUpdate=true};
   // Kesit düzlemi
   const camDir=new T.Vector3(),updClip=()=>{cam.getWorldDirection(camDir);const s=PNT?PNT.sec:0,p0=C0.clone().addScaledVector(camDir,s>0?-R+2*R*s:-R*3);clip.normal.copy(camDir);clip.constant=-camDir.dot(p0)};
@@ -9897,6 +9904,7 @@ $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
   if(e.target.closest('[data-perase]')){P.erase=!P.erase;P.add=null;pnPanel();return}
   if(e.target.closest('[data-padd]')){P.add=P.add&&P.add.mode==='add'?null:{mode:'add'};pnPanel();return}
   if(e.target.closest('[data-pdel]')){if(P.pal.length<2||!P.view)return;const i=P.ci;P.view.removeFil(i);P.add=null;pnPanel();toast(`${i+1}. filament kaldırıldı · o bölgeler 1. filamente döndü`);return}
+  const mt=e.target.closest('[data-pmet]');if(mt){const x=PN_MET.find(z=>z[0]===mt.dataset.pmet);if(x){const dc=depotPal().find(z=>lc(z.name).includes(lc(x[0])));if(dc)pnPick(dc.hex,dc.cid,dc.name);else pnPick(x[1],'',x[0])}return}
   const d=e.target.closest('[data-pdep]');if(d){const x=depotPal().find(z=>z.cid===d.dataset.pdep);if(x)pnPick(x.hex,x.cid,x.name);return}
   if(e.target.closest('[data-pgap]')){P.view&&P.view.gap();return}
   if(e.target.closest('[data-pobj]')){let off=false;try{off=localStorage.getItem('atl-pn-objoff')==='1';localStorage.setItem('atl-pn-objoff',off?'0':'1')}catch(er){}const el=$('pnObj');if(el&&P.view)P.view.obj();return}
@@ -10031,7 +10039,7 @@ const seriesOf=bid=>invOf('series').filter(x=>x.brand===bid);
 const colorsOf=sid=>invOf('color').filter(x=>x.series===sid);
 const fmtG=g=>Math.abs(g)>=1000?`${nf.format(Math.round(g/10)/100)} kg`:`${nf.format(Math.round(g))} g`;
 const CNAMES=['Beyaz','Siyah','Gri','Kırmızı','Mavi','Lacivert','Yeşil','Sarı','Turuncu','Mor','Pembe','Kahverengi','Bej','Krem','Turkuaz','Altın','Gümüş','Şeffaf'];
-const CHEX={beyaz:'#F6F6F3',siyah:'#1F2023',gri:'#9AA0A8',kırmızı:'#D63B3B',lacivert:'#1F2F6B',mavi:'#2F6FE0',yeşil:'#2E9E5B',sarı:'#F2C230',turuncu:'#F08A2C',mor:'#7B4FD6',pembe:'#EE7CB4',kahverengi:'#7A5236',bej:'#E1D0B0',krem:'#F2E8D2',fildişi:'#EFE6D2',ten:'#E8C4A6',bordo:'#7A1F2B',haki:'#7C7A4A',bronz:'#9C6B30',turkuaz:'#22B8C2',altın:'#C9A23F',gümüş:'#C3C7CC'};
+const CHEX={beyaz:'#F6F6F3',siyah:'#1F2023',gri:'#9AA0A8',kırmızı:'#D63B3B',lacivert:'#1F2F6B',mavi:'#2F6FE0',yeşil:'#2E9E5B',sarı:'#F2C230',turuncu:'#F08A2C',mor:'#7B4FD6',pembe:'#EE7CB4',kahverengi:'#7A5236',bej:'#E1D0B0',krem:'#F2E8D2',fildişi:'#EFE6D2',ten:'#E8C4A6',bordo:'#7A1F2B',haki:'#7C7A4A',bronz:'#9C6B30',turkuaz:'#22B8C2',altın:'#DCB845',gümüş:'#C3C7CC'};
 function swatch(name){const cu=customHex(name);if(cu)return `<i class="swt" style="background:${cu}"></i>`;const n=lc(name);if(n.includes('şeffaf')||n.includes('transparan'))return '<i class="swt clear"></i>';const k=Object.keys(CHEX).find(k=>n.includes(k));return `<i class="swt" style="background:${k?CHEX[k]:'#B9BEC7'}"></i>`}
 function filName(cid){const c=invGet(cid);if(!c)return '';const s=invGet(c.series),b=s&&invGet(s.brand);return [b&&b.name,s&&s.name,c.name].filter(Boolean).join(' ')}
 /* Üretim kaydının filamenti (eski kayıtlarda parça gramından hesaplanır) */
