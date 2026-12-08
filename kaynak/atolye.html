@@ -3952,8 +3952,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.76',VERDATE='6 Aralık 2026';
+const VERSION='2.77',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.77',['Siparişte bir parçadan farklı renk/filamentle ikinci parti: parçanın yanında “＋ Çeşit” (ör. 30 Smart PLA sarı logo + 30 EcoSilk altın logo); her çeşidin adedi, filamenti, maliyeti ve üretimi ayrı']],
   ['2.76',['Masraflar üstünde toplamın sağında seçici: Toplam masraf · Baskı masrafı · Filament alımı; rakam ve grafik seçime göre değişir, seçim hatırlanır']],
   ['2.75',['Masraflar üstteki toplam artık baskı maliyeti (kullanılan filament, elektrik, aşınma) + diğer masraflar; filament alımı depoya girer, toplama ayrıca eklenmez (çift sayım yok, ana sayfayla aynı)','Üstte döküm: baskı · diğer · filament alımı (depoya); grafikte masraf ve filament alımı çizgileri']],
   ['2.74',['Masraflar → Tümü artık baskı ve üretim tarihlerini de kapsıyor: masraf kaydı olmasa da eski aylardaki baskı maliyeti görünür']],
@@ -5539,7 +5540,7 @@ function renderMix(k){
         ${multi?(ed?`<span class="mqty ed"><button type="button" data-mper="${i}" data-d="-1" aria-label="Azalt">−</button><b data-mcount="${i}"></b><button type="button" data-mper="${i}" data-d="1" aria-label="Artır">+</button><button type="button" class="ok" data-mqe="${i}" aria-label="Tamam">✓</button></span>`
           :`<button type="button" class="mqty" data-mqe="${i}" title="Adedi değiştir"><b data-mcount="${i}"></b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button>`)
           :`<span class="mqty st"><b data-mcount="${i}"></b></span>`}
-        ${(+pt.per||1)>1?`<button type="button" class="mpx msp" data-msplit="${i}" title="Hepsi aynı değil mi? 1 tanesini ayrı çeşit yap (ör. farklı renkte logo)">⑂ Ayır</button>`:''}${pt.base?`<button type="button" class="mpx msp" data-mmerge="${i}" title="Bu çeşidi ana ürünle birleştir">⤺</button>`:''}
+        ${(+pt.per||1)>1?`<button type="button" class="mpx msp" data-msplit="${i}" title="Hepsi aynı değil mi? 1 tanesini ayrı çeşit yap (ör. farklı renkte logo)">⑂ Ayır</button>`:`<button type="button" class="mpx msp" data-msplit="${i}" title="Aynı parçadan farklı renk/filamentle bir parti daha ekle (ör. 30 sarı + 30 altın logo)">＋ Çeşit</button>`}${pt.base?`<button type="button" class="mpx msp" data-mmerge="${i}" title="Bu çeşidi ana ürünle birleştir">⤺</button>`:''}
         ${MS?`<button type="button" class="mpx" data-mhide="${esc(pt.pid)}" title="Bu parçayı gizle" aria-label="${esc(pt.name)} parçasını gizle">${EYE}</button>`:''}
         ${M.parts.length>1?`<button type="button" class="mpx" ${inFull?`data-mpdel="${i}"`:`data-mprm="${i}"`} title="Bu parçayı çıkar" aria-label="${esc(pt.name)} parçasını çıkar">${XIC}</button>`:''}
       </div>
@@ -5767,8 +5768,8 @@ function fcalcBuy(k){
     if(e.target.closest('[data-mall]')){const M=MIX[k];if(!M)return;openPickAll(`Bütün parçalar (${M.parts.length}) için filament`,'',null,r=>{if(!r||(!r.c&&!r.want))return;const snap=JSON.parse(JSON.stringify(M.parts));
       M.parts.forEach(pt=>{const g=r2(pt.lines.reduce((a,l)=>a+(num(l.g)||0),0));pt.lines=[r.c?{c:r.c,g}:{c:'',want:r.want,g}]});renderMix(k);dirty();
       const c=r.c&&invGet(r.c),nm=c?c.name:r.want?r.want.col:'';toastUndo(`${M.parts.length} parçanın hepsi ${nm} yapıldı · gramlar korundu`,()=>{M.parts=snap;renderMix(k)})});return}
-    const sp=e.target.closest('[data-msplit]');if(sp){const M=MIX[k],i=+sp.dataset.msplit,pt=M&&M.parts[i];if(!pt||(+pt.per||1)<2)return;const b=pBase(pt),li=libById(b),bn=li?li.name:pt.name.split(' · ')[0];pt.per=(+pt.per||1)-1;if(!pt.vn){pt.vn='1. çeşit';pt.name=`${bn} · ${pt.vn}`}const n=M.parts.filter(x=>pBase(x)===b).length+1;
-      const nid=`${b}~${uid().slice(-5)}`,MSx=mstOf(k);if(MSx)MSx.show.add(nid);M.parts.splice(i+1,0,{pid:nid,base:b,vn:`${n}. çeşit`,name:`${bn} · ${n}. çeşit`,per:1,lg:pt.lg,lines:JSON.parse(JSON.stringify(pt.lines||[]))});renderMix(k);dirty();toast('Ayrı çeşit eklendi · rengini ve adını değiştir');const inp=box.querySelector(`[data-mvn="${i+1}"]`);if(inp){inp.focus();inp.select()}return}
+    const sp=e.target.closest('[data-msplit]');if(sp){const M=MIX[k],i=+sp.dataset.msplit,pt=M&&M.parts[i];if(!pt)return;const add=(+pt.per||1)<2,b=pBase(pt),li=libById(b),bn=li?li.name:pt.name.split(' · ')[0];if(!add)pt.per=(+pt.per||1)-1;if(!pt.vn){pt.vn='1. çeşit';pt.name=`${bn} · ${pt.vn}`}const n=M.parts.filter(x=>pBase(x)===b).length+1;
+      const nid=`${b}~${uid().slice(-5)}`,MSx=mstOf(k);if(MSx)MSx.show.add(nid);M.parts.splice(i+1,0,{pid:nid,base:b,vn:`${n}. çeşit`,name:`${bn} · ${n}. çeşit`,per:1,lg:pt.lg,lines:JSON.parse(JSON.stringify(pt.lines||[]))});renderMix(k);dirty();toast(add?'Yeni çeşit eklendi · adedini, rengini ve adını ayarla':'Ayrı çeşit eklendi · rengini ve adını değiştir');const inp=box.querySelector(`[data-mvn="${i+1}"]`);if(inp){inp.focus();inp.select()}return}
     const mg=e.target.closest('[data-mmerge]');if(mg){const M=MIX[k],i=+mg.dataset.mmerge,pt=M&&M.parts[i];if(!pt||!pt.base)return;const b=pt.base,li=libById(b),base=M.parts.find(x=>x.pid===b);if(base){base.per=(+base.per||1)+(+pt.per||1);M.parts.splice(i,1);const left=M.parts.filter(x=>pBase(x)===b);if(left.length===1&&left[0].vn){delete left[0].vn;left[0].name=li?li.name:left[0].name}}else{pt.pid=b;delete pt.base;delete pt.vn;pt.name=li?li.name:pt.name}renderMix(k);dirty();toast('Çeşit birleştirildi');return}
     const rm=e.target.closest('[data-mprm]');if(rm){const M=MIX[k],pt=M&&M.parts[+rm.dataset.mprm];if(!pt||M.parts.length<2)return;M.parts.splice(+rm.dataset.mprm,1);renderMix(k);dirty();toast(`${pt.name} çıkarıldı`)}
   });
