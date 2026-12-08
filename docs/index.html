@@ -2074,6 +2074,22 @@ kbd{display:inline-block;font:600 .78rem/1.2 var(--f-body);padding:2px 6px;borde
 .askbg span:last-child{display:grid;line-height:1.25;min-width:0}.askbg b{font-size:.86rem}.askbg small{font-size:.72rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .askbg .dots i{background:currentColor}.askbg .ok{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2FAE66;color:#fff;font-weight:800;flex:none}
 .askbg.done .ok:empty{display:none}
+.cext{border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--surface)}
+.cext.anim{animation:fadeUp .45s both;animation-delay:.12s}
+.ext-h{display:grid;gap:4px}.ext-h>div{display:flex;align-items:baseline;gap:10px}.ext-h small{font-size:.76rem;color:var(--mute)}
+.ext-l{display:grid;gap:4px}
+.ext-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto 26px;align-items:center;gap:10px;border-radius:12px;padding:8px 10px;background:var(--soft);animation:fadeUp .3s both;animation-delay:calc(var(--i)*40ms)}
+.ext-i{font-size:1.1rem}.ext-n{display:grid;min-width:0}.ext-n b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ext-n small{font-size:.72rem;color:var(--mute)}.ext-a{font-variant-numeric:tabular-nums}
+.ext-f{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.ext-k{display:flex;gap:6px;flex-wrap:wrap}.ext-k button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:inherit;font-size:.8rem;font-weight:700;color:var(--mute);cursor:pointer;transition:all .2s}
+.ext-k button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent)}
+.ext-g{display:grid;grid-template-columns:minmax(0,2fr) 130px minmax(0,1.4fr) 150px;gap:10px}
+.ext-g label{display:grid;gap:4px;min-width:0}.ext-g label>span:first-child{font-size:.72rem;font-weight:700;color:var(--mute)}
+.ext-g input,.ext-g select{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 11px;font:inherit;font-size:.86rem;color:var(--ink);min-width:0;height:42px;box-sizing:border-box}
+.ext-g .cf-gi{height:42px;box-sizing:border-box}
+.ext-b{display:flex;justify-content:flex-end}
+.cd-r.ext b{color:var(--late)}
+@media (max-width:720px){.ext-g{grid-template-columns:1fr 1fr}}
 .pc{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px;display:grid;gap:8px;margin-top:6px;animation:fadeUp .35s both}
 .pc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pc-h b{font-size:.9rem}.pc-h a{font-size:.74rem;color:var(--accent);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .pc-l{display:grid;gap:4px}
@@ -3953,14 +3969,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.80-1796730218"></script>
+<script src="shim.js?v=2.81-1796730613"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.80',VERDATE='6 Aralık 2026';
+const VERSION='2.81',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.81',['Müşteri → Maliyet sekmesinde “Ek maliyetler”: son anda değişen filament, ek ürün, düzeltme gibi giderleri tür, açıklama, tutar, tarih ve isteğe bağlı siparişle ekle','Ek maliyetler müşterinin toplam maliyetine ve kârına girer; Masraflar\'a “Ek maliyet” olarak müşteri adıyla yazılır; geri alınabilir']],
   ['2.80',['Fiyat kontrolü Shopify mağazalarında (ör. Porima) ürün listesini doğrudan okuyor: türüne göre (Eco / +Spool) son satış fiyatı, eski fiyat ve stok durumu kesin gelir; fiyat listendeki adlarla kelime kelime eşleşir','Diğer sitelerde Gemini ile okuma sürüyor; virgüllü fiyatlar artık okunabiliyor']],
   ['2.79',['Boyama artık kendiliğinden kaydediliyor: boyarken birkaç saniyede bir ve pencereyi kapatınca; üstte “✓ Kaydedildi” görünür. Yalnızca Vazgeç değişiklikleri bırakır (sorarak)']],
   ['2.78',['Asistan pencereyi kapatınca da çalışmaya devam ediyor: altta “Asistan çalışıyor” görünür, bitince “Asistan cevapladı” der, dokununca açılır','Asistan çalışırken uygulama yeni sürüm için kendini yenilemez (işlem yarıda kesilmez)']],
@@ -8143,6 +8160,7 @@ function prCostOf(p){const c=prCostParts(p);return c.fil+c.el+c.wm+c.lab}
 function hpRows(F,lo,hi){const rows=F.SR.filter(r=>r.d>=lo&&r.d<=hi),m=new Map(),E=k=>{let e=m.get(k);if(!e){e={k,rev:0,cost:0,unk:0,n:0,items:new Set(),pn:0,pd:[]};m.set(k,e)}return e};
   rows.forEach(r=>{const e=E(r.cust||'Müşterisiz');e.rev+=r.amt;e.n++;e.items.add(r.item);if(r.src==='sale'){if(r.cost!=null)e.cost+=r.cost;else e.unk++}});
   (F.PE||[]).filter(x=>!x.fire&&x.d>=lo&&x.d<=hi).forEach(x=>{const e=E(x.cust);e.cost+=x.cost;e.pn+=x.n;e.pd.push(x)});
+  mine('expenses').filter(x=>x.ek&&x.cust&&x.date>=lo&&x.date<=hi).forEach(x=>{const e=E(x.cust);e.cost+=+x.amt||0});
   return{rows,C:[...m.values()]}}
 function costPop(lo,hi,F){
   F=F||figures();const {C}=hpRows(F,lo,hi),ps=mine('prints').filter(p=>!p.run&&p.date>=lo&&p.date<=hi),ex=mine('expenses').filter(e=>e.date>=lo&&e.date<=hi);
@@ -8498,7 +8516,7 @@ function smixSave(now){clearTimeout(SMIXT);const run=()=>{SMIXT=null;if(!SMIXC||
 function cdPaint(){
   const box=$('cdTabs').querySelector('.seg');box.querySelectorAll('[data-cdt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cdt===CDTAB));placeInd(box);
   const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info);$('cdPane').hidden=info;
-  if(!info&&CUR&&CDTAB==='cost'&&cdItems(CUR).length>1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,true);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
+  if(!info&&CUR&&CDTAB==='cost'&&cdItems(CUR).length>=1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,true);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
   if(!info&&CUR){const L=cdItems(CUR);let it=L.find(x=>x.k===CDSEL);if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!CUR.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];if(it)CDSEL=it.k}
     if(it&&it.o){const tb=CDTAB;CDTAB='info';openOrderFromCust(it.o.id,tb);return}}
   smixHome();
@@ -8569,13 +8587,14 @@ function cdPayView(it,c){
     <p class="help" style="margin:0">Eklediğin ödeme o günün kazancına yazılır ve siparişe hemen kaydedilir.</p>`;
 }
 function cpSave(oid,mut){const o=S.orders.find(x=>x.id===oid);if(!o)return null;const prod=JSON.parse(JSON.stringify(o.prod||{log:[],step:{}}));if(!prod.log)prod.log=[];mut(prod);const rec={...o,prod};put('orders',rec);return rec}
-function cpRefresh(anim){if(!CUR)return;smixHome();const c=custAll().find(x=>x.key===CUR.key);if(c)CUR=c;cdBadges(CUR);if(CDTAB==='cost'&&cdItems(CUR).length>1){const sc=$('dCust').scrollTop;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,false);$('dCust').scrollTop=sc;return}if(CDTAB!=='info'){const it=CDTAB==='prod'?cdCurItem():{},cx0=anim&&anim.dir&&it.o?prodCx($('cdPane'),it.o.id):null;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.toggle('live',!!anim&&!anim.fresh);cdProdAnim(anim,cx0);cdMaybeMount()}}
+function cpRefresh(anim){if(!CUR)return;smixHome();const c=custAll().find(x=>x.key===CUR.key);if(c)CUR=c;cdBadges(CUR);if(CDTAB==='cost'&&cdItems(CUR).length>=1){const sc=$('dCust').scrollTop;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,false);$('dCust').scrollTop=sc;return}if(CDTAB!=='info'){const it=CDTAB==='prod'?cdCurItem():{},cx0=anim&&anim.dir&&it.o?prodCx($('cdPane'),it.o.id):null;$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdTabHTML(CUR);$('cdPane').classList.toggle('live',!!anim&&!anim.fresh);cdProdAnim(anim,cx0);cdMaybeMount()}}
 function cdProdAnim(anim,cx0){const it=cdCurItem();if(it.x){if(CDTAB==='prod')prodAnimate($('cdPane'),'s:'+it.x.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'spay:'+it.x.id,{fresh:anim&&anim.fresh});return}if(!it.o)return;if(CDTAB==='prod')prodAnimate($('cdPane'),it.o.id,{...(anim||{}),cx0,attr:'cpsel'});else if(CDTAB==='pay')prodAnimate($('cdPane'),'cpay:'+it.o.id,{fresh:anim&&anim.fresh,bumpTxt:anim&&anim.bumpTxt})}
 function cdBadges(c){const op=c.orders.filter(o=>o.status!=='done');let d=0,tt=0;op.forEach(o=>{const pg=prodProgress(S.orders.find(x=>x.id===o.id)||o);d+=pg.done;tt+=pg.target});$('cdTProd').textContent=tt?`${nf.format(d)}/${nf.format(tt)}`:'';$('cdTPay').textContent=c.free?'':c.owed>0.009?tl(c.owed):(c.orders.some(o=>+o.price>0)||c.sales.length?'✓':'')}
 function cpPart(k){const [oid,pid]=k.split('|'),o=S.orders.find(x=>x.id===oid);return{o,oid,pid,p:o&&prodPartsOf(o).find(x=>x.pid===pid)}}
 function cdCurItem(){const v=$('cdPane').querySelector('.cdview');const k=v&&v.dataset.cdk||'';return k.startsWith('o:')?{o:S.orders.find(x=>x.id===k.slice(2))}:k.startsWith('s:')?{x:S.sales.find(x=>x.id===k.slice(2))}:{}}
 $('cdPane').addEventListener('change',e=>{const t=e.target.closest('[data-ccr]');if(!t||!CCS)return;if(t.checked)CCS.add(t.dataset.ccr);else CCS.delete(t.dataset.ccr);cpRefresh()});
 function cpClick(e){
+  if(extClick(e))return true;
   const ccq=e.target.closest('[data-ccq]');if(ccq){CCS=pickQuick(CCPI,ccq.dataset.ccq);cpRefresh();return true}
   const co=e.target.closest('[data-ccopen]');if(co){e.preventDefault();const k=co.dataset.ccopen;if(k.startsWith('o:'))openOrderFromCust(k.slice(2),'cost');else{$('dCust').close();openSlRef(k)}return true}
   const ed=e.target.closest('[data-cdedit]');if(ed){const k=ed.dataset.cdedit;$('dCust').close();if(k.startsWith('o:')){openOrderById(k.slice(2));setTimeout(()=>{const b=$('oTabs').querySelector('[data-otab="cost"]');if(b)b.click()},60)}else openSlRef(k);return true}
@@ -9111,7 +9130,7 @@ function renderFirm(anim){
 let CDQ=1,CDS=null,CDPI=[];
 function openCostD(){CDQ=1;CDS=null;renderCostD(true);$('dCostD').showModal()}
 /* Seçili kayıtların (sipariş/satış) maliyetini parça parça toplar. srcs: [{parts,qty,price}] */
-function costAgg(srcs,sn,anim,title){
+function costAgg(srcs,sn,anim,title,ext){
   const r0=rates(),K=[['el','Elektrik'],['wear','Yazıcı aşınması'],['maint','Bakım ve temizlik'],['lab','İşçilik ve paketleme']];
   const P=new Map(),A={fil:0,fail:0,H:0,G:0,el:0,wear:0,maint:0,lab:0,cost:0};let sets=0,sold=0;
   srcs.forEach(s=>{sets+=s.qty;sold+=s.price;let c=null;try{c=costOfParts(s.parts)}catch(e){}if(!c)return;
@@ -9127,11 +9146,12 @@ function costAgg(srcs,sn,anim,title){
       <div class="cd-rows">${[...a.lines.values()].map(L=>`<div class="cd-r"><span>${swatch(L.nm)}${esc(L.nm)}${L.ser?` <small>${esc(L.ser)}</small>`:''}<small> · ${fmtG(L.g)} × ${tl(L.kg)}/kg</small></span><b>${tl(L.cost)}</b></div>`).join('')}
         ${K.map(([k,l],j)=>`<div class="cd-r mute"><span>${l}<small> · ${a.hrs?hm(a.hrs):'0'} × ${tl(a.rate[j])}/sa</small></span><b>${tl(a.ex[j])}</b></div>`).join('')}
         <div class="cd-r mute"><span>Hata payı<small> · filamentin %${nf.format(a.failP)}</small></span><b>${tl(a.fail)}</b></div></div></section>`).join(''):'<p class="help">Seçili sipariş yok. Yukarıdan en az birini işaretle.</p>';
-  const prof=sold-A.cost,row=(l,v,sub,cls)=>`<div class="cd-r${cls?' '+cls:''}"><span>${l}${sub?`<small> · ${sub}</small>`:''}</span><b>${tl(v)}</b></div>`;
-  const sum=list.length?`<section class="cd-sum"><h3>${title||`${nf.format(sets)} set`} · gider dökümü</h3>
-      ${row('Filament',A.fil,`toplam ${fmtG(A.G)}`)}${K.map(([k,l])=>row(l,A[k],`${hm(A.H)}`)).join('')}${row('Hata payı',A.fail)}
-      <hr>${row(multi?'Toplam maliyet':'Maliyet',A.cost,`${fmtG(A.G)} · ${hm(A.H)} baskı`,'big')}${multi?row(`${srcs.length>1?'Set başı ortalama':'1 adet'}`,A.cost/sets,''):''}
-      ${sold?row(multi?'Satış':'Fiyat',sold):''}${sold?`<div class="cd-r ${prof<0?'neg':'win'}"><span>Kâr<small> · maliyet üzerine %${A.cost>0?nf.format(Math.round(prof/A.cost*100)):0}</small></span><b>${prof<0?'−':''}${tl(Math.abs(prof))}</b></div>`:''}</section>`:'';
+  const EXT=(ext||[]).reduce((a,x)=>a+(+x.amt||0),0),TC=A.cost+EXT;
+  const prof=sold-TC,row=(l,v,sub,cls)=>`<div class="cd-r${cls?' '+cls:''}"><span>${l}${sub?`<small> · ${sub}</small>`:''}</span><b>${tl(v)}</b></div>`;
+  const sum=list.length||EXT?`<section class="cd-sum"><h3>${title||`${nf.format(sets)} set`} · gider dökümü</h3>
+      ${row('Filament',A.fil,`toplam ${fmtG(A.G)}`)}${K.map(([k,l])=>row(l,A[k],`${hm(A.H)}`)).join('')}${row('Hata payı',A.fail)}${EXT?row('Ek maliyetler',EXT,`${ext.length} kayıt · aşağıda`,'ext'):''}
+      <hr>${row(multi||EXT?'Toplam maliyet':'Maliyet',TC,`${fmtG(A.G)} · ${hm(A.H)} baskı`,'big')}${multi?row(`${srcs.length>1?'Set başı ortalama':'1 adet'}`,TC/sets,''):''}
+      ${sold?row(multi?'Satış':'Fiyat',sold):''}${sold?`<div class="cd-r ${prof<0?'neg':'win'}"><span>Kâr<small> · maliyet üzerine %${TC>0?nf.format(Math.round(prof/TC*100)):0}</small></span><b>${prof<0?'−':''}${tl(Math.abs(prof))}</b></div>`:''}</section>`:'';
   return `<div class="cd-g">${parts}</div>${sum}`}
 /* Kayıt seçici: items [{id,on,amount,qty,unit,date,st,stc,title}] · q: hızlı seçim özniteliği */
 function costPick(items,attr,qAttr,extra,anim){const sel=items.filter(x=>x.on),n=sel.length,mode=n===items.length?'all':items.filter(x=>x.stc==='done').length&&sel.every(x=>x.stc==='done')&&items.filter(x=>x.stc==='done').every(x=>x.on)?'done':items.filter(x=>x.stc==='open').length&&sel.every(x=>x.stc==='open')&&items.filter(x=>x.stc==='open').every(x=>x.on)?'open':n===1&&items[items.length-1].on?'last':'';
@@ -9162,7 +9182,28 @@ function ccCostHTML(c,anim){
   const srcs=sel.map(x=>{const r=x.o||x.x;return{parts:prodPartsOf(r),qty:+r.qty||1,price:c.free?0:priceOf(x)}}),sets=srcs.reduce((a,x)=>a+x.qty,0);
   const PI=L.map(x=>{const r=x.o||x.x;return{id:x.k,on:CCS.has(x.k),amount:priceOf(x),qty:+r.qty||1,unit:'adet',date:x.d?fmtDay(x.d):'',title:x.t,st:x.o?(x.o.status==='done'?'Teslim edildi':'Bekliyor'):'Satış',stc:x.o?(x.o.status==='done'?'done':'open'):'sale'}});CCPI=PI;
   const pick=costPick(PI,'data-ccr','data-ccq',x=>`<button type="button" class="ps-open" data-ccopen="${esc(x.id)}" title="Bu siparişi tek başına aç">Aç ›</button>`,anim);
-  return `<div class="ccwrap">${pick}${costAgg(srcs,p=>p.name,anim,`${sel.length===L.length?'Bütün siparişler':`${sel.length} kayıt`} · ${nf.format(sets)} adet`)}</div>`}
+  const ext=extOf(c.name).filter(e=>!e.oid||CCS.has('o:'+e.oid)).map(e=>({amt:+e.amt||0}));
+  return `<div class="ccwrap">${L.length>1?pick:''}${costAgg(srcs,p=>p.name,anim,`${sel.length===L.length?(L.length>1?'Bütün siparişler':'Sipariş'):`${sel.length} kayıt`} · ${nf.format(sets)} adet`,ext)}${extHTML(c,anim)}</div>`}
+/* ---------- Müşteri ek maliyetleri: son anda değişen filament, ek ürün, düzeltme… (masraf olarak kaydedilir, müşterinin maliyetine girer) ---------- */
+const EXTK={fil:['🧵','Filament'],urun:['📦','Ek ürün'],duz:['🛠️','İşçilik / düzeltme'],diger:['🏷️','Diğer']};let EXTSEL='fil';
+function extOf(name){const k=lc(name||'');return mine('expenses').filter(e=>e.ek&&lc(e.cust||'')===k).sort((a,b)=>(a.date||'')<(b.date||'')?1:(a.date||'')>(b.date||'')?-1:(b.t||0)-(a.t||0))}
+function extHTML(c,anim){
+  const L=extOf(c.name),os=cdOrders(c).map(o=>S.orders.find(x=>x.id===o.id)||o),tot=L.reduce((a,e)=>a+(+e.amt||0),0),t=todayISO();
+  return `<section class="cext${anim?' anim':''}"><div class="ext-h"><div><span class="ps-k">Ek maliyetler</span><b>${L.length?`${L.length} kayıt · ${tl(tot)}`:'Henüz yok'}</b></div><small>Son anda değişen filament, ek ürün ya da düzeltme gibi beklenmeyen giderler. Masraflar'a da yazılır.</small></div>
+    ${L.length?`<div class="ext-l">${L.map((e,i)=>{const K=EXTK[e.ek]||EXTK.diger,o=e.oid&&os.find(x=>x.id===e.oid);return `<div class="ext-r" style="--i:${i}"><span class="ext-i">${K[0]}</span><span class="ext-n"><b>${esc(e.desc||K[1])}</b><small>${fmtDay(e.date)} · ${K[1]}${o?` · ${esc(ordTitle(o))}`:' · müşteri geneli'}</small></span><b class="ext-a">${tl(+e.amt||0)}</b><button type="button" class="cf-rel" data-extdel="${e.id}" title="Sil" aria-label="Ek maliyeti sil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}).join('')}</div>`:''}
+    <div class="ext-f"><div class="ext-k" role="group" aria-label="Tür">${Object.entries(EXTK).map(([k,v])=>`<button type="button" data-extk="${k}" aria-pressed="${k===EXTSEL}">${v[0]} ${v[1]}</button>`).join('')}</div>
+      <div class="ext-g"><label><span>Açıklama</span><input id="extD" data-nodirty placeholder="ör. logo yanlış renkte basıldı, yeniden basım"></label>
+      <label><span>Tutar</span><span class="cf-gi"><input id="extA" data-nodirty inputmode="decimal" placeholder="0"><em>₺</em></span></label>
+      <label><span>Sipariş</span><select id="extO" data-nodirty><option value="">Müşteri geneli</option>${os.map(o=>`<option value="${o.id}">${esc(ordTitle(o))} · ${o.status==='done'?'teslim edildi':'bekliyor'}</option>`).join('')}</select></label>
+      <label><span>Tarih</span><input id="extT" data-nodirty type="date" value="${t}" max="${t}"></label></div>
+      <div class="ext-b"><button type="button" class="btn primary" data-extadd>Ek maliyet ekle</button></div></div></section>`}
+function extClick(e){
+  const k=e.target.closest('[data-extk]');if(k){EXTSEL=k.dataset.extk;k.parentElement.querySelectorAll('[data-extk]').forEach(b=>b.setAttribute('aria-pressed',b===k));return true}
+  if(e.target.closest('[data-extadd]')){const a=num($('extA').value),d=$('extD').value.trim(),dt=validDate($('extT').value)||todayISO(),oid=$('extO').value;
+    if(!(a>0)){payWarn($('extA'),'Tutarı yaz, ör. 250');return true}
+    const rec={id:uid(),acc:ACC,cat:'Ek maliyet',ek:EXTSEL,desc:d||EXTK[EXTSEL][1],amt:r2(a),date:dt,cust:CUR.name,...(oid?{oid}:{}),t:Date.now()};put('expenses',rec);cpRefresh();toastUndo(`✓ ${tl(a)} ek maliyet eklendi · ${CUR.name}`,()=>{remove('expenses',rec.id);cpRefresh()});return true}
+  const dl=e.target.closest('[data-extdel]');if(dl){const x=S.expenses.find(y=>y.id===dl.dataset.extdel);if(!x)return true;remove('expenses',x.id);cpRefresh();toastUndo(`${tl(+x.amt||0)} ek maliyet silindi`,()=>{put('expenses',x);cpRefresh()});return true}
+  return false}
 $('dCostD').addEventListener('change',e=>{const t=e.target.closest('[data-cdr]');if(!t||!CDS)return;if(t.checked)CDS.add(t.dataset.cdr);else CDS.delete(t.dataset.cdr);const sc=$('dCostD').scrollTop;renderCostD(false);$('dCostD').scrollTop=sc});
 $('dCostD').addEventListener('click',e=>{if(e.target===$('dCostD')||e.target.closest('[data-cdclose]')){$('dCostD').close();return}
   const q2=e.target.closest('[data-cdq2]');if(q2){CDS=pickQuick(CDPI,q2.dataset.cdq2);const sc=$('dCostD').scrollTop;renderCostD(false);$('dCostD').scrollTop=sc;return}
@@ -10428,6 +10469,7 @@ function lkOpts(sel,gk){const O=lkOrders(),op=O.filter(o=>o.status!=='done'),dn=
   const opt=o=>`<option value="${o.id}"${o.id===sel?' selected':''}>${esc(lkOrdLbl(o))}${U.has(o.id)?' · bu rengi kullanıyor':''}</option>`;
   return `<option value="">Genel stok</option>${op.length?`<optgroup label="Bekleyen siparişler">${srt(op).map(opt).join('')}</optgroup>`:''}${dn.length?`<optgroup label="Teslim edilenler">${srt(dn).map(opt).join('')}</optgroup>`:''}`}
 function exLinkTag(e){
+  if(e.ek&&e.cust)return `<span class="exlk on" title="Müşteri ek maliyeti"><span>👤 ${esc(e.cust)}</span></span>`;
   if(!e.grp||(e.cat||'')!=='Filament')return '';const ms=invOf('move').filter(m=>m.grp===e.grp&&m.reason==='buy');if(!ms.length)return '';
   const cs=[...new Set(ms.filter(m=>m.oid).map(m=>(S.orders.find(o=>o.id===m.oid)||{}).cust||'Müşterisiz'))];
   return cs.length?`<button type="button" class="exlk on" data-exlink="${esc(e.grp)}" title="Siparişe bağlı · değiştir">${cs.slice(0,2).map(c=>`<span>${esc(c)}</span>`).join('')}${cs.length>2?`<span>+${cs.length-2}</span>`:''}${ms.some(m=>!m.oid)?'<em>+ stok</em>':''}</button>`
