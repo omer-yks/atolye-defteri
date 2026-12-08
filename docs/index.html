@@ -2314,18 +2314,18 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 .gf-s kbd{font:700 .7rem var(--f-body,sans-serif);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute);background:var(--surface)}
 .gf-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:8px}
 .gf-l>.gf-empty{grid-column:1/-1}
-.gfc{display:grid;grid-template-rows:1fr auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s;animation:fadeUp .35s both;animation-delay:calc(var(--i)*45ms)}
-.gfc:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 10px 24px rgba(20,30,50,.07);transform:translateY(-1px)}
+.gfc{display:grid;grid-template-rows:1fr auto;border:1px solid color-mix(in srgb,var(--fc,var(--line)) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--fc,var(--soft)) 16%,var(--surface));overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s;animation:fadeUp .35s both;animation-delay:calc(var(--i)*45ms)}
+.gfc:hover{border-color:color-mix(in srgb,var(--fc,var(--accent)) 80%,var(--line));box-shadow:0 10px 24px color-mix(in srgb,var(--fc,#000) 30%,transparent);transform:translateY(-1px)}
 .gfc-b{display:grid;gap:12px;align-content:start;border:0;background:none;padding:16px 16px 14px;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
 .gfc-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
 .gfc-n{min-width:0;display:grid;gap:2px}.gfc-n b{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gfc-n small{color:var(--mute);font-size:.78rem}
 .gfc-d{color:var(--mute);font-size:.76rem;white-space:nowrap;align-self:start;margin-top:3px}
-.gfc-cl{display:flex;align-items:center;gap:8px;min-width:0;font-size:.82rem;color:var(--ink)}.gfc-cl .sws{display:flex;flex:none}.gfc-cl .sws .swt+.swt{margin-left:-5px;box-shadow:0 0 0 2px var(--surface)}.gfc-cl>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfc-cl{display:flex;align-items:center;gap:8px;min-width:0;font-size:.82rem;color:var(--ink)}.gfc-cl .sws{display:flex;flex:none}.gfc-cl .sws .swt+.swt{margin-left:-5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--fc,var(--soft)) 16%,var(--surface))}.gfc-cl>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gfc-cl .mt{color:var(--mute)}
-.gfc-nt{font-size:.78rem;color:var(--mute);background:var(--soft);border-radius:8px;padding:6px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gfc-f{display:flex;align-items:center;gap:6px;padding:10px 12px 10px 16px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--surface))}
+.gfc-nt{font-size:.78rem;color:var(--mute);background:color-mix(in srgb,var(--surface) 75%,transparent);border-radius:8px;padding:6px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfc-f{display:flex;align-items:center;gap:6px;padding:10px 12px 10px 16px;border-top:1px solid color-mix(in srgb,var(--fc,var(--line)) 35%,var(--line));background:color-mix(in srgb,var(--fc,var(--soft)) 28%,var(--surface))}
 .gfc-m{display:grid;margin-right:auto;line-height:1.2}.gfc-m small{font-size:.7rem;color:var(--mute)}.gfc-m b{font-variant-numeric:tabular-nums;font-size:.92rem}
-.gfc-a{border:0;background:transparent;border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;font-weight:700;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.gfc-a:hover{background:var(--soft);color:var(--ink)}
+.gfc-a{border:0;background:transparent;border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;font-weight:700;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.gfc-a:hover{background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--ink)}
 .gfc-a.pri{color:var(--accent)}.gfc-a.pri:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .gfr{border-radius:14px;transition:background .25s}
 .gfr+.gfr{border-top:1px solid var(--line)}.gfr.open,.gfr.open+.gfr{border-top-color:transparent}
@@ -4109,14 +4109,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.02-1796751715"></script>
+<script src="shim.js?v=3.03-1796751984"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.02',VERDATE='6 Aralık 2026';
+const VERSION='3.03',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.03',['Firma kartlarının zemini firmanın kendi renginin açık tonu; firmalar birbirinden daha kolay ayrılıyor']],
   ['3.02',['Kütüphane → set açılınca ürünler sadeleşti: her ürünün üstünde görseli (yüklediğin model ya da renkli çizim), kısa adı (Kurumsal Set yazmadan), renk · gram · süre tek satırda; altta fiyat, kâr ve maliyet küçük','Set başlığındaki harf kutuları yerine ürün görselleri']],
   ['3.01',['Altın daha açık ve parlak: renk noktaları açık sarıdan koyu sarıya geçişli (gümüş, bronz, bakır da geçişli); 3D boyamada altın daha açık, parlaması açık sarı']],
   ['3.00',['Kütüphane → Firmalar sadeleşti: her firma ayrı bir kart (ad, sipariş/set, son tarih, renkler, önemli not, set maliyeti); karta dokununca firma detayı açılır, altta ＋ Sipariş']],
@@ -9353,7 +9354,7 @@ const FOPEN={},FQ={},FADD={};
 function grpFirmsHTML(g){
   const all=grpFirms(g),q=lc(FQ[g.id]||'').trim(),L=q?all.filter(f=>q.split(/\s+/).every(w=>f.hay.includes(w))):all,op=FOPEN[g.id];
   const row=(f,i)=>{const meta=[f.nO?`${f.nO} sipariş`:'',f.nS?`${f.nS} satış`:'',f.n?`${nf.format(f.sets)} set`:'henüz sipariş yok'].filter(Boolean).join(' · '),cn=f.cols.slice(0,4);
-    return `<div class="gfc" data-fk="${esc(f.key)}" style="--i:${i}"><button type="button" class="gfc-b" data-fdet="${esc(f.key)}" aria-label="${esc(f.name)} firmasını aç">
+    return `<div class="gfc" data-fk="${esc(f.key)}" style="--i:${i};--fc:${firmCol(f.name)}"><button type="button" class="gfc-b" data-fdet="${esc(f.key)}" aria-label="${esc(f.name)} firmasını aç">
       <span class="gfc-top"><span class="fav" style="background:${firmCol(f.name)}">${esc(firmIni(f.name))}</span><span class="gfc-n"><b>${esc(f.name)}</b><small>${meta}</small></span><span class="gfc-d">${f.last?fmtDay(f.last):''}</span></span>
       <span class="gfc-cl">${cn.length?`<span class="sws">${cn.map(c=>swatch(c.n)).join('')}</span><span>${cn.map(c=>esc(c.n)).join(' · ')}${f.cols.length>4?` +${f.cols.length-4}`:''}</span>`:'<span class="mt">renk yok</span>'}</span>
       ${f.notes[0]?`<span class="gfc-nt">${esc(f.notes[0].t)}</span>`:''}</button>
