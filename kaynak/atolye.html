@@ -2882,6 +2882,13 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 .dlg-f .l{display:flex;gap:8px;flex-wrap:wrap}
 .dlg-f .r{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
 .deliver{grid-column:1 / -1;background:var(--ok-bg);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
+.deliver .dv-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.deliver .dv-h>b{font-size:.92rem}.deliver .dv-h span{font-size:.82rem;color:var(--mute)}.deliver .dv-h b{color:var(--ink)}.deliver .dv-h em.ok{font-style:normal;color:var(--ok);font-weight:700}
+.dv-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dv-ch label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.dv-ch label span{display:grid;line-height:1.3}.dv-ch label b{font-size:.86rem;color:var(--ink)}.dv-ch label small{font-size:.74rem;color:var(--mute);font-weight:500}
+.dv-ch label:has(input:checked){border-color:var(--ok);box-shadow:0 4px 14px color-mix(in srgb,var(--ok) 18%,transparent)}
+.dv-ch input{margin-top:2px}
+@media (max-width:520px){.dv-ch{grid-template-columns:1fr}}
 .deliver label{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--ink)}
 .deliver input{width:18px;height:18px;accent-color:var(--ok)}
 .err{grid-column:1 / -1;color:var(--late);font-size:.85rem;margin:0}
@@ -3329,7 +3336,11 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       <div class="libhint" id="oLib" hidden></div>
       <span id="oMixHome" hidden></span><div class="mix" id="oMix" hidden></div>
       <div class="deliver" id="oDeliver" hidden>
-        <label id="oRestRow"><input type="checkbox" id="oRest" checked><span id="oRestTxt">Kalan tutar tahsil edildi</span></label>
+        <div class="dv-h"><b>Teslim</b><span id="oDvPaid"></span></div>
+        <div class="dv-ch" id="oRestRow" role="radiogroup" aria-label="Kalan ödeme">
+          <label><input type="radio" name="oRestR" id="oRestNo" value="0" checked><span><b>Henüz ödenmedi</b><small>kalan tutar alacak olarak kalır</small></span></label>
+          <label><input type="radio" name="oRestR" id="oRest" value="1"><span><b id="oRestTxt">Kalanı şimdi aldım</b><small>bugünün kazancına yazılır</small></span></label>
+        </div>
         <button type="button" class="btn primary" id="oDeliverOk">Teslimi kaydet</button>
       </div>
       <p class="err" id="oErr" hidden></p>
@@ -3895,8 +3906,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.66',VERDATE='6 Aralık 2026';
+const VERSION='2.67',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.67',['Teslimde kalan ödeme artık kendiliğinden alınmış sayılmıyor: “Henüz ödenmedi” ya da “Kalanı şimdi aldım” seçilir, varsayılan ödenmedi','Teslim ekranında önceden alınan ödeme ve kalan görünür; teslimden önce alınan ödemeler Ödeme sekmesinden girilir']],
   ['2.66',['Depo eksiye düşebiliyor: stok girmeden kullanılan filament kırmızı “−10 kg · stok girilmedi” olarak görünür','Stok girince üstüne eklenir (−10 kg + 13 kg = 3 kg); marka, seri ve toplamlar da net gösterilir','Depo özetinde eksi varsa “Eksi stok” kartı çıkar']],
   ['2.65',['Yazdırma geçmişi sıfırlanabiliyor: sıfırlama anından önceki yazıcı kayıtları gizlenir']],
   ['2.64',['Siparişe bağlarken sipariş artık yazdıkça süzülen listeden seçiliyor; müşteri müşteri gruplu, teslim edilmiş eski siparişler de var','Hesap düzeltildi: müşterinin maliyetine alım tutarı değil, baskıda kullanılan filament ve bakım girer; bağlı alım iki kez sayılmaz']],
@@ -5131,8 +5143,10 @@ $('fOrder').addEventListener('submit',e=>{e.preventDefault();const o=readOrder()
 $('oDeliverBtn').addEventListener('click',()=>{
   const o=readOrder();if(!o)return;
   const rest=(+o.price||0)-paidOf(o);
-  $('oRest').checked=true;$('oRestRow').hidden=rest<=0.009;
-  $('oRestTxt').textContent=`Kalan ${tl(rest)} tahsil edildi`;
+  const paid=paidOf(o),pr=+o.price||0;
+  $('oRestNo').checked=true;$('oRest').checked=false;$('oRestRow').hidden=rest<=0.009;
+  $('oRestTxt').textContent=`Kalan ${tl(rest)} şimdi alındı`;
+  $('oDvPaid').innerHTML=!pr?'fiyat girilmemiş':rest<=0.009?'<em class="ok">✓ ödemenin tamamı alındı</em>':paid>0?`önceden <b>${tl(paid)}</b> alındı · <b>${tl(rest)}</b> kaldı`:`henüz ödeme yok · <b>${tl(rest)}</b>`;
   $('oDeliver').hidden=false;$('oDeliverOk').focus();
 });
 $('oDeliverOk').addEventListener('click',()=>{
@@ -7051,7 +7065,7 @@ function normAct(r){
   }else if(tur==='teslim'){
     const os=mine('orders').filter(o=>o.status!=='done'&&custMatch(o,r.musteri)).sort((x,y)=>(x.due||'9999')<(y.due||'9999')?-1:1);
     if(S_(r.musteri)&&!os.length)a.note=`${S_(r.musteri)} adına açık sipariş bulamadım.`;
-    a.v={siparis:os[0]?os[0].id:'',kalan:true};
+    a.v={siparis:os[0]?os[0].id:'',kalan:false};
   }else if(tur==='masraf'){
     const k=ECATS.find(c=>asc(c)===asc(r.kategori))||'Diğer';a.v={ne:S_(r.ne),kategori:k,tutar:N_(+r.tutar>0?r.tutar:''),tarih:validDate(r.tarih)||t,aciklama:S_(r.aciklama)};
   }else if(tur==='baski_duzenle'){
