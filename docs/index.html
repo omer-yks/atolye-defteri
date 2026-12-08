@@ -2095,6 +2095,13 @@ kbd{display:inline-block;font:600 .78rem/1.2 var(--f-body);padding:2px 6px;borde
 .fch{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:.76rem;white-space:nowrap}.fch .swt{width:16px;height:16px}.fch small{color:var(--mute)}.fch em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}.fch.more{padding:3px 10px;color:var(--mute)}
 .col{display:grid;gap:10px}.col-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.col-h small{color:var(--mute);font-size:.8rem}
 .col-c{display:grid;gap:8px;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;animation:fadeUp .4s both;animation-delay:calc(var(--i)*50ms)}
+.col-c.st-done{--sc:#2FAE66;background:color-mix(in srgb,#2FAE66 11%,var(--surface));border-color:color-mix(in srgb,#2FAE66 35%,var(--line))}
+.col-c.st-part{--sc:#E0A100;background:color-mix(in srgb,#F5B800 14%,var(--surface));border-color:color-mix(in srgb,#E0A100 40%,var(--line))}
+.col-c.st-none{--sc:#D64545;background:color-mix(in srgb,#E5484D 10%,var(--surface));border-color:color-mix(in srgb,#D64545 35%,var(--line))}
+.col-c[class*="st-"] .col-bar i{background:var(--sc)}.col-c[class*="st-"] .col-bar{background:color-mix(in srgb,var(--sc) 14%,var(--surface))}
+.col-c[class*="st-"]{box-shadow:inset 4px 0 0 var(--sc)}
+.col-c[class*="st-"]:hover{border-color:var(--sc);box-shadow:inset 4px 0 0 var(--sc),0 10px 24px color-mix(in srgb,var(--sc) 18%,transparent)}
+.col-c.st-none .cdord-f .chip{background:color-mix(in srgb,#E5484D 16%,var(--surface));color:#C0392B}
 .col-c:hover{border-color:var(--accent);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 14%,transparent);transform:translateY(-1px)}
 .col-ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.col-no{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-radius:999px;padding:3px 9px}.col-go{font-size:.8rem;font-weight:700;color:var(--accent)}
 .col-sub{font-size:.76rem;color:var(--mute)}
@@ -3987,14 +3994,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.85-1796735603"></script>
+<script src="shim.js?v=2.86-1796736595"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.85',VERDATE='6 Aralık 2026';
+const VERSION='2.86',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.86',['Müşteri → Üretim listesinde kartlar duruma göre renkli: üretildi yeşil, üretimde sarı, başlanmadı kırmızı (Ödeme listesinde de ödendi/kısmen/ödenmedi)']],
   ['2.85',['Müşteri penceresinde “Bilgiler” artık müşterinin genel bilgi ekranı (ilk sekme, açılışta seçili); sipariş düzenleme penceresine atmıyor','Tek siparişli müşteride de Üretim ve Ödeme önce sipariş kartını gösteriyor']],
   ['2.84',['Müşteri → Üretim/Ödeme: birden çok siparişte önce liste (Sipariş 1, 2, 3 · parça parça ilerleme, kullanılan filament); dokunduğun sipariş açılır','Müşteri bilgilerinde her siparişte üretildi mi ve hangi filamentle üretildiği','Müşteri özeti: Toplam satış · Toplam maliyet · Kazanç · Alacak']],
   ['2.83',['Firma detayında “Bu projede kullanılan filamentler”: renk renk toplam gram, filament maliyeti ve hangi parçada kullanıldığı']],
@@ -8569,7 +8577,8 @@ function cdOrdList(c,tab){
     const body=tab==='prod'?`<div class="col-pp">${S_.P.map(x=>`<div class="col-p"><span>${esc(x.p.name)}</span><span class="col-bar"><i style="width:${x.t?(x.d/x.t*100).toFixed(1):0}%"></i></span><b>${nf.format(x.d)}/${nf.format(x.t)}</b></div>`).join('')||'<small class="mt">Parça bilgisi yok</small>'}</div>
       <div class="cdord-f">${S_.st==='done'?'<span class="chip ok">Üretildi</span>':S_.st==='part'?'<span class="chip today">Üretimde</span>':'<span class="chip">Henüz üretilmedi</span>'}<span class="cdord-fl">${(S_.used.length?S_.used:S_.plan).slice(0,8).map(y=>filChip(y.c,y.want,y.g)).join('')}</span><small>${S_.used.length?'kullanılan':'planlanan'}</small></div>`
       :`<div class="col-pay"><span>Fiyat <b>${tl(pr)}</b></span><span>Alınan <b>${tl(pd)}</b></span><span>Kalan <b style="color:${pr-pd>0.009?'var(--late)':'var(--ok)'}">${tl(Math.max(0,pr-pd))}</b></span><span class="col-bar"><i style="width:${pr?Math.min(100,pd/pr*100).toFixed(1):0}%;background:var(--ok)"></i></span></div>`;
-    return `<button type="button" class="col-c" data-colo="${o.id}" style="--i:${i}">${head}${body}</button>`}).join('')}</div>`}
+    const st=tab==='prod'?S_.st:(pr&&pd>=pr-0.009?'done':pd>0?'part':'none');
+    return `<button type="button" class="col-c st-${st}" data-colo="${o.id}" style="--i:${i}">${head}${body}</button>`}).join('')}</div>`}
 function cdOrders(c){return c.orders.slice().sort((a,b)=>(a.status==='done')-(b.status==='done')||((a.created||'')<(b.created||'')?1:-1))}
 /* Müşteri sekmeleri: siparişlerden/satışlardan biri seçilir; sipariş penceresindeki ekranın aynısı, düzenlenebilir */
 let CDSEL=null,CPFAIL=null;
