@@ -1648,9 +1648,6 @@ table:has(.exb){min-width:560px}
 .cdsel.one{display:flex;align-items:baseline;gap:10px;overflow:visible}.cdsel.one b{font-size:1rem}
 .cdview{display:grid;gap:10px;animation:fadeUp .3s both}
 .cmixslot{grid-column:1 / -1}.cmixslot .mix{margin:0}
-.mper{display:inline-flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1px 4px;font-size:.8rem}
-.mper button{width:24px;height:24px;border:0;background:transparent;border-radius:7px;font-weight:700;color:var(--mute)}.mper button:hover{background:var(--soft);color:var(--ink)}
-.mper b{min-width:18px;text-align:center;font-weight:700}.mper small{color:var(--mute);margin:0 4px 0 2px}
 .mpnew select{width:100%;appearance:none;border:1.5px dashed var(--line-2);background:transparent;color:var(--accent);border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
 .mpnew select:hover{border-color:var(--accent)}
 .cdpin{display:inline-flex;align-items:center;gap:4px;font-weight:700}.cdpin input{width:110px;text-align:right;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;border-radius:8px;padding:5px 8px;font:inherit;font-weight:700}
@@ -3920,14 +3917,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.69-1796726482"></script>
+<script src="shim.js?v=2.70-1796726939"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.69',VERDATE='6 Aralık 2026';
+const VERSION='2.70',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.70',['Hareketler, Depo stok dağılımı, müşteri sıralaması ve filament kaynağı seçicilerindeki üst üste binen düğmeler düzeltildi']],
   ['2.69',['Siparişte “Başlangıç” tarihi: üretim, başlangıç ile teslim arasına yazılır; bu aralık dışındaki üretim ve baskı kayıtları bu günlere eşit dağıtılır (masraf da o günlere düşer)','Teslim tarihi geçmişteyse teslim ekranında o gün hazır gelir','Sipariş alındı tarihi başlangıçtan sonra olamaz, kendiliğinden düzeltilir']],
   ['2.68',['Geçmişe dönük sipariş: “Sipariş alındı” tarihi seçilebiliyor','Teslimde teslim tarihi seçiliyor (ör. Ekim); kalan ödeme o tarihe yazılır, bugün girilen ödeme ve üretim kayıtları da o tarihe taşınabilir','Teslim edilmiş siparişin teslim tarihi sonradan düzeltilebiliyor; o günkü ödeme ve üretim kayıtları da birlikte taşınır']],
   ['2.67',['Teslimde kalan ödeme artık kendiliğinden alınmış sayılmıyor: “Henüz ödenmedi” ya da “Kalanı şimdi aldım” seçilir, varsayılan ödenmedi','Teslim ekranında önceden alınan ödeme ve kalan görünür; teslimden önce alınan ödemeler Ödeme sekmesinden girilir']],
