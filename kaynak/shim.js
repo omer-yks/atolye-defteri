@@ -178,7 +178,9 @@ sample.json=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await t
 sample.web=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await toContents(input,null,A);
   const t=unmask(await gem(C,{stream:false,signal:opts.signal,A,web:true,temp:0.1}),A);
   if(!opts.json)return{text:t};const m=/```(?:json)?\s*([\s\S]*?)```/.exec(t),raw=m?m[1]:((/[\[{][\s\S]*[\]}]/.exec(t)||[])[0]||'');
-  try{return JSON.parse(raw)}catch(e){throw err('bad_json','Sayfadaki bilgiler okunamadı')}};
+  try{return JSON.parse(raw)}catch(e){}
+  const fix=raw.replace(/(\d)\.(\d{3})(?=[,.]\d|\D)/g,'$1$2').replace(/(\d),(\d{1,2})(?!\d)/g,'$1.$2').replace(/,\s*([}\]])/g,'$1').replace(/[“”]/g,'"');
+  try{return JSON.parse(fix)}catch(e){throw err('bad_json','Sayfadaki bilgiler okunamadı')}};
 sample.limits=async()=>({maxInputBytes:4e6,images:{maxCount:8,maxBytes:7e6,types:['image/png','image/jpeg','image/webp']},modelTiers:['quick','default','complex']});
 /* ---------- Sesle yazma: mikrofon kaydı → Gemini ile yazıya dökme (Brave ve masaüstü uygulamasında da çalışır) ---------- */
 async function toWav(blob){

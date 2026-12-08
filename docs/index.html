@@ -3953,14 +3953,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.79-1796729921"></script>
+<script src="shim.js?v=2.80-1796730218"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.79',VERDATE='6 Aralık 2026';
+const VERSION='2.80',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.80',['Fiyat kontrolü Shopify mağazalarında (ör. Porima) ürün listesini doğrudan okuyor: türüne göre (Eco / +Spool) son satış fiyatı, eski fiyat ve stok durumu kesin gelir; fiyat listendeki adlarla kelime kelime eşleşir','Diğer sitelerde Gemini ile okuma sürüyor; virgüllü fiyatlar artık okunabiliyor']],
   ['2.79',['Boyama artık kendiliğinden kaydediliyor: boyarken birkaç saniyede bir ve pencereyi kapatınca; üstte “✓ Kaydedildi” görünür. Yalnızca Vazgeç değişiklikleri bırakır (sorarak)']],
   ['2.78',['Asistan pencereyi kapatınca da çalışmaya devam ediyor: altta “Asistan çalışıyor” görünür, bitince “Asistan cevapladı” der, dokununca açılır','Asistan çalışırken uygulama yeni sürüm için kendini yenilemez (işlem yarıda kesilmez)']],
   ['2.77',['Siparişte bir parçadan farklı renk/filamentle ikinci parti: parçanın yanında “＋ Çeşit” (ör. 30 Smart PLA sarı logo + 30 EcoSilk altın logo); her çeşidin adedi, filamenti, maliyeti ve üretimi ayrı']],
@@ -7682,7 +7683,7 @@ async function askSend(text){
   const sample=await askSample();
   if(!sample){ASK.msgs.push({r:'a',t:'Yapay zekâ kullanılamıyor. Ayarlar > Yapay zekâ bölümünden Gemini anahtarını gir; Bugün ve Notlar sekmeleri yine kullanılabilir.',acts:[],err:true});askSave();askRender(true);return}
   const urls=(text.match(/https?:\/\/[^\s<>"')]+/gi)||[]).slice(0,4);
-  if(urls.length&&sample.web&&(/fiyat|filament|kontrol|karşılaştır|güncel|liste/i.test(text)||urls.length===text.split(/\s+/).length)){await priceCheck(text,urls,sample);return}
+  if(urls.length&&(/fiyat|filament|kontrol|karşılaştır|güncel|liste/i.test(text)||urls.length===text.split(/\s+/).length)){await priceCheck(text,urls,sample);return}
   ASK.busy=true;ASK.live='';const ctl=new AbortController();ASK.ctl=ctl;askRender(true);paintComposer();
   try{
     const r=await sample(askTurns(text),{cache:false,signal:ctl.signal,modelTier:'default',web:urls.length>0,onText:({text})=>{ASK.live=askVisible(text);paintLive()}});
@@ -7781,6 +7782,28 @@ function askWelcome(){
 }
 /* ---------- Asistan: linkten filament fiyatı kontrolü ---------- */
 function pcMine(){return prices().map(p=>({id:p.id,brand:p.brand||'',line:p.series||p.fam||'',type:p.type||'',w:+p.w||1000,unit:+p.unit||0}))}
+/* Shopify mağazası (ör. porima3d.com): ürün listesi doğrudan okunur, tür (Eco / +Spool) ve son fiyat kesin gelir */
+const pcTok=s=>new Set(lc(String(s||'')).replace(/filamenti?/g,' ').replace(/[()+\/]/g,' ').split(/[\s\-_.,]+/).filter(w=>w&&w!=='porima'&&w!=='filament'));
+const pcSame=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+async function shopifyItems(url,mine){
+  const u=new URL(url),m=u.pathname.match(/\/collections\/([^/?#]+)/),pm=u.pathname.match(/\/products\/([^/?#]+)/);
+  let prods=[];
+  if(pm){const r=await fetch(`${u.origin}/products/${pm[1]}.json`);if(!r.ok)throw new Error('shop');prods=[(await r.json()).product]}
+  else{for(let pg=1;pg<=4;pg++){const r=await fetch(`${u.origin}${m?`/collections/${m[1]}`:''}/products.json?limit=250&page=${pg}`);if(!r.ok)throw new Error('shop');const j=await r.json();if(!j||!Array.isArray(j.products))throw new Error('shop');prods.push(...j.products);if(j.products.length<250)break}}
+  const kgOf=v=>{const t=[v.title,v.option1,v.option2,v.option3].join(' ');const k=/(\d+(?:[.,]\d+)?)\s*kg/i.exec(t);if(k)return Math.round(parseFloat(k[1].replace(',','.'))*1000);const g=/(\d{3,4})\s*g\b/i.exec(t);return g?+g[1]:(+v.grams||1000)};
+  const out=[];
+  prods.forEach(p=>{if(!p||/colorshift|renk geçiş/i.test(p.title||''))return;
+    const brand=p.vendor||'',base=String(p.title||'').replace(new RegExp('^'+brand.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*','i'),'').replace(/\s*filamenti?\s*$/i,'').trim();
+    const ti=(p.options||[]).findIndex(o=>/^tip$/i.test(o.name||''));
+    const groups=new Map();(p.variants||[]).forEach(v=>{const tip=ti>=0?String(v['option'+(ti+1)]||''):'';const w=kgOf(v),k=tip+'|'+w;(groups.get(k)||groups.set(k,[]).get(k)).push(v)});
+    groups.forEach((vs,k)=>{const[tip,w]=k.split('|');const eco=/eco/i.test(tip),line=tip?(eco&&!/^eco\b/i.test(base)?'Eco '+base:base):base;
+      const av=vs.filter(v=>v.available),pool=av.length?av:vs,cnt=new Map();pool.forEach(v=>cnt.set(v.price,(cnt.get(v.price)||0)+1));
+      const price=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||parseFloat(a[0])-parseFloat(b[0]))[0][0],ex=pool.find(v=>v.price===price);
+      const tk=pcTok(line),typ=([...tk].find(x=>/^(petg|abs|tpu|asa|pa|pc|hips)$/.test(x))||'pla').toUpperCase();
+      const mm=mine.filter(y=>lc(y.brand)===lc(brand)&&Math.abs(y.w-(+w))<60&&pcSame(pcTok(y.line),tk));
+      out.push({brand,line:line.replace(/\bpla\b/gi,'PLA'),type:typ,weight_g:+w,price_try:parseFloat(price),old_price_try:ex&&ex.compare_at_price?parseFloat(ex.compare_at_price):null,in_stock:av.length>0,name:`${p.title}${tip?' · '+tip:''}`,match:mm.length===1?mm[0].id:null})})});
+  return {page:document.title&&u.hostname,items:out,shop:true};
+}
 async function priceCheck(text,urls,sample){
   ASK.busy=true;ASK.live='Sayfayı açıp filamentleri okuyorum…';const ctl=new AbortController();ASK.ctl=ctl;askRender(true);paintComposer();
   const mine=pcMine();
@@ -7794,11 +7817,13 @@ Aynı seri farklı renklerde aynı fiyattaysa tek satır yaz. Uydurma; sayfada g
 Cevabı yalnızca şu biçimde, bir \`\`\`json bloğu içinde ver:
 {"page":"sayfa başlığı","items":[{"brand":"","line":"","type":"","weight_g":1000,"price_try":0,"old_price_try":null,"in_stock":null,"name":"","match":null}]}`;
   try{
-    const j=await sample.web(prompt,{json:true,signal:ctl.signal});
+    let j=null;try{j=await shopifyItems(urls[0],mine);if(!j.items.length)j=null}catch(e){j=null}
+    if(j){j.page=new URL(urls[0]).hostname}
+    else{if(!sample.web)throw Object.assign(new Error('Bu sayfayı okuyamıyorum'),{code:'no_web'});j=await sample.web(prompt,{json:true,signal:ctl.signal})}
     const items=(j&&Array.isArray(j.items)?j.items:[]).filter(x=>x&&+x.price_try>0).slice(0,60);
     const used=new Set(),rows=[],extra=[];
     items.forEach(x=>{let m=x.match&&mine.find(y=>y.id===x.match);
-      if(!m)m=mine.find(y=>lc(y.brand)===lc(x.brand||'')&&lc(y.line)===lc(x.line||'')&&Math.abs(y.w-(+x.weight_g||1000))<60);
+      if(!m&&!j.shop)m=mine.find(y=>lc(y.brand)===lc(x.brand||'')&&(lc(y.line)===lc(x.line||'')||pcSame(pcTok(y.line),pcTok(x.line)))&&Math.abs(y.w-(+x.weight_g||1000))<60);
       const sw=+x.weight_g||1000,site=r2(+x.price_try);
       if(m&&!used.has(m.id)){used.add(m.id);const scaled=r2(site/sw*m.w);rows.push({id:m.id,name:`${m.brand} ${m.line}`,w:m.w,sw,site:scaled,raw:site,mine:m.unit,old:+x.old_price_try||0,stock:x.in_stock,on:Math.abs(scaled-m.unit)>0.5})}
       else if(!m)extra.push({brand:x.brand||'',line:x.line||x.name||'',type:x.type||'PLA',w:sw,site,old:+x.old_price_try||0,stock:x.in_stock,name:x.name||'',on:false})});
