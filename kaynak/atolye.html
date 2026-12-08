@@ -2587,6 +2587,13 @@ td.c-who .exlk{display:flex;width:max-content}
 .fm-tag:not(:placeholder-shown){border-style:solid;border-color:#F0CF7A;background:#FFF6DD;color:#8A5A00}.fm-tag:focus{border-color:var(--accent);background:var(--surface);color:var(--ink)}
 .fm-miss{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:.84rem;margin-top:-6px}
 .fm-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.fm-fil{grid-column:1 / -1;display:grid;gap:8px;margin-top:8px}.fm-fil .fm-sh small{font-weight:600;text-transform:none;letter-spacing:0;color:var(--mute);margin-left:6px}
+.fm-fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.fm-fr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 4px;column-gap:10px;row-gap:6px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);animation:fadeUp .35s both;animation-delay:calc(var(--i)*40ms)}
+.fm-fr .swt{width:22px;height:22px}
+.fm-fn{display:grid;min-width:0;line-height:1.25}.fm-fn b{font-size:.88rem}.fm-fn small{font-size:.72rem;color:var(--mute)}.fm-fn em{font-style:normal;font-size:.7rem;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-fg{display:grid;text-align:right;font-variant-numeric:tabular-nums}.fm-fg b{font-size:.9rem}.fm-fg small{font-size:.72rem;color:var(--mute)}
+.fm-fb{grid-column:1 / -1;height:4px;border-radius:9px;background:var(--soft);overflow:hidden}.fm-fb i{display:block;height:100%;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .fm-sh{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .fm-nt{display:grid;gap:6px}
 .fm-n{display:flex;align-items:flex-start;gap:8px;background:#FFFBEA;border-radius:12px;padding:9px 12px;font-size:.9rem;animation:fadeUp .3s both}
@@ -3973,8 +3980,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.82',VERDATE='6 Aralık 2026';
+const VERSION='2.83',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.83',['Firma detayında “Bu projede kullanılan filamentler”: renk renk toplam gram, filament maliyeti ve hangi parçada kullanıldığı']],
   ['2.82',['Boyama düzeltmesi: yeni yüklenen modelde boyama, modelin kaydedilen hâli üzerinde yapılıyor; yeniden açınca renkler dağınık görünmüyor']],
   ['2.81',['Müşteri → Maliyet sekmesinde “Ek maliyetler”: son anda değişen filament, ek ürün, düzeltme gibi giderleri tür, açıklama, tutar, tarih ve isteğe bağlı siparişle ekle','Ek maliyetler müşterinin toplam maliyetine ve kârına girer; Masraflar\'a “Ek maliyet” olarak müşteri adıyla yazılır; geri alınabilir']],
   ['2.80',['Fiyat kontrolü Shopify mağazalarında (ör. Porima) ürün listesini doğrudan okuyor: türüne göre (Eco / +Spool) son satış fiyatı, eski fiyat ve stok durumu kesin gelir; fiyat listendeki adlarla kelime kelime eşleşir','Diğer sitelerde Gemini ile okuma sürüyor; virgüllü fiyatlar artık okunabiliyor']],
@@ -9105,6 +9113,17 @@ function refreshGF(gid){const box=document.querySelector(`.gfirms[data-gf="${gid
 function saveFirm(g,key,mut,name){const fs=JSON.parse(JSON.stringify(g.firms||{})),m=fs[key]||{name,notes:[],tags:{}};m.name=m.name||name;m.notes=m.notes||[];m.tags=m.tags||{};mut(m);fs[key]=m;const ng={...g,firms:fs};put('library',ng);return ng}
 let FMG=null,FMK=null;
 function openFirm(gid,key){FMG=gid;FMK=key;FEDIT=null;renderFirm(true);if(!$('dFirm').open)$('dFirm').showModal()}
+/* Firma: bu projede kullanılan filamentler (bütün sipariş ve satışlardaki parçalardan) */
+function fmFilHTML(f,g){
+  const M=new Map(),sn=p=>shortName(p,g),srcs=f.recs.length?f.recs.map(x=>({parts:prodPartsOf(x.r),q:1})):[{parts:f.parts.map(p=>({...p,target:+p.per||1})),q:1}];
+  srcs.forEach(s=>(s.parts||[]).forEach(p=>(p.lines||[]).forEach(l=>{const cid=lineCid(l),g0=(+l.g||0)*(+p.target||0);if(!(g0>0)&&!cid&&!l.want)return;
+    const c=cid&&invGet(cid),x=c&&invGet(c.series),b=x&&invGet(x.brand),key=cid?gkeyCid(cid):'w:'+lc(l.want?[l.want.b,l.want.s,l.want.col].join('|'):'?');
+    let y=M.get(key);if(!y){y={nm:c?c.name:l.want?l.want.col:'Renk seçilmedi',ser:c?[b&&b.name,x&&x.name].filter(Boolean).join(' '):l.want?[l.want.b,l.want.s].filter(Boolean).join(' '):'',hex:hexOfCid(cid,l.want),g:0,cost:0,parts:new Set(),cid};M.set(key,y)}
+    y.g+=g0;y.cost+=g0/1000*(cid?colorKg(cid)||0:0);y.parts.add(sn(p))})));
+  const L=[...M.values()].sort((a,b)=>b.g-a.g),G=L.reduce((a,y)=>a+y.g,0),C=L.reduce((a,y)=>a+y.cost,0);
+  if(!L.length)return '';
+  return `<div class="fm-fil"><div class="fm-sh">🧵 Bu projede kullanılan filamentler <small>${f.recs.length?`${f.recs.length} kayıt · toplam ${fmtG(G)}${C?` · ${tl(C)}`:''}`:'1 set için'}</small></div>
+    <div class="fm-fl">${L.map((y,i)=>`<div class="fm-fr" style="--i:${i}">${swatch(y.nm)}<span class="fm-fn"><b>${esc(y.nm)}</b><small>${esc(y.ser||'')}${y.cid?'':' · depoda yok'}</small><em>${[...y.parts].map(esc).join(' · ')}</em></span><span class="fm-fg"><b>${fmtG(y.g)}</b>${y.cost?`<small>${tl(y.cost)}</small>`:''}</span><span class="fm-fb"><i style="width:${G?(y.g/G*100).toFixed(1):0}%;background:${y.hex||'var(--accent)'}"></i></span></div>`).join('')}</div></div>`}
 function renderFirm(anim){
   const g=libById(FMG);if(!g)return;const f=grpFirms(g).find(x=>x.key===FMK);if(!f){$('dFirm').close();return}
   const sn=p=>shortName(p,g),pct=f.cost>0?Math.round(f.profit/f.cost*100):null;
@@ -9121,7 +9140,7 @@ function renderFirm(anim){
       <div class="fm-p">${f.parts.map(card).join('')||'<div class="gf-empty">Bu firmanın siparişinde ürün bilgisi yok.</div>'}</div>
       ${f.missing.length?`<div class="fm-miss">Bu firmada yok: ${f.missing.map(m=>`<span class="fpi">${partIcon(m.name)} ${esc(sn(m))}</span>`).join('')}</div>`:''}
       <div class="fm-row"><div><div class="fm-sh">📌 Önemli noktalar</div><div class="fm-nt">${f.notes.map(n=>`<div class="fm-n"><span>${esc(n.t)}</span><button type="button" data-fndel="${esc(n.id)}" aria-label="Notu sil">✕</button></div>`).join('')}
-        <div class="fm-add"><input id="fmNote" placeholder="＋ Önemli nokta ekle · ör. Logo 56 mm (standart 50)" aria-label="Önemli nokta ekle"><button type="button" class="btn" data-fnadd>Ekle</button></div></div></div>
+        <div class="fm-add"><input id="fmNote" placeholder="＋ Önemli nokta ekle · ör. Logo 56 mm (standart 50)" aria-label="Önemli nokta ekle"><button type="button" class="btn" data-fnadd>Ekle</button></div></div>${fmFilHTML(f,g)}</div>
         <div><div class="fm-sh">🧾 Siparişler</div>${f.recs.length?f.recs.map(x=>`<button type="button" class="fm-o" data-fref="${x.kind==='s'?'s':'o'}:${x.r.id}"><i class="${x.kind==='s'||x.r.status==='done'?'done':''}"></i><b>${nf.format(+x.r.qty||1)} set</b><small>${x.d?fmtDay(x.d):''} · ${x.kind==='s'?'satış':x.r.status==='done'?'teslim edildi':'açık'}</small><span class="sp"></span><b>${tl(x.kind==='o'?+x.r.price||0:+x.r.amt||0)}</b></button>`).join(''):'<div class="gf-empty">Henüz sipariş yok.</div>'}</div></div></div>`;
   paintTints($('fmBody'));loadVis($('fmBody'));if(!anim)$('fmBody').querySelectorAll('.fm-k div,.fm-pc,.fm-n').forEach(x=>x.style.animation='none');
 }
