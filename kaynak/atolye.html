@@ -3829,7 +3829,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 <dialog id="dCust" aria-labelledby="dCustT">
   <form method="dialog" id="fCust" novalidate>
     <div class="dlg-h"><div><h3 id="dCustT">Müşteri</h3><p id="dCustTs"></p></div><button type="button" class="x" data-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="otabs" id="cdTabs" hidden><div class="period seg" role="tablist" aria-label="Müşteri bölümleri"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-cdt="cost" aria-selected="false">Maliyet</button><button type="button" role="tab" data-cdt="det" aria-selected="false">Bilgiler</button><button type="button" role="tab" data-cdt="prod" aria-selected="false">Üretim <span id="cdTProd" style="opacity:.7;font-weight:500"></span></button><button type="button" role="tab" data-cdt="pay" aria-selected="false">Ödeme <span id="cdTPay" style="opacity:.7;font-weight:500"></span></button></div></div>
+    <div class="otabs" id="cdTabs" hidden><div class="period seg" role="tablist" aria-label="Müşteri bölümleri"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-cdt="info" aria-selected="true">Bilgiler</button><button type="button" role="tab" data-cdt="cost" aria-selected="false">Maliyet</button><button type="button" role="tab" data-cdt="prod" aria-selected="false">Üretim <span id="cdTProd" style="opacity:.7;font-weight:500"></span></button><button type="button" role="tab" data-cdt="pay" aria-selected="false">Ödeme <span id="cdTPay" style="opacity:.7;font-weight:500"></span></button></div></div>
     <div class="dlg-b">
       <div class="cdtop" id="cdTop"></div>
       <div class="cdstats" id="cdStats"></div>
@@ -3991,8 +3991,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.84',VERDATE='6 Aralık 2026';
+const VERSION='2.85',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.85',['Müşteri penceresinde “Bilgiler” artık müşterinin genel bilgi ekranı (ilk sekme, açılışta seçili); sipariş düzenleme penceresine atmıyor','Tek siparişli müşteride de Üretim ve Ödeme önce sipariş kartını gösteriyor']],
   ['2.84',['Müşteri → Üretim/Ödeme: birden çok siparişte önce liste (Sipariş 1, 2, 3 · parça parça ilerleme, kullanılan filament); dokunduğun sipariş açılır','Müşteri bilgilerinde her siparişte üretildi mi ve hangi filamentle üretildiği','Müşteri özeti: Toplam satış · Toplam maliyet · Kazanç · Alacak']],
   ['2.83',['Firma detayında “Bu projede kullanılan filamentler”: renk renk toplam gram, filament maliyeti ve hangi parçada kullanıldığı']],
   ['2.82',['Boyama düzeltmesi: yeni yüklenen modelde boyama, modelin kaydedilen hâli üzerinde yapılıyor; yeniden açınca renkler dağınık görünmüyor']],
@@ -8551,7 +8552,7 @@ function cdPaint(){
   const box=$('cdTabs').querySelector('.seg');box.querySelectorAll('[data-cdt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cdt===CDTAB));placeInd(box);
   const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info);$('cdPane').hidden=info;
   if(!info&&CUR&&CDTAB==='cost'&&cdItems(CUR).length>=1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,true);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
-  if(!info&&CUR&&(CDTAB==='prod'||CDTAB==='pay')&&cdOrders(CUR).length>1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdOrdList(CUR,CDTAB);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
+  if(!info&&CUR&&(CDTAB==='prod'||CDTAB==='pay')&&cdOrders(CUR).length>=1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdOrdList(CUR,CDTAB);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
   if(!info&&CUR){const L=cdItems(CUR);let it=L.find(x=>x.k===CDSEL);if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!CUR.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];if(it)CDSEL=it.k}
     if(it&&it.o){const tb=CDTAB;CDTAB='info';openOrderFromCust(it.o.id,tb);return}}
   smixHome();
