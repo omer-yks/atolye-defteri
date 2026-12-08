@@ -1626,7 +1626,7 @@ table:has(.exb){min-width:560px}
 .cdstats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cdstats div{background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0}
 .cdstats small{display:block;font-size:.72rem;color:var(--mute)}
-.cdstats b{font-weight:700;overflow-wrap:anywhere}
+.cdstats b{font-weight:700;overflow-wrap:anywhere}.cdstats em{display:block;font-style:normal;font-size:.7rem;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdsec{grid-column:1 / -1;display:grid;gap:6px}
 .cdsec h4{margin:0;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .cdrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft);cursor:pointer}
@@ -2090,6 +2090,17 @@ kbd{display:inline-block;font:600 .78rem/1.2 var(--f-body);padding:2px 6px;borde
 .ext-b{display:flex;justify-content:flex-end}
 .cd-r.ext b{color:var(--late)}
 @media (max-width:720px){.ext-g{grid-template-columns:1fr 1fr}}
+.cdord-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.cdord-f>small{font-size:.72rem;color:var(--mute);margin-left:auto}
+.cdord-fl{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.fch{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:.76rem;white-space:nowrap}.fch .swt{width:16px;height:16px}.fch small{color:var(--mute)}.fch em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}.fch.more{padding:3px 10px;color:var(--mute)}
+.col{display:grid;gap:10px}.col-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.col-h small{color:var(--mute);font-size:.8rem}
+.col-c{display:grid;gap:8px;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;animation:fadeUp .4s both;animation-delay:calc(var(--i)*50ms)}
+.col-c:hover{border-color:var(--accent);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 14%,transparent);transform:translateY(-1px)}
+.col-ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.col-no{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-radius:999px;padding:3px 9px}.col-go{font-size:.8rem;font-weight:700;color:var(--accent)}
+.col-sub{font-size:.76rem;color:var(--mute)}
+.col-pp{display:grid;gap:5px}.col-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,200px) 56px;align-items:center;gap:10px;font-size:.82rem}.col-p span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.col-p b{text-align:right;font-variant-numeric:tabular-nums}
+.col-bar{height:6px;border-radius:9px;background:var(--surface);overflow:hidden;display:block}.col-bar i{display:block;height:100%;border-radius:9px;background:var(--accent);transition:width .5s}
+.col-pay{display:grid;grid-template-columns:repeat(3,auto) minmax(80px,1fr);align-items:center;gap:14px;font-size:.82rem;color:var(--mute)}.col-pay b{color:var(--ink);margin-left:4px}
 .pc{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px;display:grid;gap:8px;margin-top:6px;animation:fadeUp .35s both}
 .pc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pc-h b{font-size:.9rem}.pc-h a{font-size:.74rem;color:var(--accent);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .pc-l{display:grid;gap:4px}
@@ -3980,8 +3991,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.83',VERDATE='6 Aralık 2026';
+const VERSION='2.84',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.84',['Müşteri → Üretim/Ödeme: birden çok siparişte önce liste (Sipariş 1, 2, 3 · parça parça ilerleme, kullanılan filament); dokunduğun sipariş açılır','Müşteri bilgilerinde her siparişte üretildi mi ve hangi filamentle üretildiği','Müşteri özeti: Toplam satış · Toplam maliyet · Kazanç · Alacak']],
   ['2.83',['Firma detayında “Bu projede kullanılan filamentler”: renk renk toplam gram, filament maliyeti ve hangi parçada kullanıldığı']],
   ['2.82',['Boyama düzeltmesi: yeni yüklenen modelde boyama, modelin kaydedilen hâli üzerinde yapılıyor; yeniden açınca renkler dağınık görünmüyor']],
   ['2.81',['Müşteri → Maliyet sekmesinde “Ek maliyetler”: son anda değişen filament, ek ürün, düzeltme gibi giderleri tür, açıklama, tutar, tarih ve isteğe bağlı siparişle ekle','Ek maliyetler müşterinin toplam maliyetine ve kârına girer; Masraflar\'a “Ek maliyet” olarak müşteri adıyla yazılır; geri alınabilir']],
@@ -8480,12 +8492,27 @@ function ordTitle(o){
   if(Array.isArray(o.lines)&&o.lines.length>1){const m=new Map();o.lines.forEach(l=>{const k=lc(l.item||''),x=m.get(k)||{n:l.item||'Ürün',q:0};x.q+=+l.qty||0;m.set(k,x)});return [...m.values()].map(x=>`${nf.format(x.q)} × ${x.n}`).join(' · ')}
   return `${nf.format(+o.qty||1)} × ${o.item||'Sipariş'}`;
 }
+/* Müşteri parası: satış (sipariş fiyatı + satış), maliyet (sipariş/ satış maliyeti + ek maliyet), kazanç */
+function custMoney(c){let sold=0,cost=0;c.orders.forEach(o0=>{const o=S.orders.find(x=>x.id===o0.id)||o0;sold+=+o.price||0;try{const C=orderCost(o);if(C)cost+=C.cost}catch(e){}});
+  c.sales.forEach(x=>{sold+=+x.amt||0;if(+x.cost>0)cost+=+x.cost;else{try{const C=orderCost(x);if(C)cost+=C.cost}catch(e){}}});
+  const ext=extOf(c.name).reduce((a,e)=>a+(+e.amt||0),0);cost+=ext;return{sold,cost,ext,profit:sold-cost}}
+/* Siparişin üretim özeti: parça parça ilerleme ve kullanılan (yoksa planlanan) filament */
+function ordProdSum(o){
+  o=S.orders.find(x=>x.id===o.id)||o;const parts=prodPartsOf(o),log=(o.prod&&o.prod.log)||[],U=new Map(),add=(c,g)=>{if(!c||!(+g>0))return;const k=gkeyCid(c),y=U.get(k)||{c,g:0};y.g+=+g;U.set(k,y)};
+  log.forEach(l=>logUses(o,l).forEach(u=>add(u.c,u.g)));if(o.status==='done')deliveryUses(o).forEach(u=>add(u.c,u.g));
+  const P=parts.map(p=>({p,d:Math.min(p.target,log.filter(l=>l.ok&&l.part===p.pid).reduce((a,l)=>a+l.n,0)),t:p.target}));
+  const used=[...U.values()].sort((a,b)=>b.g-a.g);let plan=[];if(!used.length){const Q=new Map();parts.forEach(p=>(p.lines||[]).forEach(l=>{const c=lineCid(l),g=(+l.g||0)*p.target;if(!c&&!l.want)return;const k=c?gkeyCid(c):'w:'+(l.want&&l.want.col);const y=Q.get(k)||{c,want:l.want,g:0};y.g+=g;Q.set(k,y)}));plan=[...Q.values()].sort((a,b)=>b.g-a.g)}
+  const D=P.reduce((a,x)=>a+x.d,0),T=P.reduce((a,x)=>a+x.t,0);
+  return{P,used,plan,D,T,st:o.status==='done'||(T&&D>=T)?'done':D>0?'part':'none',last:log.length?log.map(l=>l.d).filter(Boolean).sort().pop():''}}
+const filChip=(c,want,g)=>{const cc=c&&invGet(c),nm=cc?cc.name:want?want.col:'Renk',x=cc&&invGet(cc.series);return `<span class="fch">${swatch(nm)}<b>${esc(nm)}</b>${x?`<small>${esc(x.name)}</small>`:''}${g?`<em>${fmtG(g)}</em>`:''}</span>`};
 function cdOrdCard(o,t,i,free){
   const pg=prodProgress(o),pr=+o.price||0,pd=paidOf(o),done=o.status==='done';
   const dn=o.due?diffDays(o.due,t):null,dueSub=done?`teslim edildi${o.doneAt?' · '+fmtDay(o.doneAt):''}`:dn==null?'':dn<0?`${-dn} gün gecikti`:dn===0?'bugün':`${dn} gün kaldı`;
   const pay=free?'ücretsiz':!pr?'—':pd>=pr-0.009?'✓ ödendi':pd>0?`${tl(pd)} alındı`:'ödenmedi';
   return `<div class="cdord${done?' done':''}" data-cdo="${o.id}" style="--i:${i}" tabindex="0" role="button"><div class="cdord-h"><span class="t">${esc(ordTitle(o))}</span>${done?'<span class="chip ok">Teslim edildi</span>':o.due&&o.due<t?'<span class="chip late">Gecikti</span>':''}${pr&&!free?`<span class="p">${tl(pr)}</span>`:''}</div>
-    <div class="cdord-g"><div><small>Sipariş alındı</small><b>${fmtLong(o.created)}</b></div><div><small>İstenen teslim</small><b>${o.due?fmtLong(o.due):'tarih yok'}</b>${dueSub?`<em>${dueSub}</em>`:''}</div><div><small>Üretim</small><b>${pg.target?`${nf.format(pg.done)} / ${nf.format(pg.target)}`:'—'}</b><em>parça</em></div><div><small>Ödeme</small><b style="${!free&&pr&&pd<pr-0.009?'color:var(--late)':''}">${pay}</b>${!free&&pr&&pd<pr-0.009?`<em>${tl(pr-pd)} kaldı</em>`:''}</div></div></div>`;
+    <div class="cdord-g"><div><small>Sipariş alındı</small><b>${fmtLong(o.created)}</b></div><div><small>İstenen teslim</small><b>${o.due?fmtLong(o.due):'tarih yok'}</b>${dueSub?`<em>${dueSub}</em>`:''}</div><div><small>Üretim</small><b>${pg.target?`${nf.format(pg.done)} / ${nf.format(pg.target)}`:'—'}</b><em>parça</em></div><div><small>Ödeme</small><b style="${!free&&pr&&pd<pr-0.009?'color:var(--late)':''}">${pay}</b>${!free&&pr&&pd<pr-0.009?`<em>${tl(pr-pd)} kaldı</em>`:''}</div></div>
+    ${(()=>{const S_=ordProdSum(o);const lab=S_.st==='done'?'<span class="chip ok">Üretildi</span>':S_.st==='part'?`<span class="chip today">Üretimde · ${nf.format(S_.D)}/${nf.format(S_.T)}</span>`:'<span class="chip">Henüz üretilmedi</span>';
+      const L=S_.used.length?S_.used:S_.plan;return `<div class="cdord-f">${lab}<span class="cdord-fl">${L.slice(0,6).map(y=>filChip(y.c,y.want,y.g)).join('')}${L.length>6?`<span class="fch more">+${L.length-6}</span>`:''}</span><small>${S_.used.length?'kullanılan filament':L.length?'planlanan filament':''}</small></div>`})()}</div>`;
 }
 let OFROMC=null;
 function openOrderFromCust(oid,tab){const key=CUR&&CUR.key;$('dCust').close();openOrderById(oid);OFROMC=key;const b=$('oBackC');if(b&&key){b.hidden=false;b.textContent='← '+((CUR&&CUR.name)||'Müşteri')}
@@ -8524,6 +8551,7 @@ function cdPaint(){
   const box=$('cdTabs').querySelector('.seg');box.querySelectorAll('[data-cdt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cdt===CDTAB));placeInd(box);
   const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info);$('cdPane').hidden=info;
   if(!info&&CUR&&CDTAB==='cost'&&cdItems(CUR).length>=1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,true);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
+  if(!info&&CUR&&(CDTAB==='prod'||CDTAB==='pay')&&cdOrders(CUR).length>1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdOrdList(CUR,CDTAB);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
   if(!info&&CUR){const L=cdItems(CUR);let it=L.find(x=>x.k===CDSEL);if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!CUR.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];if(it)CDSEL=it.k}
     if(it&&it.o){const tb=CDTAB;CDTAB='info';openOrderFromCust(it.o.id,tb);return}}
   smixHome();
@@ -8531,6 +8559,14 @@ function cdPaint(){
   $('cdStats').hidden=!CUR||!info;$('cdTop').hidden=!CUR||!info;
   if(info){$('cdOpen').hidden=!$('cdOpen').innerHTML;$('cdFav').hidden=!$('cdFav').innerHTML;$('cdHist').hidden=!$('cdHist').innerHTML}
 }
+function cdOrdList(c,tab){
+  const os=cdOrders(c).slice().sort((a,b)=>(a.created||'')<(b.created||'')?-1:1),t=todayISO();
+  return `<div class="col"><div class="col-h"><b>${tab==='prod'?'Üretim':'Ödeme'} · ${os.length} sipariş</b><small>Bir siparişe dokun, ${tab==='prod'?'üretimini':'ödemesini'} aç</small></div>${os.map((o0,i)=>{const o=S.orders.find(x=>x.id===o0.id)||o0,S_=ordProdSum(o),pr=+o.price||0,pd=paidOf(o),done=o.status==='done';
+    const head=`<div class="col-ch"><span class="col-no">Sipariş ${i+1}</span><b>${esc(ordTitle(o))}</b><span class="sp"></span>${done?'<span class="chip ok">Teslim edildi</span>':''}<span class="col-go">${tab==='prod'?'Üretimi aç':'Ödemeyi aç'} ›</span></div><div class="col-sub">${o.created?fmtDay(o.created):''}${o.due?` · teslim ${fmtDay(o.due)}`:''}${S_.last?` · son üretim ${fmtDay(S_.last)}`:''}</div>`;
+    const body=tab==='prod'?`<div class="col-pp">${S_.P.map(x=>`<div class="col-p"><span>${esc(x.p.name)}</span><span class="col-bar"><i style="width:${x.t?(x.d/x.t*100).toFixed(1):0}%"></i></span><b>${nf.format(x.d)}/${nf.format(x.t)}</b></div>`).join('')||'<small class="mt">Parça bilgisi yok</small>'}</div>
+      <div class="cdord-f">${S_.st==='done'?'<span class="chip ok">Üretildi</span>':S_.st==='part'?'<span class="chip today">Üretimde</span>':'<span class="chip">Henüz üretilmedi</span>'}<span class="cdord-fl">${(S_.used.length?S_.used:S_.plan).slice(0,8).map(y=>filChip(y.c,y.want,y.g)).join('')}</span><small>${S_.used.length?'kullanılan':'planlanan'}</small></div>`
+      :`<div class="col-pay"><span>Fiyat <b>${tl(pr)}</b></span><span>Alınan <b>${tl(pd)}</b></span><span>Kalan <b style="color:${pr-pd>0.009?'var(--late)':'var(--ok)'}">${tl(Math.max(0,pr-pd))}</b></span><span class="col-bar"><i style="width:${pr?Math.min(100,pd/pr*100).toFixed(1):0}%;background:var(--ok)"></i></span></div>`;
+    return `<button type="button" class="col-c" data-colo="${o.id}" style="--i:${i}">${head}${body}</button>`}).join('')}</div>`}
 function cdOrders(c){return c.orders.slice().sort((a,b)=>(a.status==='done')-(b.status==='done')||((a.created||'')<(b.created||'')?1:-1))}
 /* Müşteri sekmeleri: siparişlerden/satışlardan biri seçilir; sipariş penceresindeki ekranın aynısı, düzenlenebilir */
 let CDSEL=null,CPFAIL=null;
@@ -8602,6 +8638,7 @@ function cdCurItem(){const v=$('cdPane').querySelector('.cdview');const k=v&&v.d
 $('cdPane').addEventListener('change',e=>{const t=e.target.closest('[data-ccr]');if(!t||!CCS)return;if(t.checked)CCS.add(t.dataset.ccr);else CCS.delete(t.dataset.ccr);cpRefresh()});
 function cpClick(e){
   if(extClick(e))return true;
+  const co_=e.target.closest('[data-colo]');if(co_){const tb=CDTAB;CDSEL='o:'+co_.dataset.colo;CDTAB='info';openOrderFromCust(co_.dataset.colo,tb);return true}
   const ccq=e.target.closest('[data-ccq]');if(ccq){CCS=pickQuick(CCPI,ccq.dataset.ccq);cpRefresh();return true}
   const co=e.target.closest('[data-ccopen]');if(co){e.preventDefault();const k=co.dataset.ccopen;if(k.startsWith('o:'))openOrderFromCust(k.slice(2),'cost');else{$('dCust').close();openSlRef(k)}return true}
   const ed=e.target.closest('[data-cdedit]');if(ed){const k=ed.dataset.cdedit;$('dCust').close();if(k.startsWith('o:')){openOrderById(k.slice(2));setTimeout(()=>{const b=$('oTabs').querySelector('[data-otab="cost"]');if(b)b.click()},60)}else openSlRef(k);return true}
@@ -8651,11 +8688,11 @@ function openCust(key){
   $('dCustT').textContent=c?c.name:'Yeni müşteri';
   $('dCustTs').textContent=c?(c.first?`İlk alışveriş ${fmtDay(c.first)} · son ${ago(c.last,t)}`:'Henüz alışveriş yok'):'Ad, telefon ve not ekle';
   $('cdName').value=c?c.name:'';$('cdPhone').value=c?c.phone:'';$('cdNote').value=c?c.note:'';$('cdFree').checked=!!(c&&c.free);showErr('cdErr','');
-  $('cdTop').innerHTML=c?`<span class="av big" style="background:${avColor(c.name)}">${esc(initials(c.name))}</span><span class="cu-n"><b>${esc(c.name)}</b><small>${c.free?`${c.n} iş · maliyet ${tl(c.fcost)} · ücretsiz`:`${c.n} alışveriş · ${tl(c.spent)}`}</small></span>`:'';
+  $('cdTop').innerHTML=c?`<span class="av big" style="background:${avColor(c.name)}">${esc(initials(c.name))}</span><span class="cu-n"><b>${esc(c.name)}</b><small>${c.free?`${c.n} iş · maliyet ${tl(c.fcost)} · ücretsiz`:`${c.orders.length+c.sales.length} kayıt · satış ${tl(custMoney(c).sold)}`}</small></span>`:'';
   $('cdTop').hidden=!c;
   $('cdStats').hidden=!c;
   if(c&&c.free)$('cdStats').innerHTML=`<div><small>Toplam maliyet</small><b>${tl(c.fcost)}</b></div><div><small>İş</small><b>${c.n}</b></div><div><small>Ortalama maliyet</small><b>${tl(c.n?c.fcost/c.n:0)}</b></div><div><small>Alınan para</small><b>0 ₺</b></div>`;
-  else if(c)$('cdStats').innerHTML=`<div><small>Toplam harcama</small><b>${tl(c.spent)}</b></div><div><small>Alışveriş</small><b>${c.n}</b></div><div><small>Ortalama</small><b>${tl(c.n?c.spent/c.n:0)}</b></div><div><small>Alacak</small><b style="color:${c.owed>0.009?'var(--late)':'inherit'}">${tl(c.owed)}</b></div>`;
+  else if(c){const M=custMoney(c);$('cdStats').innerHTML=`<div><small>Toplam satış</small><b>${tl(M.sold)}</b><em>${c.orders.length+c.sales.length} kayıt</em></div><div><small>Toplam maliyet</small><b>${tl(M.cost)}</b><em>${M.ext?`ek ${tl(M.ext)} dahil`:'üretim + ek maliyet'}</em></div><div><small>Kazanç</small><b style="color:${M.profit<-0.009?'var(--late)':M.profit>0.009?'var(--ok)':'inherit'}">${M.profit<-0.009?'−':''}${tl(Math.abs(M.profit))}</b><em>${M.cost>0?`maliyet üzerine %${nf.format(Math.round(M.profit/M.cost*100))}`:'satış − maliyet'}</em></div><div><small>Alacak</small><b style="color:${c.owed>0.009?'var(--late)':'inherit'}">${tl(c.owed)}</b><em>${c.owed>0.009?'ödenmemiş':'hepsi ödendi'}</em></div>`}
   // bekleyen siparişler
   {const os=c?c.orders.slice().sort((a,b)=>(a.status==='done')-(b.status==='done')||(a.status==='done'?((b.doneAt||'')<(a.doneAt||'')?-1:1):((a.due||'9999')<(b.due||'9999')?-1:1))):[];
    $('cdOpen').innerHTML=os.length?`<h4>Siparişler</h4>${os.map((o,i)=>cdOrdCard(o,t,i,c.free)).join('')}`:'';}
