@@ -2884,6 +2884,16 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 .deliver{grid-column:1 / -1;background:var(--ok-bg);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
 .deliver .dv-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.deliver .dv-h>b{font-size:.92rem}.deliver .dv-h span{font-size:.82rem;color:var(--mute)}.deliver .dv-h b{color:var(--ink)}.deliver .dv-h em.ok{font-style:normal;color:var(--ok);font-weight:700}
 .dv-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dv-dt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dv-dt label{font-size:.8rem;font-weight:700;color:var(--ink)}
+.dv-dt input{min-width:150px;min-height:36px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;font:inherit;font-size:.86rem;color:var(--ink)}
+.dv-q{border:1px dashed var(--ok);background:transparent;color:var(--ok);border-radius:999px;padding:5px 12px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .2s}.dv-q:hover,.dv-q.on{background:color-mix(in srgb,var(--ok) 14%,transparent);border-style:solid}
+.deliver .dv-mv{font-size:.82rem;font-weight:600}.deliver .dv-mv input{width:16px;height:16px}
+.tl-dt{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:var(--surface);border-radius:10px;padding:3px 8px;color:var(--mute);cursor:pointer}
+.tl-dt svg{width:14px;height:14px;flex:none}.tl-dt input{border:0;background:transparent;font:inherit;font-size:.8rem;color:var(--ink);padding:2px 0;outline:none;width:auto}
+.tl-dt:focus-within{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.tl-done{display:flex;align-items:center;gap:12px;margin-top:10px;border-radius:12px;background:var(--ok-bg);padding:9px 12px}
+.tl-done span{display:grid;flex:1;min-width:0;line-height:1.3}.tl-done b{font-size:.86rem;color:var(--ok)}.tl-done small{font-size:.72rem;color:var(--mute)}
+.tl-done input{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;font:inherit;font-size:.86rem;color:var(--ink)}
 .dv-ch label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
 .dv-ch label span{display:grid;line-height:1.3}.dv-ch label b{font-size:.86rem;color:var(--ink)}.dv-ch label small{font-size:.74rem;color:var(--mute);font-weight:500}
 .dv-ch label:has(input:checked){border-color:var(--ok);box-shadow:0 4px 14px color-mix(in srgb,var(--ok) 18%,transparent)}
@@ -3316,7 +3326,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     <button type="button" class="lnk ocback" id="oBackC" hidden>← Müşteri</button><div class="otabs" id="oTabs" hidden><div class="period seg" role="tablist" aria-label="Sipariş bölümleri"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-otab="cost" aria-selected="false">Maliyet</button><button type="button" role="tab" data-otab="info" aria-selected="true">Bilgiler</button><button type="button" role="tab" data-otab="prod" aria-selected="false">Üretim <span id="oTabProg" style="opacity:.7;font-weight:500"></span></button><button type="button" role="tab" data-otab="pay" aria-selected="false">Ödeme <span id="oTabPay" style="opacity:.7;font-weight:500"></span></button></div></div>
     <div class="dlg-b" id="oInfo">
       <div class="otl" id="oTL">
-        <section class="tls" style="--c:var(--tl1)"><div class="tls-h"><b>Sipariş alındı</b><small id="oTlCr"></small></div>
+        <section class="tls" style="--c:var(--tl1)"><div class="tls-h"><b>Sipariş alındı</b><small id="oTlCr"></small><label class="tl-dt" title="Siparişin alındığı gün; geçmişe dönük girerken değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="oCreated" type="date" aria-label="Siparişin alındığı gün"></label></div>
           <div class="f"><label for="oCust" class="sr">Müşteri</label><input id="oCust" list="custList" autocomplete="off" placeholder="Müşteri adı, ör. Ayşe Demir"></div></section>
         <section class="tls" style="--c:var(--tl2)"><div class="tls-h"><b>Ne yapılacak</b><span class="chip tlchip" id="oTlQty" hidden></span></div>
       <div class="f olines" id="oLines">
@@ -3327,7 +3337,8 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       </div>
         </section>
         <section class="tls" style="--c:var(--tl3)"><div class="tls-h"><b>Teslim</b><small id="oTlDue"></small><label class="o-urg" title="Baskı planında öne alınır"><input type="checkbox" id="oUrgent"> <span>Acil</span></label></div>
-          <div class="f"><label for="oDue" class="sr">Teslim tarihi</label><input id="oDue" type="date"></div></section>
+          <div class="f"><label for="oDue" class="sr">Teslim tarihi</label><input id="oDue" type="date"></div>
+          <div class="tl-done" id="oDoneRow" hidden><span><b>Teslim edildi</b><small>Aynı gün girilen ödeme ve üretim kayıtları da bu tarihe taşınır</small></span><input id="oDoneAt" type="date" aria-label="Teslim edildiği gün"></div></section>
         <section class="tls" style="--c:var(--tl4)"><div class="tls-h"><b>Ödeme</b><small id="oTlPaid"></small><span class="chip" id="oTlRest" hidden></span></div>
           <div class="tlpay"><div class="f"><label for="oPrice" class="sr">Toplam fiyat (₺)</label><input id="oPrice" inputmode="decimal" placeholder="Toplam fiyat (₺)"></div><button type="button" class="lnk tlgo" id="oPayGo"></button></div>
           <div class="tlbar"><i id="oTlBar"></i></div></section>
@@ -3337,9 +3348,11 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       <span id="oMixHome" hidden></span><div class="mix" id="oMix" hidden></div>
       <div class="deliver" id="oDeliver" hidden>
         <div class="dv-h"><b>Teslim</b><span id="oDvPaid"></span></div>
+        <div class="dv-dt"><label for="oDvDate">Teslim tarihi</label><input id="oDvDate" type="date"><span id="oDvQuick"></span></div>
+        <label class="dv-mv" id="oDvMvRow" hidden><input type="checkbox" id="oDvMv" checked><span id="oDvMvTxt"></span></label>
         <div class="dv-ch" id="oRestRow" role="radiogroup" aria-label="Kalan ödeme">
           <label><input type="radio" name="oRestR" id="oRestNo" value="0" checked><span><b>Henüz ödenmedi</b><small>kalan tutar alacak olarak kalır</small></span></label>
-          <label><input type="radio" name="oRestR" id="oRest" value="1"><span><b id="oRestTxt">Kalanı şimdi aldım</b><small>bugünün kazancına yazılır</small></span></label>
+          <label><input type="radio" name="oRestR" id="oRest" value="1"><span><b id="oRestTxt">Kalanı şimdi aldım</b><small id="oRestSub">bugünün kazancına yazılır</small></span></label>
         </div>
         <button type="button" class="btn primary" id="oDeliverOk">Teslimi kaydet</button>
       </div>
@@ -3906,8 +3919,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.67',VERDATE='6 Aralık 2026';
+const VERSION='2.68',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.68',['Geçmişe dönük sipariş: “Sipariş alındı” tarihi seçilebiliyor','Teslimde teslim tarihi seçiliyor (ör. Ekim); kalan ödeme o tarihe yazılır, bugün girilen ödeme ve üretim kayıtları da o tarihe taşınabilir','Teslim edilmiş siparişin teslim tarihi sonradan düzeltilebiliyor; o günkü ödeme ve üretim kayıtları da birlikte taşınır']],
   ['2.67',['Teslimde kalan ödeme artık kendiliğinden alınmış sayılmıyor: “Henüz ödenmedi” ya da “Kalanı şimdi aldım” seçilir, varsayılan ödenmedi','Teslim ekranında önceden alınan ödeme ve kalan görünür; teslimden önce alınan ödemeler Ödeme sekmesinden girilir']],
   ['2.66',['Depo eksiye düşebiliyor: stok girmeden kullanılan filament kırmızı “−10 kg · stok girilmedi” olarak görünür','Stok girince üstüne eklenir (−10 kg + 13 kg = 3 kg); marka, seri ve toplamlar da net gösterilir','Depo özetinde eksi varsa “Eksi stok” kartı çıkar']],
   ['2.65',['Yazdırma geçmişi sıfırlanabiliyor: sıfırlama anından önceki yazıcı kayıtları gizlenir']],
@@ -4663,7 +4677,8 @@ function openOrder(o){
   if(o&&Array.isArray(o.lines)&&o.lines.length>1){$('oItem').value=o.lines[0].item;$('oQty').value=o.lines[0].qty||1;OLINES=o.lines.slice(1).map(l=>({item:l.item,qty:String(l.qty||1)}))}
   else{$('oItem').value=o?o.item||'':'';$('oQty').value=o?o.qty||1:1;OLINES=[]}
   paintOLines();
-  $('oDue').value=o?o.due||'':addDays(todayISO(),3);
+  $('oDue').value=o?o.due||'':addDays(todayISO(),3);$('oCreated').value=o&&o.created||todayISO();
+  $('oDoneRow').hidden=!(o&&o.status==='done');$('oDoneAt').value=o&&o.status==='done'?o.doneAt||'':'';
   $('oPrice').value=o?numStr(o.price):'';OPAYS=o?(o.pays||[]).map(p=>({...p})):[];$('oNote').value=o?o.note||'':'';
   $('oEditBtns').hidden=!o;$('oDeliver').hidden=true;showErr('oErr','');OAUTO=false;MIX.o=null;orderLib();
   $('oDeliverBtn').hidden=!!(o&&o.status==='done');resetDel('oDel');
@@ -4780,11 +4795,13 @@ function renderCost(){
 /* Sipariş: ödeme sekmesi */
 let OPAYS=[];
 const opaid=()=>OPAYS.reduce((a,p)=>a+(+p.a||0),0);
-function paintTL(){if(!$('oTL'))return;const t=todayISO(),cr=editOrder&&editOrder.created||t;
+function paintTL(){if(!$('oTL'))return;const t=todayISO(),cr=$('oCreated').value||editOrder&&editOrder.created||t;
   $('oTlCr').textContent=cr===t?'bugün':new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'}).format(D(cr));
   let q=0;try{const L=orderLines();q=L.length>1?L.reduce((a,l)=>a+(+l.qty||0),0):(num($('oQty').value)||0)}catch(e){q=num($('oQty').value)||0}
   $('oTlQty').hidden=!q||!$('oItem').value.trim();$('oTlQty').textContent=`${nf.format(q)} adet`;
-  const d=$('oDue').value,n=d?diffDays(d,t):null;$('oTlDue').textContent=n==null?'':n<0?`${-n} gün gecikti`:n===0?'bugün':`${n} gün kaldı`;$('oTlDue').style.color=n!=null&&n<0?'var(--late)':'';
+  const d=$('oDue').value,n=d?diffDays(d,t):null,dn=editOrder&&editOrder.status==='done',da=dn&&($('oDoneAt').value||editOrder.doneAt);
+  if(dn){const lt=d&&da&&da>d?diffDays(da,d):0;$('oTlDue').textContent=da?`teslim edildi · ${fmtDay(da)}${lt>0?` · ${lt} gün geç`:''}`:'teslim edildi';$('oTlDue').style.color='var(--ok)'}
+  else{$('oTlDue').textContent=n==null?'':n<0?`${-n} gün gecikti`:n===0?'bugün':`${n} gün kaldı`;$('oTlDue').style.color=n!=null&&n<0?'var(--late)':''}
   const price=num($('oPrice').value)||0,paid=opaid(),rest=price-paid;$('oTlPaid').textContent=paid>0?`${tl(paid)} alındı`:price?'henüz alınmadı':'';
   const rs=$('oTlRest');rs.hidden=!price;rs.className='chip '+(rest<=0.009?'ok':'late');rs.textContent=rest<=0.009?'✓ ödendi':`${tl(rest)} kaldı`;
   $('oTlBar').style.width=(price?Math.min(100,paid/price*100):0).toFixed(1)+'%'}
@@ -5095,7 +5112,10 @@ function readOrder(){
   if(!$('oCust').value.trim()&&!L.length)return showErr('oErr','En azından müşteri adını ya da ürünü yaz.'),null;
   const t=todayISO(),base=editOrder||{id:uid(),acc:ACC,status:'open',created:t,pays:[]};
   const pays=OPAYS.map(p=>({...p}));
-  const common={...base,prod:(S.orders.find(x=>x.id===base.id)||base).prod,urgent:$('oUrgent').checked,cust:$('oCust').value.trim(),due:$('oDue').value||'',price,note:$('oNote').value.trim(),pays};
+  const cr=validDate($('oCreated').value)||base.created||t;
+  let prod=(S.orders.find(x=>x.id===base.id)||base).prod;
+  if(base.status==='done'){const od=base.doneAt||'',nd=validDate($('oDoneAt').value);if(nd&&od&&nd!==od){pays.forEach(p=>{if(p.d===od)p.d=nd});if(prod&&prod.log)prod={...prod,log:prod.log.map(l=>l.d===od?{...l,d:nd}:l)};base.doneAt=nd}}
+  const common={...base,created:cr,prod,urgent:$('oUrgent').checked,cust:$('oCust').value.trim(),due:$('oDue').value||'',price,note:$('oNote').value.trim(),pays};
   const mo=MIX.o&&MIX.o.off&&MIX.o.off.length?MIX.o.off:null;
   common.inBuy=OINBUY;common.buyFire=OBUYF;if(ORES)common.reserved=ORES;
   if(multi)return{...common,item:L.map(l=>l.item+(l.qty>1?` ×${l.qty}`:'')).join(' + '),qty:1,lines:L,mixOff:mo,mix:MIX.o&&String(MIX.o.item).startsWith('multi:')?MIX.o.parts:multiParts(L,base.mix||null)};
@@ -5138,19 +5158,30 @@ function oLibCost(){const box=$('oLib');if(!OLB||box.hidden)return;const P=oDlgP
   if(hasMy)rows.push(['Senin fiyatın',tl(my),'mine']);
   if(C){const pr=(hasMy?my:(OLB.price||0))-C.cost;rows.push([hasMy?`Kâr · %${C.cost>0?Math.round(pr/C.cost*100):0}`:'Tahmini kâr',`${pr<0?'−':''}${tl(Math.abs(pr))}`,pr<0?'neg':'pos'])}
   box.innerHTML=libBoxHTML({title:OLB.title,tag:OLB.tag,rows,parts:P.map(p=>[p.target,p.name]),note:`Fiyat alanı önerilen fiyatla doldurulur; elle değiştirebilirsin. Parçaları ve filamenti Maliyet sekmesinden düzenleyebilirsin.${OLB.miss?` ${OLB.miss} ürün kütüphanede yok, hesaba katılmadı.`:''}`})}
-$('oItem').addEventListener('input',orderLib);$('oQty').addEventListener('input',orderLib);['oDue','oQty','oItem'].forEach(id=>$(id).addEventListener('input',()=>{try{paintTL()}catch(e){}}));$('oLines').addEventListener('input',()=>{try{paintTL()}catch(e){}});$('oPrice').addEventListener('input',()=>{OAUTO=false;oLibCost()});
+$('oItem').addEventListener('input',orderLib);$('oQty').addEventListener('input',orderLib);['oDue','oQty','oItem','oCreated','oDoneAt'].forEach(id=>$(id).addEventListener('input',()=>{try{paintTL()}catch(e){}}));$('oLines').addEventListener('input',()=>{try{paintTL()}catch(e){}});$('oPrice').addEventListener('input',()=>{OAUTO=false;oLibCost()});
 $('fOrder').addEventListener('submit',e=>{e.preventDefault();const o=readOrder();if(!o)return;put('orders',o);$('dOrder').close();toast(editOrder?'Sipariş güncellendi':'Sipariş eklendi')});
 $('oDeliverBtn').addEventListener('click',()=>{
   const o=readOrder();if(!o)return;
   const rest=(+o.price||0)-paidOf(o);
   const paid=paidOf(o),pr=+o.price||0;
   $('oRestNo').checked=true;$('oRest').checked=false;$('oRestRow').hidden=rest<=0.009;
+  {const t=todayISO(),due=$('oDue').value;$('oDvDate').value=t;$('oDvDate').max=t;
+   $('oDvQuick').innerHTML=due&&due<t?`<button type="button" class="dv-q" data-dvd="${due}">Teslim günü · ${fmtDay(due)}</button>`:'';dvPaint()}
   $('oRestTxt').textContent=`Kalan ${tl(rest)} şimdi alındı`;
   $('oDvPaid').innerHTML=!pr?'fiyat girilmemiş':rest<=0.009?'<em class="ok">✓ ödemenin tamamı alındı</em>':paid>0?`önceden <b>${tl(paid)}</b> alındı · <b>${tl(rest)}</b> kaldı`:`henüz ödeme yok · <b>${tl(rest)}</b>`;
   $('oDeliver').hidden=false;$('oDeliverOk').focus();
 });
+function dvToday(){const t=todayISO(),o=editOrder&&S.orders.find(x=>x.id===editOrder.id);return{p:OPAYS.filter(p=>p.d===t).length,l:((o&&o.prod&&o.prod.log)||[]).filter(l=>l.d===t).length}}
+function dvPaint(){const t=todayISO(),d=$('oDvDate').value||t,back=d<t,c=dvToday();
+  $('oRestSub').textContent=back?`${fmtDay(d)} tarihli kazanca yazılır`:'bugünün kazancına yazılır';
+  $('oDvMvRow').hidden=!back||!(c.p||c.l);$('oDvMvTxt').textContent=`Bugün girilen ${[c.p?c.p+' ödeme':'',c.l?c.l+' üretim kaydı':''].filter(Boolean).join(' ve ')} da ${fmtDay(d)} tarihine taşınsın`;
+  $('oDeliver').querySelectorAll('[data-dvd]').forEach(b=>b.classList.toggle('on',b.dataset.dvd===d))}
+$('oDvDate').addEventListener('input',dvPaint);
+$('oDeliver').addEventListener('click',e=>{const b=e.target.closest('[data-dvd]');if(b){$('oDvDate').value=b.dataset.dvd;dvPaint()}});
 $('oDeliverOk').addEventListener('click',()=>{
-  const o=readOrder();if(!o)return;const t=todayISO();
+  const o=readOrder();if(!o)return;const t0=todayISO(),dv=validDate($('oDvDate').value),t=dv&&dv<=t0?dv:t0;
+  if(t<t0&&!$('oDvMvRow').hidden&&$('oDvMv').checked){o.pays.forEach(p=>{if(p.d===t0)p.d=t});if(o.prod&&o.prod.log)o.prod={...o.prod,log:o.prod.log.map(l=>l.d===t0?{...l,d:t}:l)}}
+  if(o.created&&o.created>t)o.created=t;
   const rest=(+o.price||0)-paidOf(o);
   if(rest>0.009&&$('oRest').checked)o.pays.push({d:t,a:Math.round(rest*100)/100});
   o.status='done';o.doneAt=t;
@@ -5161,7 +5192,7 @@ $('oDeliverOk').addEventListener('click',()=>{
     o.uses=splitUses(Object.entries(m).map(([c,g])=>({c,g:r2(g)})).filter(u=>u.g>0));
   }else o.uses=li?libUses(li,o.qty||1):[];
   o.usesNet=true;
-  put('orders',o);$('dOrder').close();toast('Teslim edildi, kazanca eklendi');
+  put('orders',o);$('dOrder').close();toast(t<t0?`Teslim edildi · ${fmtDay(t)} tarihine kaydedildi`:'Teslim edildi');
 });
 $('oDel').addEventListener('click',e=>armDelete(e.currentTarget,()=>{remove('orders',editOrder.id);$('dOrder').close();toast('Sipariş silindi')}));
 
