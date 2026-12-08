@@ -2747,6 +2747,20 @@ td.c-who .exlk{display:flex;width:max-content}
   .gnums{order:3;flex-basis:100%;text-align:left;grid-template-columns:repeat(3,minmax(0,1fr))}
   .gbody{padding:4px 12px 14px}
 }
+.gpgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.gpc.lib{padding:0;gap:0;overflow:hidden;border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;align-content:stretch}
+.gpc-im{position:relative;height:124px;display:grid;place-items:center;background:linear-gradient(180deg,var(--soft),color-mix(in srgb,var(--soft) 55%,var(--line)))}
+.gpc-im svg{height:100px;width:auto;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}.gpc:hover .gpc-im svg,.gpc:hover .gpc-im img{transform:translateY(-3px) scale(1.04)}
+.gpc-im img{max-height:100px;max-width:80%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15));transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.gpc-q{position:absolute;top:10px;right:10px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.72rem;border-radius:99px;padding:2px 8px}
+.gpc-t{display:grid;gap:4px;padding:12px 14px 10px;min-width:0}.gpc-t b{font-family:var(--f-display);font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpc-t small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:.78rem;white-space:nowrap;overflow:hidden}.gpc-sw{display:inline-flex}.gpc-sw .swt+.swt{margin-left:-5px;box-shadow:0 0 0 2px var(--surface)}
+.gpc-f{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.gpc-f small{display:block;font-size:.7rem;color:var(--mute)}.gpc-f b{font-variant-numeric:tabular-nums}
+.gpc-k{text-align:right}.gpc-k b{font-size:.86rem}.gpc-k b.pos{color:var(--up)}.gpc-k b.neg{color:var(--down)}
+@media (max-width:640px){.gpgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gpc-im{height:96px}.gpc-im svg{height:78px}.gpc-im img{max-height:78px}.gpc-f{flex-direction:column;align-items:flex-start;gap:4px}.gpc-k{text-align:left}}
+.gstack i.gimg{background:var(--surface);overflow:hidden}.gstack i.gimg svg{width:40px;height:40px}.gstack i.gimg img{max-width:36px;max-height:36px;object-fit:contain}
+.gstack i.gimg:nth-child(1){background:color-mix(in srgb,var(--k-blue) 35%,var(--surface))}.gstack i.gimg:nth-child(2){background:color-mix(in srgb,var(--k-orange) 35%,var(--surface))}.gstack i.gimg:nth-child(3){background:color-mix(in srgb,var(--k-green) 35%,var(--surface))}
 .qtyb{position:absolute;top:-8px;right:12px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.75rem;border-radius:99px;padding:2px 9px;box-shadow:0 2px 6px rgba(20,25,40,.18)}
 .omore:empty{display:none}
 .olines{display:grid;gap:8px}
@@ -4099,8 +4113,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.01',VERDATE='6 Aralık 2026';
+const VERSION='3.02',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.02',['Kütüphane → set açılınca ürünler sadeleşti: her ürünün üstünde görseli (yüklediğin model ya da renkli çizim), kısa adı (Kurumsal Set yazmadan), renk · gram · süre tek satırda; altta fiyat, kâr ve maliyet küçük','Set başlığındaki harf kutuları yerine ürün görselleri']],
   ['3.01',['Altın daha açık ve parlak: renk noktaları açık sarıdan koyu sarıya geçişli (gümüş, bronz, bakır da geçişli); 3D boyamada altın daha açık, parlaması açık sarı']],
   ['3.00',['Kütüphane → Firmalar sadeleşti: her firma ayrı bir kart (ad, sipariş/set, son tarih, renkler, önemli not, set maliyeti); karta dokununca firma detayı açılır, altta ＋ Sipariş']],
   ['2.99',['3D boyamada altın gerçek altın gibi: altın, gümüş, bronz, bakır ve silk filamentler parlak (metalik) görünür; turuncu durmaz','Filament eklerken “Metalik” satırı: Altın, Gümüş, Bronz, Bakır (depoda varsa o filament seçilir)','Altın rengi her yerde biraz daha altın tonunda']],
@@ -9277,6 +9292,14 @@ function prodCard(x,q){
       <div class="lib-n"><div><small>Maliyet</small><b>${tl(x.cost)}</b></div><div><small>Fiyat</small><b>${tl(x.price)}</b></div><div><small>Kâr</small><b class="${p<0?'neg':'pos'}">${p<0?'−':''}${tl(Math.abs(p))}</b></div></div>
     </button>`;
 }
+/* Grup içindeki ürün kartı: üstte görsel, sade bilgi */
+function libHexes(x){return (Array.isArray(x.fils)&&x.fils.length?x.fils:[{c:x.color}]).map(f=>hexOfCid(f.c||wantCid(f.want),f.want)).filter(Boolean)}
+function libArt(x,g){const h=libHexes(x);return x.thumb?`<img data-tb="${x.id}" data-hex="${esc(h[0]||'')}" src="${x.thumb}" alt="">`:prodArt(x.name,h,g?firmIni(g.name):'')}
+function grpProdCard(x,q,g){
+  const p=(x.price||0)-(x.cost||0),hrs=(+x.h||0)+(+x.m||0)/60,fs=(Array.isArray(x.fils)&&x.fils.length?x.fils:[{c:x.color}]).map(f=>{const cid=f.c||wantCid(f.want),c=cid&&invGet(cid);return c?c.name:f.want?f.want.col:null}).filter(Boolean);
+  return `<button type="button" class="lib gpc" data-lib="${x.id}" title="${esc(x.name)}"><span class="gpc-im">${libArt(x,g)}${q>1?`<span class="gpc-q">×${nf.format(q)}</span>`:''}</span>
+    <span class="gpc-t"><b>${esc(shortName(x,g))}</b><small>${fs.length?`<span class="gpc-sw">${fs.slice(0,3).map(n=>swatch(n)).join('')}</span>`:''}${[fs.length?esc(fs.length===1?fs[0]:fs.length+' renk'):'',x.g?nf.format(x.g)+' g':'',hrs?hm(hrs):''].filter(Boolean).join(' · ')||'ölçü girilmemiş'}</small></span>
+    <span class="gpc-f"><span><small>Fiyat</small><b>${tl(x.price)}</b></span><span class="gpc-k"><b class="${p<0?'neg':'pos'}">${p<0?'−':'+'}${tl(Math.abs(p))}</b><small>maliyet ${tl(x.cost)}</small></span></span></button>`}
 const GOPEN=new Set();
 try{(JSON.parse(localStorage.getItem('ad-gopen')||'[]')).forEach(x=>GOPEN.add(x))}catch(e){}
 const saveGOpen=()=>{try{localStorage.setItem('ad-gopen',JSON.stringify([...GOPEN]))}catch(e){}};
@@ -9956,7 +9979,7 @@ function renderLibrary(){
   const secs=[];
   if(gs.length)secs.push(`<section class="libsec"><div class="libsec-h"><h2>Gruplar</h2><div class="gsum"><span>${gs.length} grup · açmak için dokun</span></div></div>${gs.map(g=>{
     const cp=libCostPrice(g),p=cp.price-cp.cost,items=(g.items||[]).map(x=>({m:libById(x.id),q:x.q})).filter(x=>x.m&&!x.m.set),open=GOPEN.has(g.id);
-    const tiles=items.slice(0,3).map(x=>`<i>${esc(shortName(x.m,g).charAt(0).toLocaleUpperCase('tr'))}</i>`).join('')+(items.length>3?'':'');
+    const tiles=items.slice(0,3).map(x=>`<i class="gimg">${libArt(x.m,g)}</i>`).join('');
     const parts=items.map(x=>`<em>${nf.format(x.q)}</em> ${esc(shortName(x.m,g))}`).join(' · ');
     return `<div class="gcard${open?' open':''}" data-g="${g.id}">
       <div class="ghead-w">
@@ -9968,11 +9991,11 @@ function renderLibrary(){
         </button>
         <button type="button" class="ibtn2" data-set="${g.id}" aria-label="${esc(g.name)} grubunu düzenle" title="Grubu düzenle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
       </div>
-      <div class="fold ${open?'open':''}"><div><div class="gbody">${items.length?`<div class="libgrid">${items.map(x=>prodCard(x.m,x.q)).join('')}</div>`:'<p class="gsub">Bu grupta henüz ürün yok.</p>'}${items.length?grpFirmsHTML(g):''}</div></div></div>
+      <div class="fold ${open?'open':''}"><div><div class="gbody">${items.length?`<div class="libgrid gpgrid">${items.map(x=>grpProdCard(x.m,x.q,g)).join('')}</div>`:'<p class="gsub">Bu grupta henüz ürün yok.</p>'}${items.length?grpFirmsHTML(g):''}</div></div></div>
     </div>`}).join('')}</section>`);
   const rest=ps.filter(x=>!inG.has(x.id));
   if(rest.length)secs.push(`<section class="libsec">${gs.length?`<div class="libsec-h"><h2>Gruplanmamış ürünler</h2><div class="gsum"><span>${rest.length} ürün</span></div></div>`:''}<div class="libgrid">${rest.map(x=>prodCard(x,1)).join('')}</div></section>`);
-  $('libGrid').innerHTML=secs.join('');
+  $('libGrid').innerHTML=secs.join('');try{paintTints($('libGrid'))}catch(e){}
 }
 $('libGrid').addEventListener('keydown',e=>{const n=e.target.closest('[data-fname]');if(n&&e.key==='Enter'){e.preventDefault();firmCreate(n.dataset.fname)}else if(n&&e.key==='Escape'){FADD[n.dataset.fname]=false;refreshGF(n.dataset.fname)}});
 $('libGrid').addEventListener('input',e=>{const q=e.target.closest('[data-fq]');if(!q)return;FQ[q.dataset.fq]=q.value;refreshGF(q.dataset.fq)});
