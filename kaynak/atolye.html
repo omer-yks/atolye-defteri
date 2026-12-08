@@ -2752,6 +2752,8 @@ td.c-who .exlk{display:flex;width:max-content}
 .gpc-im{position:relative;height:124px;display:grid;place-items:center;background:linear-gradient(180deg,var(--soft),color-mix(in srgb,var(--soft) 55%,var(--line)))}
 .gpc-im svg{height:100px;width:auto;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}.gpc:hover .gpc-im svg,.gpc:hover .gpc-im img{transform:translateY(-3px) scale(1.04)}
 .gpc-im img{max-height:100px;max-width:80%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15));transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.gpc-im img.vis{max-height:112px;max-width:88%;filter:none}.gpc-im img.vis.ph{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}.gpc-im .fm-art{display:contents}
+.gstack i.gimg img.vis{max-width:40px;max-height:40px}.gstack i.gimg img.vis.ph{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}.gstack i.gimg .fm-art{display:contents}
 .gpc-q{position:absolute;top:10px;right:10px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.72rem;border-radius:99px;padding:2px 8px}
 .gpc-t{display:grid;gap:4px;padding:12px 14px 10px;min-width:0}.gpc-t b{font-family:var(--f-display);font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gpc-t small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:.78rem;white-space:nowrap;overflow:hidden}.gpc-sw{display:inline-flex}.gpc-sw .swt+.swt{margin-left:-5px;box-shadow:0 0 0 2px var(--surface)}
@@ -4113,8 +4115,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.03',VERDATE='6 Aralık 2026';
+const VERSION='3.04',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.04',['Kütüphane: ürünün kendi resmi yoksa firmalarda kaydettiğin en son 3D görünüm (ya da fotoğraf) ürün kartında ve set başlığında görünür; kuşlar gibi']],
   ['3.03',['Firma kartlarının zemini firmanın kendi renginin açık tonu; firmalar birbirinden daha kolay ayrılıyor']],
   ['3.02',['Kütüphane → set açılınca ürünler sadeleşti: her ürünün üstünde görseli (yüklediğin model ya da renkli çizim), kısa adı (Kurumsal Set yazmadan), renk · gram · süre tek satırda; altta fiyat, kâr ve maliyet küçük','Set başlığındaki harf kutuları yerine ürün görselleri']],
   ['3.01',['Altın daha açık ve parlak: renk noktaları açık sarıdan koyu sarıya geçişli (gümüş, bronz, bakır da geçişli); 3D boyamada altın daha açık, parlaması açık sarı']],
@@ -9295,7 +9298,10 @@ function prodCard(x,q){
 }
 /* Grup içindeki ürün kartı: üstte görsel, sade bilgi */
 function libHexes(x){return (Array.isArray(x.fils)&&x.fils.length?x.fils:[{c:x.color}]).map(f=>hexOfCid(f.c||wantCid(f.want),f.want)).filter(Boolean)}
-function libArt(x,g){const h=libHexes(x);return x.thumb?`<img data-tb="${x.id}" data-hex="${esc(h[0]||'')}" src="${x.thumb}" alt="">`:prodArt(x.name,h,g?firmIni(g.name):'')}
+/* Ürünün en son kaydedilmiş 3D görünümü/fotoğrafı (herhangi bir firmada): kütüphanede görsel olarak kullanılır */
+function libVis(x,g){let best=null;const gs=g?[g]:mine('library').filter(z=>Array.isArray(z.items)&&z.items.some(i=>i.id===x.id));
+  gs.forEach(G=>Object.values(G.firms||{}).forEach(m=>Object.entries((m&&m.vis)||{}).forEach(([pid,v])=>{if(!v||!v.id)return;if(pid!==x.id&&String(pid).split('~')[0]!==x.id)return;const sc=(v.photo?0:1e15)+(+v.t||0);if(!best||sc>best.sc)best={...v,sc}})));return best}
+function libArt(x,g){const h=libHexes(x);if(x.thumb)return `<img data-tb="${x.id}" data-hex="${esc(h[0]||'')}" src="${x.thumb}" alt="">`;const v=libVis(x,g),art=prodArt(x.name,h,g?firmIni(g.name):'');return v?`<img class="vis${v.photo?' ph':''}" data-vis="${esc(v.id)}" alt="" hidden><span class="fm-art">${art}</span>`:art}
 function grpProdCard(x,q,g){
   const p=(x.price||0)-(x.cost||0),hrs=(+x.h||0)+(+x.m||0)/60,fs=(Array.isArray(x.fils)&&x.fils.length?x.fils:[{c:x.color}]).map(f=>{const cid=f.c||wantCid(f.want),c=cid&&invGet(cid);return c?c.name:f.want?f.want.col:null}).filter(Boolean);
   return `<button type="button" class="lib gpc" data-lib="${x.id}" title="${esc(x.name)}"><span class="gpc-im">${libArt(x,g)}${q>1?`<span class="gpc-q">×${nf.format(q)}</span>`:''}</span>
@@ -9996,7 +10002,7 @@ function renderLibrary(){
     </div>`}).join('')}</section>`);
   const rest=ps.filter(x=>!inG.has(x.id));
   if(rest.length)secs.push(`<section class="libsec">${gs.length?`<div class="libsec-h"><h2>Gruplanmamış ürünler</h2><div class="gsum"><span>${rest.length} ürün</span></div></div>`:''}<div class="libgrid">${rest.map(x=>prodCard(x,1)).join('')}</div></section>`);
-  $('libGrid').innerHTML=secs.join('');try{paintTints($('libGrid'))}catch(e){}
+  $('libGrid').innerHTML=secs.join('');try{paintTints($('libGrid'));loadVis($('libGrid'))}catch(e){}
 }
 $('libGrid').addEventListener('keydown',e=>{const n=e.target.closest('[data-fname]');if(n&&e.key==='Enter'){e.preventDefault();firmCreate(n.dataset.fname)}else if(n&&e.key==='Escape'){FADD[n.dataset.fname]=false;refreshGF(n.dataset.fname)}});
 $('libGrid').addEventListener('input',e=>{const q=e.target.closest('[data-fq]');if(!q)return;FQ[q.dataset.fq]=q.value;refreshGF(q.dataset.fq)});
