@@ -3915,8 +3915,8 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       <div class="f cdinfo"><label for="cdName">Ad</label><input id="cdName" autocomplete="off" placeholder="ör. Ömer Abi"></div>
       <div class="f cdinfo"><label for="cdPhone">Telefon</label><div class="phone"><input id="cdPhone" inputmode="tel" autocomplete="off" placeholder="05xx xxx xx xx"><button type="button" class="btn" id="cdCopy" title="Numarayı kopyala">Kopyala</button></div></div>
       <div class="cdsec cdinfo" id="cdOpen"></div>
-      <div class="f w cdinfo"><label for="cdNote">Not</label><input id="cdNote" autocomplete="off" placeholder="Adres, Instagram, sevdiği renkler…"></div>
-      <label class="cd-free w cdinfo"><input type="checkbox" id="cdFree"><span><b>Ücret almıyorum (aile, yakın)</b><small>Bu kişinin işlerinde sadece maliyet görünür; kazanç, satış tablosu ve grafiklere girmez.</small></span></label>
+      <div class="f w cdinfo cdnew"><label for="cdNote">Not</label><input id="cdNote" autocomplete="off" placeholder="Adres, Instagram, sevdiği renkler…"></div>
+      <label class="cd-free w cdinfo cdnew"><input type="checkbox" id="cdFree"><span><b>Ücret almıyorum (aile, yakın)</b><small>Bu kişinin işlerinde sadece maliyet görünür; kazanç, satış tablosu ve grafiklere girmez.</small></span></label>
       <div class="cdsec cdinfo" id="cdFav"></div>
       <div class="cdsec cdinfo" id="cdHist"></div>
       <div class="cdsec cdpane" id="cdPane" hidden></div>
@@ -4066,14 +4066,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.95-1796748381"></script>
+<script src="shim.js?v=2.96-1796748783"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.95',VERDATE='6 Aralık 2026';
+const VERSION='2.96',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.96',['Müşteri penceresinde Not ve “Ücret almıyorum” yalnızca yeni müşteri oluştururken görünür']],
   ['2.95',['Alacaklar · Pano renkli: hiç ödenmedi kırmızı, kısmi ödendi turuncu, teslimde alınacak mavi, tahsil edildi yeşil']],
   ['2.94',['Alacaklar yeniden tasarlandı; Siparişler’deki gibi iki görünüm: Ufuk ve Pano','Ufuk: bugün çizgisinin solunda teslim edilip bekleyen ödemeler (yeni · 8–30 gün · 30+ gün), sağında teslimde alınacak planlanan ödemeler; her müşteri tutarı ve ödenen oranı halkasıyla','Pano: Hiç ödenmedi · Kısmi ödendi · Teslimde alınacak · Tahsil edildi (son 3 hafta) sütunları','Seçtiğin görünüm hatırlanır']],
   ['2.93',['Alacaklar listesi sadeleşti: renkli şerit ve etiketler yerine küçük renk noktası, sade gri yazılar; tutarlar düz renk, “Ödeme al” hafif bağlantı']],
@@ -8642,7 +8643,7 @@ function smixSave(now){clearTimeout(SMIXT);const run=()=>{SMIXT=null;if(!SMIXC||
 };if(now)run();else SMIXT=setTimeout(run,500)}
 function cdPaint(){
   const box=$('cdTabs').querySelector('.seg');box.querySelectorAll('[data-cdt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.cdt===CDTAB));placeInd(box);
-  const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info);$('cdPane').hidden=info;
+  const info=CDTAB==='info';$('dCust').querySelectorAll('.cdinfo').forEach(el=>el.hidden=!info||(!!CUR&&el.classList.contains('cdnew')));$('cdPane').hidden=info;
   if(!info&&CUR&&CDTAB==='cost'&&cdItems(CUR).length>=1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+ccCostHTML(CUR,true);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
   if(!info&&CUR&&(CDTAB==='prod'||CDTAB==='pay')&&cdOrders(CUR).length>=1){smixHome();$('cdPane').innerHTML=`<button type="button" class="lnk cdback" data-cdback>← Müşteri bilgileri</button>`+cdOrdList(CUR,CDTAB);$('cdPane').classList.remove('live');$('cdStats').hidden=true;$('cdTop').hidden=true;return}
   if(!info&&CUR){const L=cdItems(CUR);let it=L.find(x=>x.k===CDSEL);if(!it){it=CDTAB==='prod'?(L.find(x=>x.o&&x.o.status!=='done')||L[0]):CDTAB==='pay'?(L.find(x=>x.o&&!CUR.free&&(+x.o.price||0)-paidOf(x.o)>0.009)||L[0]):L[0];if(it)CDSEL=it.k}
@@ -8781,7 +8782,7 @@ function openCust(key){
   const t=todayISO(),c=key?custAll().find(x=>x.key===key):null;CUR=c;
   $('dCustT').textContent=c?c.name:'Yeni müşteri';
   $('dCustTs').textContent=c?(c.first?`İlk alışveriş ${fmtDay(c.first)} · son ${ago(c.last,t)}`:'Henüz alışveriş yok'):'Ad, telefon ve not ekle';
-  $('cdName').value=c?c.name:'';$('cdPhone').value=c?c.phone:'';$('cdNote').value=c?c.note:'';$('cdFree').checked=!!(c&&c.free);showErr('cdErr','');
+  $('cdName').value=c?c.name:'';$('cdPhone').value=c?c.phone:'';$('cdNote').value=c?c.note:'';$('cdFree').checked=!!(c&&c.free);showErr('cdErr','');$('dCust').querySelectorAll('.cdnew').forEach(el=>{if(c)el.hidden=true});
   $('cdTop').innerHTML=c?`<span class="av big" style="background:${avColor(c.name)}">${esc(initials(c.name))}</span><span class="cu-n"><b>${esc(c.name)}</b><small>${c.free?`${c.n} iş · maliyet ${tl(c.fcost)} · ücretsiz`:`${c.orders.length+c.sales.length} kayıt · satış ${tl(custMoney(c).sold)}`}</small></span>`:'';
   $('cdTop').hidden=!c;
   $('cdStats').hidden=!c;
