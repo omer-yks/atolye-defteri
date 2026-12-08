@@ -1815,6 +1815,16 @@ table:has(.exb){min-width:560px}
 .orgrp.u-late .orgrp-h h3{color:var(--late)}
 .ocard{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border-radius:18px;padding:14px 16px 14px 14px;cursor:pointer;border:1.5px solid transparent;transition:border-color .2s,box-shadow .2s}
 .ocard:hover{box-shadow:0 10px 24px rgba(20,30,60,.07)}
+.ocard[class*=" ps-"]{border-radius:6px 18px 18px 6px;box-shadow:inset 5px 0 0 var(--psc)}
+.ocard.ps-done{--psc:#2FAE66;--psb:#E6F5EC;--pst:#1E7A47;background:color-mix(in srgb,#2FAE66 7%,var(--surface))}
+.ocard.ps-part{--psc:#E0A100;--psb:#FDF1D2;--pst:#8A6200;background:color-mix(in srgb,#F5B800 9%,var(--surface))}
+.ocard.ps-none{--psc:#E5484D;--psb:#FDE4E4;--pst:#B42318;background:color-mix(in srgb,#E5484D 7%,var(--surface))}
+.ocard.ps-deliv{--psc:#B4B2A9;--psb:#EFEEEA;--pst:#5F5E5A}
+.ocard.ps-na{--psc:transparent}
+.ocard[class*=" ps-"]:hover{box-shadow:inset 5px 0 0 var(--psc),0 10px 24px color-mix(in srgb,var(--psc) 16%,transparent)}
+.psp{order:-1;font-size:.7rem!important;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:2px 9px;background:var(--psb);color:var(--pst)!important;white-space:nowrap}
+.ocard[class*=" ps-"] .oc-prog i{background:var(--psc)}
+:root[data-theme="dark"] .ocard.ps-done{--psb:#173b27;--pst:#7ddca4}:root[data-theme="dark"] .ocard.ps-part{--psb:#3d3108;--pst:#f3cd62}:root[data-theme="dark"] .ocard.ps-none{--psb:#45191a;--pst:#f19a9d}:root[data-theme="dark"] .ocard.ps-deliv{--psb:#2c2c2a;--pst:#b4b2a9}
 .ocard:focus-visible{border-color:var(--accent)}
 .cd{border-radius:14px;padding:10px 6px;text-align:center;background:var(--soft);display:grid;gap:1px}
 .cd b{font-family:var(--f-display);font-weight:600;font-size:1.8rem;line-height:1}
@@ -3994,14 +4004,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.86-1796736595"></script>
+<script src="shim.js?v=2.87-1796736811"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.86',VERDATE='6 Aralık 2026';
+const VERSION='2.87',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.87',['Siparişler sayfasında kartlar üretim durumuna göre renkli: üretildi yeşil, üretimde sarı, başlanmadı kırmızı, teslim edildi gri; solda renkli şerit ve durum etiketi']],
   ['2.86',['Müşteri → Üretim listesinde kartlar duruma göre renkli: üretildi yeşil, üretimde sarı, başlanmadı kırmızı (Ödeme listesinde de ödendi/kısmen/ödenmedi)']],
   ['2.85',['Müşteri penceresinde “Bilgiler” artık müşterinin genel bilgi ekranı (ilk sekme, açılışta seçili); sipariş düzenleme penceresine atmıyor','Tek siparişli müşteride de Üretim ve Ödeme önce sipariş kartını gösteriyor']],
   ['2.84',['Müşteri → Üretim/Ödeme: birden çok siparişte önce liste (Sipariş 1, 2, 3 · parça parça ilerleme, kullanılan filament); dokunduğun sipariş açılır','Müşteri bilgilerinde her siparişte üretildi mi ve hangi filamentle üretildiği','Müşteri özeti: Toplam satış · Toplam maliyet · Kazanç · Alacak']],
@@ -8802,10 +8813,12 @@ function ocard(o,t,i){
   let tag='';
   if(u==='done'&&o.due&&o.doneAt){const dd=diffDays(o.doneAt,o.due);tag=dd>0?`<span class="dtag lateb">${dd} gün geç</span>`:dd<0?`<span class="dtag">${-dd} gün erken</span>`:'<span class="dtag">zamanında</span>'}
   const dueTxt=o.due?`${fmtDay(o.due)} ${WD[D(o.due).getDay()]}`:'tarih yok';
-  return `<div class="ocard u-${u==='later'||u==='nodate'?'n':u}" data-oid="${o.id}" tabindex="0" role="button" style="--i:${i}">
+  const PG=prodProgress(o),ps=u==='done'?'deliv':!PG.target?'na':PG.done>=PG.target?'done':PG.done>0?'part':'none';
+  const psL={deliv:'Teslim edildi',done:'Üretildi',part:`Üretimde ${nf.format(PG.done)}/${nf.format(PG.target)}`,none:'Başlanmadı',na:''}[ps];
+  return `<div class="ocard u-${u==='later'||u==='nodate'?'n':u} ps-${ps}" data-oid="${o.id}" tabindex="0" role="button" style="--i:${i}">
     <div class="cd"><b>${cdB}</b><span>${cdS}</span></div>
     <div class="oc-main">
-      <div class="oc-top"><b>${esc(o.cust||'Müşterisiz')}</b>${o.urgent&&o.status!=='done'?'<span class="chip late">ACİL</span>':''}<span>${ml?`${o.lines.length} ürün`:`${esc(o.item||'Ürün yazılmamış')}${+o.qty>1?` ×${nf.format(o.qty)}`:''}`}</span>${tag}${ordReady(o)?`<span class="chip ok">${isFree(o.cust)?'Hazır':'Hazır · ödendi'}</span>`:''}</div>
+      <div class="oc-top">${psL?`<span class="psp">${psL}</span>`:''}<b>${esc(o.cust||'Müşterisiz')}</b>${o.urgent&&o.status!=='done'?'<span class="chip late">ACİL</span>':''}<span>${ml?`${o.lines.length} ürün`:`${esc(o.item||'Ürün yazılmamış')}${+o.qty>1?` ×${nf.format(o.qty)}`:''}`}</span>${tag}${ordReady(o)?`<span class="chip ok">${isFree(o.cust)?'Hazır':'Hazır · ödendi'}</span>`:''}</div>
       ${parts?`<div class="o-parts">${esc(parts)}</div>`:''}
       ${(()=>{const pg=prodProgress(o),pc=u==='done'?100:pg.target?Math.min(100,pg.done/pg.target*100):0;return `<div class="oc-prog${pc>=99.95?' full':''}" role="img" title="Üretim: ${nf.format(pg.done)}/${nf.format(pg.target)} parça" aria-label="Üretim yüzde ${Math.floor(pc)}"><i style="width:${pc.toFixed(1)}%"></i></div>`})()}
       ${printLine(o,t)}
