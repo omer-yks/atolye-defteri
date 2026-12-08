@@ -1873,21 +1873,19 @@ table:has(.exb){min-width:560px}
 .slv{margin-top:6px}.slv button{padding:7px 16px;display:inline-flex;align-items:center;gap:7px}
 .slv-n{background:#E5484D;color:#fff;border-radius:99px;font-size:.72rem;font-weight:800;padding:1px 7px;line-height:1.5}.slv-n[hidden]{display:none}
 .kpi.red .kpi-h{background:#F6A9AB}
-.due-r{display:grid;grid-template-columns:10px minmax(0,1.4fr) minmax(0,1fr) 120px 110px 96px;align-items:center;gap:14px;padding:14px 18px;margin:0 8px;border-radius:12px;cursor:pointer;transition:background .2s;animation:fadeUp .35s both;animation-delay:calc(var(--i)*40ms)}
-.due-r+.due-r{background:linear-gradient(var(--line),var(--line)) top center/calc(100% - 28px) 1px no-repeat}
-.due-r:hover,.due-r:focus-visible{background:var(--soft);outline:none}.due-r:hover+.due-r{background:none}
-.due-dot{width:8px;height:8px;border-radius:50%;background:var(--dc,var(--line-2))}
-.due-r.a0{--dc:#E0A100}.due-r.a1{--dc:#F08A3C}.due-r.a2{--dc:#E5484D}.due-r.pl{--dc:var(--info)}
-.due-n{display:grid;gap:2px;min-width:0}.due-n b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.due-n small{color:var(--mute);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.due-p{display:grid;gap:6px;min-width:0}.due-p small{color:var(--mute);font-size:.78rem}
-.due-bar{height:3px;border-radius:99px;background:var(--line);overflow:hidden;max-width:180px}.due-bar i{display:block;height:100%;border-radius:99px;background:var(--ok);transition:width .5s ease}
-.due-d{font-size:.8rem;color:var(--mute);white-space:nowrap}
-.due-a{font-weight:700;font-size:.98rem;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.due-b{border:0;background:transparent;border-radius:999px;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:600;color:var(--accent);cursor:pointer;white-space:nowrap;justify-self:end;opacity:.75;transition:opacity .2s,background .2s}.due-r:hover .due-b,.due-b:focus-visible{opacity:1}.due-b:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.du-box{padding-bottom:14px}.du-box .box-h h2{transition:opacity .2s}.du-main{padding:0 14px}
+.du-now{position:absolute;top:2px;height:224px;width:2px;background:var(--ink);opacity:.55;border-radius:2px;z-index:1}
+.du-uf .ob-pc{border-color:var(--zc)}
+.du-ul .ob-ur{grid-template-columns:62px minmax(0,1fr) 150px 110px 88px}
+.du-pg{display:grid;gap:5px}.du-pg small{font-size:.72rem;color:var(--mute)}
+.du-st{color:var(--mute)!important}
+.du-ct{font-weight:700;font-size:.82rem;color:var(--mute);margin:-2px 2px 2px}
+.ob-kf .due-b{margin-left:auto}
+.due-b{border:0;background:transparent;border-radius:999px;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:600;color:var(--accent);cursor:pointer;white-space:nowrap;justify-self:end;transition:background .2s}.due-b:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+@media (max-width:640px){.du-uf{display:none}.du-ul{margin-top:0;border-top:0}.du-ul .ob-ur{grid-template-columns:52px minmax(0,1fr) auto}.du-ul .du-pg{display:none}.du-ul .ob-ur .due-b{grid-column:2/4;justify-self:start;padding:2px 0}.du-main{padding:0 8px}}
 .due-hl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .due-t{font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}
 .due-e{padding:6px 18px 20px;color:var(--mute);font-size:.9rem}
-@media (max-width:760px){.due-r{grid-template-columns:10px minmax(0,1fr) auto;gap:4px 10px;margin:0 4px;padding:12px}.due-dot{grid-row:1}.due-n{grid-column:2}.due-a{grid-column:3;grid-row:1}.due-d{grid-column:2;grid-row:2}.due-b{grid-column:3;grid-row:2;padding:2px 4px}.due-p{grid-column:2/4;grid-row:3}.due-p.np{display:none}.due-bar{max-width:none}}
 .slgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
 .leg span{display:inline-flex;align-items:center;gap:6px}
@@ -4062,8 +4060,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.93',VERDATE='6 Aralık 2026';
+const VERSION='2.94',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.94',['Alacaklar yeniden tasarlandı; Siparişler’deki gibi iki görünüm: Ufuk ve Pano','Ufuk: bugün çizgisinin solunda teslim edilip bekleyen ödemeler (yeni · 8–30 gün · 30+ gün), sağında teslimde alınacak planlanan ödemeler; her müşteri tutarı ve ödenen oranı halkasıyla','Pano: Hiç ödenmedi · Kısmi ödendi · Teslimde alınacak · Tahsil edildi (son 3 hafta) sütunları','Seçtiğin görünüm hatırlanır']],
   ['2.93',['Alacaklar listesi sadeleşti: renkli şerit ve etiketler yerine küçük renk noktası, sade gri yazılar; tutarlar düz renk, “Ödeme al” hafif bağlantı']],
   ['2.92',['Satışlar başlığının yanında “Satışlar | Alacaklar” seçici: Alacaklar ayrı bir görünüm','Alacaklar: teslim edilip ödemesi bekleyen siparişler (en eskisi üstte, kaç gündür beklediği, ne kadarı alındı) ve teslim edilmemiş siparişlerde planlanan ödemeler','Üstte bekleyen, planlanan, toplam alacak ve en uzun bekleyen; satıra dokun sipariş açılır, “Ödeme al” ödeme sekmesini açar','Alacaklar sekmesinde bekleyen sipariş sayısı kırmızı rozetle görünür']],
   ['2.91',['Ek maliyet · Filament: “＋ Renk ekle” ile birden çok filament; her rengin gramı ve tutarı ayrı, toplam kendiliğinden','Yeni tür “Hatalı ürün düzeltme”: sipariş, hatalı parça, kaç tane yeniden basılacağı ve neyin hatalı olduğu (renk, ölçü, baskı kusuru…); filament parçanın tarifinden gram × adet gelir, rengi değiştirilebilir; tutar otomatik','Harcanan filamentler depodan düşer, silince geri gelir']],
@@ -9089,25 +9088,45 @@ function slvPaint(){const D=dueData(),n=D.A.length,b=$('slDueN');if(b){b.hidden=
   $('slView').querySelectorAll('[data-slv]').forEach(x=>x.setAttribute('aria-selected',x.dataset.slv===SLV));placeInd($('slView'));
   $('slTitle').textContent=SLV==='due'?'Alacaklar':'Satışlar';if(PAGE==='sales'&&$('topTitle'))$('topTitle').textContent=SLV==='due'?'Alacaklar':'Satışlar';$('slMain').hidden=SLV==='due';$('slDue').hidden=SLV!=='due';
   const add=$('slAdd');if(add)add.hidden=SLV==='due';return D}
+let SLDV=(()=>{try{return localStorage.getItem('ad-sldv')==='kb'?'kb':'uf'}catch(e){return 'uf'}})(),SLDANIM=false;
+const dueAge=d=>d>30?'r':d>7?'o':'y',DUEC={r:'var(--late)',o:'#E8841A',y:'#D69E00',p:'var(--info)'};
+function dueUfuk(A,B){
+  const P=B.filter(x=>x.d),maxP=Math.max(60,...A.map(x=>x.days)),maxF=Math.max(60,...P.map(x=>Math.max(0,x.days)));
+  const fP=d=>d<=30?d/30*.6:.6+.4*Math.log(d/30)/Math.log(maxP/30),fF=d=>d<=30?d/30*.7:.7+.3*Math.log(d/30)/Math.log(maxF/30);
+  const X=n=>n<=0?54-fP(-n)*51:57+fF(n)*40,T=X(0)+1.5;
+  const it=[...A.map(x=>({x,n:-x.days,z:dueAge(x.days)})),...P.map(x=>({x,n:Math.max(0,x.days),z:'p'}))].sort((a,b)=>a.n-b.n);
+  if(!it.length)return '<div class="ob-empty">Bekleyen alacak yok.</div>';
+  const rows=[-99,-99,-99];
+  const pins=it.map((e,i)=>{const px=e.n>0?X(e.n):e.n<0?X(e.n):X(0)-1.5;const ax=px<12?-.12:px>86?-.88:-.5,W=Math.min(24,8+((e.x.o.cust||'').length)*.75+3),lo=px+ax*W,hi=lo+W;let r=rows.findIndex(v=>lo>v+.8);if(r<0)r=rows.indexOf(Math.min(...rows));rows[r]=hi;const o=e.x.o,pc=e.x.pr?e.x.pd/e.x.pr*100:0;
+    return `<div class="ob-pin dz-${e.z}" style="--x:${px}%;--row:${r};--i:${i};--ax:${px<12?'-12%':px>86?'-88%':'-50%'};--zc:${DUEC[e.z]}" data-dueo="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cust||'Müşterisiz')}: ${tl(e.x.rest)}"><div class="ob-pc">${obRing(pc,'#2FAE66')}<span><b>${esc(o.cust||'Müşterisiz')}</b><small>${tl(e.x.rest)} · ${e.z==='p'?(e.x.days<=0?'teslim günü':`teslime ${e.x.days} gün`):`${e.x.days} gündür`}</small></span></div><i class="ob-stem"></i><i class="ob-dot"></i></div>`}).join('');
+  const ticks=[[0,'Bugün'],[-7,'1 hafta önce'],[-30,'1 ay önce'],...(maxP>=60?[[-60,'2 ay önce']]:[]),[7,'+1 hafta'],[30,'+1 ay']];
+  return `<div class="ob-uf du-uf${SLDANIM?' anim':''}"><div class="ob-zones"><i style="left:0;width:${X(-30)}%;background:color-mix(in srgb,var(--late) 10%,var(--surface));border-radius:12px 0 0 12px"></i><i style="left:${X(-30)}%;width:${X(-7)-X(-30)}%;background:color-mix(in srgb,#F08A3C 11%,var(--surface))"></i><i style="left:${X(-7)}%;width:${T-X(-7)}%;background:color-mix(in srgb,#F5B800 11%,var(--surface))"></i><i style="left:${T}%;right:0;background:color-mix(in srgb,var(--info) 7%,var(--surface));border-radius:0 12px 12px 0"></i>
+      <span style="left:${X(-30)/2}%;color:var(--late)">30+ GÜN</span><span style="left:${(X(-30)+X(-7))/2}%;color:#B4561A">8–30 GÜN</span><span style="left:${(X(-7)+T)/2}%;color:#9A7300">YENİ</span><span style="left:${(T+100)/2}%;color:var(--info)">PLANLANAN</span></div>
+    <i class="du-now" style="left:${T}%"></i>${ticks.map(([n,l])=>`<i class="ob-tk" style="left:${n===0?T:X(n)}%"></i><span class="ob-tl" style="left:${n===0?T:X(n)}%">${l}</span>`).join('')}${pins}</div>
+    <div class="ob-ul du-ul">${[...A,...B].map((x,i)=>{const pl=x.o.status!=='done',z=pl?'p':dueAge(x.days),pc=x.pr?x.pd/x.pr*100:0;return `<div class="ob-ur" data-dueo="${x.o.id}" role="button" tabindex="0" style="--i:${i}"><span class="ob-un" style="color:${DUEC[z]}"><b>${pl?(x.d?Math.max(0,x.days):'—'):x.days}</b><small>${pl?(x.d?'gün sonra':'tarihsiz'):'gündür'}</small></span><span class="ob-um"><b>${esc(x.o.cust||'Müşterisiz')}</b><small>${esc(ordTitle(x.o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'teslim tarihi yok'):'teslim edildi '+fmtDay(x.d)}</small></span><span class="du-pg"><small>${x.pd>0?`${tl(x.pd)} alındı`:'ödeme yok'}</small><span class="ob-kb"><i style="width:${Math.max(pc,0)}%;--c:#2FAE66"></i></span></span><b class="ob-up">${tl(x.rest)}<small class="du-st">${pl?'teslimde':'bekliyor'}</small></b><button type="button" class="due-b" data-duepay="${x.o.id}">Ödeme al</button></div>`}).join('')}</div>`}
+function dueKb(A,B){
+  const t=todayISO(),none=A.filter(x=>x.pd<0.01),part=A.filter(x=>x.pd>=0.01);
+  const paid=moneyOrders().filter(o=>o.status==='done'&&(+o.price||0)>0&&ordRest(o)<0.01).map(o=>({o,last:(o.pays||[]).map(p=>p.d).filter(Boolean).sort().pop()||o.doneAt||''})).filter(x=>x.last&&diffDays(t,x.last)<=21).sort((a,b)=>a.last<b.last?1:-1).slice(0,6);
+  const card=(x,pl)=>{const z=pl?'p':dueAge(x.days),pc=x.pr?x.pd/x.pr*100:0;return `<div class="ob-kc" data-dueo="${x.o.id}" tabindex="0" role="button" style="--c:${DUEC[z]}"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(x.rest)}</b></div><small>${esc(ordTitle(x.o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'tarihsiz'):fmtDay(x.d)}</small>${x.pd>0?`<span class="ob-kb"><i style="width:${pc}%;--c:#2FAE66"></i></span>`:''}<div class="ob-kf"><span class="chip ${z==='r'?'late':z==='p'?'':'today'}">${pl?(x.d?(x.days<=0?'teslim günü':`teslime ${x.days} gün`):'tarihsiz'):`${x.days} gündür`}</span>${x.pd>0?`<span class="chip ok">${tl(x.pd)} alındı</span>`:''}<button type="button" class="due-b" data-duepay="${x.o.id}">Ödeme al</button></div></div>`};
+  const col=(h,c,L,f,em)=>`<div class="ob-col"><div class="ob-colh"><i style="background:${c}"></i><b>${h}</b><span>${L.length}</span></div>${L.length?`<div class="du-ct">${tl(L.reduce((a,x)=>a+(x.rest||0),0))}</div>`+L.map(f).join(''):`<div class="ob-kempty">${em}</div>`}</div>`;
+  return `<div class="ob-kbw">${col('Hiç ödenmedi','var(--late)',none,x=>card(x,false),'Yok')}${col('Kısmi ödendi','#E8841A',part,x=>card(x,false),'Yok')}${col('Teslimde alınacak','var(--info)',B,x=>card(x,true),'Yok')}
+    <div class="ob-col dn"><div class="ob-colh"><i style="background:#2FAE66"></i><b>Tahsil edildi</b><span>${paid.length}</span></div>${paid.length?paid.map(x=>`<div class="ob-kc dn" data-dueo="${x.o.id}" tabindex="0" role="button" style="--c:#2FAE66"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(+x.o.price||0)}</b></div><small>${esc(ordTitle(x.o))}</small><div class="ob-kf"><span class="chip ok">✓ ${fmtDay(x.last)}</span></div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`}
 function renderDue(D){
   const {A,B}=D,sA=A.reduce((a,x)=>a+x.rest,0),sB=B.reduce((a,x)=>a+x.rest,0),cs=new Set([...A,...B].map(x=>lc(x.o.cust||''))),old=A[0];
-  const age=d=>d>30?'a2':d>7?'a1':'a0';
-  const row=(x,i,pl)=>{const o=x.o,cls=pl?'pl':age(x.days);
-    const dl=pl?(x.d?(x.days<0?`teslim ${-x.days} gün geçti`:x.days===0?'teslim bugün':`teslime ${x.days} gün`):'tarih yok'):(x.days===0?'bugün':`${x.days} gündür`);
-    return `<div class="due-r ${cls}" data-dueo="${o.id}" style="--i:${i}" tabindex="0" role="button"><span class="due-dot" aria-hidden="true"></span><span class="due-n"><b>${esc(o.cust||'Müşterisiz')}</b><small>${esc(ordTitle(o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'tarih yok'):'teslim edildi '+fmtDay(x.d)}</small></span>
-      <span class="due-p${x.pd>0?'':' np'}"><small>${x.pd>0?`${tl(x.pd)} / ${tl(x.pr)} alındı`:'henüz ödeme yok'}</small>${x.pd>0?`<span class="due-bar"><i style="width:${x.pr?Math.min(100,x.pd/x.pr*100).toFixed(1):0}%"></i></span>`:''}</span>
-      <span class="due-d ${cls}">${dl}</span><b class="due-a">${tl(x.rest)}</b><button type="button" class="due-b" data-duepay="${o.id}">Ödeme al</button></div>`};
   $('slDue').innerHTML=`<div class="kpis">
     <div class="kpi red"><div class="kpi-h">Bekleyen alacak</div><div class="kpi-b"><div class="kpi-v" style="color:var(--late)">${tl(sA)}</div><div class="kpi-f"><span>${A.length} teslim edilmiş sipariş</span></div></div></div>
     <div class="kpi yellow"><div class="kpi-h">Planlanan</div><div class="kpi-b"><div class="kpi-v">${tl(sB)}</div><div class="kpi-f"><span>${B.length} sipariş · teslimde alınacak</span></div></div></div>
     <div class="kpi blue"><div class="kpi-h">Toplam alacak</div><div class="kpi-b"><div class="kpi-v">${tl(sA+sB)}</div><div class="kpi-f"><span>${cs.size} müşteri</span></div></div></div>
     <div class="kpi orange"><div class="kpi-h">En uzun bekleyen</div><div class="kpi-b"><div class="kpi-v">${old?`${nf.format(old.days)} gün`:'—'}</div><div class="kpi-f"><span>${old?esc(old.o.cust||'Müşterisiz'):'bekleyen yok'}</span></div></div></div></div>
-    <section class="box"><div class="box-h"><div class="due-hl"><h2>Teslim edildi, ödemesi bekleniyor</h2><span class="note">en eskisi üstte</span></div><span class="due-t">${A.length?tl(sA):''}</span></div>${A.length?A.map((x,i)=>row(x,i,false)).join('')+'<div style="height:10px"></div>':'<p class="due-e">✓ Teslim edip ödemesini beklediğin sipariş yok.</p>'}</section>
-    <section class="box"><div class="box-h"><div class="due-hl"><h2>Ödemesi planlanan</h2><span class="note">henüz teslim edilmedi · teslim tarihine göre</span></div><span class="due-t">${B.length?tl(sB):''}</span></div>${B.length?B.map((x,i)=>row(x,i+A.length,true)).join('')+'<div style="height:10px"></div>':'<p class="due-e">Açık siparişlerde alınacak ödeme yok.</p>'}</section>`;
-  if(SLVANIM&&!REDUCE())$('slDue').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});SLVANIM=false}
+    <section class="box du-box"><div class="box-h"><h2>${SLDV==='kb'?'Ödeme panosu':'Alacak ufku'}</h2><div class="period seg ob-sw" id="slDV" role="tablist" aria-label="Görünüm"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-sldv="uf" aria-selected="${SLDV==='uf'}">Ufuk</button><button type="button" role="tab" data-sldv="kb" aria-selected="${SLDV==='kb'}">Pano</button></div></div>
+      <div class="du-main" data-v="${SLDV}">${SLDV==='kb'?dueKb(A,B):dueUfuk(A,B)}</div></section>`;
+  placeInd($('slDV'),true);
+  if(SLVANIM&&!REDUCE())$('slDue').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if((SLDANIM||SLVANIM)&&!REDUCE()){const m=$('slDue').querySelector('.du-main');(m?m.querySelectorAll(SLDV==='kb'?'.ob-col,.ob-kc':'.ob-ur'):[]).forEach((el,i)=>{try{el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:360,delay:Math.min(i,24)*45+80,easing:'cubic-bezier(.2,.9,.3,1)',fill:'backwards'})}catch(e){}})}
+  SLVANIM=false;SLDANIM=false}
 $('slView').addEventListener('click',e=>{const b=e.target.closest('[data-slv]');if(!b||b.dataset.slv===SLV)return;SLV=b.dataset.slv;try{localStorage.setItem('ad-slv',SLV)}catch(er){}SLVANIM=true;renderSales();
   if(SLV==='sales'&&!REDUCE())$('slMain').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})});
-$('slDue').addEventListener('click',e=>{const pb=e.target.closest('[data-duepay]');if(pb){openOrderById(pb.dataset.duepay);if(OTAB!=='pay'){OTAB='pay';paintOTab()}return}
+$('slDue').addEventListener('click',e=>{const dv=e.target.closest('[data-sldv]');if(dv){if(dv.dataset.sldv!==SLDV){SLDV=dv.dataset.sldv;try{localStorage.setItem('ad-sldv',SLDV)}catch(er){}SLDANIM=true;renderSales()}return}const pb=e.target.closest('[data-duepay]');if(pb){openOrderById(pb.dataset.duepay);if(OTAB!=='pay'){OTAB='pay';paintOTab()}return}
   const r=e.target.closest('[data-dueo]');if(r)openOrderById(r.dataset.dueo)});
 $('slDue').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-dueo]')){e.preventDefault();openOrderById(e.target.dataset.dueo)}});
 function renderSales(){
