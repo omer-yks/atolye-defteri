@@ -3938,14 +3938,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.73-1796727985"></script>
+<script src="shim.js?v=2.74-1796728249"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.73',VERDATE='6 Aralık 2026';
+const VERSION='2.74',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.74',['Masraflar → Tümü artık baskı ve üretim tarihlerini de kapsıyor: masraf kaydı olmasa da eski aylardaki baskı maliyeti görünür']],
   ['2.73',['Asistan link okuyabiliyor: “şu linkten filament fiyatlarımı kontrol et” dersen sayfayı açar, ürünleri fiyat listenle karşılaştırır','Karşılaştırma kartında farklı olanlar işaretli gelir; “Fiyat listesine yaz” ile güncellenir, geri alınabilir; listede olmayanlar istenirse eklenir']],
   ['2.72',['Sipariş ve satışta müşteri adı yazarken kayıtlı müşterilerin kartlarla çıkar (baş harfler, kaç kayıt, son alışveriş, alacak); ok tuşları ve Enter ile seçilir','Müşteriler sayfasındaki kayıtlı müşteriler de önerilerde (sıfırlama sonrası boş liste sorunu)']],
   ['2.71',['Depoda olmayan (katalogdan seçilen) filament artık sayılıyor: o renk Depo\'da kendiliğinden açılır, kullanılan miktar eksi stok olarak düşer','Eski üretim kayıtlarında ve baskılarda eksik kalan bu renkler tamamlandı (ör. logodaki Kırmızı ve Sarı); renk kullanımında hepsi görünür']],
@@ -8203,7 +8204,7 @@ function renderExpenses(){
   if(anim)stagger($('exBody').children,200);
 }
 /* Masraflar · yeni görünüm (dönem kutucukları, dağılım, filament, hızlı ekle) */
-function exRange(p,t,all){if(p==='day'){const y=addDays(t,-1);return{lo:t,hi:t,plo:y,phi:y,pl:'düne göre',bk:[{lo:t,hi:t,l:'Bugün',full:'Bugün'}]}}return slRange(p,t,all.map(e=>({d:e.date})))}
+function exRange(p,t,all){if(p==='day'){const y=addDays(t,-1);return{lo:t,hi:t,plo:y,phi:y,pl:'düne göre',bk:[{lo:t,hi:t,l:'Bugün',full:'Bugün'}]}}const ds=all.map(e=>({d:e.date}));if(p==='all'){mine('prints').forEach(x=>{if(!x.run&&x.date)ds.push({d:x.date})});mine('orders').forEach(o=>((o.prod&&o.prod.log)||[]).forEach(l=>{if(l.d)ds.push({d:l.d})}))}return slRange(p,t,ds.filter(x=>x.d&&x.d<=t))}
 const EXPL={day:'Bugün',week:'Bu hafta',month:'Bu ay',q:'Son 3 ay',year:'Bu yıl',all:'Tümü'};
 const MONL=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 function exIcon(c){const k=lc(c);return k.includes('filament')?'🧵':k.includes('elektrik')||k.includes('fatura')?'⚡':k.includes('kargo')||k.includes('paket')?'📦':k.includes('ekipman')?'🔧':k.includes('yağ')?'🛢️':k.includes('bakım')?'🧰':k.includes('malzeme')?'🧲':k.includes('kira')?'🏠':k.includes('reklam')?'📣':'🏷️'}
