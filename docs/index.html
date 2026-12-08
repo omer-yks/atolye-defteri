@@ -1879,6 +1879,16 @@ table:has(.exb){min-width:560px}
 .du-ul .ob-ur{grid-template-columns:62px minmax(0,1fr) 150px 110px 88px}
 .du-pg{display:grid;gap:5px}.du-pg small{font-size:.72rem;color:var(--mute)}
 .du-st{color:var(--mute)!important}
+.du-col{--cc:#999;--cb:#eee;--ct:#555;background:var(--cb);transition:background .3s}
+.du-col.du-r{--cc:#E5484D;--cb:#FDEDED;--ct:#B42318}.du-col.du-o{--cc:#EE8A1F;--cb:#FEF3E2;--ct:#A65A00}.du-col.du-b{--cc:#2F7BEA;--cb:#E9F1FE;--ct:#1D5BB8}.du-col.du-g{--cc:#2FAE66;--cb:#E6F6EC;--ct:#1B7A44}
+:root[data-theme="dark"] .du-col.du-r{--cb:#3a2226;--ct:#ffa3a6}:root[data-theme="dark"] .du-col.du-o{--cb:#3b2e1a;--ct:#f5c27a}:root[data-theme="dark"] .du-col.du-b{--cb:#1f2c44;--ct:#9cc0ff}:root[data-theme="dark"] .du-col.du-g{--cb:#1d3527;--ct:#86e0a8}
+.du-col .ob-colh i{background:var(--cc)}.du-col .ob-colh b{color:var(--ct)}.du-col .ob-colh span{color:var(--ct);opacity:.8}
+.du-col .du-ct{color:var(--ct)}
+.du-col .ob-kempty{border-color:color-mix(in srgb,var(--cc) 35%,transparent);color:var(--ct)}
+.du-kc{border-left:3px solid var(--cc)}
+.du-kc:hover{box-shadow:0 10px 22px color-mix(in srgb,var(--cc) 22%,transparent)}
+.du-ch{background:color-mix(in srgb,var(--cc) 14%,var(--surface));color:var(--ct)}
+.du-col .ob-kb i{background:var(--cc)!important}
 .du-ct{font-weight:700;font-size:.82rem;color:var(--mute);margin:-2px 2px 2px}
 .ob-kf .due-b{margin-left:auto}
 .due-b{border:0;background:transparent;border-radius:999px;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:600;color:var(--accent);cursor:pointer;white-space:nowrap;justify-self:end;transition:background .2s}.due-b:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
@@ -4056,14 +4066,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.94-1796748256"></script>
+<script src="shim.js?v=2.95-1796748381"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.94',VERDATE='6 Aralık 2026';
+const VERSION='2.95',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.95',['Alacaklar · Pano renkli: hiç ödenmedi kırmızı, kısmi ödendi turuncu, teslimde alınacak mavi, tahsil edildi yeşil']],
   ['2.94',['Alacaklar yeniden tasarlandı; Siparişler’deki gibi iki görünüm: Ufuk ve Pano','Ufuk: bugün çizgisinin solunda teslim edilip bekleyen ödemeler (yeni · 8–30 gün · 30+ gün), sağında teslimde alınacak planlanan ödemeler; her müşteri tutarı ve ödenen oranı halkasıyla','Pano: Hiç ödenmedi · Kısmi ödendi · Teslimde alınacak · Tahsil edildi (son 3 hafta) sütunları','Seçtiğin görünüm hatırlanır']],
   ['2.93',['Alacaklar listesi sadeleşti: renkli şerit ve etiketler yerine küçük renk noktası, sade gri yazılar; tutarlar düz renk, “Ödeme al” hafif bağlantı']],
   ['2.92',['Satışlar başlığının yanında “Satışlar | Alacaklar” seçici: Alacaklar ayrı bir görünüm','Alacaklar: teslim edilip ödemesi bekleyen siparişler (en eskisi üstte, kaç gündür beklediği, ne kadarı alındı) ve teslim edilmemiş siparişlerde planlanan ödemeler','Üstte bekleyen, planlanan, toplam alacak ve en uzun bekleyen; satıra dokun sipariş açılır, “Ödeme al” ödeme sekmesini açar','Alacaklar sekmesinde bekleyen sipariş sayısı kırmızı rozetle görünür']],
@@ -9109,10 +9120,10 @@ function dueUfuk(A,B){
 function dueKb(A,B){
   const t=todayISO(),none=A.filter(x=>x.pd<0.01),part=A.filter(x=>x.pd>=0.01);
   const paid=moneyOrders().filter(o=>o.status==='done'&&(+o.price||0)>0&&ordRest(o)<0.01).map(o=>({o,last:(o.pays||[]).map(p=>p.d).filter(Boolean).sort().pop()||o.doneAt||''})).filter(x=>x.last&&diffDays(t,x.last)<=21).sort((a,b)=>a.last<b.last?1:-1).slice(0,6);
-  const card=(x,pl)=>{const z=pl?'p':dueAge(x.days),pc=x.pr?x.pd/x.pr*100:0;return `<div class="ob-kc" data-dueo="${x.o.id}" tabindex="0" role="button" style="--c:${DUEC[z]}"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(x.rest)}</b></div><small>${esc(ordTitle(x.o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'tarihsiz'):fmtDay(x.d)}</small>${x.pd>0?`<span class="ob-kb"><i style="width:${pc}%;--c:#2FAE66"></i></span>`:''}<div class="ob-kf"><span class="chip ${z==='r'?'late':z==='p'?'':'today'}">${pl?(x.d?(x.days<=0?'teslim günü':`teslime ${x.days} gün`):'tarihsiz'):`${x.days} gündür`}</span>${x.pd>0?`<span class="chip ok">${tl(x.pd)} alındı</span>`:''}<button type="button" class="due-b" data-duepay="${x.o.id}">Ödeme al</button></div></div>`};
-  const col=(h,c,L,f,em)=>`<div class="ob-col"><div class="ob-colh"><i style="background:${c}"></i><b>${h}</b><span>${L.length}</span></div>${L.length?`<div class="du-ct">${tl(L.reduce((a,x)=>a+(x.rest||0),0))}</div>`+L.map(f).join(''):`<div class="ob-kempty">${em}</div>`}</div>`;
-  return `<div class="ob-kbw">${col('Hiç ödenmedi','var(--late)',none,x=>card(x,false),'Yok')}${col('Kısmi ödendi','#E8841A',part,x=>card(x,false),'Yok')}${col('Teslimde alınacak','var(--info)',B,x=>card(x,true),'Yok')}
-    <div class="ob-col dn"><div class="ob-colh"><i style="background:#2FAE66"></i><b>Tahsil edildi</b><span>${paid.length}</span></div>${paid.length?paid.map(x=>`<div class="ob-kc dn" data-dueo="${x.o.id}" tabindex="0" role="button" style="--c:#2FAE66"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(+x.o.price||0)}</b></div><small>${esc(ordTitle(x.o))}</small><div class="ob-kf"><span class="chip ok">✓ ${fmtDay(x.last)}</span></div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`}
+  const card=(x,pl)=>{const pc=x.pr?x.pd/x.pr*100:0;return `<div class="ob-kc du-kc" data-dueo="${x.o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(x.rest)}</b></div><small>${esc(ordTitle(x.o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'tarihsiz'):fmtDay(x.d)}</small>${x.pd>0?`<span class="ob-kb"><i style="width:${pc}%;--c:#2FAE66"></i></span>`:''}<div class="ob-kf"><span class="chip du-ch">${pl?(x.d?(x.days<=0?'teslim günü':`teslime ${x.days} gün`):'tarihsiz'):`${x.days} gündür`}</span>${x.pd>0?`<span class="chip ok">${tl(x.pd)} alındı</span>`:''}<button type="button" class="due-b" data-duepay="${x.o.id}">Ödeme al</button></div></div>`};
+  const col=(h,c,L,f,em)=>`<div class="ob-col du-col du-${c}"><div class="ob-colh"><i></i><b>${h}</b><span>${L.length}</span></div>${L.length?`<div class="du-ct">${tl(L.reduce((a,x)=>a+(x.rest||0),0))}</div>`+L.map(f).join(''):`<div class="ob-kempty">${em}</div>`}</div>`;
+  return `<div class="ob-kbw">${col('Hiç ödenmedi','r',none,x=>card(x,false),'Yok')}${col('Kısmi ödendi','o',part,x=>card(x,false),'Yok')}${col('Teslimde alınacak','b',B,x=>card(x,true),'Yok')}
+    <div class="ob-col du-col du-g"><div class="ob-colh"><i></i><b>Tahsil edildi</b><span>${paid.length}</span></div>${paid.length?paid.map(x=>`<div class="ob-kc du-kc" data-dueo="${x.o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(+x.o.price||0)}</b></div><small>${esc(ordTitle(x.o))}</small><div class="ob-kf"><span class="chip du-ch">✓ ödendi · ${fmtDay(x.last)}</span></div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`}
 function renderDue(D){
   const {A,B}=D,sA=A.reduce((a,x)=>a+x.rest,0),sB=B.reduce((a,x)=>a+x.rest,0),cs=new Set([...A,...B].map(x=>lc(x.o.cust||''))),old=A[0];
   $('slDue').innerHTML=`<div class="kpis">
