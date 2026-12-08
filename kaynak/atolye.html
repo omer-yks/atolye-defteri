@@ -1652,7 +1652,7 @@ table:has(.exb){min-width:560px}
 .cdord.ps-done{--psc:#2FAE66;--psb:#DDF3E6;--pst:#1B7A44;background:color-mix(in srgb,#2FAE66 9%,var(--surface))}
 .cdord.ps-part{--psc:#E0A100;--psb:#FDF1D2;--pst:#8A6200;background:color-mix(in srgb,#F5B800 10%,var(--surface))}
 .cdord.ps-none{--psc:#E5484D;--psb:#FDE4E4;--pst:#B42318;background:color-mix(in srgb,#E5484D 7%,var(--surface))}
-.cdord.ps-deliv{--psc:#B4B2A9;--psb:#EFEEEA;--pst:#5F5E5A}
+.cdord.ps-deliv{--psc:#2FAE66;--psb:#DDF3E6;--pst:#1B7A44;background:color-mix(in srgb,#2FAE66 9%,var(--surface));opacity:1}
 .cdord.ps-na{--psc:transparent}
 .cdord[class*=" ps-"]:hover{opacity:1;box-shadow:inset 5px 0 0 var(--psc),0 10px 24px color-mix(in srgb,var(--psc) 16%,transparent)}
 .cdord-h .psp{order:0}
@@ -1660,7 +1660,7 @@ table:has(.exb){min-width:560px}
 .cdord-bar{display:block;height:5px;border-radius:99px;margin-top:6px;background:color-mix(in srgb,var(--psc,var(--accent)) 16%,var(--surface));overflow:hidden}.cdord-bar i{display:block;height:100%;border-radius:99px;background:var(--psc,var(--accent));transition:width .5s ease}
 .cdord.ps-deliv .cdord-bar i{background:#2FAE66}
 .cdord.ps-none .cdord-f .chip{background:var(--psb);color:var(--pst)}
-:root[data-theme="dark"] .cdord.ps-done{--psb:#173b27;--pst:#7ddca4}:root[data-theme="dark"] .cdord.ps-part{--psb:#3d3108;--pst:#f3cd62}:root[data-theme="dark"] .cdord.ps-none{--psb:#45191a;--pst:#f19a9d}:root[data-theme="dark"] .cdord.ps-deliv{--psb:#2c2c2a;--pst:#b4b2a9}
+:root[data-theme="dark"] .cdord.ps-done{--psb:#173b27;--pst:#7ddca4}:root[data-theme="dark"] .cdord.ps-part{--psb:#3d3108;--pst:#f3cd62}:root[data-theme="dark"] .cdord.ps-none{--psb:#45191a;--pst:#f19a9d}:root[data-theme="dark"] .cdord.ps-deliv{--psb:#173b27;--pst:#7ddca4}
 @media (max-width:640px){.cdord-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cdpane .cdback{justify-self:start;font-size:.84rem}
 .cdstats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -4021,8 +4021,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.88',VERDATE='6 Aralık 2026';
+const VERSION='2.89',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.89',['Müşteri penceresinde teslim edilmiş sipariş kartları artık soluk gri değil, canlı yeşil; başlıkta “✓ Teslim edildi” etiketi']],
   ['2.88',['Müşteri bilgilerindeki sipariş kartları da üretim durumuna göre renkli: üretildi yeşil, üretimde sarı, başlanmadı kırmızı, teslim edildi gri; solda şerit, durum etiketi ve Üretim kutusunda ilerleme çubuğu']],
   ['2.87',['Siparişler sayfasında kartlar üretim durumuna göre renkli: üretildi yeşil, üretimde sarı, başlanmadı kırmızı, teslim edildi gri; solda renkli şerit ve durum etiketi']],
   ['2.86',['Müşteri → Üretim listesinde kartlar duruma göre renkli: üretildi yeşil, üretimde sarı, başlanmadı kırmızı (Ödeme listesinde de ödendi/kısmen/ödenmedi)']],
@@ -8543,11 +8544,11 @@ function cdOrdCard(o,t,i,free){
   const pg=prodProgress(o),pr=+o.price||0,pd=paidOf(o),done=o.status==='done';
   const dn=o.due?diffDays(o.due,t):null,dueSub=done?`teslim edildi${o.doneAt?' · '+fmtDay(o.doneAt):''}`:dn==null?'':dn<0?`${-dn} gün gecikti`:dn===0?'bugün':`${dn} gün kaldı`;
   const pay=free?'ücretsiz':!pr?'—':pd>=pr-0.009?'✓ ödendi':pd>0?`${tl(pd)} alındı`:'ödenmedi';
-  const ps=done?'deliv':!pg.target?'na':pg.done>=pg.target?'done':pg.done>0?'part':'none',psL={deliv:'Teslim edildi',done:'Üretildi',part:`Üretimde ${nf.format(pg.done)}/${nf.format(pg.target)}`,none:'Başlanmadı',na:''}[ps];
-  return `<div class="cdord${done?' done':''} ps-${ps}" data-cdo="${o.id}" style="--i:${i}" tabindex="0" role="button"><div class="cdord-h">${psL&&!done?`<span class="psp">${psL}</span>`:''}<span class="t">${esc(ordTitle(o))}</span>${done?'<span class="chip ok">Teslim edildi</span>':o.due&&o.due<t?'<span class="chip late">Gecikti</span>':''}${pr&&!free?`<span class="p">${tl(pr)}</span>`:''}</div>
+  const ps=done?'deliv':!pg.target?'na':pg.done>=pg.target?'done':pg.done>0?'part':'none',psL={deliv:'✓ Teslim edildi',done:'Üretildi',part:`Üretimde ${nf.format(pg.done)}/${nf.format(pg.target)}`,none:'Başlanmadı',na:''}[ps];
+  return `<div class="cdord${done?' done':''} ps-${ps}" data-cdo="${o.id}" style="--i:${i}" tabindex="0" role="button"><div class="cdord-h">${psL?`<span class="psp">${psL}</span>`:''}<span class="t">${esc(ordTitle(o))}</span>${done&&!psL?'<span class="chip ok">Teslim edildi</span>':!done&&o.due&&o.due<t?'<span class="chip late">Gecikti</span>':''}${pr&&!free?`<span class="p">${tl(pr)}</span>`:''}</div>
     <div class="cdord-g"><div><small>Sipariş alındı</small><b>${fmtLong(o.created)}</b></div><div><small>İstenen teslim</small><b>${o.due?fmtLong(o.due):'tarih yok'}</b>${dueSub?`<em>${dueSub}</em>`:''}</div><div class="cdord-u"><small>Üretim</small><b>${pg.target?`${nf.format(pg.done)} / ${nf.format(pg.target)}`:'—'}</b><em>parça</em>${pg.target?`<span class="cdord-bar"><i style="width:${Math.min(100,pg.done/pg.target*100).toFixed(1)}%"></i></span>`:''}</div><div><small>Ödeme</small><b style="${!free&&pr&&pd<pr-0.009?'color:var(--late)':''}">${pay}</b>${!free&&pr&&pd<pr-0.009?`<em>${tl(pr-pd)} kaldı</em>`:''}</div></div>
     ${(()=>{const S_=ordProdSum(o);const lab=S_.st==='done'?'<span class="chip ok">Üretildi</span>':S_.st==='part'?`<span class="chip today">Üretimde · ${nf.format(S_.D)}/${nf.format(S_.T)}</span>`:'<span class="chip">Henüz üretilmedi</span>';
-      const L=S_.used.length?S_.used:S_.plan;if(!done&&psL&&!L.length)return '';return `<div class="cdord-f">${done||!psL?lab:''}<span class="cdord-fl">${L.slice(0,6).map(y=>filChip(y.c,y.want,y.g)).join('')}${L.length>6?`<span class="fch more">+${L.length-6}</span>`:''}</span><small>${S_.used.length?'kullanılan filament':L.length?'planlanan filament':''}</small></div>`})()}</div>`;
+      const L=S_.used.length?S_.used:S_.plan;if(psL&&!L.length)return '';return `<div class="cdord-f">${!psL?lab:''}<span class="cdord-fl">${L.slice(0,6).map(y=>filChip(y.c,y.want,y.g)).join('')}${L.length>6?`<span class="fch more">+${L.length-6}</span>`:''}</span><small>${S_.used.length?'kullanılan filament':L.length?'planlanan filament':''}</small></div>`})()}</div>`;
 }
 let OFROMC=null;
 function openOrderFromCust(oid,tab){const key=CUR&&CUR.key;$('dCust').close();openOrderById(oid);OFROMC=key;const b=$('oBackC');if(b&&key){b.hidden=false;b.textContent='← '+((CUR&&CUR.name)||'Müşteri')}
