@@ -2441,6 +2441,7 @@ td.c-who .exlk{display:flex;width:max-content}
 .fm-im:hover .fm-ed,.fm-im:focus-visible .fm-ed{opacity:1;transform:none}@media (hover:none){.fm-ed{opacity:1;transform:none}}
 .fm-tg{font-size:.74rem;font-weight:800;background:#FFF1DC;color:#B26A00;border-radius:99px;padding:2px 9px}
 /* 3D boyama */
+.pn-as{font-size:.74rem;color:#9AA0AE;margin-right:6px;opacity:0;transition:opacity .3s;white-space:nowrap}.pn-as.on{opacity:1}
 .pndlg{width:calc(100vw - 24px);height:calc(100dvh - 24px);max-width:1500px;max-height:calc(100dvh - 24px);overflow:hidden;border-radius:14px;background:#2B2B30;color:#E6E6E9;--pg:#00AE42;--pp:#2F2F35;--pl:#3A3A41;--pm:#A2A2AA}
 #pnBody{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
 .pn-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#232327;border-bottom:1px solid #18181B}
@@ -3952,14 +3953,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.78-1796729173"></script>
+<script src="shim.js?v=2.79-1796729921"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.78',VERDATE='6 Aralık 2026';
+const VERSION='2.79',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.79',['Boyama artık kendiliğinden kaydediliyor: boyarken birkaç saniyede bir ve pencereyi kapatınca; üstte “✓ Kaydedildi” görünür. Yalnızca Vazgeç değişiklikleri bırakır (sorarak)']],
   ['2.78',['Asistan pencereyi kapatınca da çalışmaya devam ediyor: altta “Asistan çalışıyor” görünür, bitince “Asistan cevapladı” der, dokununca açılır','Asistan çalışırken uygulama yeni sürüm için kendini yenilemez (işlem yarıda kesilmez)']],
   ['2.77',['Siparişte bir parçadan farklı renk/filamentle ikinci parti: parçanın yanında “＋ Çeşit” (ör. 30 Smart PLA sarı logo + 30 EcoSilk altın logo); her çeşidin adedi, filamenti, maliyeti ve üretimi ayrı']],
   ['2.76',['Masraflar üstünde toplamın sağında seçici: Toplam masraf · Baskı masrafı · Filament alımı; rakam ve grafik seçime göre değişir, seçim hatırlanır']],
@@ -9301,7 +9303,7 @@ async function openPaint(gid,fk,pid){
     <label class="pn-hb" title="3MF ya da STL yükle"><input type="file" id="pnFile" accept=".stl,.3mf" hidden><span>⤒</span><em>Model yükle</em></label>
     <label class="pn-hb" title="Bunun yerine fotoğraf koy"><input type="file" id="pnPhoto" accept="image/*" hidden><span>📷</span><em>Fotoğraf</em></label>
     ${m.vis&&m.vis[pid]?'<button type="button" class="pn-hb" data-pimgdel title="Görseli kaldır"><span>🗑</span><em>Kaldır</em></button>':''}
-    <button type="button" class="pn-hb" data-pnclose><em>Vazgeç</em><span class="pn-xm">✕</span></button><button type="button" class="pn-ok" data-psave>Kaydet</button></div>
+    <span class="pn-as" id="pnAs" title="Boyama kendiliğinden kaydedilir"></span><button type="button" class="pn-hb" data-pndiscard><em>Vazgeç</em><span class="pn-xm">✕</span></button><button type="button" class="pn-ok" data-psave>Kaydet</button></div>
   <div class="pn-m"><div class="pn-vw"><div class="pn-c" id="pnCanvas"><div class="pn-load" id="pnLoad"><div><i class="pn-spin"></i>Yükleniyor…</div></div></div>
     <div class="pn-mt" id="pnModes" role="toolbar" aria-label="Araçlar" hidden><button type="button" data-pmode="paint" title="Renk boyama (N)" aria-label="Renk boyama"><svg viewBox="0 0 24 24">${PN_IC.fill}</svg></button><button type="button" data-pmode="rot" title="Döndür (R)" aria-label="Döndür"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg></button><button type="button" data-pmode="lay" title="Yüzeye yasla (F)" aria-label="Yüzeye yasla"><svg viewBox="0 0 24 24"><path d="M5 15 12 8l7 7z"/><path d="M3 19h18"/></svg></button></div>
     <div class="pn-oi" id="pnObj" hidden></div>
@@ -9457,7 +9459,7 @@ async function pnShow(geo0,ref,sp){
       if(a<thr&&nb.size){let bc=-1,bn=0;nb.forEach((n,c)=>{if(n>bn){bn=n;bc=c}});for(const t of mem){face[t]=bc;wrT(t)}ch+=mem.length}}
     if(ch)bg.attributes.color.needsUpdate=true;return ch};
   const pushU=()=>{PNT.undo.push({f:face.slice(),p:PNT.pal.map(c=>({...c}))});if(PNT.undo.length>30)PNT.undo.shift()};
-  const apply=(h,erase)=>{const ci=erase?0:PNT.ci,l=region(h);let ch=false;for(const t of l)if(face[t]!==ci){face[t]=ci;wrT(t);ch=true}if(ch){bg.attributes.color.needsUpdate=true;PNT.dirty=true}return ch};
+  const apply=(h,erase)=>{const ci=erase?0:PNT.ci,l=region(h);let ch=false;for(const t of l)if(face[t]!==ci){face[t]=ci;wrT(t);ch=true}if(ch){bg.attributes.color.needsUpdate=true;PNT.dirty=true;PNT.lastEdit=Date.now();pnAsMark('')}return ch};
   // İmleç
   let hov=null,hovKey=-1;const cursor=h=>{const P=PNT;ring.visible=sph.visible=band.visible=false;if(!h||P.mode==='rot'){if(pv)pvClear();hovKey=-1;return}
     if(P.mode==='lay'){if(h.tri!==hovKey&&!(pv&&pv.includes(h.tri))){hovKey=h.tri;pvSet(region(h,'lay'),[.1,.75,.3])}return}
@@ -9517,21 +9519,30 @@ async function pnLoadFile(file){
 }
 function imgResize(file,max){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/webp',.82))};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)})}
 function pnClose(){if(PNT&&PNT.view)PNT.view.dispose();PNT=null;if($('dPaint').open)$('dPaint').close()}
-async function pnSave(){
-  const P=PNT;if(!P)return;const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);
-  let vis=null,d=null;if(P.view){const id='v'+uid();d=P.view.data();await modelPut(id,{img:P.view.snap(),paint:d});vis={id,t:Date.now()}}
+/* Otomatik kayıt: boyarken birkaç saniyede bir ve kapatırken kaydedilir; yalnızca Vazgeç bırakır */
+function pnAsMark(t){const el=$('pnAs');if(el){el.textContent=t;el.classList.toggle('on',!!t)}}
+setInterval(()=>{const P=PNT;if(P&&P.view&&P.dirty&&!P.saving&&$('dPaint').open&&Date.now()-(P.lastEdit||0)>1500)pnSave(true)},2500);
+async function pnSave(keep){
+  const P=PNT;if(!P)return;if(P.saving){if(keep)return;await P.saving;if(!PNT)return}
+  const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);
+  let res;P.saving=new Promise(r=>res=r);if(keep)pnAsMark('Kaydediliyor…');
+  try{
+  let vis=null,d=null;if(P.view){const id=P.visId||('v'+uid());P.visId=id;d=P.view.data();P.dirty=false;await modelPut(id,{img:P.view.snap(),paint:d});vis={id,t:Date.now()}}
   const rot=d&&d.rot,lib=libById(String(P.pid).split('~')[0]),fm=(g&&g.firms&&g.firms[P.fk])||{},own=fm.models&&fm.models[P.pid];if(P.newRef&&rot)P.newRef.rot=rot;
   if(P.newRef&&P.scope==='all'){if(lib)put('library',{...lib,model:P.newRef,t:Date.now()})}
   else if(!P.newRef&&rot&&!own&&lib&&lib.model&&d&&lib.model.id===d.model&&JSON.stringify(lib.model.rot||null)!==JSON.stringify(rot))put('library',{...lib,model:{...lib.model,rot},t:Date.now()});
   const g2=libById(P.gid);saveFirm(g2,P.fk,m=>{m.models=m.models||{};m.vis=m.vis||{};if(P.newRef&&P.scope==='firm')m.models[P.pid]=P.newRef;if(P.newRef&&P.scope==='all')delete m.models[P.pid];if(!P.newRef&&rot&&m.models[P.pid])m.models[P.pid]={...m.models[P.pid],rot};if(vis)m.vis[P.pid]=vis},f&&f.name);
-  pnClose();toast('Görsel kaydedildi');if($('dFirm').open)renderFirm();
+  }catch(e){console.error(e);P.dirty=true;if(keep){pnAsMark('Kaydedilemedi');return}toast('Kaydedilemedi: '+(e.message||e));return}finally{P.saving=null;res()}
+  if(keep){if(PNT===P)pnAsMark(P.dirty?'':'✓ Kaydedildi');return}
+  pnClose();toast('Boyama kaydedildi');if($('dFirm').open)renderFirm();
 }
 async function pnPhoto(file){if(!file||!PNT)return;try{const u=await imgResize(file,720),id='v'+uid();await modelPut(id,{img:u,photo:true});const P=PNT,g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{m.vis=m.vis||{};m.vis[P.pid]={id,photo:true,t:Date.now()}},f&&f.name);pnClose();toast('Fotoğraf eklendi');if($('dFirm').open)renderFirm()}catch(e){toast('Fotoğraf okunamadı')}}
 async function loadVis(root){(root||document).querySelectorAll('img[data-vis]').forEach(async im=>{const b=await modelGet(im.dataset.vis);if(b&&b.img){im.src=b.img;im.hidden=false;const ph=im.nextElementSibling;if(ph&&ph.classList.contains('fm-art'))ph.hidden=true}})}
 function pnPick(hex,cid,name){const P=PNT;if(!P||!P.add)return;if(P.add.mode==='edit'){const i=P.add.i;P.view&&P.view.pushU();P.pal[i]={hex,cid,name};P.ci=i}else{if(P.pal.length>=PN_MAXF){toast(`En fazla ${PN_MAXF} filament`);return}P.view&&P.view.pushU();P.pal.push({hex,cid,name});P.ci=P.pal.length-1}P.erase=false;P.add=null;P.dirty=true;P.view&&P.view.palChanged();pnPanel()}
 $('dPaint').addEventListener('close',()=>{if(PNT&&PNT.view)PNT.view.dispose();PNT=null});
 $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
-  if(e.target===$('dPaint')||e.target.closest('[data-pnclose]')){if(P.dirty&&!confirmDirty())return;pnClose();return}
+  if(e.target.closest('[data-pndiscard]')){if((P.dirty||P.visId)&&!confirm(P.visId?'Bu oturumda yaptığın boyama zaten kaydedildi. Son kayıttan sonraki değişiklikler bırakılsın mı?':'Boyama kaydedilmeyecek. Vazgeçilsin mi?'))return;pnClose();return}
+  if(e.target===$('dPaint')||e.target.closest('[data-pnclose]')){if(P.dirty||P.newRef)pnSave();else{const had=!!P.visId;pnClose();if(had){toast('Boyama kaydedildi');if($('dFirm').open)renderFirm()}}return}
   const t=e.target.closest('[data-pt]');if(t){P.tool=t.dataset.pt;pnPanel();P.view&&P.view.preview();return}
   const c=e.target.closest('[data-pci]');if(c){const i=+c.dataset.pci;if(i===P.ci&&!P.erase)P.add=P.add&&P.add.mode==='edit'?null:{mode:'edit',i};else{P.ci=i;P.add=null}P.erase=false;pnPanel();P.view&&P.view.preview();return}
   if(e.target.closest('[data-perase]')){P.erase=!P.erase;P.add=null;pnPanel();return}
@@ -9554,7 +9565,7 @@ $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
   if(e.target.closest('[data-pimgdel]')){const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{if(m.vis)delete m.vis[P.pid]},f&&f.name);pnClose();toast('Görsel kaldırıldı');if($('dFirm').open)renderFirm();return}
 });
 function confirmDirty(){return confirm('Değişiklikler kaydedilmedi. Kapatılsın mı?')}
-$('dPaint').addEventListener('cancel',e=>{if(PNT&&PNT.view&&PNT.mode&&PNT.mode!=='paint'){e.preventDefault();PNT.view.setMode('paint');return}if(PNT&&PNT.add){e.preventDefault();PNT.add=null;pnPanel();return}if(PNT&&PNT.dirty&&!confirmDirty())e.preventDefault()});
+$('dPaint').addEventListener('cancel',e=>{if(PNT&&PNT.view&&PNT.mode&&PNT.mode!=='paint'){e.preventDefault();PNT.view.setMode('paint');return}if(PNT&&PNT.add){e.preventDefault();PNT.add=null;pnPanel();return}if(PNT&&(PNT.dirty||PNT.newRef)){e.preventDefault();pnSave()}});
 $('dPaint').addEventListener('change',e=>{const t=e.target,P=PNT;if(!P)return;if(t.id==='pnFile'||t.matches('[data-pfile2]'))pnLoadFile(t.files[0]);else if(t.id==='pnPhoto')pnPhoto(t.files[0]);else if(t.id==='pnCustom')pnPick(t.value,'','Özel '+t.value.toUpperCase());
   else if(t.matches('[data-pc]')){const k=t.dataset.pc;P[k]=t.checked;if(k==='lockV'&&t.checked)P.lockH=false;if(k==='lockH'&&t.checked)P.lockV=false;if(k==='hview'&&P.view){P.view.setView();P.view.home()}pnPanel()}
   else if(t.matches('[data-pn]')){const k=t.dataset.pn,[,mn,mx]=PN_SL[k],v=parseFloat(String(t.value).replace(',','.'));if(isFinite(v))P[k]=Math.min(mx,Math.max(mn,v));pnSync(k);if(k==='spin'&&P.view)P.view.setView()}});
