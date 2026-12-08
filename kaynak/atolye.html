@@ -2752,7 +2752,7 @@ td.c-who .exlk{display:flex;width:max-content}
 .gpc-im{position:relative;height:124px;display:grid;place-items:center;background:linear-gradient(180deg,var(--soft),color-mix(in srgb,var(--soft) 55%,var(--line)))}
 .gpc-im svg{height:100px;width:auto;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}.gpc:hover .gpc-im svg,.gpc:hover .gpc-im img{transform:translateY(-3px) scale(1.04)}
 .gpc-im img{max-height:100px;max-width:80%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15));transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
-.gpc-im img.vis{max-height:112px;max-width:88%;filter:none}.gpc-im img.vis.ph{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}.gpc-im .fm-art{display:contents}
+.gpc-im img.vis{max-height:112px;max-width:88%;filter:none}.gpc-im img.wt{max-height:116px;max-width:92%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.12))}.gpc-im img.vis.ph{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}.gpc-im .fm-art{display:contents}
 .gstack i.gimg img.vis{max-width:40px;max-height:40px}.gstack i.gimg img.vis.ph{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}.gstack i.gimg .fm-art{display:contents}
 .gpc-q{position:absolute;top:10px;right:10px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.72rem;border-radius:99px;padding:2px 8px}
 .gpc-t{display:grid;gap:4px;padding:12px 14px 10px;min-width:0}.gpc-t b{font-family:var(--f-display);font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4115,8 +4115,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.04',VERDATE='6 Aralık 2026';
+const VERSION='3.05',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.05',['Kütüphane görselleri standart beyaz: yüklü modeli olan ürünler (kalemlik gibi) modelinden beyaz olarak çizilir, diğerleri beyaz çizim; yalnızca logo firmaya özel görselini korur']],
   ['3.04',['Kütüphane: ürünün kendi resmi yoksa firmalarda kaydettiğin en son 3D görünüm (ya da fotoğraf) ürün kartında ve set başlığında görünür; kuşlar gibi']],
   ['3.03',['Firma kartlarının zemini firmanın kendi renginin açık tonu; firmalar birbirinden daha kolay ayrılıyor']],
   ['3.02',['Kütüphane → set açılınca ürünler sadeleşti: her ürünün üstünde görseli (yüklediğin model ya da renkli çizim), kısa adı (Kurumsal Set yazmadan), renk · gram · süre tek satırda; altta fiyat, kâr ve maliyet küçük','Set başlığındaki harf kutuları yerine ürün görselleri']],
@@ -9301,7 +9302,29 @@ function libHexes(x){return (Array.isArray(x.fils)&&x.fils.length?x.fils:[{c:x.c
 /* Ürünün en son kaydedilmiş 3D görünümü/fotoğrafı (herhangi bir firmada): kütüphanede görsel olarak kullanılır */
 function libVis(x,g){let best=null;const gs=g?[g]:mine('library').filter(z=>Array.isArray(z.items)&&z.items.some(i=>i.id===x.id));
   gs.forEach(G=>Object.values(G.firms||{}).forEach(m=>Object.entries((m&&m.vis)||{}).forEach(([pid,v])=>{if(!v||!v.id)return;if(pid!==x.id&&String(pid).split('~')[0]!==x.id)return;const sc=(v.photo?0:1e15)+(+v.t||0);if(!best||sc>best.sc)best={...v,sc}})));return best}
-function libArt(x,g){const h=libHexes(x);if(x.thumb)return `<img data-tb="${x.id}" data-hex="${esc(h[0]||'')}" src="${x.thumb}" alt="">`;const v=libVis(x,g),art=prodArt(x.name,h,g?firmIni(g.name):'');return v?`<img class="vis${v.photo?' ph':''}" data-vis="${esc(v.id)}" alt="" hidden><span class="fm-art">${art}</span>`:art}
+/* Kütüphane görünümü: standart beyaz. Logo firmaya özel görselini korur; yüklü modeli olan ürün beyaz olarak çizilir */
+const LIBW='#F4F4F1',WTREF={},WTC=new Map();
+function libModel(x,g){if(x.model&&x.model.id)return x.model;let best=null;const gs=g?[g]:mine('library').filter(z=>Array.isArray(z.items)&&z.items.some(i=>i.id===x.id));
+  gs.forEach(G=>Object.values(G.firms||{}).forEach(m=>Object.entries((m&&m.models)||{}).forEach(([pid,r])=>{if(!r||!r.id)return;if(pid!==x.id&&String(pid).split('~')[0]!==x.id)return;if(!best||(+r.t||0)>(+best.t||0))best=r})));return best}
+function libArt(x,g){const isLogo=/logo/i.test(x.name||''),art=prodArt(x.name,isLogo?libHexes(x):[LIBW],g?firmIni(g.name):'');
+  if(isLogo){if(x.thumb)return `<img data-tb="${x.id}" data-hex="${esc(libHexes(x)[0]||'')}" src="${x.thumb}" alt="">`;const v=libVis(x,g);return v?`<img class="vis${v.photo?' ph':''}" data-vis="${esc(v.id)}" alt="" hidden><span class="fm-art">${art}</span>`:art}
+  const r=libModel(x,g);if(r){WTREF[r.id]=r;return `<img class="vis wt" data-wt="${esc(r.id)}" alt="" hidden><span class="fm-art">${art}</span>`}
+  if(x.thumb)return `<img data-tb="${x.id}" data-hex="${LIBW}" src="${x.thumb}" alt="">`;return art}
+let WTR=null;
+async function whiteShot(ref){const key='wt2:'+ref.id+':'+(Array.isArray(ref.rot)?ref.rot.join(','):'');if(WTC.has(key))return WTC.get(key);
+  const pr=(async()=>{try{try{const c=await MDB.get(key);if(c&&c.img)return c.img}catch(e){}
+    const raw=await modelGet(ref.id);if(!raw)return null;const geo=await geoUnpack(raw),{T}=await three();
+    const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(geo.pos,3));bg.setIndex(new T.BufferAttribute(geo.idx,1));
+    const g2=bg.toNonIndexed();bg.dispose();g2.rotateX(-Math.PI/2);if(Array.isArray(ref.rot)&&ref.rot.length===4)g2.applyQuaternion(new T.Quaternion().fromArray(ref.rot).normalize());g2.computeVertexNormals();g2.computeBoundingBox();
+    const bb=g2.boundingBox,C=new T.Vector3();bb.getCenter(C);g2.translate(-C.x,-C.y,-C.z);g2.computeBoundingSphere();const R=g2.boundingSphere.radius||1;
+    const W=360,H=270;if(!WTR){WTR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});WTR.setPixelRatio(1)}WTR.setSize(W,H);WTR.setClearColor(0x000000,0);
+    const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,R/100,R*40);sc.add(new T.HemisphereLight(0xffffff,0xc4c4cc,2.1));const dl=new T.DirectionalLight(0xffffff,1.35);dl.position.set(.6,1,.8);sc.add(dl);const dl2=new T.DirectionalLight(0xffffff,.35);dl2.position.set(-1,.3,-.6);sc.add(dl2);
+    const mesh=new T.Mesh(g2,new T.MeshLambertMaterial({color:new T.Color(LIBW)}));sc.add(mesh);
+    const d=R/Math.sin(cam.fov*Math.PI/360)*1.08/Math.min(1,cam.aspect),v=new T.Vector3(1,.72,1.35).normalize().multiplyScalar(d);cam.position.copy(v);cam.lookAt(0,0,0);
+    WTR.render(sc,cam);const u=WTR.domElement.toDataURL('image/webp',.86);g2.dispose();mesh.material.dispose();
+    try{MDB.put(key,{img:u})}catch(e){}return u}catch(e){console.warn('wt',e);return null}})();
+  WTC.set(key,pr);return pr}
+function loadWhite(root){(root||document).querySelectorAll('img[data-wt]').forEach(im=>{const r=WTREF[im.dataset.wt];if(!r)return;whiteShot(r).then(u=>{if(!u||!im.isConnected)return;im.src=u;im.hidden=false;const ph=im.nextElementSibling;if(ph&&ph.classList.contains('fm-art'))ph.hidden=true})})}
 function grpProdCard(x,q,g){
   const p=(x.price||0)-(x.cost||0),hrs=(+x.h||0)+(+x.m||0)/60,fs=(Array.isArray(x.fils)&&x.fils.length?x.fils:[{c:x.color}]).map(f=>{const cid=f.c||wantCid(f.want),c=cid&&invGet(cid);return c?c.name:f.want?f.want.col:null}).filter(Boolean);
   return `<button type="button" class="lib gpc" data-lib="${x.id}" title="${esc(x.name)}"><span class="gpc-im">${libArt(x,g)}${q>1?`<span class="gpc-q">×${nf.format(q)}</span>`:''}</span>
@@ -10002,7 +10025,7 @@ function renderLibrary(){
     </div>`}).join('')}</section>`);
   const rest=ps.filter(x=>!inG.has(x.id));
   if(rest.length)secs.push(`<section class="libsec">${gs.length?`<div class="libsec-h"><h2>Gruplanmamış ürünler</h2><div class="gsum"><span>${rest.length} ürün</span></div></div>`:''}<div class="libgrid">${rest.map(x=>prodCard(x,1)).join('')}</div></section>`);
-  $('libGrid').innerHTML=secs.join('');try{paintTints($('libGrid'));loadVis($('libGrid'))}catch(e){}
+  $('libGrid').innerHTML=secs.join('');try{paintTints($('libGrid'));loadVis($('libGrid'));loadWhite($('libGrid'))}catch(e){}
 }
 $('libGrid').addEventListener('keydown',e=>{const n=e.target.closest('[data-fname]');if(n&&e.key==='Enter'){e.preventDefault();firmCreate(n.dataset.fname)}else if(n&&e.key==='Escape'){FADD[n.dataset.fname]=false;refreshGF(n.dataset.fname)}});
 $('libGrid').addEventListener('input',e=>{const q=e.target.closest('[data-fq]');if(!q)return;FQ[q.dataset.fq]=q.value;refreshGF(q.dataset.fq)});
