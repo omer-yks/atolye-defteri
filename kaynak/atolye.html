@@ -3973,8 +3973,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.81',VERDATE='6 Aralık 2026';
+const VERSION='2.82',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.82',['Boyama düzeltmesi: yeni yüklenen modelde boyama, modelin kaydedilen hâli üzerinde yapılıyor; yeniden açınca renkler dağınık görünmüyor']],
   ['2.81',['Müşteri → Maliyet sekmesinde “Ek maliyetler”: son anda değişen filament, ek ürün, düzeltme gibi giderleri tür, açıklama, tutar, tarih ve isteğe bağlı siparişle ekle','Ek maliyetler müşterinin toplam maliyetine ve kârına girer; Masraflar\'a “Ek maliyet” olarak müşteri adıyla yazılır; geri alınabilir']],
   ['2.80',['Fiyat kontrolü Shopify mağazalarında (ör. Porima) ürün listesini doğrudan okuyor: türüne göre (Eco / +Spool) son satış fiyatı, eski fiyat ve stok durumu kesin gelir; fiyat listendeki adlarla kelime kelime eşleşir','Diğer sitelerde Gemini ile okuma sürüyor; virgüllü fiyatlar artık okunabiliyor']],
   ['2.79',['Boyama artık kendiliğinden kaydediliyor: boyarken birkaç saniyede bir ve pencereyi kapatınca; üstte “✓ Kaydedildi” görünür. Yalnızca Vazgeç değişiklikleri bırakır (sorarak)']],
@@ -9578,7 +9579,7 @@ async function pnLoadFile(file){
     if(nt>2000000)throw new Error(`Model çok ayrıntılı (${nf.format(nt)} üçgen). Bambu Studio’da “Basitleştir” ile 2 milyonun altına indirip tekrar dene.`);
     const pack=await geoPack(geo.pos,geo.idx),id='m'+uid(),ref={id,name:file.name.replace(/\.(stl|3mf)$/i,''),nt,t:Date.now()};
     $('pnLoad').innerHTML='<div><i class="pn-spin"></i>Kaydediliyor…</div>';const ok=await modelPut(id,pack);if(!ok)toast('Model bu cihaza kaydedildi; buluta yüklenemedi (bağlantı?)');
-    PNT.newRef=ref;PNT.dirty=true;PNT.undo=[];await pnShow(geo,ref,null);toast(`${ref.name} yüklendi`)}
+    PNT.newRef=ref;PNT.dirty=true;PNT.undo=[];await pnShow(await geoUnpack(pack),ref,null);toast(`${ref.name} yüklendi`)}
   catch(e){console.error(e);$('pnCanvas').innerHTML=`<div class="pn-load"><div class="pn-empty"><b>Model açılamadı</b><span>${esc(e.message||String(e))}</span><label class="pn-ok"><input type="file" accept=".stl,.3mf" hidden data-pfile2>⤒ Başka model yükle</label></div></div>`}
 }
 function imgResize(file,max){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/webp',.82))};im.onerror=no;im.src=fr.result};fr.onerror=no;fr.readAsDataURL(file)})}
