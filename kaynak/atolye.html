@@ -1454,7 +1454,17 @@ table:has(.exb){min-width:560px}
 .exb-btn:hover{background:rgba(255,255,255,.24)}.exb-btn:active{transform:scale(.97)}.exb-btn.pri{background:#fff;color:#5B4BE8;border-color:#fff}.exb-btn.pri:hover{background:#F3F1FF}
 .exb-btn svg{width:16px;height:16px}
 .exb-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:end;margin-top:10px}
-.exb-l{padding-bottom:22px;min-width:0}.exb-l .lb{font-weight:600;opacity:.85}
+.exb-l{padding-bottom:22px;min-width:0}
+.exb-bw{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.exm{position:relative}
+.exm-b{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;border-radius:14px;padding:6px 10px 6px 12px;font:inherit;cursor:pointer;text-align:left;transition:background .2s,transform .2s;backdrop-filter:blur(6px)}
+.exm-b:hover{background:rgba(255,255,255,.26)}.exm-b[aria-expanded="true"]{background:#fff;color:#4A3BD6}
+.exm-b span{display:grid;line-height:1.15}.exm-b small{font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}.exm-b b{font-size:.9rem;white-space:nowrap}
+.exm-b svg{width:16px;height:16px;flex:none;transition:transform .25s}.exm-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+.exm-m{position:fixed;z-index:80;min-width:270px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(20,20,60,.22);padding:6px;display:grid;gap:2px;transform-origin:top left}
+.exm-i{display:flex;align-items:center;gap:12px;border:0;background:transparent;border-radius:11px;padding:9px 10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s}
+.exm-i:hover{background:var(--soft)}.exm-i.on{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}.exm-i.on b{color:var(--accent)}
+.exm-i span{display:grid;flex:1;line-height:1.25}.exm-i b{font-size:.88rem}.exm-i small{font-size:.72rem;color:var(--mute)}.exm-i em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;font-size:.86rem}.exb-l .lb{font-weight:600;opacity:.85}
 .exb-big{font-family:var(--f-display);font-size:3rem;font-weight:700;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}.exb-big span{opacity:.5}
 .exb-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.exb-pills span{background:rgba(255,255,255,.2);border-radius:99px;padding:4px 10px;font-size:.78rem;font-weight:700}
 .exb-per{display:flex;gap:5px;flex-wrap:wrap;margin-top:16px}
@@ -3942,8 +3952,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.75',VERDATE='6 Aralık 2026';
+const VERSION='2.76',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.76',['Masraflar üstünde toplamın sağında seçici: Toplam masraf · Baskı masrafı · Filament alımı; rakam ve grafik seçime göre değişir, seçim hatırlanır']],
   ['2.75',['Masraflar üstteki toplam artık baskı maliyeti (kullanılan filament, elektrik, aşınma) + diğer masraflar; filament alımı depoya girer, toplama ayrıca eklenmez (çift sayım yok, ana sayfayla aynı)','Üstte döküm: baskı · diğer · filament alımı (depoya); grafikte masraf ve filament alımı çizgileri']],
   ['2.74',['Masraflar → Tümü artık baskı ve üretim tarihlerini de kapsıyor: masraf kaydı olmasa da eski aylardaki baskı maliyeti görünür']],
   ['2.73',['Asistan link okuyabiliyor: “şu linkten filament fiyatlarımı kontrol et” dersen sayfayı açar, ürünleri fiyat listenle karşılaştırır','Karşılaştırma kartında farklı olanlar işaretli gelir; “Fiyat listesine yaz” ile güncellenir, geri alınabilir; listede olmayanlar istenirse eklenir']],
@@ -8227,6 +8238,10 @@ function exLastHTML(e){
   return `<div class="exlast"><div class="hd"><span class="m">Son masraf</span><b>${fmtDay(e.date)}</b><span class="sp" style="flex:1"></span><b class="am">${tl(e.amt)}</b></div><div class="sm">${sum}</div>${det?`<button type="button" class="tg" data-exlast aria-expanded="${EXLAST}">${EXLAST?'Detayları gizle':'Detayları göster'} <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dt"${EXLAST?'':' hidden'}>${det}</div>`:''}</div>`}
 function exPath(pts,close){if(!pts.length)return '';let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)},${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)},${p2[0]} ${p2[1]}`}return d}
 function exSpark(vals,col){const W=120,H=40,mx=Math.max(...vals,1),pts=vals.map((v,i)=>[+(i*(W/(vals.length-1||1))).toFixed(1),+(H-4-(v/mx)*(H-10)).toFixed(1)]);return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${exPath(pts)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/></svg>`}
+addEventListener('scroll',()=>{const m=document.querySelector('.exm-m:not([hidden])');if(m){m.hidden=true;const b=m.previousElementSibling;if(b)b.setAttribute('aria-expanded','false')}},true);
+document.addEventListener('click',e=>{const m=document.querySelector('.exm-m:not([hidden])');if(m&&!e.target.closest('.exm')){m.hidden=true;const b=m.previousElementSibling;if(b)b.setAttribute('aria-expanded','false')}});
+let EXM='tot';try{const v=localStorage.getItem('ad-exm');if(['tot','print','fil'].includes(v))EXM=v}catch(e){}
+const EXML={tot:'Toplam masraf',print:'Baskı masrafı',fil:'Filament alımı'},EXMS={tot:'baskı + diğer masraflar',print:'kullanılan filament, elektrik, aşınma',fil:'depoya giren alımlar'};
 function renderEx2(X){
   const {all,rows,prev,R,t,tot,ptot,cats,sum,anim}=X;
   const prs=mine('prints').filter(p=>!p.run),inR=(p,lo,hi)=>p.date>=lo&&p.date<=hi,pr=prs.filter(p=>inR(p,R.lo,R.hi)),ppr=R.plo?prs.filter(p=>inR(p,R.plo,R.phi)):null;
@@ -8238,19 +8253,21 @@ function renderEx2(X){
   const NM=['year','all'].includes(EXP)?12:6,months=[];{const d=D(t.slice(0,8)+'01');d.setMonth(d.getMonth()-(NM-1));for(let i=0;i<NM;i++){const a=iso(d);months.push({lo:a,hi:monthEnd(a),l:MON[d.getMonth()]});d.setMonth(d.getMonth()+1)}}
   months.forEach(m=>{const E=all.filter(e=>e.date>=m.lo&&e.date<=m.hi);m.buy=sum(E);m.fil=sum(E.filter(e=>e.cat==='Filament'));m.oth=m.buy-m.fil;m.pr=pcs(prs.filter(p=>inR(p,m.lo,m.hi))).tot;m.use=m.oth+m.pr});
   // üstteki toplam: diğer masraflar + baskı maliyeti (kullanılan filament dahil); filament alımı depoya girer, toplama eklenmez (çift sayım olmasın)
-  const TOT=oth+PC.tot,PTOT=prev?poth+(PP?PP.tot:0):0;
+  const VAL={tot:oth+PC.tot,print:PC.tot,fil:fexp},PVAL={tot:prev?poth+(PP?PP.tot:0):0,print:PP?PP.tot:0,fil:pfexp},TOT=VAL[EXM],PTOT=PVAL[EXM];
+  months.forEach(m=>{m.cur=EXM==='print'?m.pr:EXM==='fil'?m.fil:m.use;m.alt=EXM==='fil'?m.use:m.fil});
   // bant
   const per=['day','week','month','q','year','all'],perL={day:'Bugün',week:'Bu hafta',month:'Bu ay',q:'3 ay',year:'Bu yıl',all:'Tümü'};
   const big=tl(TOT),cut=big.lastIndexOf(','),bigH=cut>0?`${big.slice(0,cut)}<span>${big.slice(cut)}</span>`:big.replace(' ₺','<span> ₺</span>');
   const endD=R.hi<t?R.hi:t,days=Math.max(1,diffDays(endD,R.lo)+1),df=prev?TOT-PTOT:null;
-  const W=600,H=170,mx=Math.max(...months.map(m=>Math.max(m.use,m.fil)),1),X0=i=>+(i*(W/(NM-1))).toFixed(1),Y=v=>+(H-8-(v/mx)*(H-40)).toFixed(1);
-  const P1=months.map((m,i)=>[X0(i),Y(m.use)]),P2=months.map((m,i)=>[X0(i),Y(m.fil)]),last=P1[P1.length-1];
+  const W=600,H=170,mx=Math.max(...months.map(m=>Math.max(m.cur,m.alt)),1),X0=i=>+(i*(W/(NM-1))).toFixed(1),Y=v=>+(H-8-(v/mx)*(H-40)).toFixed(1);
+  const P1=months.map((m,i)=>[X0(i),Y(m.cur)]),P2=months.map((m,i)=>[X0(i),Y(m.alt)]),last=P1[P1.length-1];
   $('exBand').innerHTML=`<div class="exb-top"><div><div class="acc">${esc((ACCS.find(a=>a.id===ACC)||{}).name||'')}</div><h1>Masraflar</h1></div><span class="sp"></span>
       <button type="button" class="exb-btn" data-exsup><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Malzeme listesi</button><button type="button" class="exb-btn pri" data-exadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Masraf ekle</button></div>
-    <div class="exb-main"><div class="exb-l"><div class="lb">${exPerLbl(EXP,t)}</div><div class="exb-big">${bigH}</div>
-      <div class="exb-pills">${df!=null?(PTOT?`<span>${df>0?'↑':df<0?'↓':'±'} %${nf.format(Math.round(Math.abs(df)/PTOT*100))} · ${R.pl.replace(/ göre$/,'')}: ${tl(PTOT)}</span>`:`<span>${R.pl.replace(/ göre$/,'').replace(/^./,m=>m.toUpperCase())} masraf yok</span>`):''}<span>baskı ${tl(PC.tot)}</span><span>diğer ${tl(oth)}</span>${fexp?`<span title="Depoya girer; kullanılan kısmı baskı maliyetinde sayılır">filament alımı ${tl(fexp)} · depoya</span>`:''}</div>
+    <div class="exb-main"><div class="exb-l"><div class="lb">${exPerLbl(EXP,t)}</div><div class="exb-bw"><div class="exb-big">${bigH}</div><div class="exm"><button type="button" class="exm-b" data-exm aria-haspopup="listbox" aria-expanded="false"><span><small>gösterilen</small><b>${EXML[EXM]}</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="exm-m" role="listbox" hidden>${['tot','print','fil'].map(k=>`<button type="button" role="option" class="exm-i${k===EXM?' on':''}" data-exmv="${k}" aria-selected="${k===EXM}"><span><b>${EXML[k]}</b><small>${EXMS[k]}</small></span><em>${tl(VAL[k])}</em></button>`).join('')}</div></div></div>
+      <div class="exb-pills">${df!=null?(PTOT?`<span>${df>0?'↑':df<0?'↓':'±'} %${nf.format(Math.round(Math.abs(df)/PTOT*100))} · ${R.pl.replace(/ göre$/,'')}: ${tl(PTOT)}</span>`:`<span>${R.pl.replace(/ göre$/,'').replace(/^./,m=>m.toUpperCase())} masraf yok</span>`):''}${EXM==='tot'?`<span>baskı ${tl(PC.tot)}</span><span>diğer ${tl(oth)}</span>${fexp?`<span title="Depoya girer; kullanılan kısmı baskı maliyetinde sayılır">filament alımı ${tl(fexp)} · depoya</span>`:''}`:EXM==='print'?`<span>${pr.length} baskı · ${fmtG(PC.g)}</span>`:`<span>${rows.filter(e=>e.cat==='Filament').length} alım</span>${(()=>{const g=invOf('move').filter(m=>m.reason==='buy'&&m.date>=R.lo&&m.date<=R.hi).reduce((a,m)=>a+(+m.g||0),0);return g?`<span>${fmtG(g)}</span>`:''})()}`}</div>
       <div class="exb-per" role="tablist" aria-label="Dönem">${per.map(k=>`<button type="button" role="tab" data-exp3="${k}" aria-selected="${EXP===k}">${perL[k]}</button>`).join('')}</div></div>
-      <div class="exb-ch"><div class="lg">━ masraf (baskı + diğer) &nbsp; ┅ filament alımı · son ${NM} ay</div><svg viewBox="-6 -24 ${W+12} ${H+28}" aria-hidden="true"><path d="${exPath(P1)} L${W} ${H} L0 ${H}Z" fill="rgba(255,255,255,.18)"/><path class="ln" d="${exPath(P2)}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 6"/><path class="ln" d="${exPath(P1)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#fff"/><g transform="translate(${Math.min(W-40,last[0])},${Math.max(-12,last[1]-26)})"><rect x="-40" y="-11" width="80" height="22" rx="11" fill="#fff"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#5B4BE8">${tlc(months[NM-1].use)}</text></g></svg>
+      <div class="exb-ch"><div class="lg">━ ${EXML[EXM].toLocaleLowerCase('tr')} &nbsp; ┅ ${EXM==='fil'?'toplam masraf':'filament alımı'} · son ${NM} ay</div><svg viewBox="-6 -24 ${W+12} ${H+28}" aria-hidden="true"><path d="${exPath(P1)} L${W} ${H} L0 ${H}Z" fill="rgba(255,255,255,.18)"/><path class="ln" d="${exPath(P2)}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 6"/><path class="ln" d="${exPath(P1)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#fff"/><g transform="translate(${Math.min(W-40,last[0])},${Math.max(-12,last[1]-26)})"><rect x="-40" y="-11" width="80" height="22" rx="11" fill="#fff"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#5B4BE8">${tlc(months[NM-1].cur)}</text></g></svg>
         <div class="exb-x">${months.map((m,i)=>i===NM-1?`<b>${m.l}</b>`:`<span>${m.l}</span>`).join('')}</div></div></div>`;
   $('exBand').classList.toggle('anim',!!anim);
   // kartlar
@@ -8304,6 +8321,8 @@ $('ex2').addEventListener('mouseover',e=>{const sv=$('exView').querySelector('.e
 $('ex2').addEventListener('click',e=>{
   if(matchMedia('(hover:none)').matches){const t=e.target.closest('.exc.haspop');if(t&&!e.target.closest('.dpop,.exc-a')){const on=!t.classList.contains('popon');$('exCards').querySelectorAll('.popon').forEach(x=>x.classList.remove('popon'));if(on)t.classList.add('popon');return}}
   const lx=e.target.closest('[data-exlast]');if(lx){EXLAST=!EXLAST;lx.setAttribute('aria-expanded',EXLAST);lx.firstChild.textContent=EXLAST?'Detayları gizle ':'Detayları göster ';lx.nextElementSibling.hidden=!EXLAST;return}
+  const mb=e.target.closest('[data-exm]');if(mb){const m=mb.nextElementSibling,op=m.hidden;m.hidden=!op;mb.setAttribute('aria-expanded',op);if(op){const r=mb.getBoundingClientRect();m.style.position='fixed';m.style.left=Math.max(8,Math.min(innerWidth-290,r.left))+'px';m.style.top=(r.bottom+8)+'px'}if(op&&!REDUCE())m.animate([{opacity:0,transform:'translateY(-4px) scale(.98)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'});return}
+  const mv=e.target.closest('[data-exmv]');if(mv){EXM=mv.dataset.exmv;try{localStorage.setItem('ad-exm',EXM)}catch(er){}renderExpenses();return}
   const pb=e.target.closest('[data-exp3]');if(pb){if(pb.dataset.exp3===EXP)return;EXP=pb.dataset.exp3;EXN=15;try{localStorage.setItem('ad-exp',EXP)}catch(er){}EXANIM=true;renderExpenses();return}
   if(e.target.closest('[data-prcd]')){e.stopPropagation();openPrC();return}
   const sb=e.target.closest('[data-exsrc]');if(sb){if(sb.dataset.exsrc===EXSRC)return;EXSRC=sb.dataset.exsrc;try{localStorage.setItem('ad-exsrc',EXSRC)}catch(er){}EXANIM=true;renderExpenses();return}
