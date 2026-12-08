@@ -3921,8 +3921,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.70',VERDATE='6 Aralık 2026';
+const VERSION='2.71',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.71',['Depoda olmayan (katalogdan seçilen) filament artık sayılıyor: o renk Depo\'da kendiliğinden açılır, kullanılan miktar eksi stok olarak düşer','Eski üretim kayıtlarında ve baskılarda eksik kalan bu renkler tamamlandı (ör. logodaki Kırmızı ve Sarı); renk kullanımında hepsi görünür']],
   ['2.70',['Hareketler, Depo stok dağılımı, müşteri sıralaması ve filament kaynağı seçicilerindeki üst üste binen düğmeler düzeltildi']],
   ['2.69',['Siparişte “Başlangıç” tarihi: üretim, başlangıç ile teslim arasına yazılır; bu aralık dışındaki üretim ve baskı kayıtları bu günlere eşit dağıtılır (masraf da o günlere düşer)','Teslim tarihi geçmişteyse teslim ekranında o gün hazır gelir','Sipariş alındı tarihi başlangıçtan sonra olamaz, kendiliğinden düzeltilir']],
   ['2.68',['Geçmişe dönük sipariş: “Sipariş alındı” tarihi seçilebiliyor','Teslimde teslim tarihi seçiliyor (ör. Ekim); kalan ödeme o tarihe yazılır, bugün girilen ödeme ve üretim kayıtları da o tarihe taşınabilir','Teslim edilmiş siparişin teslim tarihi sonradan düzeltilebiliyor; o günkü ödeme ve üretim kayıtları da birlikte taşınır']],
@@ -4208,7 +4209,7 @@ async function write(op){
   }
 }
 function put(col,rec){
-  HXC=null;FAMCACHE=null;LMC=null;
+  HXC=null;FAMCACHE=null;LMC=null;if(col==='orders'||col==='sales')wantSoon();
   const i=S[col].findIndex(r=>r.id===rec.id);
   if(i>=0)S[col][i]=rec;else S[col].push(rec);
   saveLocal();render();
@@ -4237,6 +4238,7 @@ async function connect(){
         if(LOADED.orders&&LOADED.prints&&LOADED.settings)setTimeout(histPrintsOnce,0);
         if(LOADED.sales&&LOADED.prints&&LOADED.settings)setTimeout(histSalesOnce,0);
         if(LOADED.library&&LOADED.inv&&LOADED.settings)setTimeout(kurumsalStdOnce,0);
+        if(LOADED.orders&&LOADED.sales&&LOADED.inv&&LOADED.prints)wantSoon();
         if(!snap.metadata.fromCache&&SYNC!=='err')setSync('on');
       },()=>setSync('err'));
     });
@@ -4904,6 +4906,35 @@ function histPrintsOnce(){
 /* Tek seferlik: Pamidor'un satışları da Baskılar'a, satış tarihiyle. Satışın filamenti satışta düşüyor, maliyeti satışta yazılıyor; bu baskılar ikisine de dokunmaz (saleId). */
 /* Tek seferlik (2.49): Kurumsal Set ürünleri standarda: hepsi Beyaz Smart PLA, temel hesap ayarları, Logo 15 g. Süreler aynı kalır. Eski hâli bayrakta saklanır. */
 let KSRUN=false;
+/* Depoda olmayan (katalogdan seçilmiş) filament kullanılınca o renk depoda açılır; kullanım eksi stok olarak düşer.
+   Eski üretim kayıtlarında ve bağlı baskılarda eksik kalan bu renkler tamamlanır. */
+let WSN=0,WSRUN=false;
+function wantSoon(){clearTimeout(WSN);WSN=setTimeout(wantSync,400)}
+function wantColor(w,acc){
+  if(!w||!w.b||!w.s||!w.col)return '';const have=wantCid(w);if(have)return have;
+  let b=findBrand(w.b);if(!b){b={id:uid(),acc:acc||ACC,kind:'brand',name:w.b,t:Date.now()};put('inv',b)}
+  let x=findSeries(b.id,w.s);if(!x){x={id:uid(),acc:acc||ACC,kind:'series',brand:b.id,name:w.s,type:w.t||'PLA',t:Date.now()};put('inv',x)}
+  let c=findColor(x.id,w.col);if(!c){const ct=S.inv.find(v=>v.kind==='cat'&&lc(v.brand||'')===lc(w.b)&&lc(v.name||'')===lc(w.col)&&(!v.series||lc(v.series)===lc(w.s)||lc(famOf?famOf(v):'')===lc(w.s)))||S.inv.find(v=>v.kind==='cat'&&lc(v.brand||'')===lc(w.b)&&lc(v.name||'')===lc(w.col));
+    c={id:uid(),acc:acc||ACC,kind:'color',series:x.id,name:w.col,...(ct&&ct.hex?{hex:ct.hex}:{}),auto:'want',t:Date.now()};put('inv',c)}
+  return c.id;
+}
+function wantSync(){
+  if(WSRUN||(ROOT?!(LOADED.orders&&LOADED.sales&&LOADED.inv&&LOADED.prints):SYNC!=='local'))return;WSRUN=true;
+  try{
+    const mixOf=r=>Array.isArray(r.mix)?r.mix:[];let made=0;
+    [...mine('orders'),...mine('sales')].forEach(r=>mixOf(r).forEach(pt=>(pt.lines||[]).forEach(l=>{if(!l.c&&l.want&&+l.g>0&&!wantCid(l.want)){if(wantColor(l.want,r.acc))made++}})));
+    mine('orders').forEach(o=>{
+      const log=(o.prod&&o.prod.log)||[];if(!log.length)return;const parts=prodPartsOf(o);let ch=false;
+      const L=log.map(l=>{if(!l.ok||!l.uses||!l.uses.length)return l;const pt=parts.find(x=>x.pid===l.part);if(!pt)return l;
+        const have=new Set(l.uses.map(u=>gkeyCid(u.c))),add=[];
+        (pt.lines||[]).forEach(x=>{if(!x.want||!(+x.g>0))return;const c=wantCid(x.want)||x.c;if(c&&!have.has(gkeyCid(c))){add.push({c,g:r2((+x.g)*(+l.n||0))});have.add(gkeyCid(c))}});
+        if(!add.length)return l;ch=true;
+        if(l.print){const pr=S.prints.find(p=>p.id===l.print);if(pr){const fh=new Set((pr.fil||[]).map(f=>f.c&&gkeyCid(f.c)));const fa=add.filter(u=>!fh.has(gkeyCid(u.c)));if(fa.length)put('prints',{...pr,fil:[...(pr.fil||[]),...fa.map(u=>({c:u.c,g:u.g}))],grams:r2((+pr.grams||0)+fa.reduce((a,u)=>a+u.g,0))})}}
+        return {...l,uses:[...l.uses,...add]}});
+      if(ch)put('orders',{...o,prod:{...o.prod,log:L}});
+    });
+  }catch(e){console.warn('wantSync',e)}finally{WSRUN=false}
+}
 function kurumsalStdOnce(){
   if(KSRUN||!ROOT)return;const FLAG='once-kurumsal-standart';if(S.settings.some(x=>x.id===FLAG))return;
   const gs=groupsAll(),g=gs.find(x=>lc(x.name)==='kurumsal set')||gs.find(x=>lc(x.name).includes('kurumsal'));if(!g)return;KSRUN=true;
@@ -5085,7 +5116,7 @@ $('oProd').addEventListener('click',e=>{
   const ok=e.target.closest('[data-pok]');
   if(ok){const pid=ok.dataset.pok,p=partOf(pid),n=Math.max(1,Math.round(num($('oProd').querySelector(`[data-pn="${CSS.escape(pid)}"]`).value)||1));
     const before=((editOrder.prod&&editOrder.prod.log)||[]).filter(l=>l.ok&&l.part===pid).reduce((a,l)=>a+l.n,0);
-    const okUses=splitUses((p&&p.lines||[]).filter(l=>l.c&&+l.g>0).map(l=>({c:l.c,g:r2((+l.g)*n)})));
+    const okUses=splitUses((p&&p.lines||[]).map(l=>({c:lineCid(l),g:r2((+l.g||0)*n)})).filter(u=>u.c&&u.g>0));
     const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:true,uses:okUses},NP=prodPrint(S.orders.find(x=>x.id===editOrder.id)||editOrder,NL);saveProd(pr=>{pr.step[pid]=n;pr.log.push(NL)});
     PFAIL=null;const o2=S.orders.find(x=>x.id===editOrder.id)||editOrder,key=o2.id||'new';let dir=0;PMORE[key]=null;
     if(before<p.target&&before+n>=p.target){const qty=oMulti()?1:(num($('oQty').value)||+o2.qty||1),mp=MIX.o&&MIX.o.parts?resolveParts(MIX.o.parts):null,ps=(mp?mp.map(x=>({...x,target:(+x.per||1)*qty})):prodPartsOf(o2,qty)),lg=(o2.prod&&o2.prod.log)||[],dOf=q=>lg.filter(l=>l.ok&&l.part===q).reduce((a,l)=>a+l.n,0),nx=nextOpen(ps,dOf,pid);if(nx!==pid){PSEL[key]=nx;dir=1}}
@@ -5098,7 +5129,7 @@ $('oProd').addEventListener('click',e=>{
   const fo=e.target.closest('[data-pfok]');
   if(fo){const pid=fo.dataset.pfok,p=partOf(pid),n=num($('pfN').value),g=num($('pfG').value);
     if(isNaN(n)||n<=0||isNaN(g)||g<0){toast('Adet ve gram için sayı yaz');return}
-    const lines=(p&&p.lines||[]).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0);
+    const lines=(p&&p.lines||[]).map(l=>({...l,c:lineCid(l)})).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0);
     const uses=lines.length?lines.map(l=>({c:l.c,g:r2(g*(sum?(+l.g||0)/sum:1/lines.length))})):[];
     const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p?p.name:'',n,ok:false,uses,g,note:$('pfW').value.trim()},NP=prodPrint(S.orders.find(x=>x.id===editOrder.id)||editOrder,NL);saveProd(pr=>{pr.log.push(NL)});
     PFAIL=null;renderProd();toast((lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi')+(NP?' · Baskılar’a eklendi':''));return}
@@ -5208,8 +5239,8 @@ $('oDeliverOk').addEventListener('click',()=>{
   o.status='done';o.doneAt=t;
   const li=libFind(o.item);o.use=null;
   const parts=prodPartsOf(o),log=(o.prod&&o.prod.log)||[];
-  if(parts.some(p=>(p.lines||[]).some(l=>l.c))){
-    const m={};parts.forEach(p=>{const made=log.filter(l=>l.ok&&l.part===p.pid).reduce((a,l)=>a+l.n,0),rest=Math.max(0,p.target-made);(p.lines||[]).forEach(l=>{if(l.c&&+l.g>0)m[l.c]=(m[l.c]||0)+(+l.g)*rest})});
+  if(parts.some(p=>(p.lines||[]).some(l=>lineCid(l)))){
+    const m={};parts.forEach(p=>{const made=log.filter(l=>l.ok&&l.part===p.pid).reduce((a,l)=>a+l.n,0),rest=Math.max(0,p.target-made);(p.lines||[]).forEach(l=>{const lc_=lineCid(l);if(lc_&&+l.g>0)m[lc_]=(m[lc_]||0)+(+l.g)*rest})});
     o.uses=splitUses(Object.entries(m).map(([c,g])=>({c,g:r2(g)})).filter(u=>u.g>0));
   }else o.uses=li?libUses(li,o.qty||1):[];
   o.usesNet=true;
@@ -7374,7 +7405,7 @@ const APPLY={
   teslim(pl){const U=[snap('orders',pl.o.id)],t=todayISO(),o=JSON.parse(JSON.stringify(S.orders.find(x=>x.id===pl.o.id))),rest=ordRest(o);
     o.pays=o.pays||[];if(rest>0.009&&pl.kalan)o.pays.push({d:t,a:r2(rest)});
     o.status='done';o.doneAt=t;o.use=null;const li=libFind(o.item),parts=prodPartsOf(o),log=(o.prod&&o.prod.log)||[];
-    if(parts.some(p=>(p.lines||[]).some(l=>l.c))){const m={};parts.forEach(p=>{const made=log.filter(l=>l.ok&&l.part===p.pid).reduce((a,l)=>a+l.n,0),r_=Math.max(0,p.target-made);(p.lines||[]).forEach(l=>{if(l.c&&+l.g>0)m[l.c]=(m[l.c]||0)+(+l.g)*r_})});o.uses=splitUses(Object.entries(m).map(([c,g])=>({c,g:r2(g)})).filter(u=>u.g>0))}
+    if(parts.some(p=>(p.lines||[]).some(l=>lineCid(l)))){const m={};parts.forEach(p=>{const made=log.filter(l=>l.ok&&l.part===p.pid).reduce((a,l)=>a+l.n,0),r_=Math.max(0,p.target-made);(p.lines||[]).forEach(l=>{const lc_=lineCid(l);if(lc_&&+l.g>0)m[lc_]=(m[lc_]||0)+(+l.g)*r_})});o.uses=splitUses(Object.entries(m).map(([c,g])=>({c,g:r2(g)})).filter(u=>u.g>0))}
     else o.uses=li?libUses(li,o.qty||1):[];
     o.usesNet=true;put('orders',o);return{U,ref:{col:'orders',id:o.id}}},
   masraf(pl){const id=uid();put('expenses',{...pl.rec,id});return{U:[{col:'expenses',id,prev:null}],ref:{col:'expenses',id}}},
@@ -8418,7 +8449,7 @@ function cpClick(e){
   const st=e.target.closest('[data-cps]');if(st){const inp=$('cdPane').querySelector(`[data-cpn="${CSS.escape(st.dataset.cps)}"]`);inp.value=Math.max(1,(num(inp.value)||1)+(+st.dataset.d));return true}
   const ok=e.target.closest('[data-cpok]');
   if(ok){const k=ok.dataset.cpok,{o,oid,pid,p}=cpPart(k);if(!o||!p)return true;const n=Math.max(1,Math.round(num($('cdPane').querySelector(`[data-cpn="${CSS.escape(k)}"]`).value)||1));
-    const uses=splitUses((p.lines||[]).filter(l=>l.c&&+l.g>0).map(l=>({c:l.c,g:r2((+l.g)*n)})));
+    const uses=splitUses((p.lines||[]).map(l=>({c:lineCid(l),g:r2((+l.g||0)*n)})).filter(u=>u.c&&u.g>0));
     const before=((o.prod&&o.prod.log)||[]).filter(l=>l.ok&&l.part===pid).reduce((a,l)=>a+l.n,0);const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:true,uses},NP=prodPrint(o,NL);const rec=cpSave(oid,pr=>pr.log.push(NL));CPFAIL=null;PMORE[oid]=null;let dir=0;
     if(rec&&before<p.target&&before+n>=p.target){const ps=prodPartsOf(rec),lg=rec.prod.log,dOf=q=>lg.filter(l=>l.ok&&l.part===q).reduce((a,l)=>a+l.n,0),nx=nextOpen(ps,dOf,pid);if(nx!==pid){PSEL[oid]=nx;dir=1}}
     cpRefresh({bump:{pid,n},dir});
@@ -8428,7 +8459,7 @@ function cpClick(e){
   const fo=e.target.closest('[data-cpfok]');
   if(fo){const k=fo.dataset.cpfok,{o,oid,pid,p}=cpPart(k);if(!o||!p)return true;const n=num($('cpfN').value),g=num($('cpfG').value);
     if(isNaN(n)||n<=0||isNaN(g)||g<0){toast('Adet ve gram için sayı yaz');return true}
-    const lines=(p.lines||[]).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0),uses=lines.length?lines.map(l=>({c:l.c,g:r2(g*(sum?(+l.g||0)/sum:1/lines.length))})):[];
+    const lines=(p.lines||[]).map(l=>({...l,c:lineCid(l)})).filter(l=>l.c),sum=lines.reduce((a,l)=>a+(+l.g||0),0),uses=lines.length?lines.map(l=>({c:l.c,g:r2(g*(sum?(+l.g||0)/sum:1/lines.length))})):[];
     const NL={id:uid(),t:Date.now(),d:todayISO(),part:pid,name:p.name,n,ok:false,uses,g,note:$('cpfW').value.trim()},NP=prodPrint(o,NL);cpSave(oid,pr=>pr.log.push(NL));CPFAIL=null;cpRefresh();toast((lines.length?`Hatalı baskı kaydedildi, ${fmtG(g)} depodan düştü`:'Hatalı baskı kaydedildi')+(NP?' · Baskılar’a eklendi':''));return true}
   const ld=e.target.closest('[data-cplogdel]');
   if(ld){const [oid,lid]=ld.dataset.cplogdel.split('|'),o=S.orders.find(x=>x.id===oid),LG=(o&&o.prod&&o.prod.log)||[],old=LG.find(l=>l.id===lid);if(!old)return true;
@@ -9538,7 +9569,7 @@ function logUses(o,l){
   if(l.uses&&l.uses.length)return l.uses;
   if(!l.ok)return [];
   const p=prodPartsOf(o).find(x=>x.pid===l.part);if(!p)return [];
-  return (p.lines||[]).filter(x=>x.c&&+x.g>0).map(x=>({c:x.c,g:r2((+x.g)*l.n)}));
+  return (p.lines||[]).map(x=>({c:lineCid(x),g:r2((+x.g||0)*l.n)})).filter(u=>u.c&&u.g>0);
 }
 const okLogUses=o=>{const m={};((o.prod&&o.prod.log)||[]).filter(l=>l.ok).forEach(l=>logUses(o,l).forEach(u=>{m[u.c]=(m[u.c]||0)+(+u.g||0)}));return m};
 /* Teslimde düşen filament: üretimde düşmüş olanlar hariç */
