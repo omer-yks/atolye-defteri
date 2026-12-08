@@ -3167,7 +3167,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
         </div>
       </div>
       <section class="box pcbox" aria-labelledby="exPcT" data-exold>
-        <div class="box-h"><h2 id="exPcT">Baskı maliyeti</h2><span class="note">filament + elektrik + yıpranma · masraf toplamına eklenmez</span></div>
+        <div class="box-h"><h2 id="exPcT">Baskı maliyeti</h2><span class="note">filament + elektrik + yıpranma · toplam masrafa dahil</span></div>
         <div id="exPc"></div>
       </section>
       <section class="box" aria-labelledby="exCatT" data-exold>
@@ -3942,8 +3942,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.74',VERDATE='6 Aralık 2026';
+const VERSION='2.75',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.75',['Masraflar üstteki toplam artık baskı maliyeti (kullanılan filament, elektrik, aşınma) + diğer masraflar; filament alımı depoya girer, toplama ayrıca eklenmez (çift sayım yok, ana sayfayla aynı)','Üstte döküm: baskı · diğer · filament alımı (depoya); grafikte masraf ve filament alımı çizgileri']],
   ['2.74',['Masraflar → Tümü artık baskı ve üretim tarihlerini de kapsıyor: masraf kaydı olmasa da eski aylardaki baskı maliyeti görünür']],
   ['2.73',['Asistan link okuyabiliyor: “şu linkten filament fiyatlarımı kontrol et” dersen sayfayı açar, ürünleri fiyat listenle karşılaştırır','Karşılaştırma kartında farklı olanlar işaretli gelir; “Fiyat listesine yaz” ile güncellenir, geri alınabilir; listede olmayanlar istenirse eklenir']],
   ['2.72',['Sipariş ve satışta müşteri adı yazarken kayıtlı müşterilerin kartlarla çıkar (baş harfler, kaç kayıt, son alışveriş, alacak); ok tuşları ve Enter ile seçilir','Müşteriler sayfasındaki kayıtlı müşteriler de önerilerde (sıfırlama sonrası boş liste sorunu)']],
@@ -8235,33 +8236,35 @@ function renderEx2(X){
   const pill=(a,b)=>{if(!prev)return '';if(!b&&!a)return '';if(!b)return '<span class="pill down">yeni</span>';const p=(a-b)/Math.abs(b)*100;return `<span class="pill ${p>0.5?'down':p<-0.5?'up':'flat'}">${p>0.5?'↑':p<-0.5?'↓':'±'} %${nf.format(Math.round(Math.abs(p)))}</span>`};
   // aylar (bant + kıvılcım çizgileri)
   const NM=['year','all'].includes(EXP)?12:6,months=[];{const d=D(t.slice(0,8)+'01');d.setMonth(d.getMonth()-(NM-1));for(let i=0;i<NM;i++){const a=iso(d);months.push({lo:a,hi:monthEnd(a),l:MON[d.getMonth()]});d.setMonth(d.getMonth()+1)}}
-  months.forEach(m=>{const E=all.filter(e=>e.date>=m.lo&&e.date<=m.hi);m.buy=sum(E);m.fil=sum(E.filter(e=>e.cat==='Filament'));m.oth=m.buy-m.fil;m.pr=pcs(prs.filter(p=>inR(p,m.lo,m.hi))).tot});
+  months.forEach(m=>{const E=all.filter(e=>e.date>=m.lo&&e.date<=m.hi);m.buy=sum(E);m.fil=sum(E.filter(e=>e.cat==='Filament'));m.oth=m.buy-m.fil;m.pr=pcs(prs.filter(p=>inR(p,m.lo,m.hi))).tot;m.use=m.oth+m.pr});
+  // üstteki toplam: diğer masraflar + baskı maliyeti (kullanılan filament dahil); filament alımı depoya girer, toplama eklenmez (çift sayım olmasın)
+  const TOT=oth+PC.tot,PTOT=prev?poth+(PP?PP.tot:0):0;
   // bant
   const per=['day','week','month','q','year','all'],perL={day:'Bugün',week:'Bu hafta',month:'Bu ay',q:'3 ay',year:'Bu yıl',all:'Tümü'};
-  const big=tl(tot),cut=big.lastIndexOf(','),bigH=cut>0?`${big.slice(0,cut)}<span>${big.slice(cut)}</span>`:big.replace(' ₺','<span> ₺</span>');
-  const endD=R.hi<t?R.hi:t,days=Math.max(1,diffDays(endD,R.lo)+1),df=prev?tot-ptot:null;
-  const W=600,H=170,mx=Math.max(...months.map(m=>Math.max(m.buy,m.pr)),1),X0=i=>+(i*(W/(NM-1))).toFixed(1),Y=v=>+(H-8-(v/mx)*(H-40)).toFixed(1);
-  const P1=months.map((m,i)=>[X0(i),Y(m.buy)]),P2=months.map((m,i)=>[X0(i),Y(m.pr)]),last=P1[P1.length-1];
+  const big=tl(TOT),cut=big.lastIndexOf(','),bigH=cut>0?`${big.slice(0,cut)}<span>${big.slice(cut)}</span>`:big.replace(' ₺','<span> ₺</span>');
+  const endD=R.hi<t?R.hi:t,days=Math.max(1,diffDays(endD,R.lo)+1),df=prev?TOT-PTOT:null;
+  const W=600,H=170,mx=Math.max(...months.map(m=>Math.max(m.use,m.fil)),1),X0=i=>+(i*(W/(NM-1))).toFixed(1),Y=v=>+(H-8-(v/mx)*(H-40)).toFixed(1);
+  const P1=months.map((m,i)=>[X0(i),Y(m.use)]),P2=months.map((m,i)=>[X0(i),Y(m.fil)]),last=P1[P1.length-1];
   $('exBand').innerHTML=`<div class="exb-top"><div><div class="acc">${esc((ACCS.find(a=>a.id===ACC)||{}).name||'')}</div><h1>Masraflar</h1></div><span class="sp"></span>
       <button type="button" class="exb-btn" data-exsup><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Malzeme listesi</button><button type="button" class="exb-btn pri" data-exadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Masraf ekle</button></div>
     <div class="exb-main"><div class="exb-l"><div class="lb">${exPerLbl(EXP,t)}</div><div class="exb-big">${bigH}</div>
-      <div class="exb-pills">${df!=null?(ptot?`<span>${df>0?'↑':df<0?'↓':'±'} %${nf.format(Math.round(Math.abs(df)/ptot*100))} · ${R.pl.replace(/ göre$/,'')}: ${tl(ptot)}</span>`:`<span>${R.pl.replace(/ göre$/,'').replace(/^./,m=>m.toUpperCase())} masraf yok</span>`):''}${EXP!=='day'&&tot?`<span>günde ort. ${tl(Math.round(tot/days))}</span>`:''}<span>${rows.length} kayıt</span></div>
+      <div class="exb-pills">${df!=null?(PTOT?`<span>${df>0?'↑':df<0?'↓':'±'} %${nf.format(Math.round(Math.abs(df)/PTOT*100))} · ${R.pl.replace(/ göre$/,'')}: ${tl(PTOT)}</span>`:`<span>${R.pl.replace(/ göre$/,'').replace(/^./,m=>m.toUpperCase())} masraf yok</span>`):''}<span>baskı ${tl(PC.tot)}</span><span>diğer ${tl(oth)}</span>${fexp?`<span title="Depoya girer; kullanılan kısmı baskı maliyetinde sayılır">filament alımı ${tl(fexp)} · depoya</span>`:''}</div>
       <div class="exb-per" role="tablist" aria-label="Dönem">${per.map(k=>`<button type="button" role="tab" data-exp3="${k}" aria-selected="${EXP===k}">${perL[k]}</button>`).join('')}</div></div>
-      <div class="exb-ch"><div class="lg">━ satın alım &nbsp; ┅ baskı maliyeti · son ${NM} ay</div><svg viewBox="-6 -24 ${W+12} ${H+28}" aria-hidden="true"><path d="${exPath(P1)} L${W} ${H} L0 ${H}Z" fill="rgba(255,255,255,.18)"/><path class="ln" d="${exPath(P2)}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 6"/><path class="ln" d="${exPath(P1)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#fff"/><g transform="translate(${Math.min(W-40,last[0])},${Math.max(-12,last[1]-26)})"><rect x="-40" y="-11" width="80" height="22" rx="11" fill="#fff"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#5B4BE8">${tlc(months[NM-1].buy)}</text></g></svg>
+      <div class="exb-ch"><div class="lg">━ masraf (baskı + diğer) &nbsp; ┅ filament alımı · son ${NM} ay</div><svg viewBox="-6 -24 ${W+12} ${H+28}" aria-hidden="true"><path d="${exPath(P1)} L${W} ${H} L0 ${H}Z" fill="rgba(255,255,255,.18)"/><path class="ln" d="${exPath(P2)}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="5 6"/><path class="ln" d="${exPath(P1)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#fff"/><g transform="translate(${Math.min(W-40,last[0])},${Math.max(-12,last[1]-26)})"><rect x="-40" y="-11" width="80" height="22" rx="11" fill="#fff"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#5B4BE8">${tlc(months[NM-1].use)}</text></g></svg>
         <div class="exb-x">${months.map((m,i)=>i===NM-1?`<b>${m.l}</b>`:`<span>${m.l}</span>`).join('')}</div></div></div>`;
   $('exBand').classList.toggle('anim',!!anim);
   // kartlar
   let i=0;const row=(b,smt,v)=>`<div class="dpop-r" style="--i:${i++}"><span><b>${b}</b>${smt?`<small>${smt}</small>`:''}</span><b class="kp-n">${v}</b></div>`;
   const Wp=(h,body,foot)=>`<div class="dpop" role="tooltip"><div class="dpop-h">${h}</div><div class="dpop-l">${body||'<div class="dpop-r" style="--i:0"><span><small>Bu dönemde kayıt yok</small></span></div>'}</div>${foot?`<div class="dpop-f">${foot}</div>`:''}</div>`;
   const pct=(a,b)=>b>0?` · %${Math.round(a/b*100)}`:'';
-  i=0;const fr=rows.filter(e=>e.cat==='Filament').sort((a,b)=>b.amt-a.amt);const popF=Wp('Filament alımları',fr.slice(0,8).map(e=>row(esc(expTitle(e).t||'Filament'),fmtDay(e.date),tl(e.amt))).join(''),fr.length>8?`+${fr.length-8} kayıt daha`:'');
+  i=0;const fr=rows.filter(e=>e.cat==='Filament').sort((a,b)=>b.amt-a.amt);const popF=Wp('Filament alımları',fr.slice(0,8).map(e=>row(esc(expTitle(e).t||'Filament'),fmtDay(e.date),tl(e.amt))).join(''),(fr.length>8?`+${fr.length-8} kayıt daha · `:'')+'depoya girer; kullanılan kısmı baskı maliyetinde sayılır, toplama ayrıca eklenmez');
   i=0;const popO=Wp('Diğer masraflar',ocats.map(c=>row(`${exIcon(c.c)} ${esc(c.c)}`,`${c.n} kayıt${pct(c.a,oth)}`,tl(c.a))).join(''),'');
-  i=0;const popP=Wp('Baskı maliyeti nereden geliyor?',PRC.map(x=>row(`${x.ic} ${x.c}`,x.k==='fil'?fmtG(PC.g):'',tl(PC[x.k]))).join(''),pr.length?`${pr.length} baskı · filament alımıyla aynı filamenti saydığı için masraf toplamına eklenmez${pr.some(p=>p.costOv!=null)?` · ${pr.filter(p=>p.costOv!=null).length} baskıda elle girilmiş maliyet`:''}`:'');
+  i=0;const popP=Wp('Baskı maliyeti nereden geliyor?',PRC.map(x=>row(`${x.ic} ${x.c}`,x.k==='fil'?fmtG(PC.g):'',tl(PC[x.k]))).join(''),pr.length?`${pr.length} baskı · kullanılan filament dahil; üstteki toplama eklenir${pr.some(p=>p.costOv!=null)?` · ${pr.filter(p=>p.costOv!=null).length} baskıda elle girilmiş maliyet`:''}`:'');
   const kgb=invOf('move').filter(m=>m.reason==='buy'&&m.date>=R.lo&&m.date<=R.hi).reduce((a,m)=>a+(+m.g||0),0);
   const card=(ic,h,v,pl,sub,sp,col,go,pop)=>`<div class="exc haspop" tabindex="0"><div class="exc-h"><span class="exc-i">${ic}</span><h3>${h}</h3><span class="sp" style="flex:1"></span>${pl}<button type="button" class="exc-a" data-exgo2="${go}" aria-label="${h} ayrıntı"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div><div class="exc-b"><div style="min-width:0"><div class="exc-v">${tl(v)}</div><div class="exc-s">${sub}</div></div><span class="sp" style="flex:1"></span>${exSpark(sp,col)}</div>${pop}</div>`;
-  $('exCards').innerHTML=card('🧵','Filament alımı',fexp,pill(fexp,pfexp),kgb?`${fmtG(kgb)}${kgb&&fexp?` · ort. ${tl(Math.round(fexp/kgb*1000))}/kg`:''}`:'bu dönemde alım yok',months.map(m=>m.fil),'#7B6CF6','fil',popF)
+  $('exCards').innerHTML=card('🧵','Filament alımı',fexp,'<span class="pill flat">depoya</span>',kgb?`${fmtG(kgb)}${kgb&&fexp?` · ort. ${tl(Math.round(fexp/kgb*1000))}/kg`:''}`:'bu dönemde alım yok',months.map(m=>m.fil),'#7B6CF6','fil',popF)
     +card('🧾','Diğer masraflar',oth,pill(oth,poth),ocats[0]?`en çok ${esc(ocats[0].c)} · ${tl(ocats[0].a)}`:'bu dönemde yok',months.map(m=>m.oth),'#A79BFA','oth',popO)
-    +card('🖨️','Baskı maliyeti',PC.tot,'<span class="pill flat">ayrı</span>',`${pr.length} baskı · ${fmtG(PC.g)}`,months.map(m=>m.pr),'var(--ink)','print',popP).replace('<div class="exc haspop" tabindex="0">','<div class="exc haspop exc-pr" tabindex="0"><div class="exc-kb"><button type="button" data-prcd>Detayları görüntüle</button></div>');
+    +card('🖨️','Baskı maliyeti',PC.tot,'<span class="pill flat">toplamda</span>',`${pr.length} baskı · ${fmtG(PC.g)}`,months.map(m=>m.pr),'var(--ink)','print',popP).replace('<div class="exc haspop" tabindex="0">','<div class="exc haspop exc-pr" tabindex="0"><div class="exc-kb"><button type="button" data-prcd>Detayları görüntüle</button></div>');
   if(anim)stagger($('exCards').children,0);
   // neye harcandı
   document.querySelectorAll('#exSrc [data-exsrc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.exsrc===EXSRC));
@@ -8272,7 +8275,7 @@ function renderEx2(X){
   const T=items.reduce((a,x)=>a+x.a,0),vw=EXP==='day'&&EXVW==='col'?'bar':EXVW;
   document.querySelectorAll('#exVw [data-exvw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.exvw===vw));
   const attr=x=>BUY?`data-excat="${esc(x.c)}" aria-pressed="${EXCAT===x.c}"`:'',pc=x=>Math.round(x.a/T*100);
-  const hint=`<span class="exhint" style="margin:2px 18px 14px;display:block">${BUY?(EXCAT?`Liste “${esc(EXCAT)}” ile süzülü · tekrar dokun, kaldır`:'bir türe dokun → aşağıdaki liste süzülür'):`Baskılar’daki kayıtlardan · masraf toplamına eklenmez · <button type="button" class="lnk" data-exgo2="print">Baskılar ›</button>`}</span>`;
+  const hint=`<span class="exhint" style="margin:2px 18px 14px;display:block">${BUY?(EXCAT?`Liste “${esc(EXCAT)}” ile süzülü · tekrar dokun, kaldır`:'bir türe dokun → aşağıdaki liste süzülür'):`Baskılar’daki kayıtlardan · kullanılan filament dahil, üstteki toplama eklenir · <button type="button" class="lnk" data-exgo2="print">Baskılar ›</button>`}</span>`;
   let body;
   if(!items.length){const lastE=all.slice().sort((a,b)=>a.date<b.date?1:-1)[0],nx=EXP==='day'?'week':EXP==='week'?'month':EXP==='month'?'q':EXP==='q'?'year':'all';
     body=`<div class="exnone"><span class="ic">${BUY?'🛒':'🖨️'}</span><b>${EXPL[EXP]} ${BUY?'satın alım':'baskı'} yok</b>${BUY&&lastE?exLastHTML(lastE):''}${EXP!=='all'?`<button type="button" class="go" data-exp3="${nx}">${EXPL[nx]} göster</button>`:''}</div>`}
