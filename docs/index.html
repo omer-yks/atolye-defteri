@@ -2070,6 +2070,10 @@ kbd{display:inline-block;font:600 .78rem/1.2 var(--f-body);padding:2px 6px;borde
 .ak.done{background:var(--ok-bg);border-color:transparent}
 .ak.skip{opacity:.6}
 .ak-s{flex:1;min-width:0}.ak-s b{display:block;font-size:.88rem}.ak-s small{display:block;color:var(--mute);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.askbg{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:10px 16px 10px 12px;background:var(--ink);color:var(--bg);font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 34px rgba(10,10,30,.3);max-width:min(360px,calc(100vw - 36px))}
+.askbg span:last-child{display:grid;line-height:1.25;min-width:0}.askbg b{font-size:.86rem}.askbg small{font-size:.72rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.askbg .dots i{background:currentColor}.askbg .ok{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2FAE66;color:#fff;font-weight:800;flex:none}
+.askbg.done .ok:empty{display:none}
 .pc{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px;display:grid;gap:8px;margin-top:6px;animation:fadeUp .35s both}
 .pc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pc-h b{font-size:.9rem}.pc-h a{font-size:.74rem;color:var(--accent);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .pc-l{display:grid;gap:4px}
@@ -3948,14 +3952,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=2.77-1796728739"></script>
+<script src="shim.js?v=2.78-1796729173"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.77',VERDATE='6 Aralık 2026';
+const VERSION='2.78',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.78',['Asistan pencereyi kapatınca da çalışmaya devam ediyor: altta “Asistan çalışıyor” görünür, bitince “Asistan cevapladı” der, dokununca açılır','Asistan çalışırken uygulama yeni sürüm için kendini yenilemez (işlem yarıda kesilmez)']],
   ['2.77',['Siparişte bir parçadan farklı renk/filamentle ikinci parti: parçanın yanında “＋ Çeşit” (ör. 30 Smart PLA sarı logo + 30 EcoSilk altın logo); her çeşidin adedi, filamenti, maliyeti ve üretimi ayrı']],
   ['2.76',['Masraflar üstünde toplamın sağında seçici: Toplam masraf · Baskı masrafı · Filament alımı; rakam ve grafik seçime göre değişir, seçim hatırlanır']],
   ['2.75',['Masraflar üstteki toplam artık baskı maliyeti (kullanılan filament, elektrik, aşınma) + diğer masraflar; filament alımı depoya girer, toplama ayrıca eklenmez (çift sayım yok, ana sayfayla aynı)','Üstte döküm: baskı · diğer · filament alımı (depoya); grafikte masraf ve filament alımı çizgileri']],
@@ -7819,7 +7824,17 @@ function askRender(scroll){
   if(scroll)requestAnimationFrame(()=>{const b=$('askBody');b.scrollTop=b.scrollHeight});
 }
 function paintLive(){const el=$('askLive');if(!el)return;el.innerHTML=ASK.live?fmtMsg(ASK.live):'<span class="dots"><i></i><i></i><i></i></span> <span class="think">Düşünüyor…</span>';const b=$('askBody');if(b.scrollHeight-b.scrollTop-b.clientHeight<160)b.scrollTop=b.scrollHeight}
-function paintComposer(){$('askSend').hidden=ASK.busy;$('askStop').hidden=!ASK.busy;$('askIn').disabled=false}
+function paintComposer(){$('askSend').hidden=ASK.busy;$('askStop').hidden=!ASK.busy;$('askIn').disabled=false;askBgPaint()}
+/* Asistan arka planda: pencere kapalıyken de çalışır; yenileme beklenir, bitince haber verilir */
+window.__atlBusy=()=>!!ASK.busy;
+let ASKBGW=false,ASKBGT=0;
+function askBgPaint(){
+  let el=$('askBg');if(!el){el=document.createElement('button');el.type='button';el.id='askBg';el.className='askbg';el.hidden=true;document.body.appendChild(el);el.addEventListener('click',()=>{el.hidden=true;clearTimeout(ASKBGT);openAsk('chat')})}
+  const open=$('dAsk').open;
+  if(ASK.busy){ASKBGW=true;clearTimeout(ASKBGT);el.className='askbg run';el.innerHTML='<span class="dots"><i></i><i></i><i></i></span><span><b>Asistan çalışıyor</b><small>pencereyi kapatabilirsin · dokun, aç</small></span>';el.hidden=open;return}
+  if(ASKBGW&&!open){ASKBGW=false;const m=ASK.msgs[ASK.msgs.length-1];el.className='askbg done';el.innerHTML=`<span class="ok">${m&&m.err?'!':'✓'}</span><span><b>${m&&m.err?'Asistan bir sorunla karşılaştı':'Asistan cevapladı'}</b><small>${esc(String(m&&m.t||'').replace(/[*_#`]/g,'').slice(0,60))}${String(m&&m.t||'').length>60?'…':''}</small></span>`;el.hidden=false;if(!REDUCE())el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});clearTimeout(ASKBGT);ASKBGT=setTimeout(()=>{el.hidden=true},15000);return}
+  ASKBGW=false;if(open)el.hidden=true;
+}
 function askGrow(){const t=$('askIn');t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px'}
 function askTab(k){ASK.tab=k;$('dAsk').scrollTop=0;$('askTabs').querySelectorAll('[data-atab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.atab===k));placeInd($('askTabs'));
   paintClear();$('askChat').hidden=k!=='chat';$('askTodo').hidden=k!=='todo';$('askDay').hidden=k!=='day';$('askNotes').hidden=k!=='notes';$('askFoot').hidden=k!=='chat';
@@ -7879,6 +7894,7 @@ $('askTabs').addEventListener('click',e=>{const b=e.target.closest('[data-atab]'
 function paintClear(){const b=$('askClear');if(b)b.hidden=!(ASK.tab==='chat'&&ASK.msgs.length&&!ASK.busy)}
 $('askClear').addEventListener('click',()=>{const b=$('askClear');if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Emin misin? Tekrar dokun';setTimeout(()=>{b.classList.remove('arm');b.textContent='Sohbeti temizle'},3500);return}
   if(ASK.ctl)ASK.ctl.abort();ASK.msgs=[];askSave();b.classList.remove('arm');b.textContent='Sohbeti temizle';askRender(false);toast('Sohbet temizlendi · kaydettiğin değişiklikler yerinde duruyor')});
+$('dAsk').addEventListener('close',()=>{if(ASK.busy)askBgPaint()});
 $('dAsk').addEventListener('scroll',()=>{if($('dAsk').scrollTop)$('dAsk').scrollTop=0});
 
 $('askOpen').addEventListener('click',()=>openAsk('chat'));

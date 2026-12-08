@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded',()=>{settingsUI();const pg=document
 /* Sayfanın kendi sürümü shim.js?v=… adresinde; version.json daha yeniyse önbelleği atlayarak yeniden yükle */
 const VER0=(()=>{try{const sc=document.currentScript||[...document.scripts].find(x=>/shim\.js/.test(x.src));return new URL(sc.src).searchParams.get('v')}catch(e){return null}})();
 let VERNEW=null;
-const busyNow=()=>!!(document.querySelector('dialog[open]')||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+const busyNow=()=>!!((window.__atlBusy&&window.__atlBusy())||document.querySelector('dialog[open]')||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
 function goNew(){if(!VERNEW)return;if(busyNow()){window.__atlUpd=true;return}
   try{if(sessionStorage.getItem('atl-upd')===VERNEW)return;sessionStorage.setItem('atl-upd',VERNEW)}catch(e){}
   location.replace(location.pathname+'?v='+encodeURIComponent(VERNEW)+location.hash)}
