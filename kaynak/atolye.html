@@ -2230,6 +2230,15 @@ td.c-st .pf{font-weight:700}td.c-st .pf.pos{color:var(--up)}td.c-st .pf.neg{colo
 td.c-who .exlk{display:flex;width:max-content}
 .lfor{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin-top:-2px}
 .lfor svg{width:15px;height:15px;flex:none}.lfor span{font-weight:700}
+.csg-w{position:relative}
+.csg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(20,20,40,.18);padding:6px;display:grid;gap:1px;max-height:340px;overflow:auto}
+.csg-h{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:6px 8px 4px}
+.csg-i{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:11px;padding:7px 8px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s}
+.csg-i:hover,.csg-i.act{background:var(--soft)}
+.csg-av{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:.76rem;font-weight:800;color:#1E2130}
+.csg-t{display:grid;flex:1;min-width:0;line-height:1.25}.csg-t b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.csg-t small{font-size:.74rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csg-t mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.csg-new{font-size:.78rem;color:var(--mute);padding:8px 10px 6px;border-top:1px dashed var(--line);margin-top:4px}.csg-new b{color:var(--ink)}
 .opk-w{position:relative;display:block;flex:1;min-width:0;max-width:440px}
 .opk-b{width:100%;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 10px 6px 12px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,box-shadow .2s}
 .opk-b:hover{border-color:var(--accent)}.opk-b[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -3327,7 +3336,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     <div class="dlg-b" id="oInfo">
       <div class="otl" id="oTL">
         <section class="tls" style="--c:var(--tl1)"><div class="tls-h"><b>Sipariş alındı</b><small id="oTlCr"></small><label class="tl-dt" title="Siparişin alındığı gün; geçmişe dönük girerken değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="oCreated" type="date" aria-label="Siparişin alındığı gün"></label></div>
-          <div class="f"><label for="oCust" class="sr">Müşteri</label><input id="oCust" list="custList" autocomplete="off" placeholder="Müşteri adı, ör. Ayşe Demir"></div></section>
+          <div class="f"><label for="oCust" class="sr">Müşteri</label><input id="oCust" autocomplete="off" placeholder="Müşteri adı, ör. Ayşe Demir" data-csug></div></section>
         <section class="tls" style="--c:var(--tl2)"><div class="tls-h"><b>Ne yapılacak</b><span class="chip tlchip" id="oTlQty" hidden></span></div>
       <div class="f olines" id="oLines">
         <div class="orow orh" aria-hidden="true"><span class="n"></span><span>Ürün</span><span>Adet</span><span></span></div>
@@ -3379,7 +3388,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
     <div class="dlg-h"><div><h3 id="dSaleT">Yeni satış</h3><p id="dSaleTs">Sattığın ürünü ve tutarı kaydet</p></div><button type="button" class="x" data-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="dlg-b">
       <div class="f"><label for="sItem">Ürün</label><input id="sItem" list="libList" autocomplete="off" placeholder="ör. Anahtarlık"></div>
-      <div class="f"><label for="sCust">Müşteri</label><input id="sCust" list="custList" autocomplete="off" placeholder="İsteğe bağlı"></div>
+      <div class="f"><label for="sCust">Müşteri</label><input id="sCust" autocomplete="off" placeholder="İsteğe bağlı" data-csug></div>
       <div class="f"><label for="sQty">Adet</label><input id="sQty" inputmode="numeric" value="1"></div>
       <div class="f"><label for="sDate">Tarih</label><input id="sDate" type="date"></div>
       <div class="f"><label for="sAmt">Satış tutarı (₺)</label><input id="sAmt" inputmode="decimal" placeholder="0"></div>
@@ -3921,8 +3930,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='2.71',VERDATE='6 Aralık 2026';
+const VERSION='2.72',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['2.72',['Sipariş ve satışta müşteri adı yazarken kayıtlı müşterilerin kartlarla çıkar (baş harfler, kaç kayıt, son alışveriş, alacak); ok tuşları ve Enter ile seçilir','Müşteriler sayfasındaki kayıtlı müşteriler de önerilerde (sıfırlama sonrası boş liste sorunu)']],
   ['2.71',['Depoda olmayan (katalogdan seçilen) filament artık sayılıyor: o renk Depo\'da kendiliğinden açılır, kullanılan miktar eksi stok olarak düşer','Eski üretim kayıtlarında ve baskılarda eksik kalan bu renkler tamamlandı (ör. logodaki Kırmızı ve Sarı); renk kullanımında hepsi görünür']],
   ['2.70',['Hareketler, Depo stok dağılımı, müşteri sıralaması ve filament kaynağı seçicilerindeki üst üste binen düğmeler düzeltildi']],
   ['2.69',['Siparişte “Başlangıç” tarihi: üretim, başlangıç ile teslim arasına yazılır; bu aralık dışındaki üretim ve baskı kayıtları bu günlere eşit dağıtılır (masraf da o günlere düşer)','Teslim tarihi geçmişteyse teslim ekranında o gün hazır gelir','Sipariş alındı tarihi başlangıçtan sonra olamaz, kendiliğinden düzeltilir']],
@@ -4424,7 +4434,7 @@ function renderHome(){
 
   renderDiary();
   renderMoves(F);
-  const names=[...new Set([...F.orders,...F.sales].map(r=>(r.cust||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const names=[...new Set([...F.orders,...F.sales,...mine('customers').map(c=>({cust:c.name}))].map(r=>(r.cust||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
   $('custList').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
 }
 
@@ -10215,6 +10225,32 @@ $('dPrC').addEventListener('click',e=>{
 $('dPrC').addEventListener('change',e=>{const id=e.target.dataset.prcin;if(!id)return;const raw=e.target.value.trim();if(!raw){prcSet(id,null)}else{const v=num(raw);if(isNaN(v)||v<0){toast('Tutar için sayı yaz, ör. 100');e.target.value='';return}prcSet(id,r2(v))}
   const y=e.target.closest('.prc-g');const sc=$('dPrC').querySelector('.dlg-b').scrollTop;renderPrC(false);$('dPrC').querySelector('.dlg-b').scrollTop=sc;if(PAGE==='expenses')renderExpenses();toast(raw?`Baskı maliyeti ${tl(num(raw))} yapıldı`:'Otomatik maliyete döndü')});
 $('dPrC').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.prcin){e.preventDefault();e.target.blur()}});
+/* ---------- Müşteri önerisi: yazdıkça kayıtlı müşteriler kartlarla çıkar ---------- */
+let CSG=null;
+function csgClose(){if(CSG){CSG.el.remove();CSG=null}}
+function csgPaint(inp){
+  const q=lc(inp.value.trim()),t=todayISO(),cs=custAll();
+  let L=cs.filter(c=>!q||lc(c.name).includes(q)).sort((a,b)=>{const as=lc(a.name).startsWith(q),bs=lc(b.name).startsWith(q);return (bs-as)||((b.last||'')>(a.last||'')?1:(b.last||'')<(a.last||'')?-1:a.name.localeCompare(b.name,'tr'))}).slice(0,8);
+  const exact=cs.some(c=>lc(c.name)===q);
+  if(!L.length&&!q){csgClose();return}
+  if(!CSG||CSG.inp!==inp){csgClose();const el=document.createElement('div');el.className='csg';el.setAttribute('role','listbox');const f=inp.closest('.f')||inp.parentElement;f.classList.add('csg-w');f.appendChild(el);CSG={el,inp,i:0};if(!REDUCE())el.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'})}
+  CSG.L=L;if(CSG.i>=L.length)CSG.i=0;
+  const hl=n=>{if(!q)return esc(n);const i=lc(n).indexOf(q);return i<0?esc(n):esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+q.length))+'</mark>'+esc(n.slice(i+q.length))};
+  CSG.el.innerHTML=(L.length?`<div class="csg-h">${q?'Kayıtlı müşteriler':'Son müşteriler'}</div>`:'')+L.map((c,i)=>{const no=c.orders.length+c.sales.length,sub=[no?`${no} kayıt`:'kayıtlı müşteri',c.last?'son '+ago(c.last,t):'',c.phone||''].filter(Boolean).join(' · ');
+    return `<button type="button" class="csg-i${i===CSG.i?' act':''}" data-csgi="${i}" role="option"><span class="csg-av" style="background:${avColor(c.name)}">${esc(initials(c.name))}</span><span class="csg-t"><b>${hl(c.name)}</b><small>${esc(sub)}</small></span>${c.free?'<span class="chip">ücretsiz</span>':c.owed>0.009?`<span class="chip late">${tl(c.owed)} alacak</span>`:''}</button>`}).join('')
+    +(q&&!exact?`<div class="csg-new">＋ <b>${esc(inp.value.trim())}</b> yeni müşteri olarak eklenir</div>`:'');
+}
+let CSGP=false;
+function csgPick(i){const c=CSG&&CSG.L[i];if(!c)return;const inp=CSG.inp;inp.value=c.name;csgClose();CSGP=true;try{inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}finally{CSGP=false}}
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-csug]'))csgPaint(t)});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-csug]')&&!CSGP){if(CSG)CSG.i=0;csgPaint(t)}});
+document.addEventListener('keydown',e=>{if(!CSG||e.target!==CSG.inp)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!CSG.L.length)return;CSG.i=(CSG.i+(e.key==='ArrowDown'?1:-1)+CSG.L.length)%CSG.L.length;CSG.el.querySelectorAll('.csg-i').forEach((b,k)=>b.classList.toggle('act',k===CSG.i));return}
+  if(e.key==='Enter'&&CSG.L.length&&lc(CSG.inp.value.trim())!==lc(CSG.L[CSG.i].name)){e.preventDefault();csgPick(CSG.i);return}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();csgClose();return}
+  if(e.key==='Tab')csgClose()},true);
+document.addEventListener('mousedown',e=>{if(!CSG)return;const it=e.target.closest('[data-csgi]');if(it&&CSG.el.contains(it)){e.preventDefault();csgPick(+it.dataset.csgi);return}if(!CSG.el.contains(e.target)&&e.target!==CSG.inp)csgClose()},true);
+document.addEventListener('focusout',e=>{if(CSG&&e.target===CSG.inp)setTimeout(()=>{if(CSG&&document.activeElement!==CSG.inp)csgClose()},120)});
 /* ---------- Sipariş seçici: yazdıkça süzer, müşteri müşteri, teslim edilenler dahil ---------- */
 let OPK=null;
 function opkLbl(oid){const o=oid&&S.orders.find(x=>x.id===oid);return o?`<span class="opk-t"><b>${esc(o.cust||'Müşterisiz')}</b><small>${esc(lkOrdLbl(o).replace(/^[^·]*· /,''))} · ${o.status==='done'?'teslim edildi':'bekliyor'}</small></span>`:oid==='__'?'<span class="opk-t"><b>Karışık</b><small>satırlar farklı</small></span>':'<span class="opk-t"><b>Genel stok</b><small>bir müşteriye ait değil</small></span>'}
