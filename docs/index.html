@@ -4182,14 +4182,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.09-1796828643"></script>
+<script src="shim.js?v=3.10-1796829225"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.09',VERDATE='6 Aralık 2026';
+const VERSION='3.10',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.10',['Müşteri penceresindeki “Ürünleri”nden bir ürünü boyayınca görsel hemen yenilenir (önceden pencere kapanıp açılana kadar eski, boyasız görsel kalıyordu)']],
   ['3.09',['Ödeme panosunda her kartta “Taşı”: sürüklemeden de sütun seçerek taşıyabilirsin (telefonda da çalışır)']],
   ['3.08',['Ödeme panosunda kartları sürükleyip başka sütuna bırakabilirsin: Tahsil edildi → kalan ödeme eklenir; Kısmi ödendi → alınan tutarı yazarsın; Hiç ödenmedi → ödemeler silinir; Teslimde alınacak → teslim geri alınır. Bırakınca ne değişeceğini gösterir, onaylarsın; geri alınabilir']],
   ['3.07',['Asistana “… stokta var mı?” diye sorabilirsin: siteden renk renk bakar; o renk yoksa stokta olan renkleri sayar ve ürünün sayfası mini tarayıcıda açılır','Mini tarayıcıda ürüne dokununca sitedeki gibi ürün sayfası: görsel, fiyat, renkler (olmayanlar çarpılı), tip ve ağırlık seçimi','Ürün listesinde sadece bazı renkleri olmayan ürünlerde “N renk yok” etiketi; hiçbir rengi yoksa “stokta yok”']],
@@ -9884,6 +9885,7 @@ function firmAddNote(){const i=$('fmNote'),t=i.value.trim();if(!t){i.focus();ret
 $('dFirm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fmNote'){e.preventDefault();firmAddNote()}else if(e.key==='Enter'&&e.target.matches('.fm-tag')){e.preventDefault();e.target.blur()}});
 $('dFirm').addEventListener('change',e=>{const t=e.target.closest('[data-ftag]');if(!t)return;const g=libById(FMG),f=grpFirms(g).find(x=>x.key===FMK);const v=t.value.trim();saveFirm(g,FMK,m=>{if(v)m.tags[t.dataset.ftag]=v;else delete m.tags[t.dataset.ftag]},f&&f.name);toast(v?'Ölçü notu kaydedildi':'Ölçü notu kaldırıldı')});
 $('dFirm').addEventListener('close',()=>{FEDIT=null;if(PAGE==='library')renderLibrary()});
+$('dPaint').addEventListener('close',()=>setTimeout(()=>{if(!$('dPaint').open)pnAfter()},60));
 document.addEventListener('keydown',e=>{if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.matches('input,textarea,select')||t.isContentEditable))return;if(document.querySelector('dialog[open]'))return;const q=[...document.querySelectorAll('#pg-library:not([hidden]) [data-fq]')].find(x=>x.offsetParent);if(q){e.preventDefault();q.focus();q.select()}});
 /* ---------- Ürün görselleri: çizim, fotoğraf, 3D model + boyama ---------- */
 function prodArt(name,hexes,ini){
@@ -10186,6 +10188,10 @@ function pnClose(){if(PNT&&PNT.view)PNT.view.dispose();PNT=null;if($('dPaint').o
 /* Otomatik kayıt: boyarken birkaç saniyede bir ve kapatırken kaydedilir; yalnızca Vazgeç bırakır */
 function pnAsMark(t){const el=$('pnAs');if(el){el.textContent=t;el.classList.toggle('on',!!t)}}
 setInterval(()=>{const P=PNT;if(P&&P.view&&P.dirty&&!P.saving&&$('dPaint').open&&Date.now()-(P.lastEdit||0)>1500)pnSave(true)},2500);
+/* Boyama/görsel değişince açık ekranlar yenilenir: firma detayı, müşterinin ürünleri, kütüphane */
+function pnAfter(){try{if($('dFirm').open)renderFirm()}catch(e){}
+  try{if($('dCust').open&&CUR&&$('cdProds')){$('cdProds').innerHTML=cdProdsHTML(CUR);paintTints($('cdProds'));loadVis($('cdProds'))}}catch(e){}
+  try{if(PAGE==='library')renderLibrary()}catch(e){}}
 async function pnSave(keep){
   const P=PNT;if(!P)return;if(P.saving){if(keep)return;await P.saving;if(!PNT)return}
   const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);
@@ -10198,15 +10204,15 @@ async function pnSave(keep){
   const g2=libById(P.gid);saveFirm(g2,P.fk,m=>{m.models=m.models||{};m.vis=m.vis||{};if(P.newRef&&P.scope==='firm')m.models[P.pid]=P.newRef;if(P.newRef&&P.scope==='all')delete m.models[P.pid];if(!P.newRef&&rot&&m.models[P.pid])m.models[P.pid]={...m.models[P.pid],rot};if(vis)m.vis[P.pid]=vis},f&&f.name);
   }catch(e){console.error(e);P.dirty=true;if(keep){pnAsMark('Kaydedilemedi');return}toast('Kaydedilemedi: '+(e.message||e));return}finally{P.saving=null;res()}
   if(keep){if(PNT===P)pnAsMark(P.dirty?'':'✓ Kaydedildi');return}
-  pnClose();toast('Boyama kaydedildi');if($('dFirm').open)renderFirm();
+  pnClose();toast('Boyama kaydedildi');pnAfter();
 }
-async function pnPhoto(file){if(!file||!PNT)return;try{const u=await imgResize(file,720),id='v'+uid();await modelPut(id,{img:u,photo:true});const P=PNT,g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{m.vis=m.vis||{};m.vis[P.pid]={id,photo:true,t:Date.now()}},f&&f.name);pnClose();toast('Fotoğraf eklendi');if($('dFirm').open)renderFirm()}catch(e){toast('Fotoğraf okunamadı')}}
+async function pnPhoto(file){if(!file||!PNT)return;try{const u=await imgResize(file,720),id='v'+uid();await modelPut(id,{img:u,photo:true});const P=PNT,g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{m.vis=m.vis||{};m.vis[P.pid]={id,photo:true,t:Date.now()}},f&&f.name);pnClose();toast('Fotoğraf eklendi');pnAfter()}catch(e){toast('Fotoğraf okunamadı')}}
 async function loadVis(root){(root||document).querySelectorAll('img[data-vis]').forEach(async im=>{const b=await modelGet(im.dataset.vis);if(b&&b.img){im.src=b.img;im.hidden=false;const ph=im.nextElementSibling;if(ph&&ph.classList.contains('fm-art'))ph.hidden=true}})}
 function pnPick(hex,cid,name){const P=PNT;if(!P||!P.add)return;if(P.add.mode==='edit'){const i=P.add.i;P.view&&P.view.pushU();P.pal[i]={hex,cid,name};P.ci=i}else{if(P.pal.length>=PN_MAXF){toast(`En fazla ${PN_MAXF} filament`);return}P.view&&P.view.pushU();P.pal.push({hex,cid,name});P.ci=P.pal.length-1}P.erase=false;P.add=null;P.dirty=true;P.view&&P.view.palChanged();pnPanel()}
 $('dPaint').addEventListener('close',()=>{if(PNT&&PNT.view)PNT.view.dispose();PNT=null});
 $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
   if(e.target.closest('[data-pndiscard]')){if((P.dirty||P.visId)&&!confirm(P.visId?'Bu oturumda yaptığın boyama zaten kaydedildi. Son kayıttan sonraki değişiklikler bırakılsın mı?':'Boyama kaydedilmeyecek. Vazgeçilsin mi?'))return;pnClose();return}
-  if(e.target===$('dPaint')||e.target.closest('[data-pnclose]')){if(P.dirty||P.newRef)pnSave();else{const had=!!P.visId;pnClose();if(had){toast('Boyama kaydedildi');if($('dFirm').open)renderFirm()}}return}
+  if(e.target===$('dPaint')||e.target.closest('[data-pnclose]')){if(P.dirty||P.newRef)pnSave();else{const had=!!P.visId;pnClose();if(had){toast('Boyama kaydedildi');pnAfter()}}return}
   const t=e.target.closest('[data-pt]');if(t){P.tool=t.dataset.pt;pnPanel();P.view&&P.view.preview();return}
   const c=e.target.closest('[data-pci]');if(c){const i=+c.dataset.pci;if(i===P.ci&&!P.erase)P.add=P.add&&P.add.mode==='edit'?null:{mode:'edit',i};else{P.ci=i;P.add=null}P.erase=false;pnPanel();P.view&&P.view.preview();return}
   if(e.target.closest('[data-perase]')){P.erase=!P.erase;P.add=null;pnPanel();return}
@@ -10227,7 +10233,7 @@ $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
   if(e.target.closest('[data-pundo]')){P.view&&P.view.undo();return}
   if(e.target.closest('[data-preset]')){P.view&&P.view.home();return}
   if(e.target.closest('[data-psave]')){pnSave();return}
-  if(e.target.closest('[data-pimgdel]')){const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{if(m.vis)delete m.vis[P.pid]},f&&f.name);pnClose();toast('Görsel kaldırıldı');if($('dFirm').open)renderFirm();return}
+  if(e.target.closest('[data-pimgdel]')){const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{if(m.vis)delete m.vis[P.pid]},f&&f.name);pnClose();toast('Görsel kaldırıldı');pnAfter();return}
 });
 function confirmDirty(){return confirm('Değişiklikler kaydedilmedi. Kapatılsın mı?')}
 $('dPaint').addEventListener('cancel',e=>{if(PNT&&PNT.view&&PNT.mode&&PNT.mode!=='paint'){e.preventDefault();PNT.view.setMode('paint');return}if(PNT&&PNT.add){e.preventDefault();PNT.add=null;pnPanel();return}if(PNT&&(PNT.dirty||PNT.newRef)){e.preventDefault();pnSave()}});
