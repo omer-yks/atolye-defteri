@@ -145,19 +145,20 @@ async function aiModels(key){
     LS('atl-gemini-models',JSON.stringify({k:key.slice(-6),t:Date.now(),m:L.slice(0,8)}));return L.slice(0,8)}catch(e){return[]}
 }
 function gErr(status,t){let m='';try{m=JSON.parse(t).error.message||''}catch(e){m=t||''}return String(m).replace(/\s+/g,' ').slice(0,220)}
-async function gem(contents,{stream,json,signal,onText,A,temp,web}){
+async function gem(contents,{stream,json,signal,onText,A,temp,web,quick}){
   const key=aiKey();if(!key)throw err('not_granted','Gemini anahtarı girilmemiş');
   const found=await aiModels(key);
-  const models=[MODEL_OK,...found,...AI_MODELS].filter((m,i,a)=>m&&a.indexOf(m)===i);let last=null,rate=null;
+  let models=[MODEL_OK,...found,...AI_MODELS].filter((m,i,a)=>m&&a.indexOf(m)===i);let last=null,rate=null;
+  if(quick)models=[...models.filter(m=>/lite/.test(m)),...models.filter(m=>!/lite/.test(m))];
   for(const model of models){
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:${stream?'streamGenerateContent?alt=sse':'generateContent'}`;
-    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web?16384:8192,...(json&&!web?{responseMimeType:'application/json'}:{})}})})}
+    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web?16384:quick?2048:8192,...(json&&!web?{responseMimeType:'application/json'}:{})}})})}
     catch(e){if(e&&e.name==='AbortError')throw err('cancelled');throw err('upstream_error','İnternet bağlantısı yok gibi görünüyor.')}
     if(!r.ok){const t=await r.text().catch(()=>''),msg=gErr(r.status,t);
       if((r.status===400||r.status===401||r.status===403)&&/API key|API_KEY|PERMISSION_DENIED.*key|unregistered callers/i.test(t))throw err('not_granted','Gemini anahtarı geçersiz: '+msg);
       if(r.status===429){rate=err('rate_limited',`${model}: ${msg}`);if(MODEL_OK===model){MODEL_OK='';LS('atl-gemini-model',null)}continue}
       last=err(r.status===404?'model_unavailable':'upstream_error',`Gemini ${r.status} (${model}): ${msg}`);if(MODEL_OK===model){MODEL_OK='';LS('atl-gemini-model',null)}continue}
-    if(MODEL_OK!==model){MODEL_OK=model;LS('atl-gemini-model',model)}
+    if(MODEL_OK!==model&&!quick){MODEL_OK=model;LS('atl-gemini-model',model)}
     if(!stream){const j=await r.json();const t=(((j.candidates||[])[0]||{}).content||{}).parts||[];return t.map(p=>p.text||'').join('')}
     const rd=r.body.getReader(),dec=new TextDecoder();let buf='',full='';
     try{for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
@@ -169,7 +170,7 @@ async function gem(contents,{stream,json,signal,onText,A,temp,web}){
   throw rate||last||err('model_unavailable','Hesabında kullanılabilir Gemini modeli bulunamadı');
 }
 function sample(input,opts){opts=opts||{};const A=aliasMap();return(async()=>{const C=await toContents(input,opts.images,A);
-  try{const t=await gem(C,{stream:true,signal:opts.signal,onText:opts.onText,A,web:!!opts.web});return{text:unmask(t,A),truncated:false}}
+  try{const t=await gem(C,{stream:true,signal:opts.signal,onText:opts.onText,A,web:!!opts.web,quick:opts.modelTier==='quick'});return{text:unmask(t,A),truncated:false}}
   catch(e){if(e&&e.text)e.text=unmask(e.text,A);throw e}})()}
 sample.json=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await toContents(input,opts.images,A);
   const t=unmask(await gem(C,{stream:false,json:true,signal:opts.signal,A}),A);
