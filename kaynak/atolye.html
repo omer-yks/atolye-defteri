@@ -2266,6 +2266,21 @@ kbd{display:inline-block;font:600 .78rem/1.2 var(--f-body);padding:2px 6px;borde
 .mb-pr{font-size:.82rem}.mb-pr b{font-variant-numeric:tabular-nums}.mb-pr s{color:var(--mute);font-size:.72rem;margin-right:4px}.mb-pr small{color:var(--mute);font-size:.72rem}
 .mb-fr{width:100%;height:calc(100% - 30px);border:0;background:#fff}.mb-n{margin:0;padding:6px 10px;font-size:.72rem;color:var(--mute);border-top:1px solid var(--line)}
 .mb-e{padding:20px;text-align:center;color:var(--mute);font-size:.85rem}
+.mb-p{border:0;background:none;font:inherit;text-align:left;cursor:pointer}.mb-im em.part{background:rgba(224,161,0,.9);color:#3b2a00}
+.mbd{padding:10px 14px 16px;animation:fadeUp .25s both}.mbd-back{font-size:.82rem;margin-bottom:8px}
+.mbd-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.mbd-im{aspect-ratio:1;border-radius:14px;background:var(--soft);overflow:hidden;display:grid;place-items:center}.mbd-im img{width:100%;height:100%;object-fit:contain;animation:fadeUp .3s both}
+.mbd-i{display:grid;gap:12px}.mbd-i h4{margin:0;font-family:var(--f-display);font-size:1.15rem;line-height:1.25}
+.mbd-pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mbd-pr b{font-size:1.35rem;font-variant-numeric:tabular-nums}.mbd-pr s{color:var(--mute)}
+.mbd-st{font-size:.74rem;font-weight:800;border-radius:99px;padding:3px 10px}.mbd-st.ok{background:var(--ok-bg);color:var(--ok)}.mbd-st.no{background:var(--late-bg);color:var(--late)}
+.mbd-o{display:grid;gap:7px}.mbd-o>span{font-size:.82rem;color:var(--mute)}.mbd-o>span b{color:var(--ink)}
+.mbd-v{display:flex;flex-wrap:wrap;gap:7px}
+.mbd-sw{position:relative;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:var(--c);cursor:pointer;padding:0;transition:transform .15s,box-shadow .2s}.mbd-sw:hover{transform:scale(1.1)}
+.mbd-sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.mbd-sw.x::after{content:"";position:absolute;inset:3px;background:linear-gradient(45deg,transparent calc(50% - 1px),rgba(30,30,30,.7) calc(50% - 1px),rgba(30,30,30,.7) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),rgba(30,30,30,.7) calc(50% - 1px),rgba(30,30,30,.7) calc(50% + 1px),transparent calc(50% + 1px));border-radius:50%}
+.mbd-ch{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:600;color:var(--ink);cursor:pointer}.mbd-ch.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mbd-ch.x{color:var(--mute);text-decoration:line-through}.mbd-go{justify-self:start;text-decoration:none}
+@media (max-width:640px){.mbd-g{grid-template-columns:1fr}}
 @media (max-width:640px){.as-add{grid-template-columns:1fr}.mb-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mb-tabs{display:none}}
 .ask-quick button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:.82rem;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
 .ask-quick button:hover{border-color:#6D4AFF;background:color-mix(in srgb,#6D4AFF 6%,var(--surface))}
@@ -4153,8 +4168,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.06',VERDATE='6 Aralık 2026';
+const VERSION='3.07',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.07',['Asistana “… stokta var mı?” diye sorabilirsin: siteden renk renk bakar; o renk yoksa stokta olan renkleri sayar ve ürünün sayfası mini tarayıcıda açılır','Mini tarayıcıda ürüne dokununca sitedeki gibi ürün sayfası: görsel, fiyat, renkler (olmayanlar çarpılı), tip ve ağırlık seçimi','Ürün listesinde sadece bazı renkleri olmayan ürünlerde “N renk yok” etiketi; hiçbir rengi yoksa “stokta yok”']],
   ['3.06',['Asistana ⚙ ayarlar: fiyat sitelerin (ekle, adını değiştir, sil), kısa ve hızlı yanıt, cevapları sesli okuma, kendi hızlı komutların','“Filament fiyatlarını kontrol et” deyince asistan hangi siteden bakacağını sorar; seçtiğin site sohbetin içinde mini tarayıcıda açılır (ürünler ve fiyatlar, arama), ardından fiyat karşılaştırması gelir','Her cevabın yanında 🔊 ile sesli dinleme']],
   ['3.05',['Kütüphane görselleri standart beyaz: yüklü modeli olan ürünler (kalemlik gibi) modelinden beyaz olarak çizilir, diğerleri beyaz çizim; yalnızca logo firmaya özel görselini korur']],
   ['3.04',['Kütüphane: ürünün kendi resmi yoksa firmalarda kaydettiğin en son 3D görünüm (ya da fotoğraf) ürün kartında ve set başlığında görünür; kuşlar gibi']],
@@ -7901,6 +7917,7 @@ async function askSend(text){
   text=S_(text);if(!text||ASK.busy)return;askLoad();speakStop();
   ASK.msgs.push({r:'u',t:text});$('askIn').value='';askGrow();
   if(!/https?:\/\//i.test(text)&&/fiyat/i.test(text)&&/(filament|kontrol|bak|güncel|karşılaştır)/i.test(text)){askSitePick(text);return}
+  if(!/https?:\/\//i.test(text)&&/stok/i.test(text)&&acfg().sites.length){ASK.busy=true;ASK.live='Siteye bakıyorum…';askRender(true);paintComposer();let ok=false;try{ok=await askStock(text)}catch(e){console.warn(e)}finally{ASK.busy=false;ASK.live='';paintComposer()}askRender(true);if(ok)return}
   const sample=await askSample();
   if(!sample){ASK.msgs.push({r:'a',t:'Yapay zekâ bu görünümde kullanılamıyor. Uygulamayı Claude içinde açınca çalışır; Bugün ve Notlar sekmeleri yine kullanılabilir.',acts:[],err:true});askSave();askRender(true);return}
   const urls=(text.match(/https?:\/\/[^\s<>"')]+/gi)||[]).slice(0,4);
@@ -8179,6 +8196,24 @@ function speakStop(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(
 function speak(t,force){if(!force&&!acfg().voice)return;if(!('speechSynthesis' in window))return;const txt=String(t||'').replace(/\|[^\n]*\|/g,' ').replace(/[*_#`>|]/g,'').replace(/https?:\/\/\S+/g,'').replace(/₺/g,' lira').replace(/\s+/g,' ').trim().slice(0,900);if(!txt)return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='tr-TR';const v=(speechSynthesis.getVoices()||[]).find(x=>/^tr/i.test(x.lang));if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
 function speakLast(){const m=ASK.msgs[ASK.msgs.length-1];if(m&&m.r==='a'&&!m.err)speak(m.t)}
+/* "… stokta var mı?": siteden renk renk bakar */
+const STK_STOP=new Set(['filament','filamenti','filamentin','stokta','stok','var','mı','mi','mu','mü','yok','renk','rengi','renkleri','seri','serisi','serisinin','serisi','acaba','şu','an','şuan','hala','hâlâ','kaldı','mevcut','bak','bakar','misin','mısın','ne','hangi','olan','renkte','sitesinde','sitede','de','da','ve','ile']);
+async function askStock(text){const c=acfg(),T=lc(text).replace(/[’'`](\p{L}+)/gu,'').replace(/[^\p{L}\p{N}\s.+-]/gu,' ');
+  let sites=c.sites.filter(x=>T.includes(lc(x.name))||T.includes(acHost(x.url).split('.')[0]));if(!sites.length)sites=c.sites;if(!sites.length)return false;
+  const toks=T.split(/\s+/).filter(w=>w&&!STK_STOP.has(w)&&!c.sites.some(x=>lc(x.name)===w||acHost(x.url).split('.')[0]===w));
+  let best=null;for(const st of sites){let L;try{L=await mbShop(st.url)}catch(e){continue}
+    L.forEach(x=>{const tw=lc(x.t).split(/[\s\-/]+/),ci=mbColorIdx(x.raw),cols=ci>=0?(x.raw.options[ci].values||[]):[];const sc=toks.filter(w=>tw.includes(w)).length,col=cols.find(cv=>T.includes(lc(cv)));
+      if(sc>0&&(!best||sc>best.sc||(sc===best.sc&&x.t.length<best.x.t.length)))best={sc,x,st,ci,col}})}
+  if(!best)return false;
+  const {x,st,ci,col}=best,p=x.raw,V=p.variants||[],cols=ci>=0?(p.options[ci].values||[...new Set(V.map(v=>v['option'+(ci+1)]))]):[],okC=cols.filter(cv=>V.some(v=>v.available&&v['option'+(ci+1)]===cv)),noC=cols.filter(cv=>!okC.includes(cv));
+  const oth=(p.options||[]).map((o,i)=>({o,i})).filter(z=>z.i!==ci&&(z.o.values||[]).length>1);
+  const tipNote=cv=>oth.length?oth.map(z=>{const ok=(z.o.values||[]).filter(val=>V.some(v=>v.available&&v['option'+(ci+1)]===cv&&v['option'+(z.i+1)]===val));return ok.length&&ok.length<(z.o.values||[]).length?` (sadece ${ok.join(', ')})`:''}).join(''):'';
+  const nm=`${x.t.replace(/\s*filamenti?\s*$/i,'')}`,list=a=>a.slice(0,14).join(', ')+(a.length>14?` ve ${a.length-14} renk daha`:'');let t;
+  if(!x.av)t=`**${nm}** şu an ${st.name} sitesinde hiçbir renkte stokta görünmüyor.`;
+  else if(col&&okC.includes(col))t=`Evet, **${nm} ${col}** ${st.name} sitesinde stokta${tipNote(col)}. Fiyatı ${tl(parseFloat((V.find(v=>v.available&&v['option'+(ci+1)]===col)||{}).price)||x.lo)}.`;
+  else if(col)t=`**${nm}** serisinin **${col}** rengi şu an stokta yok. Ama şu renkleri var: ${list(okC.map(cv=>cv+tipNote(cv)))}. İstersen siteye yönlendiririm; ön izleme aşağıda.`;
+  else t=ci>=0?`**${nm}** ${st.name} sitesinde ${okC.length} renkte stokta: ${list(okC.map(cv=>cv+tipNote(cv)))}.${noC.length?` Stokta olmayan: ${list(noC)}.`:''}`:`**${nm}** ${x.av?'stokta':'stokta yok'}.`;
+  ASK.msgs.push({r:'a',t,mb:{u:st.url,pu:x.u,n:st.name,k:uid(),p:x.h,c:col||''}});askSave();askRender(true);speakLast();return true}
 /* "Hangi siteden bakayım?" */
 function askSitePick(text){const c=acfg();
   ASK.msgs.push({r:'a',t:c.sites.length?'Hangi siteden bakayım?':'Henüz fiyat sitesi eklemedin. ⚙ Asistan ayarlarından sitelerini ekleyebilir ya da sayfanın linkini buraya yapıştırabilirsin.',pick:{q:text,done:''}});askSave();askRender(true);speakLast()}
@@ -8190,25 +8225,47 @@ async function askPick(i,sid){const m=ASK.msgs[i],c=acfg(),x=c.sites.find(y=>y.i
   await priceCheck(m.pick.q,[x.url],sample)}
 /* Mini tarayıcı: Shopify mağazalarında ürünler listelenir; diğer sitelerde sayfa çerçevede açılır */
 const MBC=new Map();
-async function mbShop(url){if(MBC.has(url))return MBC.get(url);const pr=(async()=>{const u=new URL(url),m=u.pathname.match(/\/collections\/([^/?#]+)/);
-  const r=await fetch(`${u.origin}${m?`/collections/${m[1]}`:''}/products.json?limit=250`);if(!r.ok)throw new Error('shop');const j=await r.json();if(!j||!Array.isArray(j.products))throw new Error('shop');
-  return j.products.filter(p=>p&&p.title).map(p=>{const vs=p.variants||[],av=vs.filter(v=>v.available),ps=(av.length?av:vs).map(v=>parseFloat(v.price)).filter(x=>x>0),old=vs.map(v=>parseFloat(v.compare_at_price)).filter(x=>x>0);
-    return{t:p.title,img:((p.images||[])[0]||{}).src||'',lo:ps.length?Math.min(...ps):0,hi:ps.length?Math.max(...ps):0,old:old.length?Math.max(...old):0,av:av.length>0,u:`${u.origin}/products/${p.handle}`}})})();
+async function mbShop(url){if(MBC.has(url))return MBC.get(url);const pr=(async()=>{const u=new URL(url),m=u.pathname.match(/\/collections\/([^/?#]+)/),pm=u.pathname.match(/\/products\/([^/?#]+)/);
+  let P=[];if(pm){const r=await fetch(`${u.origin}/products/${pm[1]}.json`);if(!r.ok)throw new Error('shop');P=[(await r.json()).product]}
+  else{const r=await fetch(`${u.origin}${m?`/collections/${m[1]}`:''}/products.json?limit=250`);if(!r.ok)throw new Error('shop');const j=await r.json();if(!j||!Array.isArray(j.products))throw new Error('shop');P=j.products}
+  return P.filter(p=>p&&p.title).map(p=>{const vs=p.variants||[],av=vs.filter(v=>v.available),ps=(av.length?av:vs).map(v=>parseFloat(v.price)).filter(x=>x>0),old=vs.map(v=>parseFloat(v.compare_at_price)).filter(x=>x>0);
+    return{t:p.title,img:((p.images||[])[0]||{}).src||'',lo:ps.length?Math.min(...ps):0,hi:ps.length?Math.max(...ps):0,old:old.length?Math.max(...old):0,av:av.length>0,u:`${u.origin}/products/${p.handle}`,h:p.handle,raw:p}})})();
   MBC.set(url,pr);pr.catch(()=>MBC.delete(url));return pr}
-function mbHTML(m,i){const B=m.mb;return `<div class="mb" data-mbk="${esc(B.k||i)}" data-mbu="${esc(B.u)}"><div class="mb-bar"><span class="mb-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-url">${acFav(B.u)}<span>${esc(B.u.replace(/^https?:\/\//,''))}</span></span><span class="mb-tabs" role="tablist"><button type="button" data-mbv="list" aria-selected="true">Ürünler</button><button type="button" data-mbv="page" aria-selected="false">Sayfa</button></span><button type="button" class="mb-b" data-mbbig title="Büyüt" aria-label="Büyüt">⤢</button><a class="mb-b" href="${esc(B.u)}" target="_blank" rel="noopener" title="Tarayıcıda aç" aria-label="Tarayıcıda aç">↗</a></div><div class="mb-body"><div class="mb-load"><span class="dots"><i></i><i></i><i></i></span> ${esc(B.n||'Site')} yükleniyor…</div></div></div>`}
+const mbImg=(s,w)=>s?String(s).replace(/(\.\w+)(\?|$)/,`_${w}x$1$2`):'';
+const mbColorIdx=p=>(p.options||[]).findIndex(o=>/renk|colou?r/i.test(o.name||''));
+/* Ürün sayfası: renk/tip/ağırlık seçimi, stok, fiyat (Shopify varyantlarından) */
+function mbVarOf(p,S){return (p.variants||[]).find(v=>S.every((x,i)=>x==null||v['option'+(i+1)]===x))}
+function mbOptAvail(p,S,oi,val){return (p.variants||[]).some(v=>v.available&&v['option'+(oi+1)]===val&&S.every((x,i)=>i===oi||x==null||v['option'+(i+1)]===x))}
+function mbProd(el,h,pre){const L=el._L||[],x=L.find(y=>y.h===h);if(!x)return;const p=x.raw,O=(p.options||[]).filter(o=>o&&o.name);
+  let S=el._S&&el._h===h?el._S:null;if(!S){const v0=(p.variants||[]).find(v=>v.available)||(p.variants||[])[0]||{};S=O.map((o,i)=>v0['option'+(i+1)]||null);
+    const ci=mbColorIdx(p);if(pre&&pre.c&&ci>=0){const cv=(O[ci].values||[]).find(v=>lc(v)===lc(pre.c));if(cv){S[ci]=cv;if(!mbVarOf(p,S)||!mbVarOf(p,S).available){const alt=(p.variants||[]).find(v=>v['option'+(ci+1)]===cv&&v.available);if(alt)S=O.map((o,i)=>alt['option'+(i+1)]||null)}}}}
+  el._S=S;el._h=h;const v=mbVarOf(p,S)||{},ci=mbColorIdx(p),im=(v.featured_image&&v.featured_image.src)||((p.images||[]).find(z=>(z.variant_ids||[]).includes(v.id))||{}).src||x.img,pr=parseFloat(v.price)||x.lo,old=parseFloat(v.compare_at_price)||0;
+  el.querySelectorAll('[data-mbv]').forEach(b=>b.setAttribute('aria-selected',b.dataset.mbv==='list'));
+  el.querySelector('.mb-url span').textContent=(x.u+(v.id?`?variant=${v.id}`:'')).replace(/^https?:\/\//,'');
+  el.querySelector('.mb-body').innerHTML=`<div class="mbd"><button type="button" class="lnk mbd-back" data-mbback>‹ Ürünler</button><div class="mbd-g"><div class="mbd-im">${im?`<img src="${esc(mbImg(im,600))}" alt="">`:''}</div>
+    <div class="mbd-i"><h4>${esc(p.title)}</h4><div class="mbd-pr"><b>${tl(pr)}</b>${old>pr?`<s>${tl(old)}</s>`:''}<span class="mbd-st ${v.available?'ok':'no'}">${v.available?'Stokta':'Stokta yok'}</span></div>
+    ${O.map((o,oi)=>{const vals=o.values||[...new Set((p.variants||[]).map(z=>z['option'+(oi+1)]))];return vals.length<2&&oi!==ci?`<div class="mbd-o"><span>${esc(o.name)}: <b>${esc(S[oi]||vals[0]||'')}</b></span></div>`:`<div class="mbd-o"><span>${esc(o.name)}: <b>${esc(S[oi]||'')}</b></span><div class="mbd-v">${vals.map(val=>{const ok=mbOptAvail(p,S,oi,val),on=S[oi]===val;return oi===ci?`<button type="button" class="mbd-sw${ok?'':' x'}${on?' on':''}" style="--c:${nameHex(val)||'#cfcfd4'}" data-mbopt="${oi}|${esc(val)}" title="${esc(val)}${ok?'':' · stokta yok'}" aria-label="${esc(val)}${ok?'':' (stokta yok)'}"></button>`:`<button type="button" class="mbd-ch${ok?'':' x'}${on?' on':''}" data-mbopt="${oi}|${esc(val)}">${esc(val)}</button>`}).join('')}</div></div>`}).join('')}
+    <a class="btn primary mbd-go" href="${esc(x.u+(v.id?`?variant=${v.id}`:''))}" target="_blank" rel="noopener">Sitede aç ↗</a></div></div></div>`;
+  el.querySelector('.mb-body').scrollTop=0}
+function mbHTML(m,i){const B=m.mb;return `<div class="mb" data-mbk="${esc(B.k||i)}" data-mbu="${esc(B.u)}"${B.p?` data-mbp="${esc(B.p)}" data-mbc="${esc(B.c||'')}"`:''}><div class="mb-bar"><span class="mb-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-url">${acFav(B.u)}<span>${esc(B.u.replace(/^https?:\/\//,''))}</span></span><span class="mb-tabs" role="tablist"><button type="button" data-mbv="list" aria-selected="true">Ürünler</button><button type="button" data-mbv="page" aria-selected="false">Sayfa</button></span><button type="button" class="mb-b" data-mbbig title="Büyüt" aria-label="Büyüt">⤢</button><a class="mb-b" href="${esc(B.pu||B.u)}" target="_blank" rel="noopener" title="Tarayıcıda aç" aria-label="Tarayıcıda aç">↗</a></div><div class="mb-body"><div class="mb-load"><span class="dots"><i></i><i></i><i></i></span> ${esc(B.n||'Site')} yükleniyor…</div></div></div>`}
 function mbPaintList(el,L,q){const k=lc(q||''),F=k?L.filter(x=>lc(x.t).includes(k)):L;const body=el.querySelector('.mb-list');if(!body)return;
-  body.innerHTML=F.length?F.slice(0,120).map((x,i)=>`<a class="mb-p" href="${esc(x.u)}" target="_blank" rel="noopener" style="--i:${Math.min(i,20)}"><span class="mb-im">${x.img?`<img src="${esc(x.img.replace(/(\.\w+)(\?|$)/,'_200x$1$2'))}" alt="" loading="lazy">`:''}${x.av?'':'<em>stokta yok</em>'}</span><span class="mb-t">${esc(x.t)}</span><span class="mb-pr">${x.old>x.lo?`<s>${tl(x.old)}</s>`:''}<b>${tl(x.lo)}</b>${x.hi>x.lo?`<small> – ${tl(x.hi)}</small>`:''}</span></a>`).join(''):'<p class="mb-e">Bu aramayla ürün yok.</p>'}
+  body.innerHTML=F.length?F.slice(0,120).map((x,i)=>`<a class="mb-p" href="${esc(x.u)}" data-mbprod="${esc(x.h)}" style="--i:${Math.min(i,20)}"><span class="mb-im">${x.img?`<img src="${esc(mbImg(x.img,300))}" alt="" loading="lazy">`:''}${x.av?'':'<em>stokta yok</em>'}${x.av&&x.miss?`<em class="part">${x.miss} renk yok</em>`:''}</span><span class="mb-t">${esc(x.t)}</span><span class="mb-pr">${x.old>x.lo?`<s>${tl(x.old)}</s>`:''}<b>${tl(x.lo)}</b>${x.hi>x.lo?`<small> – ${tl(x.hi)}</small>`:''}</span></a>`).join(''):'<p class="mb-e">Bu aramayla ürün yok.</p>'}
 async function mbLoad(el){if(el.dataset.ld)return;el.dataset.ld=1;const url=el.dataset.mbu,body=el.querySelector('.mb-body');
-  try{const L=await mbShop(url);if(!L.length)throw new Error('empty');el._L=L;body.innerHTML=`<div class="mb-s"><input type="search" data-nodirty placeholder="Bu sitede ara… ör. Smart PLA" aria-label="Sitede ara"><small>${L.length} ürün</small></div><div class="mb-list"></div>`;mbPaintList(el,L,'')}
+  try{const L=await mbShop(url);if(!L.length)throw new Error('empty');L.forEach(x=>{const ci=mbColorIdx(x.raw);if(ci<0||!x.av)return;const vals=[...new Set((x.raw.variants||[]).map(v=>v['option'+(ci+1)]))];x.miss=vals.filter(c=>!(x.raw.variants||[]).some(v=>v.available&&v['option'+(ci+1)]===c)).length});el._L=L;if(el.dataset.mbp){mbProd(el,el.dataset.mbp,{c:el.dataset.mbc});return}body.innerHTML=`<div class="mb-s"><input type="search" data-nodirty placeholder="Bu sitede ara… ör. Smart PLA" aria-label="Sitede ara"><small>${L.length} ürün</small></div><div class="mb-list"></div>`;mbPaintList(el,L,'')}
   catch(e){mbPage(el,true)}}
 function mbPage(el,only){const url=el.dataset.mbu,body=el.querySelector('.mb-body');el.querySelectorAll('[data-mbv]').forEach(b=>b.setAttribute('aria-selected',b.dataset.mbv==='page'));if(only)el.querySelector('[data-mbv="list"]').disabled=true;
   body.innerHTML=`<iframe class="mb-fr" src="${esc(url)}" title="Mini tarayıcı" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe><p class="mb-n">Sayfa boş kalırsa site kendi içinde gösterilmeye izin vermiyor demektir; ↗ ile tarayıcıda aç.</p>`}
+function el_S_reset(el){el._S=null;el._h=null}
 function mbAll(){const log=$('askLog');if(!log)return;log.querySelectorAll('.mb[data-mbu]').forEach(el=>{if(!el.dataset.ld)mbLoad(el)})}
 $('askLog').addEventListener('click',e=>{const t=e.target;
   const pk=t.closest('[data-aspick]');if(pk){const [i,sid]=pk.dataset.aspick.split('|');askPick(+i,sid);return}
   if(t.closest('[data-asgear]')){asOpen(true);setTimeout(()=>{const u=$('asU');u&&u.focus()},80);return}
   const sy=t.closest('[data-asay]');if(sy){const m=ASK.msgs[+sy.dataset.asay];if(m)speak(m.t,true);return}
   const mb=t.closest('.mb');if(!mb)return;
+  const pp=t.closest('[data-mbprod]');if(pp){e.preventDefault();el_S_reset(mb);mbProd(mb,pp.dataset.mbprod);if(!REDUCE())mb.querySelector('.mbd').animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});return}
+  const op=t.closest('[data-mbopt]');if(op){const k=op.dataset.mbopt.indexOf('|'),oi=+op.dataset.mbopt.slice(0,k),val=op.dataset.mbopt.slice(k+1),p=(mb._L.find(y=>y.h===mb._h)||{}).raw;if(!p)return;const S=mb._S.slice();S[oi]=val;
+    if(!mbVarOf(p,S)){const alt=(p.variants||[]).find(z=>z['option'+(oi+1)]===val&&z.available)||(p.variants||[]).find(z=>z['option'+(oi+1)]===val);if(alt)S.forEach((_,i)=>S[i]=alt['option'+(i+1)]||null)}mb._S=S;mbProd(mb,mb._h);return}
+  if(t.closest('[data-mbback]')){mb._h=null;mb._S=null;mb.querySelector('.mb-url span').textContent=mb.dataset.mbu.replace(/^https?:\/\//,'');mb.querySelector('.mb-body').innerHTML=`<div class="mb-s"><input type="search" data-nodirty placeholder="Bu sitede ara… ör. Smart PLA" aria-label="Sitede ara"><small>${mb._L.length} ürün</small></div><div class="mb-list"></div>`;mbPaintList(mb,mb._L,'');return}
   const v=t.closest('[data-mbv]');if(v){if(v.dataset.mbv==='page')mbPage(mb);else if(mb._L){mb.querySelectorAll('[data-mbv]').forEach(b=>b.setAttribute('aria-selected',b===v));mb.querySelector('.mb-body').innerHTML=`<div class="mb-s"><input type="search" data-nodirty placeholder="Bu sitede ara… ör. Smart PLA" aria-label="Sitede ara"><small>${mb._L.length} ürün</small></div><div class="mb-list"></div>`;mbPaintList(mb,mb._L,'')}return}
   if(t.closest('[data-mbbig]')){mb.classList.toggle('big');return}});
 $('askLog').addEventListener('input',e=>{const s=e.target.closest('.mb-s input');if(s){const mb=s.closest('.mb');mbPaintList(mb,mb._L||[],s.value)}});
