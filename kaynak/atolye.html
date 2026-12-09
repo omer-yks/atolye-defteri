@@ -1888,6 +1888,12 @@ table:has(.exb){min-width:560px}
 .du-col .ob-kempty{border-color:color-mix(in srgb,var(--cc) 35%,transparent);color:var(--ct)}
 .du-kc{border-left:3px solid var(--cc);cursor:grab;user-select:none;-webkit-user-select:none}
 @media (hover:hover){.du-kc{touch-action:none}}
+.du-kc{position:relative}.ob-kf .du-mvb{position:absolute;top:-9px;right:-9px;margin:0;width:26px;height:26px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 10px rgba(20,30,50,.14);color:var(--ink)!important;font-size:.86rem;opacity:0;transform:scale(.8);transition:opacity .18s,transform .18s}
+.du-kc:hover .du-mvb,.du-kc:focus-within .du-mvb,.du-mvb:focus-visible{opacity:1;transform:none}@media (hover:none){.ob-kf .du-mvb{opacity:1;transform:none}}
+.du-menu{position:absolute;right:8px;top:22px;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(20,30,50,.18);padding:6px;display:grid;gap:2px;min-width:190px}
+.du-menu small{padding:4px 10px;color:var(--mute);font-size:.72rem;font-weight:700}
+.du-menu button{display:flex;align-items:center;gap:9px;border:0;background:none;border-radius:10px;padding:8px 10px;font:inherit;font-size:.86rem;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}.du-menu button:hover{background:var(--soft)}
+.du-menu i{width:10px;height:10px;border-radius:50%}.du-menu i.du-r{background:#E5484D}.du-menu i.du-o{background:#EE8A1F}.du-menu i.du-b{background:#2F7BEA}.du-menu i.du-g{background:#2FAE66}
 .du-kc.du-drag{opacity:.35;transform:scale(.98)}
 .du-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;box-shadow:0 18px 40px rgba(20,30,50,.25)!important;cursor:grabbing;transition:none!important;animation:none!important}
 body.du-dragging,body.du-dragging *{cursor:grabbing!important}
@@ -4180,8 +4186,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.08',VERDATE='6 Aralık 2026';
+const VERSION='3.09',VERDATE='6 Aralık 2026';
 const CHANGES=[
+  ['3.09',['Ödeme panosunda her kartta “Taşı”: sürüklemeden de sütun seçerek taşıyabilirsin (telefonda da çalışır)']],
   ['3.08',['Ödeme panosunda kartları sürükleyip başka sütuna bırakabilirsin: Tahsil edildi → kalan ödeme eklenir; Kısmi ödendi → alınan tutarı yazarsın; Hiç ödenmedi → ödemeler silinir; Teslimde alınacak → teslim geri alınır. Bırakınca ne değişeceğini gösterir, onaylarsın; geri alınabilir']],
   ['3.07',['Asistana “… stokta var mı?” diye sorabilirsin: siteden renk renk bakar; o renk yoksa stokta olan renkleri sayar ve ürünün sayfası mini tarayıcıda açılır','Mini tarayıcıda ürüne dokununca sitedeki gibi ürün sayfası: görsel, fiyat, renkler (olmayanlar çarpılı), tip ve ağırlık seçimi','Ürün listesinde sadece bazı renkleri olmayan ürünlerde “N renk yok” etiketi; hiçbir rengi yoksa “stokta yok”']],
   ['3.06',['Asistana ⚙ ayarlar: fiyat sitelerin (ekle, adını değiştir, sil), kısa ve hızlı yanıt, cevapları sesli okuma, kendi hızlı komutların','“Filament fiyatlarını kontrol et” deyince asistan hangi siteden bakacağını sorar; seçtiğin site sohbetin içinde mini tarayıcıda açılır (ürünler ve fiyatlar, arama), ardından fiyat karşılaştırması gelir','Her cevabın yanında 🔊 ile sesli dinleme']],
@@ -9372,10 +9379,10 @@ function dueUfuk(A,B){
 function dueKb(A,B){
   const t=todayISO(),none=A.filter(x=>x.pd<0.01),part=A.filter(x=>x.pd>=0.01);
   const paid=moneyOrders().filter(o=>o.status==='done'&&(+o.price||0)>0&&ordRest(o)<0.01).map(o=>({o,last:(o.pays||[]).map(p=>p.d).filter(Boolean).sort().pop()||o.doneAt||''})).filter(x=>x.last&&diffDays(t,x.last)<=21).sort((a,b)=>a.last<b.last?1:-1).slice(0,6);
-  const card=(x,pl)=>{const pc=x.pr?x.pd/x.pr*100:0;return `<div class="ob-kc du-kc" data-dueo="${x.o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(x.rest)}</b></div><small>${esc(ordTitle(x.o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'tarihsiz'):fmtDay(x.d)}</small>${x.pd>0?`<span class="ob-kb"><i style="width:${pc}%;--c:#2FAE66"></i></span>`:''}<div class="ob-kf"><span class="chip du-ch">${pl?(x.d?(x.days<=0?'teslim günü':`teslime ${x.days} gün`):'tarihsiz'):`${x.days} gündür`}</span>${x.pd>0?`<span class="chip ok">${tl(x.pd)} alındı</span>`:''}<button type="button" class="due-b" data-duepay="${x.o.id}">Ödeme al</button></div></div>`};
+  const card=(x,pl)=>{const pc=x.pr?x.pd/x.pr*100:0;return `<div class="ob-kc du-kc" data-dueo="${x.o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(x.rest)}</b></div><small>${esc(ordTitle(x.o))} · ${pl?(x.d?'teslim '+fmtDay(x.d):'tarihsiz'):fmtDay(x.d)}</small>${x.pd>0?`<span class="ob-kb"><i style="width:${pc}%;--c:#2FAE66"></i></span>`:''}<div class="ob-kf"><span class="chip du-ch">${pl?(x.d?(x.days<=0?'teslim günü':`teslime ${x.days} gün`):'tarihsiz'):x.days===0?'bugün':`${x.days} gündür`}</span>${x.pd>0?`<span class="chip ok">${tl(x.pd)} alındı</span>`:''}<button type="button" class="due-b du-mvb" data-dumenu="${x.o.id}" title="Başka sütuna taşı" aria-label="Başka sütuna taşı">⇄</button><button type="button" class="due-b" data-duepay="${x.o.id}">Ödeme al</button></div></div>`};
   const col=(h,c,L,f,em)=>`<div class="ob-col du-col du-${c}"><div class="ob-colh"><i></i><b>${h}</b><span>${L.length}</span></div>${L.length?`<div class="du-ct">${tl(L.reduce((a,x)=>a+(x.rest||0),0))}</div>`+L.map(f).join(''):`<div class="ob-kempty">${em}</div>`}</div>`;
   return `<div class="ob-kbw">${col('Hiç ödenmedi','r',none,x=>card(x,false),'Yok')}${col('Kısmi ödendi','o',part,x=>card(x,false),'Yok')}${col('Teslimde alınacak','b',B,x=>card(x,true),'Yok')}
-    <div class="ob-col du-col du-g"><div class="ob-colh"><i></i><b>Tahsil edildi</b><span>${paid.length}</span></div>${paid.length?paid.map(x=>`<div class="ob-kc du-kc" data-dueo="${x.o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(+x.o.price||0)}</b></div><small>${esc(ordTitle(x.o))}</small><div class="ob-kf"><span class="chip du-ch">✓ ödendi · ${fmtDay(x.last)}</span></div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`}
+    <div class="ob-col du-col du-g"><div class="ob-colh"><i></i><b>Tahsil edildi</b><span>${paid.length}</span></div>${paid.length?paid.map(x=>`<div class="ob-kc du-kc" data-dueo="${x.o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(+x.o.price||0)}</b></div><small>${esc(ordTitle(x.o))}</small><div class="ob-kf"><span class="chip du-ch">✓ ödendi · ${fmtDay(x.last)}</span><button type="button" class="due-b du-mvb" data-dumenu="${x.o.id}" title="Başka sütuna taşı" aria-label="Başka sütuna taşı">⇄</button></div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`}
 /* Ödeme panosu: kartı sürükleyip başka sütuna bırak → ödeme/teslim kayıtları ona göre değişir */
 const DUCOL={r:'none',o:'part',b:'plan',g:'paid'},DUNM={none:'Hiç ödenmedi',part:'Kısmi ödendi',plan:'Teslimde alınacak',paid:'Tahsil edildi'};
 const duColOf=el=>{const c=el&&el.closest('.du-col');if(!c)return null;const k=[...c.classList].find(x=>/^du-[robg]$/.test(x));return k?DUCOL[k.slice(3)]:null};
@@ -9395,6 +9402,10 @@ function duEnd(e){const D=DUDRAG;DUDRAG=null;if(!D||!D.on)return;DUNOCLICK=Date.
   g.remove();duAsk(D.id,to)}
 document.addEventListener('pointerup',duEnd);document.addEventListener('pointercancel',duEnd);
 document.addEventListener('click',e=>{if(Date.now()-DUNOCLICK<350&&e.target.closest('#slDue')){e.stopPropagation();e.preventDefault()}},true);
+function duMenu(btn){document.querySelectorAll('.du-menu').forEach(x=>x.remove());const id=btn.dataset.dumenu,o=S.orders.find(x=>x.id===id);if(!o)return;const from=duStateOf(o),m=document.createElement('div');m.className='du-menu';
+  m.innerHTML=`<small>Şuraya taşı</small>`+['none','part','plan','paid'].filter(k=>k!==from).map(k=>`<button type="button" data-dumto="${id}|${k}"><i class="du-${Object.keys(DUCOL).find(z=>DUCOL[z]===k)}"></i>${DUNM[k]}</button>`).join('');
+  btn.closest('.du-kc').appendChild(m);if(!REDUCE())m.animate([{opacity:0,transform:'translateY(-4px) scale(.97)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'});
+  setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!ev.target.closest('.du-menu')){m.remove();document.removeEventListener('pointerdown',f,true)}},true),0)}
 function duAsk(id,to){const o=S.orders.find(x=>x.id===id);if(!o)return;const from=duStateOf(o),pr=+o.price||0,pd=paidOf(o),rest=Math.max(0,pr-pd),open=o.status!=='done';
   let dl=$('dDueMv');if(!dl){dl=document.createElement('dialog');dl.id='dDueMv';dl.className='dumv';document.body.appendChild(dl);dl.addEventListener('click',ev=>{if(ev.target===dl)dl.close()})}
   const L=[];let amt='',chk=[];
@@ -9429,7 +9440,7 @@ function renderDue(D){
     <div class="kpi yellow"><div class="kpi-h">Planlanan</div><div class="kpi-b"><div class="kpi-v">${tl(sB)}</div><div class="kpi-f"><span>${B.length} sipariş · teslimde alınacak</span></div></div></div>
     <div class="kpi blue"><div class="kpi-h">Toplam alacak</div><div class="kpi-b"><div class="kpi-v">${tl(sA+sB)}</div><div class="kpi-f"><span>${cs.size} müşteri</span></div></div></div>
     <div class="kpi orange"><div class="kpi-h">En uzun bekleyen</div><div class="kpi-b"><div class="kpi-v">${old?`${nf.format(old.days)} gün`:'—'}</div><div class="kpi-f"><span>${old?esc(old.o.cust||'Müşterisiz'):'bekleyen yok'}</span></div></div></div></div>
-    <section class="box du-box"><div class="box-h"><h2>${SLDV==='kb'?'Ödeme panosu':'Alacak ufku'}</h2><div class="period seg ob-sw" id="slDV" role="tablist" aria-label="Görünüm"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-sldv="uf" aria-selected="${SLDV==='uf'}">Ufuk</button><button type="button" role="tab" data-sldv="kb" aria-selected="${SLDV==='kb'}">Pano</button></div></div>
+    <section class="box du-box"><div class="box-h"><div class="due-hl"><h2>${SLDV==='kb'?'Ödeme panosu':'Alacak ufku'}</h2>${SLDV==='kb'?'<span class="note">kartı tutup başka sütuna sürükle ya da ⇄ ile taşı</span>':''}</div><div class="period seg ob-sw" id="slDV" role="tablist" aria-label="Görünüm"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="tab" data-sldv="uf" aria-selected="${SLDV==='uf'}">Ufuk</button><button type="button" role="tab" data-sldv="kb" aria-selected="${SLDV==='kb'}">Pano</button></div></div>
       <div class="du-main" data-v="${SLDV}">${SLDV==='kb'?dueKb(A,B):dueUfuk(A,B)}</div></section>`;
   placeInd($('slDV'),true);
   if(SLVANIM&&!REDUCE())$('slDue').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
@@ -9437,7 +9448,7 @@ function renderDue(D){
   SLVANIM=false;SLDANIM=false}
 $('slView').addEventListener('click',e=>{const b=e.target.closest('[data-slv]');if(!b||b.dataset.slv===SLV)return;SLV=b.dataset.slv;try{localStorage.setItem('ad-slv',SLV)}catch(er){}SLVANIM=true;renderSales();
   if(SLV==='sales'&&!REDUCE())$('slMain').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})});
-$('slDue').addEventListener('click',e=>{const dv=e.target.closest('[data-sldv]');if(dv){if(dv.dataset.sldv!==SLDV){SLDV=dv.dataset.sldv;try{localStorage.setItem('ad-sldv',SLDV)}catch(er){}SLDANIM=true;renderSales()}return}const pb=e.target.closest('[data-duepay]');if(pb){openOrderById(pb.dataset.duepay);if(OTAB!=='pay'){OTAB='pay';paintOTab()}return}
+$('slDue').addEventListener('click',e=>{const mv=e.target.closest('[data-dumenu]');if(mv){duMenu(mv);return}const mt=e.target.closest('[data-dumto]');if(mt){const [id,to]=mt.dataset.dumto.split('|');document.querySelectorAll('.du-menu').forEach(x=>x.remove());duAsk(id,to);return}const dv=e.target.closest('[data-sldv]');if(dv){if(dv.dataset.sldv!==SLDV){SLDV=dv.dataset.sldv;try{localStorage.setItem('ad-sldv',SLDV)}catch(er){}SLDANIM=true;renderSales()}return}const pb=e.target.closest('[data-duepay]');if(pb){openOrderById(pb.dataset.duepay);if(OTAB!=='pay'){OTAB='pay';paintOTab()}return}
   const r=e.target.closest('[data-dueo]');if(r)openOrderById(r.dataset.dueo)});
 $('slDue').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-dueo]')){e.preventDefault();openOrderById(e.target.dataset.dueo)}});
 function renderSales(){
