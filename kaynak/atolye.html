@@ -1782,13 +1782,13 @@ table:has(.exb){min-width:560px}
 .ob-up{text-align:right;font-size:.9rem;white-space:nowrap}.ob-up small{display:block;font-size:.72rem;color:#C2681D}.ob-up small.ok2{color:var(--ok)}
 @media (max-width:640px){.ob-ur{grid-template-columns:52px minmax(0,1fr) 90px}.ob-ur .ob-kb{display:none}}
 .ob-kt b:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.ob-kt b+b{white-space:nowrap}
-.ob-kbw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media (max-width:760px){.ob-kbw{grid-template-columns:1fr 1fr}}
-.ob-col{background:var(--soft);border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start;min-height:240px}
+.ob-kbw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}.ob-kc small{overflow-wrap:anywhere}.ob-kf .chip{max-width:100%;white-space:normal}
+
+.ob-col{background:var(--soft);border-radius:16px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;min-height:240px;min-width:0}.ob-kc{min-width:0}
 .ob-colh{display:flex;align-items:center;gap:7px;font-size:.88rem}.ob-colh i{width:9px;height:9px;border-radius:50%}.ob-colh span{margin-left:auto;font-weight:700;color:var(--mute)}
 .ob-kc{background:var(--surface);border-radius:13px;padding:10px 11px;display:grid;gap:6px;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 14px rgba(20,30,50,.04);border-left:3px solid var(--c,#C2C8D2);transition:transform .2s,box-shadow .2s}
 .ob-kc:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,30,50,.1)}
-.ob-kt{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}.ob-kc small{font-size:.76rem;color:var(--mute)}
+.ob-kt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:.88rem}.ob-kt b:first-child{overflow-wrap:anywhere}.ob-kc small{font-size:.76rem;color:var(--mute)}
 .ob-kb{height:5px;border-radius:99px;background:var(--soft);overflow:hidden}.ob-kb i{display:block;height:100%;background:var(--c);border-radius:99px}
 .ob-kf{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.ob-dl{width:100%;justify-content:center;min-height:34px;font-size:.82rem;margin-top:2px}
 .ob-kc.dn{opacity:.8}.ob-kempty{border:1.5px dashed var(--line-2);border-radius:12px;padding:16px;text-align:center;font-size:.8rem;color:var(--mute)}
@@ -4287,8 +4287,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.17',VERDATE='10 Aralık 2026';
+const VERSION='3.18',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.18',['Siparişler → Pano: uzun müşteri adı ya da “Teslim edildi” düğmesi olan kartlar sütundan taşıyordu; kartlar artık sütun genişliğinde kalır, sığmayan fiyat alt satıra geçer. Dar ekranda sütunlar ikişer ikişer dizilir.']],
   ['3.17',['Sipariş ve satışta “Renk ve filament”: her parçada 📷 düğmesi. Dilimleyicinin (Bambu Studio / Orca) ekran görüntüsünü seç ya da ⌘V ile yapıştır; renkler, gramlar ve süre okunup parçaya yazılır.','Okunduktan sonra parçanın altında küçük bir şerit çıkar: tablada kaç adet olduğunu yaz (gram ve süre 1 adede bölünür), “Marka / seri seç” ile bütün renkleri tek seferde o seriye bağla. Depoda aynı adlı ya da yakın renk varsa ona bağlanır, yoksa “alınacak” olur.']],
   ['3.16',['Müşterinin ürünlerinde logo ayırma: ×2 logoyu “⑂ Logoları ayır” ile kalemlik logosu ve stand logosu gibi ayrı çeşitlere bölersin; “Birleştir” ile geri toplanır. Henüz siparişi olmayan firmalarda da çalışır, yeni sipariş bu çeşitlerle açılır.','Her logo için iki ölçü: Çap (ör. 55 / 58 mm) ve Geçme tırnağı (logonun arkasındaki, kalemliğe ya da standa oturan çıkıntının genişliği, ör. 10 / 14 mm). Diğer firmalarda kullandığın ölçüler tek dokunuşla seçilir; kartta “Ø55 · tırnak 10 mm” olarak görünür.']],
   ['3.15',['Müşteriye set eklerken setteki parçalar görselleriyle çıkar; istediklerini işaretleyip eklersin (ör. sadece kalemlik). Sonradan “Parçalar” düğmesiyle aynı listeden ekleyip çıkarırsın; çıkarılan parça artık kartlarda görünmez.','Parça ayarında renk, Baskılar’daki filament seçme ekranıyla seçilir: marka, seri ve renk birlikte.','Parça ayar paneli sadeleşti: ölçek/sürüm çipleri, renk satırları ve altta “3D boya” ile “Çıkar”.']],
