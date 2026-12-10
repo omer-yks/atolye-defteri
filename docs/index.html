@@ -1723,8 +1723,14 @@ table:has(.exb){min-width:560px}
 .ob-hl{flex:1;min-width:260px;display:grid;gap:4px}.ob-l1{font-size:1.3rem;font-weight:800;line-height:1.3}.ob-l2{font-size:.98rem;opacity:.9}
 .hl-g{color:#9FF0C2}.hl-y{color:#FFD58A}.hl-r{color:#FFB4B7}
 .ob-hr{display:grid;gap:4px;text-align:right;font-size:.86rem}.ob-hr b{font-size:1.2rem}.ob-hw{color:#FFB4B7;font-weight:700}
-.ob-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
-@media (max-width:1050px){.ob-grid{grid-template-columns:1fr}}
+.ob-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start;transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1)}
+.ob-grid.sc{grid-template-columns:minmax(0,1fr) 58px}
+.ob-sx{border:0;background:var(--soft);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;cursor:pointer;color:var(--mute);font-size:1rem;transition:background .2s,color .2s}.ob-sx:hover{background:var(--accent-soft);color:var(--accent)}
+.ob-sh .ob-shr{display:flex;align-items:center;gap:6px}
+.ob-side.min{padding:12px 0;justify-items:center;gap:10px;cursor:pointer;border:0;font:inherit;color:var(--ink);width:100%;min-height:200px;transition:background .2s}.ob-side.min:hover{background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.ob-side.min .ob-mi{font-size:1.1rem}.ob-side.min .chip{padding:2px 8px}.ob-side.min .ob-mv{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:.86rem;letter-spacing:.02em;color:var(--mute)}
+.ob-side.min .ob-mdot{width:8px;height:8px;border-radius:50%;background:var(--late)}
+@media (max-width:1050px){.ob-grid,.ob-grid.sc{grid-template-columns:1fr}.ob-side.min{min-height:0;display:flex;justify-content:center;padding:12px}.ob-side.min .ob-mv{writing-mode:horizontal-tb;transform:none}}
 .ob-main{background:var(--surface);border-radius:20px;padding:16px;min-width:0}
 .ob-main.in{animation:fadeUp .35s both}
 .ob-main.in[data-dir="1"]{animation:obInR .42s cubic-bezier(.2,.9,.3,1) both}.ob-main.in[data-dir="-1"]{animation:obInL .42s cubic-bezier(.2,.9,.3,1) both}
@@ -1782,7 +1788,7 @@ table:has(.exb){min-width:560px}
 .ob-up{text-align:right;font-size:.9rem;white-space:nowrap}.ob-up small{display:block;font-size:.72rem;color:#C2681D}.ob-up small.ok2{color:var(--ok)}
 @media (max-width:640px){.ob-ur{grid-template-columns:52px minmax(0,1fr) 90px}.ob-ur .ob-kb{display:none}}
 .ob-kt b:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.ob-kt b+b{white-space:nowrap}
-.ob-kbw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}.ob-kc small{overflow-wrap:anywhere}.ob-kf .chip{max-width:100%;white-space:normal}
+.ob-kbw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media (max-width:760px){.ob-kbw{grid-template-columns:repeat(4,minmax(190px,1fr));overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.ob-col{scroll-snap-align:start}}.ob-kc{overflow:hidden}.ob-kc small{overflow-wrap:anywhere}.ob-kf .chip{max-width:100%;white-space:normal}
 
 .ob-col{background:var(--soft);border-radius:16px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;min-height:240px;min-width:0}.ob-kc{min-width:0}
 .ob-colh{display:flex;align-items:center;gap:7px;font-size:.88rem}.ob-colh i{width:9px;height:9px;border-radius:50%}.ob-colh span{margin-left:auto;font-weight:700;color:var(--mute)}
@@ -4283,15 +4289,16 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.18-1796920571"></script>
+<script src="shim.js?v=3.19-1796920737"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.18',VERDATE='10 Aralık 2026';
+const VERSION='3.19',VERDATE='10 Aralık 2026';
 const CHANGES=[
-  ['3.18',['Siparişler → Pano: uzun müşteri adı ya da “Teslim edildi” düğmesi olan kartlar sütundan taşıyordu; kartlar artık sütun genişliğinde kalır, sığmayan fiyat alt satıra geçer. Dar ekranda sütunlar ikişer ikişer dizilir.']],
+  ['3.19',['Siparişler: sağdaki Yapılacaklar “›” ile ince bir şeride küçülür (acil iş varsa kırmızı nokta), dokununca geri açılır; tercih hatırlanır. Hiç seçmediysen dar ekranda kendiliğinden küçük başlar. Pano dört sütun tek sırada kalır; telefonda yana kaydırılır.']],
+  ['3.18',['Siparişler → Pano: uzun müşteri adı ya da “Teslim edildi” düğmesi olan kartlar sütundan taşıyordu; kartlar artık sütun genişliğinde kalır, sığmayan fiyat alt satıra geçer.']],
   ['3.17',['Sipariş ve satışta “Renk ve filament”: her parçada 📷 düğmesi. Dilimleyicinin (Bambu Studio / Orca) ekran görüntüsünü seç ya da ⌘V ile yapıştır; renkler, gramlar ve süre okunup parçaya yazılır.','Okunduktan sonra parçanın altında küçük bir şerit çıkar: tablada kaç adet olduğunu yaz (gram ve süre 1 adede bölünür), “Marka / seri seç” ile bütün renkleri tek seferde o seriye bağla. Depoda aynı adlı ya da yakın renk varsa ona bağlanır, yoksa “alınacak” olur.']],
   ['3.16',['Müşterinin ürünlerinde logo ayırma: ×2 logoyu “⑂ Logoları ayır” ile kalemlik logosu ve stand logosu gibi ayrı çeşitlere bölersin; “Birleştir” ile geri toplanır. Henüz siparişi olmayan firmalarda da çalışır, yeni sipariş bu çeşitlerle açılır.','Her logo için iki ölçü: Çap (ör. 55 / 58 mm) ve Geçme tırnağı (logonun arkasındaki, kalemliğe ya da standa oturan çıkıntının genişliği, ör. 10 / 14 mm). Diğer firmalarda kullandığın ölçüler tek dokunuşla seçilir; kartta “Ø55 · tırnak 10 mm” olarak görünür.']],
   ['3.15',['Müşteriye set eklerken setteki parçalar görselleriyle çıkar; istediklerini işaretleyip eklersin (ör. sadece kalemlik). Sonradan “Parçalar” düğmesiyle aynı listeden ekleyip çıkarırsın; çıkarılan parça artık kartlarda görünmez.','Parça ayarında renk, Baskılar’daki filament seçme ekranıyla seçilir: marka, seri ve renk birlikte.','Parça ayar paneli sadeleşti: ölçek/sürüm çipleri, renk satırları ve altta “3D boya” ile “Çıkar”.']],
@@ -9663,7 +9670,8 @@ function ocard(o,t,i){
   </div>`;
 }
 /* ---------- Siparişler panosu: Ufuk · Takvim · Pano + Yapılacaklar ---------- */
-let OV='ufuk',OVM=0,OBANIM=true,OBDIR=0,OBMORE=false,OBHEAD=true;try{OBHEAD=localStorage.getItem('ad-obhead')!=='0'}catch(e){}try{const v=localStorage.getItem('ad-ov');if(['ufuk','cal','kb'].includes(v))OV=v}catch(e){}
+let OV='ufuk',OVM=0,OBANIM=true,OBDIR=0,OBMORE=false,OBHEAD=true,OBSPREF=null;try{const v=localStorage.getItem('ad-obside');OBSPREF=v==null?null:v==='0'}catch(e){}
+const obsMin=()=>OBSPREF!=null?OBSPREF:window.innerWidth<1400;try{OBHEAD=localStorage.getItem('ad-obhead')!=='0'}catch(e){}try{const v=localStorage.getItem('ad-ov');if(['ufuk','cal','kb'].includes(v))OV=v}catch(e){}
 const OBC=['#4B3BEF','#E8865B','#2F80ED','#2FAE66','#B07CE8','#D94F8A','#C9A23F'];
 const obDd=n=>n==null?'tarihsiz':n<0?`${-n} gün gecikti`:n===0?'bugün':n===1?'yarın':`${n} gün sonra`;
 function obData(t,open){
@@ -9738,8 +9746,9 @@ function obKb(t,data,done){
 }
 function obSide(t,sugg){
   const man=todoOpen(),N=OBMORE?sugg.length:Math.min(3,sugg.length);
+  if(obsMin()){const urg=sugg.some(x=>x.tag&&x.tag[0]==='late');return `<button type="button" class="ob-side min" data-obside aria-expanded="false" title="Yapılacakları aç"><span class="ob-mi" aria-hidden="true">☑</span><span class="chip${urg?' late':''}">${sugg.length+man.length}</span>${urg?'<i class="ob-mdot" aria-label="acil iş var"></i>':''}<span class="ob-mv">Yapılacaklar</span></button>`}
   const row=(x,auto)=>`<div class="ob-td${auto?'':' man'}" data-obk="${esc(auto?'a:'+x.key:'t:'+x.id)}"><button type="button" class="ob-ck" data-obck aria-label="Yapıldı"></button><span class="ob-tt"${x.oid?` data-oid="${x.oid}" role="button" tabindex="0"`:x.go?` data-obgo="${x.go}" role="button" tabindex="0"`:''}><b>${esc(x.text)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span>${x.tag?`<span class="chip ${x.tag[0]}">${esc(x.tag[1])}</span>`:auto?'':(x.due?todoDue(x.due):'')}</div>`;
-  return `<aside class="ob-side"><div class="ob-sh"><b>Yapılacaklar</b><span class="chip">${sugg.length+man.length}</span></div>
+  return `<aside class="ob-side"><div class="ob-sh"><b>Yapılacaklar</b><span class="ob-shr"><span class="chip">${sugg.length+man.length}</span><button type="button" class="ob-sx" data-obside aria-expanded="true" title="Küçült" aria-label="Yapılacakları küçült">›</button></span></div>
     <div class="ob-sl">Şimdi · uygulamanın önerdikleri</div>${sugg.length?sugg.slice(0,N).map(x=>row(x,true)).join('')+(sugg.length>3?`<button type="button" class="lnk ob-more" data-obmore>${OBMORE?'Daha az göster':`+${sugg.length-3} öneri daha`}</button>`:''):'<p class="ob-none">✓ Şu an önerilecek iş yok.</p>'}
     <div class="ob-sl">Benim notlarım</div>${man.length?man.slice(0,8).map(x=>row(x,false)).join(''):'<p class="ob-none">Henüz not yok.</p>'}
     <div class="ob-add"><input id="obIn" data-nodirty placeholder="＋ Yapılacak ekle…" aria-label="Yapılacak ekle"><input id="obDue" type="date" data-nodirty aria-label="Tarih (isteğe bağlı)"></div></aside>`;
@@ -9751,7 +9760,7 @@ function renderBoard(t,open,done,anim){
   const keepIn=$('obIn')&&document.activeElement===$('obIn')?$('obIn').value:null;
   const om=box.querySelector('.ob-main'),h0=anim&&OBDIR&&om?om.offsetHeight:0;
   const tg=$('orHeadTg');if(tg)tg.setAttribute('aria-pressed',OBHEAD);
-  box.innerHTML=(OBHEAD?obHead(t,data,short):'')+`<div class="ob-grid"><div class="ob-main${anim?' in':''}${anim&&!OBDIR?' first':''}" data-ov="${OV}" data-dir="${OBDIR}">${v}</div>${obSide(t,sugg)}</div>`;
+  box.innerHTML=(OBHEAD?obHead(t,data,short):'')+`<div class="ob-grid${obsMin()?' sc':''}"><div class="ob-main${anim?' in':''}${anim&&!OBDIR?' first':''}" data-ov="${OV}" data-dir="${OBDIR}">${v}</div>${obSide(t,sugg)}</div>`;
   if(keepIn!=null){$('obIn').value=keepIn;$('obIn').focus()}
   $('orView').querySelectorAll('[data-ov]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ov===OV));placeInd($('orView'));
   if(anim){const m=box.querySelector('.ob-main');
@@ -9769,6 +9778,7 @@ $('orBoard').addEventListener('click',e=>{
   const nb=e.target.closest('[data-ovm]');if(nb){OVM=nb.dataset.ovm==='0'?0:OVM+(+nb.dataset.ovm);renderOrders();return}
   if(e.target.closest('[data-obhide]')){const h=$('orBoard').querySelector('.ob-head');if(h&&!REDUCE()){h.animate([{opacity:1,transform:'none',maxHeight:h.offsetHeight+'px'},{opacity:0,transform:'translateY(-8px)',maxHeight:'0px',paddingTop:0,paddingBottom:0}],{duration:260,easing:'ease-in'}).onfinish=()=>obSetHead(false)}else obSetHead(false);return}
   if(e.target.closest('[data-obmore]')){OBMORE=!OBMORE;renderOrders();return}
+  if(e.target.closest('[data-obside]')){OBSPREF=!obsMin();try{localStorage.setItem('ad-obside',OBSPREF?'0':'1')}catch(er){}const gr=$('orBoard').querySelector('.ob-grid');if(gr&&!REDUCE()){gr.classList.toggle('sc',OBSPREF);setTimeout(renderOrders,330)}else renderOrders();return}
   const go=e.target.closest('[data-obgo]');if(go){location.hash=go.dataset.obgo;return}
   const dl=e.target.closest('[data-obdel]');if(dl){e.stopPropagation();const o=S.orders.find(x=>x.id===dl.dataset.obdel);if(o){openOrder(o);$('oDeliverBtn').click()}return}
   const ck=e.target.closest('[data-obck]');if(ck){e.stopPropagation();const r=ck.closest('[data-obk]'),k=r.dataset.obk;r.classList.add('gone');
