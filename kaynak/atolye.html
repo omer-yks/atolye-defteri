@@ -2727,11 +2727,11 @@ td.c-who .exlk{display:flex;width:max-content}
 .qa-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--surface);color:var(--accent);margin-bottom:4px}.qa-ic svg{width:28px;height:28px}
 .qa-img{width:150px;height:110px;display:grid;place-items:center;margin-bottom:4px}.qa-img img{max-width:100%;max-height:110px;object-fit:contain}.qa-img svg{width:40px;height:40px;color:var(--mute)}
 #qaBody{display:grid;gap:12px;margin-top:14px;animation:fadeUp .3s both}
-.qa-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:end}.qa-n .mshb-st{height:42px}.qa-n .mshb-st button{height:40px;width:34px}
+.qa-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.8fr) auto;gap:10px;align-items:end}.qa-row .f{align-self:start}.qa-row .f>label,.qa-row .f>.lab{white-space:nowrap}#qaGNew{margin-top:6px;animation:fadeUp .25s both}.qa-n .mshb-st{height:42px}.qa-n .mshb-st button{height:40px;width:34px}
 .qa-cols{display:grid;gap:6px}.qa-hint{margin:0;color:var(--mute);font-size:.86rem}
 .qa-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.qa-sum>div{background:var(--soft);border-radius:12px;padding:9px 12px;display:grid;gap:2px}.qa-sum small{color:var(--mute);font-size:.72rem}.qa-sum b{font-size:1rem;font-variant-numeric:tabular-nums}
-.qa-sum>div:first-child{background:var(--accent-soft)}.qa-sum>div:first-child b{color:var(--accent)}
-@media (max-width:640px){.qa-slots{grid-template-columns:1fr}.qa-slot{min-height:140px}.qa-row{grid-template-columns:1fr 1fr}.qa-row .f:first-child{grid-column:1/-1}.qa-sum{grid-template-columns:1fr 1fr}}
+.qa-sum>div:first-child{background:var(--accent-soft)}.qa-sum>div:first-child b{color:var(--accent)}.qa-sum .kar b{color:var(--ok)}.qa-sum .neg b{color:var(--late)}.qa-sum .own{box-shadow:inset 0 0 0 1.5px var(--accent)}
+@media (max-width:640px){.qa-slots{grid-template-columns:1fr}.qa-slot{min-height:140px}.qa-row{grid-template-columns:1fr 1fr}.qa-row .f:first-child,.qa-row .f:nth-child(2){grid-column:1/-1}.qa-sum{grid-template-columns:1fr 1fr}}
 .cdp-dm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cdp-dm>label{width:118px;font-size:.84rem;font-weight:650}.cdp-dm>small{flex-basis:100%;padding-left:124px;color:var(--mute);font-size:.74rem;line-height:1.4}
 .cdp-dmi{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:0 10px 0 0;transition:border-color .2s}.cdp-dmi:focus-within{border-color:var(--accent);background:var(--surface)}
 .cdp-dmi input{width:62px;border:0;background:transparent;padding:7px 4px 7px 10px;font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);outline:none;font-variant-numeric:tabular-nums}.cdp-dmi i{font-style:normal;color:var(--mute);font-size:.78rem}
@@ -3959,7 +3959,8 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       </div>
       <div id="qaBody" hidden>
         <div class="qa-row"><div class="f"><label for="qaName">Ürün adı</label><input id="qaName" autocomplete="off" placeholder="ör. Kalemlik"></div>
-          <div class="f"><label for="qaGrp">Grup</label><select id="qaGrp"></select></div>
+          <div class="f"><label for="qaGrp">Grup</label><select id="qaGrp"></select><input id="qaGNew" autocomplete="off" placeholder="Yeni grubun adı, ör. Masa Seti" hidden></div>
+          <div class="f qa-p"><label for="qaOwn">Satış fiyatı (₺)</label><input id="qaOwn" inputmode="decimal" autocomplete="off" placeholder="Önerilen"></div>
           <div class="f qa-n"><span class="lab">Tablada kaç adet?</span><span class="mshb-st"><button type="button" data-qan="-1" aria-label="Azalt">−</button><b id="qaN">1</b><button type="button" data-qan="1" aria-label="Artır">+</button></span></div></div>
         <div class="qa-cols" id="qaCols"></div>
         <div class="qa-sum" id="qaSum"></div>
@@ -4344,8 +4345,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.22',VERDATE='10 Aralık 2026';
+const VERSION='3.23',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.23',['Hızlı ekle: satış fiyatını kendin yazabilirsin (boş bırakırsan önerilen fiyat kullanılır; kâr anında görünür). Grup listesinde “＋ Yeni grup oluştur” ile ürünü eklerken yeni bir grup açılır.']],
   ['3.22',['Asistan internette araştırabilir: “Filamix filamentlerini satan siteleri bul, en uygun 5’ini göster” gibi isteklerde Google’da arar; sonuçlar fiyat, site ve “Siteye git ↗” düğmesiyle kart olarak, kaynaklar altta gelir.','Yazı kutusunun yanındaki 🌐 düğmesi bir sonraki mesajı mutlaka internette arattırır; “araştır”, “internette”, “Google’da”, “en uygun / en ucuz” gibi sözcüklerde kendiliğinden açılır. ⚙ Ayarlar’dan kapatılabilir.']],
   ['3.21',['Kütüphane → “⚡ Hızlı ekle”: 3D modeli (STL / 3MF) ve Bambu Studio’nun bilgi ekranının görüntüsünü (ya da .gcode.3mf) bırak; süre, gram ve renkler okunur, maliyet ve önerilen fiyat hesaplanır, ürün 3D görünümüyle kütüphaneye eklenir. Tek bir dilimlenmiş .3mf hem modeli hem bilgileri verebilir.']],
   ['3.20',['for3D ↔ TRİ CORE bağlantısı: for3D’deki “TRİ CORE” müşterisi TRİ CORE hesabının kendisi sayılır. for3D’nin TRİ CORE için yaptığı işler TRİ CORE hesabında Masraflar’da (for3D’nin fiyatı, fiyat yoksa maliyeti) ve Baskılar’da “for3D’den” etiketiyle görünür; dokununca for3D’de açılır.','TRİ CORE hesabında girilen her satış, satış tutarı kadar for3D’deki TRİ CORE müşterisine ödeme olarak işlenir (en eski ödenmemiş siparişten başlayarak dağıtılır). Satış değişirse ya da silinirse ödeme de güncellenir. 11 Aralık 2026’dan önceki satışlar eklenmez.']],
@@ -12425,7 +12427,7 @@ $('libNew').addEventListener('click',()=>openCalc());
 let QA=null;
 const QA_IC={m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>'};
 function openQuick(){QA={model:null,shot:null,n:1,busyM:false,busyS:false,grp:'',name:'',touched:false};$('qaName').value='';$('qaErr').hidden=true;
-  $('qaGrp').innerHTML=`<option value="">Grup yok</option>`+groupsAll().map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');qaPaint();$('dQuick').showModal()}
+  $('qaGrp').innerHTML=`<option value="">Grup yok</option>`+groupsAll().map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')+`<option value="__new">＋ Yeni grup oluştur…</option>`;$('qaGNew').hidden=true;$('qaGNew').value='';$('qaOwn').value='';qaPaint();$('dQuick').showModal()}
 function qaSlotHTML(k){const Q=QA;
   if(k==='m'){if(Q.busyM)return `<i class="pn-spin"></i><b>Model okunuyor…</b>`;if(Q.model)return `<span class="qa-img">${Q.model.img?`<img src="${Q.model.img}" alt="">`:QA_IC.m}</span><b>${esc(Q.model.ref.name)}</b><small>${nf.format(Q.model.ref.nt)} üçgen · değiştirmek için dokun</small>`;
     return `<span class="qa-ic">${QA_IC.m}</span><b>3D model</b><small>STL ya da 3MF · bırak ya da dokun</small>`}
@@ -12439,7 +12441,9 @@ function qaPaint(){if(!QA)return;$('qaMI').innerHTML=qaSlotHTML('m');$('qaSI').i
   const C=qaCalc();
   $('qaCols').innerHTML=C?C.fils.map((f,i)=>{const c=f.c&&invGet(f.c),x=c&&invGet(c.series),b=x&&invGet(x.brand);const nm=c?c.name:f.want.col,sub=c?[b&&b.name,x&&x.name].filter(Boolean).join(' '):(f.want.b?[f.want.b,f.want.s].filter(Boolean).join(' ')+' · alınacak':'depoda eşleşmedi · seç');
     return `<button type="button" class="cdp-r" data-qac="${i}">${c?swatch(c.name):`<i class="swt" style="${f.hex?`background:${esc(f.hex)}`:''}"></i>`}<span class="cdp-rn"><b>${esc(nm)}</b><small>${esc(sub)}</small></span><em>${fmtG(f.g)}</em><span class="cdp-chev" aria-hidden="true">›</span></button>`}).join(''):'<p class="qa-hint">Maliyet için dilimleyici bilgisini de ekle.</p>';
-  $('qaSum').innerHTML=C?`<div><small>Maliyet · 1 adet</small><b>${tl(C.pc.cost)}</b></div><div><small>Önerilen fiyat</small><b>${tl(C.pc.price)}</b></div><div><small>Süre</small><b>${hm(C.pc.hrs)}</b></div><div><small>Filament</small><b>${fmtG(C.pc.g)} · ${tl(C.pc.fil)}</b></div>`:'';
+  const own=num($('qaOwn').value),pr=own>0?own:C?C.pc.price:0,kr=C?pr-C.pc.cost:0;
+  if(C)$('qaOwn').placeholder=`Önerilen ${tl(C.pc.price)}`;
+  $('qaSum').innerHTML=C?`<div><small>Maliyet · 1 adet</small><b>${tl(C.pc.cost)}</b></div><div class="${own>0?'own':''}"><small>${own>0?'Satış fiyatı':'Önerilen fiyat'}</small><b>${tl(pr)}</b></div><div class="${kr<0?'neg':'kar'}"><small>Kâr · %${C.pc.cost>0?nf.format(Math.round(kr/C.pc.cost*100)):'—'}</small><b>${tl(kr)}</b></div><div><small>Süre · filament</small><b>${hm(C.pc.hrs)} · ${fmtG(C.pc.g)}</b></div>`:'';
   const same=S_($('qaName').value)&&libFind(S_($('qaName').value));$('qaSave').disabled=!ready||QA.busyM;$('qaMore').hidden=!ready;
   $('qaSave').lastChild.textContent=same&&!same.set?'Kütüphanede güncelle':'Kütüphaneye ekle'}
 async function qaModel(file){if(!file)return;if(file.size>150*1024*1024){toast('Dosya çok büyük (en fazla 150 MB)');return}QA.busyM=true;qaPaint();
@@ -12467,13 +12471,19 @@ async function qaFiles(fs){fs=[...fs];const mods=fs.filter(f=>/\.stl$/i.test(f.n
 function qaSave(){if(!QA||!QA.shot){showErr('qaErr','Dilimleyici bilgisini (ekran görüntüsü ya da .gcode.3mf) ekle.');return null}
   const name=S_($('qaName').value);if(!name){showErr('qaErr','Ürün adını yaz.');$('qaName').focus();return null}
   const same=libFind(name);if(same&&same.set){showErr('qaErr',`“${name}” bir grubun adı; ürüne farklı bir ad ver.`);return null}
+  const own=num($('qaOwn').value);if(S_($('qaOwn').value)&&(isNaN(own)||own<0)){showErr('qaErr','Satış fiyatına yalnızca sayı yaz, ör. 250 ya da 249,90.');$('qaOwn').focus();return null}
+  let gid=$('qaGrp').value,gNew='';if(gid==='__new'){gNew=S_($('qaGNew').value);if(!gNew){showErr('qaErr','Yeni grubun adını yaz.');$('qaGNew').focus();return null}
+    const ex=libFind(gNew);if(ex&&!ex.set){showErr('qaErr',`Kütüphanede “${gNew}” adında bir ürün var; gruba farklı bir ad ver.`);return null}if(ex&&ex.set){gid=ex.id;gNew=''}
+    if(gNew&&lc(gNew)===lc(name)){showErr('qaErr','Grubun adı ürünün adıyla aynı olamaz.');return null}}
   const C=qaCalc(),r=rates(),fils=C.fils.map(f=>f.c?{c:f.c,g:f.g,kg:f.kg}:{c:'',want:f.want,g:f.g,kg:f.kg}),c0=fils.find(f=>f.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series);
   const base=same||{id:uid(),acc:ACC},type=(xx&&xx.type)||((QA.shot.list[0]&&QA.shot.list[0].x.type)||r.type||'PLA').toUpperCase();
   const rec={...base,name,type:FTYPES.includes(type)?type:(base.type||'PLA'),brand:xx?xx.brand:'',series:xx?xx.id:'',color:c0?c0.c:'',fils,g:r2(C.pc.g),kg:C.pc.g?r2(C.pc.fil/C.pc.g*1000):(fils[0]?fils[0].kg:0),h:C.h,m:C.m,
-    el:r.el,wear:r.wear,maint:r.maint,lab:r.lab,fail:r.fail,margin:r.margin,own:+base.own||0,cost:r2(C.pc.cost),price:r2(+base.own>0?+base.own:C.pc.price),src:'hizli',t:Date.now()};
+    el:r.el,wear:r.wear,maint:r.maint,lab:r.lab,fail:r.fail,margin:r.margin,own:own>0?r2(own):(+base.own||0),cost:r2(C.pc.cost),price:r2(own>0?own:+base.own>0?+base.own:C.pc.price),src:'hizli',t:Date.now()};
   if(QA.model){rec.model={id:QA.model.ref.id,name:QA.model.ref.name,nt:QA.model.ref.nt,t:QA.model.ref.t}}
   const th=QA.model&&QA.model.img||(QA.shot.ps.find(p=>p.thumb)||{}).thumb;if(th&&!base.thumb)rec.thumb=th;
-  put('library',rec);const gid=$('qaGrp').value;if(gid){const g=libById(gid);if(g&&!(g.items||[]).some(x=>x.id===rec.id))put('library',{...g,items:[...(g.items||[]),{id:rec.id,q:1}]})}
+  put('library',rec);
+  if(gNew){const g={id:uid(),acc:ACC,set:true,t0:Date.now(),name:gNew,items:[{id:rec.id,q:1}],own:0};const cp=libCostPrice(g);g.cost=r2(cp.cost);g.price=r2(cp.price);put('library',g);rec._grp=gNew}
+  else if(gid){const g=libById(gid);if(g&&!(g.items||[]).some(x=>x.id===rec.id)){const g2={...g,items:[...(g.items||[]),{id:rec.id,q:1}]};const cp=libCostPrice(g2);put('library',{...g2,cost:r2(cp.cost),price:r2(cp.price)})}}
   return rec}
 $('libQuick').addEventListener('click',openQuick);
 ['qaM','qaS'].forEach(id=>{const el=$(id);
@@ -12486,7 +12496,10 @@ $('qaSF').addEventListener('change',e=>{const fs=[...e.target.files];e.target.va
 $('dQuick').addEventListener('click',e=>{const nb=e.target.closest('[data-qan]');if(nb&&QA){QA.n=Math.max(1,QA.n+(+nb.dataset.qan));qaPaint();return}
   const cb=e.target.closest('[data-qac]');if(cb&&QA&&QA.shot){const i=+cb.dataset.qac,m=QA.shot.list[i];if(!m)return;openPickAll(`${S_($('qaName').value)||'Ürün'} · ${QA.shot.list.length>1?(i+1)+'. renk':'renk'}`,m.cid||'',m.want||null,r=>{if(!r)return;if(r.c){m.cid=r.c;delete m.want}else if(r.want){m.cid='';m.want=r.want}qaPaint()});return}});
 $('qaName').addEventListener('input',()=>{if(QA)qaPaint()});
-$('fQuick').addEventListener('submit',e=>{e.preventDefault();const rec=qaSave();if(!rec)return;$('dQuick').close();toast(`⚡ ${rec.name} kütüphaneye eklendi · maliyet ${tl(rec.cost)}`);try{if(PAGE==='library')renderLib()}catch(er){}});
+$('qaOwn').addEventListener('input',()=>{if(QA)qaPaint()});
+$('qaGrp').addEventListener('change',e=>{const nw=e.target.value==='__new';$('qaGNew').hidden=!nw;if(nw)$('qaGNew').focus()});
+$('qaGNew').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('qaGrp').value='';$('qaGNew').hidden=true}});
+$('fQuick').addEventListener('submit',e=>{e.preventDefault();const rec=qaSave();if(!rec)return;$('dQuick').close();toast(`⚡ ${rec.name} kütüphaneye eklendi${rec._grp?` · “${rec._grp}” grubu oluşturuldu`:''} · maliyet ${tl(rec.cost)}`);try{if(PAGE==='library')renderLib()}catch(er){}});
 $('qaMore').addEventListener('click',()=>{const rec=qaSave();if(!rec)return;$('dQuick').close();openCalc(libById(rec.id)||rec)});
 $('addSale').addEventListener('click',()=>openSale());
 $('addExp').addEventListener('click',()=>openExp());
