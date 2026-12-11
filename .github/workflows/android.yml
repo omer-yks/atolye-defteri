@@ -1,0 +1,78 @@
+name: Android uygulaması
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KS_FILE: ${{ github.workspace }}/android-key/atolye.jks
+      KS_PASS: ${{ secrets.ANDROID_KS_PASS || 'atolye-defteri-android' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      # İmza anahtarı depoya konmaz; GitHub önbelleğinde (ya da ANDROID_KEYSTORE_B64 sırrında) tutulur.
+      - name: İmza anahtarını geri yükle
+        uses: actions/cache@v4
+        with:
+          path: android-key
+          key: atolye-android-imza-v1
+      - name: İmza anahtarı
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          mkdir -p android-key
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > "$KS_FILE"; echo "sırdan alındı"
+          elif [ -f "$KS_FILE" ]; then echo "önbellekten alındı"
+          else keytool -genkeypair -noprompt -keystore "$KS_FILE" -alias atolye -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=for3D design, O=for3D design, C=TR"; echo "yeni anahtar üretildi"; fi
+          keytool -list -v -keystore "$KS_FILE" -storepass "$KS_PASS" | grep -E "SHA256|Alias" | head -3
+      - name: Derle
+        working-directory: android
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: APK
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          ls -la android/app/build/outputs/apk/release/
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs "$APK" | head -5
+          $BT/aapt2 dump badging "$APK" | head -3 || true
+          cp "$APK" Atolye-Defteri.apk
+          echo "VER=$($BT/aapt2 dump badging "$APK" | grep -o "versionName='[^']*'" | cut -d"'" -f2)" >> $GITHUB_ENV
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emülatörde açılış testi
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            adb install -r Atolye-Defteri.apk
+            adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
+            adb logcat -c
+            adb shell am start -n design.for3d.atolye/.MainActivity
+            sleep 45
+            adb exec-out screencap -p > ekran.png
+            if adb shell pidof design.for3d.atolye; then echo "SONUC: CALISIYOR"; echo "OK=1" >> $GITHUB_ENV; else echo "SONUC: COKTU"; echo "OK=0" >> $GITHUB_ENV; fi
+            adb logcat -d | grep -E "AndroidRuntime|chromium|Console|atolye" | tail -60 || true
+      - name: Yayınla
+        if: env.OK == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android -y --cleanup-tag || true
+          gh release create android Atolye-Defteri.apk ekran.png --title "Android uygulaması $VER" --notes "Atölye Defteri Android uygulaması ($VER). Telefonda Atolye-Defteri.apk dosyasını indirip aç; ilk kurulumda “bilinmeyen uygulamalara izin ver” iste. İçerik siteden geldiği için güncellemeler için yeniden kurulum gerekmez." --latest=false

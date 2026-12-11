@@ -4,3 +4,9 @@ __pycache__/
 masaustu/node_modules/
 masaustu/dist/
 masaustu/*.dmg
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android-key/
+*.jks
