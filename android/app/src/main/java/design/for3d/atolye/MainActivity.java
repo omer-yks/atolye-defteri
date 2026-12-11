@@ -11,7 +11,11 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.media.MediaScannerConnection;
+import java.io.File;
+import java.io.FileOutputStream;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
@@ -43,7 +47,8 @@ public class MainActivity extends Activity {
     static final String HOME = "https://omer-yks.github.io/atolye-defteri/";
     static final String HOST = "omer-yks.github.io";
     static final String PATH = "/atolye-defteri";
-    static final int REQ_FILE = 1, REQ_MIC = 2;
+    static final int REQ_FILE = 1, REQ_MIC = 2, REQ_STORE = 3;
+    Object[] pendingSave;
 
     WebView web;
     ValueCallback<Uri[]> fileCb;
@@ -195,12 +200,14 @@ public class MainActivity extends Activity {
         w.setNavigationBarColor(c);
         View d = w.getDecorView();
         int f = d.getSystemUiVisibility();
-        int light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        int light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+        if (Build.VERSION.SDK_INT < 26 && !dark) w.setNavigationBarColor(Color.BLACK);
         d.setSystemUiVisibility(dark ? (f & ~light) : (f | light));
         if (web != null) web.setBackgroundColor(c);
     }
 
     void checkWebView() {
+        if (Build.VERSION.SDK_INT < 26) return;
         try {
             PackageInfo p = WebView.getCurrentWebViewPackage();
             if (p == null || p.versionName == null) return;
@@ -236,6 +243,12 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
+        if (req == REQ_STORE) {
+            Object[] p = pendingSave; pendingSave = null;
+            if (p != null && res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) saveDownload((String) p[0], (String) p[1], (byte[]) p[2]);
+            else Toast.makeText(this, "Dosyayı kaydetmek için depolama izni gerekiyor", Toast.LENGTH_LONG).show();
+            return;
+        }
         if (req != REQ_MIC || pendingPerm == null) return;
         if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED)
             pendingPerm.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
@@ -265,6 +278,7 @@ public class MainActivity extends Activity {
     protected void onPause() { if (web != null) web.onPause(); CookieManager.getInstance().flush(); super.onPause(); }
 
     void saveDownload(String name, String mime, byte[] bytes) {
+        if (Build.VERSION.SDK_INT < 29) { saveLegacy(name, mime, bytes); return; }
         try {
             ContentValues cv = new ContentValues();
             cv.put(MediaStore.Downloads.DISPLAY_NAME, name);
@@ -277,7 +291,34 @@ public class MainActivity extends Activity {
             cv.clear();
             cv.put(MediaStore.Downloads.IS_PENDING, 0);
             getContentResolver().update(uri, cv, null, null);
-            final Uri fu = uri;
+            savedDialog(name, mime, uri);
+        } catch (Exception e) {
+            runOnUiThread(() -> Toast.makeText(this, "Kaydedilemedi: " + e.getMessage(), Toast.LENGTH_LONG).show());
+        }
+    }
+
+    void saveLegacy(String name, String mime, byte[] bytes) {
+        if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            pendingSave = new Object[]{name, mime, bytes};
+            runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_STORE));
+            return;
+        }
+        try {
+            File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Atölye Defteri");
+            if (!dir.exists() && !dir.mkdirs()) throw new Exception("klasör açılamadı");
+            File f = new File(dir, name);
+            int k = 1;
+            while (f.exists()) { int dot = name.lastIndexOf('.'); f = new File(dir, (dot > 0 ? name.substring(0, dot) : name) + " (" + (k++) + ")" + (dot > 0 ? name.substring(dot) : "")); }
+            try (FileOutputStream os = new FileOutputStream(f)) { os.write(bytes); }
+            MediaScannerConnection.scanFile(this, new String[]{f.getAbsolutePath()}, new String[]{mime}, (path, uri) -> savedDialog(name, mime, uri));
+        } catch (Exception e) {
+            runOnUiThread(() -> Toast.makeText(this, "Kaydedilemedi: " + e.getMessage(), Toast.LENGTH_LONG).show());
+        }
+    }
+
+    void savedDialog(String name, String mime, Uri fu) {
+        if (fu == null) { runOnUiThread(() -> Toast.makeText(this, name + " İndirilenler / Atölye Defteri klasörüne kaydedildi", Toast.LENGTH_LONG).show()); return; }
+        try {
             runOnUiThread(() -> new AlertDialog.Builder(this)
                 .setTitle("İndirildi")
                 .setMessage(name + "\n\nİndirilenler / Atölye Defteri klasörüne kaydedildi.")
