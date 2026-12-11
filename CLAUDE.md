@@ -21,6 +21,7 @@ Kullanıcıyla **her zaman Türkçe** konuş. Arayüz sade olsun, animasyonlar y
 - `public.printer_jobs`, `public.printer_status` — yazıcı servisinden gelir; üyeler okur.
 - `app_private.device_tokens`, `app_private.members`; RPC `printer_push(p_token,…)`, `printer_read(p_token,…)` (SECURITY DEFINER, token kontrollü).
 - auth.users tetikleyicileri: ikinci hesap açılamaz (`only_first_user`), ilk hesap üye yapılır.
+- Hesap bağlantısı: for3D'deki müşteri adı bir hesabın adıyla eşleşirse (ACCKEY, ör. “TRİ CORE”) o hesap sayılır. TRİ CORE'da `mine('expenses')` for3D'nin o müşteriye yaptığı işleri sanal masraf (`virt:'for3d'`, id `f3o_`/`f3s_`) olarak, Baskılar listesi bağlı for3D baskılarını da gösterir (yazılmaz, salt okunur). TRİ CORE satışları (tarih ≥ XFER_FROM 2026-12-11) `xferPaySync` ile for3D siparişlerine `pays:{src:'tricore',sid}` olarak işlenir.
 - Claude artifact'taki eski defterin verisi 14 Kasım 2026'da buraya taşındı (309 kayıt, birebir doğrulandı). Artık yalnızca bu uygulama kullanılıyor.
 
 ## Yapay zekâ

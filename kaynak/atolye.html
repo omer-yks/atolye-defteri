@@ -1413,6 +1413,8 @@ details.pk-sub .pk-ptile{background:var(--soft)}
 .prc-a .acts{display:flex;gap:2px}
 .prc.bad{border-color:var(--late-bg)}
 .chip.link{background:var(--accent-soft);color:var(--accent)}
+.chip.xf{background:color-mix(in srgb,#4B3CF0 12%,var(--surface));color:#4B3CF0;font-weight:700;font-size:.72rem;white-space:nowrap}:root[data-theme="dark"] .chip.xf{color:#A69CFF}
+.prc.xfp{background:color-mix(in srgb,#4B3CF0 4%,var(--surface))}
 .bar.stack2{display:flex;flex-direction:column-reverse;background:transparent!important}
 .bar.stack2 i{position:static!important;display:block;width:100%;flex:none;border-radius:0!important}
 .bar.stack2 i:last-child{border-radius:7px 7px 0 0!important}
@@ -4293,8 +4295,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.19',VERDATE='10 Aralık 2026';
+const VERSION='3.20',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.20',['for3D ↔ TRİ CORE bağlantısı: for3D’deki “TRİ CORE” müşterisi TRİ CORE hesabının kendisi sayılır. for3D’nin TRİ CORE için yaptığı işler TRİ CORE hesabında Masraflar’da (for3D’nin fiyatı, fiyat yoksa maliyeti) ve Baskılar’da “for3D’den” etiketiyle görünür; dokununca for3D’de açılır.','TRİ CORE hesabında girilen her satış, satış tutarı kadar for3D’deki TRİ CORE müşterisine ödeme olarak işlenir (en eski ödenmemiş siparişten başlayarak dağıtılır). Satış değişirse ya da silinirse ödeme de güncellenir. 11 Aralık 2026’dan önceki satışlar eklenmez.']],
   ['3.19',['Siparişler: sağdaki Yapılacaklar “›” ile ince bir şeride küçülür (acil iş varsa kırmızı nokta), dokununca geri açılır; tercih hatırlanır. Hiç seçmediysen dar ekranda kendiliğinden küçük başlar. Pano dört sütun tek sırada kalır; telefonda yana kaydırılır.']],
   ['3.18',['Siparişler → Pano: uzun müşteri adı ya da “Teslim edildi” düğmesi olan kartlar sütundan taşıyordu; kartlar artık sütun genişliğinde kalır, sığmayan fiyat alt satıra geçer.']],
   ['3.17',['Sipariş ve satışta “Renk ve filament”: her parçada 📷 düğmesi. Dilimleyicinin (Bambu Studio / Orca) ekran görüntüsünü seç ya da ⌘V ile yapıştır; renkler, gramlar ve süre okunup parçaya yazılır.','Okunduktan sonra parçanın altında küçük bir şerit çıkar: tablada kaç adet olduğunu yaz (gram ve süre 1 adede bölünür), “Marka / seri seç” ile bütün renkleri tek seferde o seriye bağla. Depoda aynı adlı ya da yakın renk varsa ona bağlanır, yoksa “alınacak” olur.']],
@@ -4629,16 +4632,18 @@ async function write(op){
   }
 }
 function put(col,rec){
-  HXC=null;FAMCACHE=null;LMC=null;if(col==='orders'||col==='sales')wantSoon();
+  DATAV++;HXC=null;FAMCACHE=null;LMC=null;if(col==='orders'||col==='sales')wantSoon();
   const i=S[col].findIndex(r=>r.id===rec.id);
   if(i>=0)S[col][i]=rec;else S[col].push(rec);
   saveLocal();render();
   const data={...rec};delete data.id;
   write({col,id:rec.id,data});
+  if(col==='sales'&&rec.acc&&rec.acc!=='for3d'&&!XFSYNC)setTimeout(()=>xferPaySync(rec.acc),0);
 }
 function remove(col,id){
-  LMC=null;S[col]=S[col].filter(r=>r.id!==id);saveLocal();render();
+  DATAV++;LMC=null;const old=col==='sales'?S.sales.find(r=>r.id===id):null;S[col]=S[col].filter(r=>r.id!==id);saveLocal();render();
   write({col,id,del:true});
+  if(old&&old.acc&&old.acc!=='for3d')setTimeout(()=>xferPaySync(old.acc),0);
 }
 async function connect(){
   try{
@@ -4653,7 +4658,7 @@ async function connect(){
     COLS.forEach(c=>{
       ROOT.collection(c).onSnapshot(snap=>{
         if(snap.metadata.fromCache&&!snap.size)return;
-        S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));LMC=null;if(!snap.metadata.fromCache){LOADED[c]=true;if(c==='settings')setTimeout(()=>{try{if(PRN.st)phLast(PRN.st)}catch(e){}},0)}
+        S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));DATAV++;LMC=null;if(!snap.metadata.fromCache){LOADED[c]=true;if(c==='settings')setTimeout(()=>{try{if(PRN.st)phLast(PRN.st)}catch(e){}},0)}
         saveLocal();render();
         if(LOADED.orders&&LOADED.prints&&LOADED.settings)setTimeout(histPrintsOnce,0);
         if(LOADED.sales&&LOADED.prints&&LOADED.settings)setTimeout(histSalesOnce,0);
@@ -4666,7 +4671,43 @@ async function connect(){
 }
 
 /* ---------- Hesaplamalar ---------- */
-const mine=c=>S[c].filter(r=>r.acc===ACC);
+let DATAV=0,XFSYNC=false;
+const mine0=c=>S[c].filter(r=>r.acc===ACC);
+const mine=c=>{const L=mine0(c);if(c==='expenses'&&ACC!=='for3d'){const X=xferExp(ACC);return X.length?L.concat(X):L}return L};
+/* ---- for3D ↔ bağlı hesaplar (ör. TRİ CORE): for3D’deki aynı adlı müşteri o hesabın kendisidir ---- */
+const ACCKEY=x=>asc(S_(x)).replace(/[^a-z0-9]/g,'');
+function linkAccOf(cust){const k=ACCKEY(cust);if(!k)return '';const a=ACCS.find(a=>a.id!=='for3d'&&ACCKEY(a.name)===k);return a?a.id:''}
+const XFER_FROM='2026-12-11';
+let XFC={k:-1,acc:'',v:[]},XFPC={k:-1,acc:'',v:[]};
+function xferFree(cust){const k=lc(cust||'');return S.customers.some(c=>c.acc==='for3d'&&c.free&&lc(c.name)===k)}
+function xferExp(acc){if(XFC.k===DATAV&&XFC.acc===acc)return XFC.v;const out=[];
+  try{S.orders.filter(o=>o.acc==='for3d'&&linkAccOf(o.cust)===acc).forEach(o=>{const free=xferFree(o.cust),pr=+o.price||0;let amt=0,how='';
+      if(pr>0&&!free){amt=pr;how='for3D fiyatı'}else{const c=orderCost(o);amt=(c?c.cost:0)+S.expenses.filter(e=>e.acc==='for3d'&&e.oid===o.id).reduce((a,e)=>a+(+e.amt||0),0);how='üretim maliyeti'}
+      if(!(amt>0))return;out.push({id:'f3o_'+o.id,acc,virt:'for3d',oid:o.id,cat:'for3D',date:o.doneAt||o.created||todayISO(),amt:r2(amt),desc:`${o.item||'Sipariş'}${+o.qty>1?' ×'+nf.format(+o.qty):''}`,item:o.item||'',sup:'for3D design',note:how+(o.status==='done'?'':' · üretimde')})});
+    S.sales.filter(x=>x.acc==='for3d'&&linkAccOf(x.cust)===acc).forEach(x=>{const free=xferFree(x.cust),amt=!free&&+x.amt>0?+x.amt:+x.cost||0;if(!(amt>0))return;
+      out.push({id:'f3s_'+x.id,acc,virt:'for3d',sid:x.id,cat:'for3D',date:x.date||todayISO(),amt:r2(amt),desc:`${x.item||'Satış'}${+x.qty>1?' ×'+nf.format(+x.qty):''}`,item:x.item||'',sup:'for3D design',note:!free&&+x.amt>0?'for3D fiyatı':'üretim maliyeti'})})}catch(e){console.warn('xferExp',e)}
+  XFC={k:DATAV,acc,v:out};return out}
+function xferPrints(acc){if(XFPC.k===DATAV&&XFPC.acc===acc)return XFPC.v;const O=new Set(S.orders.filter(o=>o.acc==='for3d'&&linkAccOf(o.cust)===acc).map(o=>o.id)),SL=new Set(S.sales.filter(x=>x.acc==='for3d'&&linkAccOf(x.cust)===acc).map(x=>x.id));
+  const v=S.prints.filter(p=>p.acc==='for3d'&&!p.run&&((p.orderId&&O.has(p.orderId))||(p.saleId&&SL.has(p.saleId))));XFPC={k:DATAV,acc,v};return v}
+function xferOpen(kind,id){const nm=(ACCS.find(a=>a.id==='for3d')||{}).name||'for3D';
+  toastAct(`Bu kayıt ${nm} hesabından geliyor`,`${nm}’de aç`,()=>{const b=$('accSw').querySelector('[data-acc="for3d"]');if(b)b.click();setTimeout(()=>{if(kind==='o'){const o=S.orders.find(x=>x.id===id);if(o)openOrder(o)}else if(kind==='p'){const p=S.prints.find(x=>x.id===id);if(p)openPrint(p)}else if(kind==='s'){const x=S.sales.find(y=>y.id===id);if(x&&typeof openSale==='function')openSale(x)}},350)})}
+/* Bağlı hesabın satışları → for3D’deki o müşteriye ödeme (satış tutarı kadar, en eski ödenmemiş siparişe) */
+function xferPaySync(acc){if(XFSYNC)return;if(ROOT&&!(LOADED.orders&&LOADED.sales))return;XFSYNC=true;
+  try{const sales=S.sales.filter(x=>x.acc===acc&&(+x.amt||0)>0&&x.xfer!==false&&(x.date||'')>=XFER_FROM),want=new Map(sales.map(x=>[x.id,x]));
+    const ords=S.orders.filter(o=>o.acc==='for3d'&&linkAccOf(o.cust)===acc).sort((a,b)=>(a.created||'')<(b.created||'')?-1:1);
+    if(!ords.length){if(sales.length&&!xferPaySync.warned){xferPaySync.warned=1;toast('for3D’de TRİ CORE adına sipariş yok; satış ödeme olarak işlenemedi')}return}
+    let msg=[];const nm=(ACCS.find(a=>a.id===acc)||{}).name||'Bağlı hesap';
+    const grp=new Map();S.orders.filter(o=>o.acc==='for3d').forEach(o=>(o.pays||[]).forEach(p=>{if(p.src===acc&&p.sid){const g=grp.get(p.sid)||{a:0,d:p.d,n:0};g.a+=+p.a||0;g.n++;if(p.d!==g.d)g.bad=1;grp.set(p.sid,g)}}));
+    const drop=new Set();grp.forEach((g,sid)=>{const x=want.get(sid);if(!x||Math.abs(g.a-r2(+x.amt))>0.009||g.bad||g.d!==x.date)drop.add(sid)});
+    if(drop.size)S.orders.filter(o=>o.acc==='for3d'&&(o.pays||[]).some(p=>p.src===acc&&drop.has(p.sid))).forEach(o=>put('orders',{...o,pays:o.pays.filter(p=>!(p.src===acc&&drop.has(p.sid)))}));
+    const have=new Set([...grp.keys()].filter(k=>!drop.has(k)));
+    sales.filter(x=>!have.has(x.id)).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1).forEach(x=>{
+      const cur=ords.map(o=>S.orders.find(y=>y.id===o.id)).filter(Boolean),free=xferFree(cur[0].cust);let left=r2(+x.amt);
+      const add=(o,a)=>{const o2=S.orders.find(y=>y.id===o.id);put('orders',{...o2,pays:[...(o2.pays||[]),{d:x.date||todayISO(),a:r2(a),src:acc,sid:x.id,note:`${nm} satışı${x.item?' · '+x.item:''}`}]})};
+      if(!free)cur.forEach(o=>{if(left<=0.009)return;const rest=r2((+o.price||0)-paidOf(S.orders.find(y=>y.id===o.id)));if(rest>0.009){const a=Math.min(rest,left);add(o,a);left=r2(left-a)}});
+      if(left>0.009)add(cur[cur.length-1],left);msg.push(+x.amt)});
+    if(msg.length)toast(`✓ ${tl(msg.reduce((a,b)=>a+b,0))} for3D’deki ${(ACCS.find(a=>a.id===acc)||{}).name} müşterisine ödeme olarak işlendi`);
+  }catch(e){console.warn('xferPaySync',e)}finally{XFSYNC=false}}
 const paidOf=o=>(o.pays||[]).reduce((s,p)=>s+(+p.a||0),0);
 const KPERS={today:['bugün','düne göre'],week:['bu hafta','geçen haftaya göre'],month:['bu ay','geçen aya göre'],year:['bu yıl','geçen yıla göre'],all:['tüm zamanlar','tüm zamanlar']};
 function ranges(p,t){
@@ -7141,7 +7182,7 @@ function prToLibrary(p){
 const hrs=sec=>{const h=Math.floor(sec/3600),m=Math.round(sec%3600/60);return h&&m?`${h} sa ${m} dk`:h?`${h} sa`:`${m} dk`};
 function renderPrints(){
   const t=todayISO(),anim=PRANIM&&!REDUCE();PRANIM=false;
-  const all=mine('prints').filter(p=>!p.run);
+  const all=mine('prints').filter(p=>!p.run).concat(ACC!=='for3d'?xferPrints(ACC):[]);
   const RN=runs().sort((a,b)=>runEnd(a)-runEnd(b));$('prRuns').hidden=!RN.length;
   if(RN.length){$('prRunsN').textContent=`${RN.length} baskı`;$('prRunList').innerHTML=RN.map((p,i)=>runCard(p,anim?i:0)).join('')}
   const R=slRange(PRP,t,all.map(p=>({d:p.date})));
@@ -7174,9 +7215,9 @@ ${KP('u')}</div>
   let i=0;
   $('prList').innerHTML=byDay.size?[...byDay.entries()].map(([d,ps])=>{const ds=ps.reduce((a,p)=>a+(+p.sec||0),0),dg=ps.reduce((a,p)=>a+(+p.grams||0),0);
     return `<section class="prday"><div class="prday-h"><h3>${d===t?'Bugün':d===addDays(t,-1)?'Dün':new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(D(d))}</h3><span>${ps.length} baskı · ${hrs(ds)} · ${fmtG(dg)}</span><i></i></div>
-      ${ps.map(p=>{const o=p.orderId&&S.orders.find(x=>x.id===p.orderId);return `<div class="prc${p.ok===false?' bad':prBad(p)?' part':''}" data-pr="${p.id}" tabindex="0" role="button" style="--i:${i++}">
+      ${ps.map(p=>{const o=p.orderId&&S.orders.find(x=>x.id===p.orderId);return `<div class="prc${p.ok===false?' bad':prBad(p)?' part':''}${p.acc!==ACC?' xfp':''}" data-pr="${p.id}" tabindex="0" role="button" style="--i:${i++}">
         <div class="pthumb">${libThumbFor(p)}</div>
-        <div class="prc-m"><div class="prc-t"><b>${esc(p.name)}${!o&&!p.saleId&&(p.n||1)>1?` ×${nf.format(p.n)}`:''}</b>${p.ok===false?`<span class="chip late">Başarısız${prGood(p)?` · ${prGood(p)} sağlam`:''}</span>`:prBad(p)?`<span class="chip late">${nf.format(prBad(p))} hatalı</span>`:''}${o?`<span class="chip link">${esc(o.cust||'Müşterisiz')} · ${esc(p.partName||o.item||'')} ×${nf.format(p.n||1)}</span>`:p.saleId?`<span class="chip link">${esc(p.cust||'Müşterisiz')} · ${esc(p.partName||'')} ×${nf.format(p.n||1)}</span>`:p.orderId?'<span class="chip">sipariş silinmiş</span>':''}</div>
+        <div class="prc-m"><div class="prc-t">${p.acc!==ACC?'<span class="chip xf" title="for3D design hesabında basıldı">↘ for3D’den</span>':''}<b>${esc(p.name)}${!o&&!p.saleId&&(p.n||1)>1?` ×${nf.format(p.n)}`:''}</b>${p.ok===false?`<span class="chip late">Başarısız${prGood(p)?` · ${prGood(p)} sağlam`:''}</span>`:prBad(p)?`<span class="chip late">${nf.format(prBad(p))} hatalı</span>`:''}${o?`<span class="chip link">${esc(o.cust||'Müşterisiz')} · ${esc(p.partName||o.item||'')} ×${nf.format(p.n||1)}</span>`:p.saleId?`<span class="chip link">${esc(p.cust||'Müşterisiz')} · ${esc(p.partName||'')} ×${nf.format(p.n||1)}</span>`:p.orderId?'<span class="chip">sipariş silinmiş</span>':''}</div>
           <div class="prc-f"><span>${hrs(p.sec||0)}</span><span>${fmtG(p.grams||0)}${prFire(p)>0?` <em class="fire">· ${fmtG(prFire(p))} fire</em>`:''}</span>${(p.fil||[]).map(f=>{const c=f.c&&invGet(f.c);return `<span class="fc"><i style="background:${c?(nameHex(c.name)||f.hex||'#bbb'):(f.hex||'#ddd')}"></i>${c?esc(c.name):'renk seçilmedi'} ${nf.format(f.g)} g</span>`}).join('')}</div></div>
         <div class="prc-a"><span class="chip ${p.src==='shot'?'today':p.src==='file'||p.src==='bambu'||p.src==='printer'?'info':''}">${p.src==='shot'?'Ekran görüntüsü':p.src==='file'?'Bambu dosyası':p.src==='bambu'?'Bambu geçmişi':p.src==='printer'?'Yazıcı':p.src==='asistan'?'Asistan':p.src==='uretim'?'Üretim':p.src==='gecmis'?'Teslim edilen':'Elle'}</span><span class="acts"><button type="button" class="btn" data-prcopy="${p.id}" style="min-height:34px;padding:5px 10px;font-size:.82rem">Tekrar bas</button><button type="button" class="ibtn2" data-prlib="${p.id}" title="Kütüphaneye kaydet" aria-label="Kütüphaneye kaydet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5zM4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></button></span></div>
       </div>`}).join('')}</section>`}).join('')
@@ -7188,9 +7229,9 @@ $('prPer').addEventListener('click',e=>{const b=e.target.closest('[data-prp]');i
 $('prList').addEventListener('click',e=>{
   const cp=e.target.closest('[data-prcopy]');if(cp){e.stopPropagation();const p=S.prints.find(x=>x.id===cp.dataset.prcopy);if(p)openPrint(p,{copy:true});return}
   const lb=e.target.closest('[data-prlib]');if(lb){e.stopPropagation();const p=S.prints.find(x=>x.id===lb.dataset.prlib);if(p)prToLibrary(p);return}
-  const c=e.target.closest('[data-pr]');if(c){const p=S.prints.find(x=>x.id===c.dataset.pr);if(p)openPrint(p)}
+  const c=e.target.closest('[data-pr]');if(c){const p=S.prints.find(x=>x.id===c.dataset.pr);if(p&&p.acc!==ACC){xferOpen('p',p.id);return}if(p)openPrint(p)}
 });
-$('prList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-pr]')){const p=S.prints.find(x=>x.id===e.target.dataset.pr);if(p)openPrint(p)}});
+$('prList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-pr]')){const p=S.prints.find(x=>x.id===e.target.dataset.pr);if(p&&p.acc!==ACC){xferOpen('p',p.id);return}if(p)openPrint(p)}});
 
 /* Baskılar: grafik kutusu (ölçü, gruplama, grafik türü) + renk kullanımı görünümü */
 let AN={m:'u',grp:'prod',type:'time'};try{const v=JSON.parse(localStorage.getItem('ad-an')||'null');if(v&&typeof v==='object')AN={...AN,...v}}catch(e){}
@@ -8944,7 +8985,7 @@ function renderExpenses(){
   $('exBody').innerHTML=list.slice(0,EXN).map(e=>{const ls=expLines(e);return `<tr data-exid="${e.id}" tabindex="0">
     <td class="c-date">${e.date===t?'Bugün':fmtFull(e.date)}</td>
     <td class="c-typ"><span class="excat"><i style="background:${catColor(e.cat)}"></i>${esc(e.cat)}</span></td>
-    <td class="c-who">${exLinkTag(e)}${ls&&ls.length>1?`<ul class="mlines">${ls.map(l=>`<li>${l.sw||'<i class="dot"></i>'}<span class="nm">${esc(l.n)}${l.c?`<b>×${esc(l.c)}</b>`:''}</span><span class="am">${l.a!=null?tl(l.a):''}</span></li>`).join('')}</ul>`:`${esc(expTitle(e).t)}${expTitle(e).s?`<span class="s">${esc(expTitle(e).s)}</span>`:''}`}</td>
+    <td class="c-who">${e.virt?`<span class="chip xf" title="for3D design hesabından geliyor · ${esc(e.note||'')}">↘ for3D’den</span> `:''}${exLinkTag(e)}${ls&&ls.length>1?`<ul class="mlines">${ls.map(l=>`<li>${l.sw||'<i class="dot"></i>'}<span class="nm">${esc(l.n)}${l.c?`<b>×${esc(l.c)}</b>`:''}</span><span class="am">${l.a!=null?tl(l.a):''}</span></li>`).join('')}</ul>`:`${esc(expTitle(e).t)}${expTitle(e).s?`<span class="s">${esc(expTitle(e).s)}</span>`:''}`}</td>
     <td class="c-what"></td>
     <td class="amt c-amt out">−${tl(e.amt)}</td><td class="c-st"></td></tr>`}).join('');
   $('exEmpty').hidden=!!list.length;
@@ -9077,7 +9118,7 @@ $('exFil').addEventListener('click',e=>{if(e.target.id==='exFilClear'){EXCAT=nul
 $('exQ').addEventListener('input',()=>{EXN=15;renderExpenses()});
 $('exMoreBtn').addEventListener('click',()=>{EXN+=25;renderExpenses()});
 $('exAdd').addEventListener('click',()=>openExp());
-$('exBody').addEventListener('click',e=>{const lk=e.target.closest('[data-exlink]');if(lk){e.stopPropagation();openLink(lk.dataset.exlink);return}const r=e.target.closest('[data-exid]');if(r){const x=S.expenses.find(y=>y.id===r.dataset.exid);if(x)openExp(x)}});
+$('exBody').addEventListener('click',e=>{const lk=e.target.closest('[data-exlink]');if(lk){e.stopPropagation();openLink(lk.dataset.exlink);return}const r=e.target.closest('[data-exid]');if(r&&/^f3[os]_/.test(r.dataset.exid)){const id=r.dataset.exid;xferOpen(id[2],id.slice(4));return}if(r){const x=S.expenses.find(y=>y.id===r.dataset.exid);if(x)openExp(x)}});
 $('exBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-exid]')){const x=S.expenses.find(y=>y.id===e.target.dataset.exid);if(x)openExp(x)}});
 
 /* ---------- Müşteriler ---------- */
@@ -9417,7 +9458,7 @@ function openCust(key){
   $('dCustT').textContent=c?c.name:'Yeni müşteri';
   $('dCustTs').textContent=c?(c.first?`İlk alışveriş ${fmtDay(c.first)} · son ${ago(c.last,t)}`:'Henüz alışveriş yok'):'Ad, telefon ve not ekle';
   $('cdName').value=c?c.name:'';$('cdPhone').value=c?c.phone:'';$('cdNote').value=c?c.note:'';$('cdFree').checked=!!(c&&c.free);showErr('cdErr','');$('dCust').querySelectorAll('.cdnew').forEach(el=>{if(c)el.hidden=true});
-  $('cdTop').innerHTML=c?`<span class="av big" style="background:${avColor(c.name)}">${esc(initials(c.name))}</span><span class="cu-n"><b>${esc(c.name)}</b><small>${c.free?`${c.n} iş · maliyet ${tl(c.fcost)} · ücretsiz`:`${c.orders.length+c.sales.length} kayıt · satış ${tl(custMoney(c).sold)}`}</small></span>`:'';
+  $('cdTop').innerHTML=c?`<span class="av big" style="background:${avColor(c.name)}">${esc(initials(c.name))}</span><span class="cu-n"><b>${esc(c.name)}${ACC==='for3d'&&linkAccOf(c.name)?` <span class="chip xf" title="Bu müşterinin işleri ${esc((ACCS.find(a=>a.id===linkAccOf(c.name))||{}).name)} hesabında masraf ve baskı olarak görünür; o hesabın satışları buraya ödeme olarak gelir">🔗 ${esc((ACCS.find(a=>a.id===linkAccOf(c.name))||{}).name)} hesabı</span>`:''}</b><small>${c.free?`${c.n} iş · maliyet ${tl(c.fcost)} · ücretsiz`:`${c.orders.length+c.sales.length} kayıt · satış ${tl(custMoney(c).sold)}`}</small></span>`:'';
   $('cdTop').hidden=!c;
   $('cdStats').hidden=!c;
   if(c&&c.free)$('cdStats').innerHTML=`<div><small>Toplam maliyet</small><b>${tl(c.fcost)}</b></div><div><small>İş</small><b>${c.n}</b></div><div><small>Ortalama maliyet</small><b>${tl(c.n?c.fcost/c.n:0)}</b></div><div><small>Alınan para</small><b>0 ₺</b></div>`;
@@ -12363,6 +12404,8 @@ window.addEventListener('hashchange',route);
 let toastT=null;
 function toast(m){const t=toastHome();t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
 function toastHome(){const t=$('toast'),d=[...document.querySelectorAll('dialog[open]')].pop();const host=d||document.body;if(t.parentNode!==host)host.appendChild(t);return t}
+function toastAct(m,lab,fn){const t=toastHome();t.innerHTML=`<span>${esc(m)}</span><button type="button" class="t-undo">${esc(lab)}</button>`;t.hidden=false;clearTimeout(toastT);
+  const b=t.querySelector('.t-undo');b.onclick=()=>{clearTimeout(toastT);t.hidden=true;fn()};toastT=setTimeout(()=>t.hidden=true,7000)}
 function toastUndo(m,undo){const t=toastHome();t.innerHTML=`<span>${esc(m)}</span><button type="button" class="t-undo">Geri al</button>`;t.hidden=false;clearTimeout(toastT);
   const b=t.querySelector('.t-undo');b.onclick=()=>{clearTimeout(toastT);t.hidden=true;undo()};toastT=setTimeout(()=>t.hidden=true,6000)}
 
