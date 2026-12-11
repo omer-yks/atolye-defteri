@@ -2730,7 +2730,7 @@ td.c-who .exlk{display:flex;width:max-content}
 .qa-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.8fr) auto;gap:10px;align-items:end}.qa-row .f{align-self:start}.qa-row .f>label,.qa-row .f>.lab{white-space:nowrap}#qaGNew{margin-top:6px;animation:fadeUp .25s both}.qa-n .mshb-st{height:42px}.qa-n .mshb-st button{height:40px;width:34px}
 .qa-cols{display:grid;gap:6px}.qa-hint{margin:0;color:var(--mute);font-size:.86rem}
 .qa-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.qa-sum>div{background:var(--soft);border-radius:12px;padding:9px 12px;display:grid;gap:2px}.qa-sum small{color:var(--mute);font-size:.72rem}.qa-sum b{font-size:1rem;font-variant-numeric:tabular-nums}
-.qa-sum>div:first-child{background:var(--accent-soft)}.qa-sum>div:first-child b{color:var(--accent)}.qa-sum .kar b{color:var(--ok)}.qa-sum .neg b{color:var(--late)}.qa-sum .own{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.qa-sum>div:first-child{background:var(--accent-soft)}.qa-sum>div:first-child b{color:var(--accent)}.qa-sum .kar b{color:var(--ok)}.qa-calc{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:grid;gap:2px;background:var(--accent-soft);border-radius:12px;padding:9px 12px;transition:box-shadow .2s,transform .15s}.qa-calc:hover{box-shadow:inset 0 0 0 1.5px var(--accent);transform:translateY(-1px)}.qa-calc span{font-size:.72rem;font-weight:700;color:var(--accent)}.qa-calc b{color:var(--accent)}.qa-sum .neg b{color:var(--late)}.qa-sum .own{box-shadow:inset 0 0 0 1.5px var(--accent)}
 @media (max-width:640px){.qa-slots{grid-template-columns:1fr}.qa-slot{min-height:140px}.qa-row{grid-template-columns:1fr 1fr}.qa-row .f:first-child,.qa-row .f:nth-child(2){grid-column:1/-1}.qa-sum{grid-template-columns:1fr 1fr}}
 .cdp-dm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cdp-dm>label{width:118px;font-size:.84rem;font-weight:650}.cdp-dm>small{flex-basis:100%;padding-left:124px;color:var(--mute);font-size:.74rem;line-height:1.4}
 .cdp-dmi{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:0 10px 0 0;transition:border-color .2s}.cdp-dmi:focus-within{border-color:var(--accent);background:var(--surface)}
@@ -4345,8 +4345,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.23',VERDATE='10 Aralık 2026';
+const VERSION='3.24',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.24',['Hızlı ekle: Maliyet kartına dokununca Hesaplayıcı okunan değerlerle açılır (elektrik, aşınma, işçilik, fire, kâr oranı ayarlanır); orada kaydedince 3D model de ürüne eklenir. Vazgeçersen Hızlı ekle’ye geri dönersin.']],
   ['3.23',['Hızlı ekle: satış fiyatını kendin yazabilirsin (boş bırakırsan önerilen fiyat kullanılır; kâr anında görünür). Grup listesinde “＋ Yeni grup oluştur” ile ürünü eklerken yeni bir grup açılır.']],
   ['3.22',['Asistan internette araştırabilir: “Filamix filamentlerini satan siteleri bul, en uygun 5’ini göster” gibi isteklerde Google’da arar; sonuçlar fiyat, site ve “Siteye git ↗” düğmesiyle kart olarak, kaynaklar altta gelir.','Yazı kutusunun yanındaki 🌐 düğmesi bir sonraki mesajı mutlaka internette arattırır; “araştır”, “internette”, “Google’da”, “en uygun / en ucuz” gibi sözcüklerde kendiliğinden açılır. ⚙ Ayarlar’dan kapatılabilir.']],
   ['3.21',['Kütüphane → “⚡ Hızlı ekle”: 3D modeli (STL / 3MF) ve Bambu Studio’nun bilgi ekranının görüntüsünü (ya da .gcode.3mf) bırak; süre, gram ve renkler okunur, maliyet ve önerilen fiyat hesaplanır, ürün 3D görünümüyle kütüphaneye eklenir. Tek bir dilimlenmiş .3mf hem modeli hem bilgileri verebilir.']],
@@ -6568,7 +6569,7 @@ $('cGrp').addEventListener('click',e=>{
   const bk=e.target.closest('[data-cgback]');if(bk){CGRP.off=CGRP.off.filter(x=>x!==bk.dataset.cgback);if(!CGRP.off.length)CGRP.drop=false;renderGroup(false);calcNow();return}
   const ed=e.target.closest('[data-cgedit]');if(ed){const pt=CGRP.parts[+ed.dataset.cgedit];const g=saveGroup();if(!g)return;CRET=g.id;const part=libById(pt.p.id);exitGroup();editLib=part;fillCalc(part);$('cBack').hidden=false;$('cBack').querySelector('span').textContent=g.name;toast('Grup kaydedildi; ürünü düzenliyorsun')}
 });
-$('dCalc').addEventListener('close',()=>{try{if(CSET)setExit(false)}catch(e){}try{if($('dOrder').open&&OTAB==='cost')renderCost()}catch(e){}});
+$('dCalc').addEventListener('close',()=>{CQMODEL=null;try{if(CSET)setExit(false)}catch(e){}try{if($('dOrder').open&&OTAB==='cost')renderCost()}catch(e){}});
 $('cBack').addEventListener('click',()=>{const g=CRET&&libById(CRET);if(!g)return;const rec=saveCalc();if(!rec)return;CRET=null;$('cBack').hidden=true;$('cName').value=g.name;enterGroup(g);toast(`${rec.name} kaydedildi`)});
 
 /* Maliyet kutusundaki “Detay”: ürünü Hesaplayıcı’da açar (grup ise grup görünümüyle) */
@@ -6801,7 +6802,8 @@ function saveCalc(){
   const base=editLib||same||{id:uid(),acc:ACC};
   const fils=v.fils.filter(f=>f.g>0||f.c||f.want).map(f=>f.c||!f.want?{c:f.c||'',g:f.g,kg:f.kg}:{c:'',want:f.want,g:f.g,kg:f.kg});
   const c0=fils.find(f=>f.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series);
-  const rec={...base,name,type:ctype,brand:xx?xx.brand:'',series:xx?xx.id:'',color:c0?c0.c:'',fils,g:r2(v.g),kg:r2(v.kg),h:v.h,m:v.m,el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,fail:v.fail,margin:v.margin,own:v.own,cost:r2(v.cost),price:r2(v.price),t:Date.now()};
+  const qm=CQMODEL&&CQMODEL.fromQuick&&!editLib?CQMODEL:null;
+  const rec={...base,...(qm&&qm.model&&!base.model?{model:qm.model}:{}),...(qm&&qm.thumb&&!base.thumb?{thumb:qm.thumb}:{}),...(qm?{src:'hizli'}:{}),name,type:ctype,brand:xx?xx.brand:'',series:xx?xx.id:'',color:c0?c0.c:'',fils,g:r2(v.g),kg:r2(v.kg),h:v.h,m:v.m,el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,fail:v.fail,margin:v.margin,own:v.own,cost:r2(v.cost),price:r2(v.price),t:Date.now()};
   put('library',rec);
   const gid=$('cGroup').value;
   groupsAll().forEach(g=>{
@@ -6811,6 +6813,7 @@ function saveCalc(){
   });
   const r=rates(),nr={id:ACC,acc:ACC,el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,kg:v.kg,fail:v.fail,margin:v.margin,type:ctype};
   if(['el','wear','maint','lab','kg','fail','margin','type'].some(k=>String(r[k])!==String(nr[k])))put('settings',{...(S.settings.find(x=>x.id===ACC)||{}),...nr});
+  if(qm){CQMODEL=null;try{if($('dQuick').open){QA=null;$('dQuick').close()}}catch(e){}}
   editLib=rec;return rec;
 }
 $('fCalc').addEventListener('submit',e=>{e.preventDefault();
@@ -12443,7 +12446,7 @@ function qaPaint(){if(!QA)return;$('qaMI').innerHTML=qaSlotHTML('m');$('qaSI').i
     return `<button type="button" class="cdp-r" data-qac="${i}">${c?swatch(c.name):`<i class="swt" style="${f.hex?`background:${esc(f.hex)}`:''}"></i>`}<span class="cdp-rn"><b>${esc(nm)}</b><small>${esc(sub)}</small></span><em>${fmtG(f.g)}</em><span class="cdp-chev" aria-hidden="true">›</span></button>`}).join(''):'<p class="qa-hint">Maliyet için dilimleyici bilgisini de ekle.</p>';
   const own=num($('qaOwn').value),pr=own>0?own:C?C.pc.price:0,kr=C?pr-C.pc.cost:0;
   if(C)$('qaOwn').placeholder=`Önerilen ${tl(C.pc.price)}`;
-  $('qaSum').innerHTML=C?`<div><small>Maliyet · 1 adet</small><b>${tl(C.pc.cost)}</b></div><div class="${own>0?'own':''}"><small>${own>0?'Satış fiyatı':'Önerilen fiyat'}</small><b>${tl(pr)}</b></div><div class="${kr<0?'neg':'kar'}"><small>Kâr · %${C.pc.cost>0?nf.format(Math.round(kr/C.pc.cost*100)):'—'}</small><b>${tl(kr)}</b></div><div><small>Süre · filament</small><b>${hm(C.pc.hrs)} · ${fmtG(C.pc.g)}</b></div>`:'';
+  $('qaSum').innerHTML=C?`<button type="button" class="qa-calc" data-qacalc title="Hesaplayıcıda aç: elektrik, aşınma, işçilik, fire ve kâr oranını ayarla"><small>Maliyet · 1 adet</small><b>${tl(C.pc.cost)}</b><span>Hesaplayıcıda aç ›</span></button><div class="${own>0?'own':''}"><small>${own>0?'Satış fiyatı':'Önerilen fiyat'}</small><b>${tl(pr)}</b></div><div class="${kr<0?'neg':'kar'}"><small>Kâr · %${C.pc.cost>0?nf.format(Math.round(kr/C.pc.cost*100)):'—'}</small><b>${tl(kr)}</b></div><div><small>Süre · filament</small><b>${hm(C.pc.hrs)} · ${fmtG(C.pc.g)}</b></div>`:'';
   const same=S_($('qaName').value)&&libFind(S_($('qaName').value));$('qaSave').disabled=!ready||QA.busyM;$('qaMore').hidden=!ready;
   $('qaSave').lastChild.textContent=same&&!same.set?'Kütüphanede güncelle':'Kütüphaneye ekle'}
 async function qaModel(file){if(!file)return;if(file.size>150*1024*1024){toast('Dosya çok büyük (en fazla 150 MB)');return}QA.busyM=true;qaPaint();
@@ -12493,7 +12496,14 @@ $('libQuick').addEventListener('click',openQuick);
   el.addEventListener('drop',e=>{if(e.dataTransfer.files.length)qaFiles(e.dataTransfer.files)})});
 $('qaMF').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)qaFiles([f])});
 $('qaSF').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)qaFiles(fs)});
-$('dQuick').addEventListener('click',e=>{const nb=e.target.closest('[data-qan]');if(nb&&QA){QA.n=Math.max(1,QA.n+(+nb.dataset.qan));qaPaint();return}
+let CQMODEL=null;
+function qaToCalc(){if(!QA||!QA.shot)return;const name=S_($('qaName').value),C=qaCalc(),r=rates(),own=num($('qaOwn').value);
+  const it={name,type:((QA.shot.list[0]&&QA.shot.list[0].x.type)||r.type||'PLA').toUpperCase(),fils:C.fils.map(f=>f.c?{c:f.c,g:f.g,kg:f.kg}:{c:'',want:f.want,g:f.g,kg:f.kg}),h:C.h,m:C.m,el:r.el,wear:r.wear,maint:r.maint,lab:r.lab,fail:r.fail,margin:r.margin,own:own>0?own:0};
+  if(!FTYPES.includes(it.type))it.type=r.type||'PLA';
+  CQMODEL=QA.model?{model:{id:QA.model.ref.id,name:QA.model.ref.name,nt:QA.model.ref.nt,t:QA.model.ref.t},thumb:QA.model.img||''}:{model:null,thumb:(QA.shot.ps.find(p=>p.thumb)||{}).thumb||''};CQMODEL.fromQuick=true;
+  openCalc(null);fillCalc(it);editLib=null;$('cEditBtns').hidden=true;$('dCalcT').textContent=name||'Hesapla';$('dCalcTs').textContent='Hızlı ekleden geldi · kaydedince '+(QA.model?'3D model de ':'')+'kütüphaneye eklenir';
+  const gid=$('qaGrp').value;if(gid&&gid!=='__new')$('cGroup').value=gid;calcNow();setTimeout(()=>{try{$('cName').blur();document.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true}))}catch(e){}},0)}
+$('dQuick').addEventListener('click',e=>{if(e.target.closest('[data-qacalc]')){qaToCalc();return}const nb=e.target.closest('[data-qan]');if(nb&&QA){QA.n=Math.max(1,QA.n+(+nb.dataset.qan));qaPaint();return}
   const cb=e.target.closest('[data-qac]');if(cb&&QA&&QA.shot){const i=+cb.dataset.qac,m=QA.shot.list[i];if(!m)return;openPickAll(`${S_($('qaName').value)||'Ürün'} · ${QA.shot.list.length>1?(i+1)+'. renk':'renk'}`,m.cid||'',m.want||null,r=>{if(!r)return;if(r.c){m.cid=r.c;delete m.want}else if(r.want){m.cid='';m.want=r.want}qaPaint()});return}});
 $('qaName').addEventListener('input',()=>{if(QA)qaPaint()});
 $('qaOwn').addEventListener('input',()=>{if(QA)qaPaint()});
