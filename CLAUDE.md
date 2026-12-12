@@ -26,6 +26,7 @@ Kullanıcıyla **her zaman Türkçe** konuş. Arayüz sade olsun, animasyonlar y
 
 ## Yapay zekâ
 Gemini ücretsiz plan; anahtar her cihazda Ayarlar → Yapay zekâ'ya girilir (localStorage). Müşteri adları gönderilmeden önce “Müşteri N” takma adına çevrilir. Model sırası `AI_MODELS` (shim.js).
+Asistanın internet araması: Google Search grounding ücretsiz anahtarda yok (429). Bunun yerine `url_context` aracıyla Akakçe, Cimri, DuckDuckGo HTML ve Bing arama sayfaları okutuluyor (`webQuery`/`webUrls`/`webPrompt`, kural 22). Supabase edge function kurma yetkisi yok (MCP izin hatası).
 
 ## Güvenlik kuralları
 - Yazıcı cihaz anahtarı, Supabase oturum anahtarları, Gemini anahtarı ve kullanıcının e-postası hiçbir dosyaya/commit'e/çıktıya yazılmaz. Depo herkese açık.

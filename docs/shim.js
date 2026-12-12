@@ -152,15 +152,15 @@ async function gem(contents,{stream,json,signal,onText,A,temp,web,quick,search,m
   if(quick)models=[...models.filter(m=>/lite/.test(m)),...models.filter(m=>!/lite/.test(m))];
   for(const model of models){
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:${stream?'streamGenerateContent?alt=sse':'generateContent'}`;
-    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(search?{tools:[{google_search:{}},{url_context:{}}]}:web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web||search?16384:quick?2048:8192,...(json&&!web?{responseMimeType:'application/json'}:{})}})})}
+    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(search||web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web||search?16384:quick?2048:8192,...(json&&!web?{responseMimeType:'application/json'}:{})}})})}
     catch(e){if(e&&e.name==='AbortError')throw err('cancelled');throw err('upstream_error','İnternet bağlantısı yok gibi görünüyor.')}
     if(!r.ok){const t=await r.text().catch(()=>''),msg=gErr(r.status,t);
       if((r.status===400||r.status===401||r.status===403)&&/API key|API_KEY|PERMISSION_DENIED.*key|unregistered callers/i.test(t))throw err('not_granted','Gemini anahtarı geçersiz: '+msg);
-      if(search&&r.status===400&&/search|grounding|tool/i.test(t)){last=err('no_search',`${model}: ${msg}`);continue}
       if(r.status===429){rate=err('rate_limited',`${model}: ${msg}`);if(MODEL_OK===model){MODEL_OK='';LS('atl-gemini-model',null)}continue}
       last=err(r.status===404?'model_unavailable':'upstream_error',`Gemini ${r.status} (${model}): ${msg}`);if(MODEL_OK===model){MODEL_OK='';LS('atl-gemini-model',null)}continue}
     if(MODEL_OK!==model&&!quick){MODEL_OK=model;LS('atl-gemini-model',model)}
-    const gm=j=>{try{const g=((j.candidates||[])[0]||{}).groundingMetadata;if(g&&meta){if(Array.isArray(g.groundingChunks))meta.sources=g.groundingChunks.map(c=>c.web).filter(Boolean).map(w=>({u:w.uri,t:w.title||''}));if(Array.isArray(g.webSearchQueries))meta.queries=g.webSearchQueries;meta.model=model}}catch(e){}};
+    const gm=j=>{try{const g=((j.candidates||[])[0]||{}).groundingMetadata;if(g&&meta){if(Array.isArray(g.groundingChunks))meta.sources=g.groundingChunks.map(c=>c.web).filter(Boolean).map(w=>({u:w.uri,t:w.title||''}));if(Array.isArray(g.webSearchQueries))meta.queries=g.webSearchQueries;meta.model=model}
+      const u=((j.candidates||[])[0]||{}).urlContextMetadata||((j.candidates||[])[0]||{}).url_context_metadata;const L=u&&(u.urlMetadata||u.url_metadata);if(Array.isArray(L)&&meta)meta.urls=L.map(x=>({u:x.retrievedUrl||x.retrieved_url||'',ok:/SUCCESS/i.test(x.urlRetrievalStatus||x.url_retrieval_status||'')}))}catch(e){}};
     if(meta)meta.model=model;
     if(!stream){const j=await r.json();gm(j);const t=(((j.candidates||[])[0]||{}).content||{}).parts||[];return t.map(p=>p.text||'').join('')}
     const rd=r.body.getReader(),dec=new TextDecoder();let buf='',full='';
@@ -175,8 +175,8 @@ async function gem(contents,{stream,json,signal,onText,A,temp,web,quick,search,m
 function sample(input,opts){opts=opts||{};const A=aliasMap();return(async()=>{const C=await toContents(input,opts.images,A);
   const meta={};let searched=!!opts.search;
   const run=s=>gem(C,{stream:true,signal:opts.signal,onText:opts.onText,A,web:!!opts.web,search:s,meta,quick:opts.modelTier==='quick'&&!s});
-  try{let t;try{t=await run(searched)}catch(e){if(searched&&e&&(e.code==='no_search'||e.code==='model_unavailable')){searched=false;t=await run(false)}else throw e}
-    return{text:unmask(t,A),truncated:false,searched,sources:(meta.sources||[]).map(x=>({...x,t:unmask(x.t,A)})),queries:meta.queries||[]}}
+  try{const t=await run(searched);
+    return{text:unmask(t,A),truncated:false,searched,sources:(meta.sources||[]).map(x=>({...x,t:unmask(x.t,A)})),queries:meta.queries||[],urls:meta.urls||[]}}
   catch(e){if(e&&e.text)e.text=unmask(e.text,A);throw e}})()}
 sample.json=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await toContents(input,opts.images,A);
   const t=unmask(await gem(C,{stream:false,json:true,signal:opts.signal,A}),A);

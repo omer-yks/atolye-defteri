@@ -2109,7 +2109,7 @@ body.du-dragging,body.du-dragging *{cursor:grabbing!important}
 .wb-m{min-width:0;display:grid;gap:1px}.wb-m b{font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wb-m small{display:flex;align-items:center;gap:5px;color:var(--mute);font-size:.76rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.wb-m small img{width:14px;height:14px;border-radius:3px;flex:none}
 .wb-c em{font-style:normal;font-weight:800;font-size:.95rem;white-space:nowrap;font-variant-numeric:tabular-nums}.wb-c:first-child em{color:var(--ok)}
 .wb-go{font-size:.76rem;font-weight:700;color:var(--accent);white-space:nowrap}
-.wb-src{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.74rem;color:var(--mute);margin-top:2px}.wb-src a{color:var(--mute);background:var(--soft);border-radius:99px;padding:1px 8px;text-decoration:none;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wb-src a:hover{color:var(--accent)}
+.wb-src{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.74rem;color:var(--mute);margin-top:2px}.wb-src a{color:var(--mute);background:var(--soft);border-radius:99px;padding:1px 8px;text-decoration:none;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wb-src a:hover{color:var(--accent)}.wb-src a.bad{opacity:.55;text-decoration:line-through}
 .wb-off{color:var(--mute);font-size:.74rem}
 @media (max-width:640px){.wb-c{grid-template-columns:22px minmax(0,1fr) auto}.wb-go{display:none}}
 .ask-att{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.ask-att[hidden]{display:none}
@@ -4341,14 +4341,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.24-1797013028"></script>
+<script src="shim.js?v=3.25-1797072081"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.24',VERDATE='10 Aralık 2026';
+const VERSION='3.25',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.25',['Asistanın internet araması düzeltildi: Google araması ücretsiz Gemini anahtarlarında kapalı olduğu için “kota” hatası veriyordu. Artık asistan Akakçe, Cimri, DuckDuckGo ve Bing arama sayfalarını okuyup fiyatları ve satıcıları buradan topluyor; ücretsiz anahtarla çalışır. Kartların altında hangi sayfaların okunabildiği görünür.']],
   ['3.24',['Hızlı ekle: Maliyet kartına dokununca Hesaplayıcı okunan değerlerle açılır (elektrik, aşınma, işçilik, fire, kâr oranı ayarlanır); orada kaydedince 3D model de ürüne eklenir. Vazgeçersen Hızlı ekle’ye geri dönersin.']],
   ['3.23',['Hızlı ekle: satış fiyatını kendin yazabilirsin (boş bırakırsan önerilen fiyat kullanılır; kâr anında görünür). Grup listesinde “＋ Yeni grup oluştur” ile ürünü eklerken yeni bir grup açılır.']],
   ['3.22',['Asistan internette araştırabilir: “Filamix filamentlerini satan siteleri bul, en uygun 5’ini göster” gibi isteklerde Google’da arar; sonuçlar fiyat, site ve “Siteye git ↗” düğmesiyle kart olarak, kaynaklar altta gelir.','Yazı kutusunun yanındaki 🌐 düğmesi bir sonraki mesajı mutlaka internette arattırır; “araştır”, “internette”, “Google’da”, “en uygun / en ucuz” gibi sözcüklerde kendiliğinden açılır. ⚙ Ayarlar’dan kapatılabilir.']],
@@ -8111,7 +8112,7 @@ KURALLAR
 19. EKRAN GÖRÜNTÜSÜ eklendiyse dikkatle oku. Dilimleyici özeti (Bambu Studio / Orca: süre, gram, renkler) ya da Bambu Handy baskı ekranı → baski eylemi: sure_dk = toplam süre, gram = toplam gram, renkler = her filamentin rengi ve gramı (renk adını Türkçe yaz, DEPODAKİ RENKLER'de benzeri varsa oradaki adı kullan). Baskı sürüyor ekranında (ilerleme %, kalan süre) durum "basiliyor" ve kalan_dk = kalan dakika. Kullanıcı başka bir şey demediyse dilimleyici özetini de "basiliyor" (yeni başlattığı baskı) say; "bitti" derse bitti. Ürünü görüntüdeki model / plaka adından KÜTÜPHANE'de bul; emin değilsen görüntüdeki adı yaz. Görüntü Bambu "yazdırma geçmişi" ızgarasıysa (çok sayıda baskı kartı) baski üretme; {"tur":"ac","ekran":"bambu_gecmis"} ekle. Görüntüde ne olduğunu yanıtında tek cümleyle söyle.
 20. ANA SAYFA: "Şu siparişleri bir hafta ana sayfada / bugün yapılacaklarda göster", "Raci'yi 3 gün öne çıkar" → bugun_goster (siparisler: köşeli parantezli kodlar ya da musteri: ad listesi; gun: kaç gün, "bir hafta" = 7, "bugün" = 1; belirli bir güne kadarsa bitis). Siparişe bağlı olmayan ama ana sayfada görünmesi istenen şey → bugun_goster ve metin. "Ana sayfadan kaldır" → bugun_kaldir. ANA SAYFADA SABİTLENENLER listesine bak.
 21. HAFIZA: Kullanıcı bir tercihini, alışkanlığını, kuralını ya da kalıcı bir bilgiyi söylerse (ör. "Raci hep mat siyah ister", "kargoyu hep Yurtiçi ile yolluyorum", "bundan sonra cevapları maddeli yaz") ya da seni düzeltirse hatirla eylemi ekle; bilgi kısa ve tek cümle olsun. "Unut" derse unut. HAFIZA ve ÖĞRENDİĞİM EŞLEŞMELER'e her zaman uy.
-22. İNTERNET: Kullanıcının mesajının sonunda [WEB ARAMASI AÇIK] varsa Google araması yapabilirsin; güncel fiyat, satıcı, ürün ve haber bilgisini aramadan söyleme. Ürün / fiyat / site karşılaştırması istendiğinde bulduklarını JSON'daki "sonuclar" listesine koy: {"ad":"ürün adı","site":"satıcı","fiyat":"1.249 TL","url":"https://…","not":"kargo, stok, KDV, gram gibi kısa not"}; istenen sayı kadar (belirtilmediyse en fazla 6), en uygunu önce. url yalnızca arama sonuçlarında gördüğün gerçek sayfa adresi olsun, uydurma; emin değilsen url'yi boş bırak. Yanıt metninde 1-2 cümlelik özet yaz, listeyi tekrar etme; fiyatların değişebileceğini kısaca belirt. [WEB ARAMASI AÇIK] yoksa güncel fiyat uydurma; "🌐 düğmesine basarak ya da “internette araştır” diyerek arattırabilirsin" de.
+22. İNTERNET: Kullanıcının mesajının sonunda [WEB ARAMASI AÇIK] ve arama sayfası bağlantıları varsa o sayfaları URL bağlamı aracıyla oku (Akakçe ve Cimri fiyat karşılaştırma siteleri, DuckDuckGo ve Bing arama sonuçları); güncel fiyat, satıcı ve ürün bilgisini YALNIZCA bu sayfalardan al. Ürün / fiyat / site karşılaştırması istendiğinde bulduklarını JSON'daki "sonuclar" listesine koy: {"ad":"ürün adı","site":"satıcı","fiyat":"1.249 TL","url":"https://…","not":"kargo, stok, gram, satıcı sayısı gibi kısa not"}; istenen sayı kadar (belirtilmediyse en fazla 6), en uygunu önce. url yalnızca okuduğun sayfada geçen gerçek ürün ya da satıcı adresi olsun; yoksa o sonucu bulduğun arama sayfasının adresini yaz; asla uydurma. Sayfalar okunamadıysa ya da sonuç yoksa bunu açıkça söyle, tahmin yürütme. Yanıt metninde 1-2 cümlelik özet yaz, listeyi tekrar etme; fiyatların değişebileceğini kısaca belirt. [WEB ARAMASI AÇIK] yoksa güncel fiyat uydurma; "🌐 düğmesine basarak ya da “internette araştır” diyerek arattırabilirsin" de.
 
 ÇIKTI BİÇİMİ
 Önce kullanıcıya yanıtını yaz. Sonra yeni bir satıra tam olarak ###EYLEMLER### yaz ve ardından YALNIZCA bir JSON nesnesi yaz (eylem ya da grafik yoksa boş liste):
@@ -8149,7 +8150,7 @@ Eylemler:
 Alanlar: sure_dk = toplam süre (dakika); gram = toplam gram; saat = baskının başladığı saat (HH:MM); renk = DEPODAKİ RENKLER'deki renk adı; fiyat = siparişin TOPLAM fiyatı; kapora = peşin alınan para.`;
 function askTurns(text){
   const hist=ASK.msgs.slice(0,-1).slice(-12).map(m=>({role:m.r==='u'?'user':'assistant',content:m.r==='u'?m.t+(m.img&&m.img.length?` [${m.img.length} ekran görüntüsü ekledi]`:''):(m.t||'…')+((m.acts||[]).length?`\n[Önerdiğim eylemler: ${m.acts.map(a=>`${AKT[a.tur].ad}${a.sum?' — '+a.sum:''} (${a.st==='tamam'?'onaylandı':a.st==='vazgec'?'vazgeçildi':'onay bekliyor'})`).join('; ')}]`:'')})).filter(x=>S_(x.content));
-  return[{role:'user',content:ASK_RULES+(acfg().fast?'\n\nKISA YANIT MODU: Cevabı en fazla 2-3 kısa cümleyle ver; uzun açıklama, tablo ve tekrar yok. Eylem gerekiyorsa yine eylem bloğunu ekle.':'')+'\n\nVERİLER\n'+askContext()},...hist,{role:'user',content:text+(ASK.sendImgs&&ASK.sendImgs.length?`\n[Bu mesaja ${ASK.sendImgs.length} ekran görüntüsü ekledim.]`:'')+(ASK.sendWeb?'\n[WEB ARAMASI AÇIK]':'')}];
+  return[{role:'user',content:ASK_RULES+(acfg().fast?'\n\nKISA YANIT MODU: Cevabı en fazla 2-3 kısa cümleyle ver; uzun açıklama, tablo ve tekrar yok. Eylem gerekiyorsa yine eylem bloğunu ekle.':'')+'\n\nVERİLER\n'+askContext()},...hist,{role:'user',content:text+(ASK.sendImgs&&ASK.sendImgs.length?`\n[Bu mesaja ${ASK.sendImgs.length} ekran görüntüsü ekledim.]`:'')+(ASK.sendWeb?webPrompt(text):'')}];
 }
 const ASK_MARK='###EYLEMLER###';
 function askVisible(t){const i=t.indexOf(ASK_MARK);let s=i>=0?t.slice(0,i):t;s=s.replace(/#{1,3}[A-ZÇĞİÖŞÜ]*$/,'');return s.trim()}
@@ -8259,7 +8260,7 @@ async function askSend(text){
   const urls=(text.match(/https?:\/\/[^\s<>"')]+/gi)||[]).slice(0,4);
   if(!webQ&&urls.length&&(/fiyat|filament|kontrol|karşılaştır|güncel|liste/i.test(text)||urls.length===text.split(/\s+/).length)){await priceCheck(text,urls,sample);return}
   if(att.length){const lim=sample.limits?await sample.limits().catch(()=>null):null;if(!lim||!lim.images){ASK.msgs.push({r:'a',t:'Bu görünümde resim gönderilemiyor. Baskılar sayfasındaki “Baskı ekle”ye görüntüyü bırakabilirsin.',acts:[],err:true});askSave();askRender(true);return}ASK.lastImgs=att}
-  ASK.busy=true;ASK.live=att.length?'Ekran görüntüsüne bakıyorum…':webQ?'🌐 Google’da araştırıyorum…':'';const ctl=new AbortController();ASK.ctl=ctl;askRender(true);paintComposer();
+  ASK.busy=true;ASK.live=att.length?'Ekran görüntüsüne bakıyorum…':webQ?'🌐 Akakçe, Cimri ve arama sonuçlarına bakıyorum…':'';const ctl=new AbortController();ASK.ctl=ctl;askRender(true);paintComposer();
   try{
     ASK.sendImgs=att;ASK.sendWeb=webQ;let turns;try{turns=askTurns(text)}finally{ASK.sendImgs=null;ASK.sendWeb=false}
     const r=await sample(turns,{cache:false,signal:ctl.signal,modelTier:acfg().fast&&!att.length?'quick':'default',web:urls.length>0,search:webQ,...(att.length?{images:att}:{}),onText:({text})=>{ASK.live=askVisible(text);paintLive()}});
@@ -8268,7 +8269,7 @@ async function askSend(text){
     const autoN=askAuto(acts,att.length>0);
     let charts=(p.charts||[]).map(normChart).filter(Boolean).slice(0,3);
     if(!charts.length)charts=autoCharts(text);
-    ASK.msgs.push({r:'a',t:p.reply||(acts.length?'Şunları onayına sundum:':charts.length?'İşte grafik:':'Anlayamadım, biraz daha açar mısın?'),acts,charts,err:false,...(p.res&&p.res.length?{res:p.res}:{}),...(r.searched?{web:{src:(r.sources||[]).slice(0,8),q:(r.queries||[]).slice(0,3)}}:{}),...(webQ&&!r.searched?{webOff:1}:{}),...(sugT?{sug:sugT}:{}),...(autoN?{auto:autoN}:{})});
+    ASK.msgs.push({r:'a',t:p.reply||(acts.length?'Şunları onayına sundum:':charts.length?'İşte grafik:':'Anlayamadım, biraz daha açar mısın?'),acts,charts,err:false,...(p.res&&p.res.length?{res:p.res}:{}),...(webQ?{web:{src:(r.sources||[]).slice(0,8),q:[ASK.webQ||''],urls:(r.urls||[]).slice(0,6)}}:{}),...(sugT?{sug:sugT}:{}),...(autoN?{auto:autoN}:{})});
     if(autoN)setTimeout(()=>toast(`✓ ${autoN} kısa yol onay beklemeden uygulandı · kartından geri alabilirsin`),400);
     if(p.bad)ASK.msgs.push({r:'a',t:'Eylem listesini okuyamadım; aynı isteği bir kez daha yazar mısın?',acts:[],err:true});
   }catch(e){
@@ -8590,12 +8591,17 @@ function askBrief(user){askLoad();if(user)ASK.msgs.push({r:'u',t:'Günün özeti
 /* ---- İnternette araştırma (Gemini + Google araması) ---- */
 function askWantsWeb(t){const a=asc(t);if(/^(gunun |gunluk )?ozet/.test(a))return false;
   return /(arastir|internette|internetten|google|webde|web de|online|siteleri|sitelerde|hangi site|nereden al|nerede sat|en uygun|en ucuz|piyasa|guncel fiyat|kac para|haber|incele(r misin)?\b.*(urun|filament|yazici))/.test(a)}
+const WEB_STOP=/^(ara|arat|bak|bakar|bana|benim|icin|için|bir|bu|su|şu|ve|ile|de|da|mi|mı|mu|mü|lutfen|lütfen|arastir|araştır|arastirip|araştırıp|arastirir|araştırır|misin|mısın|internetten|internette|google|googleda|google'da|webde|online|bul|bulup|bulur|goster|göster|sun|siteye|siteleri|sitelerde|sitede|site|hangi|hangilerinde|kac|kaç|tl|lira|oldugunu|olduğunu|en|uygun|ucuz|tane|tanesini|adet|getir|listele|karsilastir|karşılaştır|nereden|nerede|alabilirim|satan|satıyor|satiyor|fiyatlarını|fiyatlarini|fiyatları|fiyatlari|fiyati|fiyatı|fiyat|önüme|onume|çıkar|cikar|ver|yap|mısın|misin|\d+)$/i;
+function webQuery(t){const w=S_(t).replace(/[“”"'’?!.,:;()]/g,' ').split(/\s+/).filter(x=>x&&!WEB_STOP.test(x)).map(x=>/^filament/i.test(x)?'filament':x).filter((x,i,a)=>a.indexOf(x)===i);const priceQ=/fiyat|kaç tl|kac tl|ucuz|uygun|para|satan|site/i.test(t);return (w.join(' ').trim()||S_(t)).slice(0,90)+(priceQ&&!/fiyat/i.test(w.join(' '))?' fiyat':'')}
+function webUrls(q){const e=encodeURIComponent(q),e2=encodeURIComponent(q.replace(/\s*fiyat$/i,''));return [`https://www.akakce.com/arama/?q=${e2}`,`https://www.cimri.com/arama?q=${e2}`,`https://html.duckduckgo.com/html/?q=${e}&kl=tr-tr`,`https://www.bing.com/search?q=${e}&cc=TR&setlang=tr`]}
+function webPrompt(t){const q=webQuery(t);ASK.webQ=q;return `\n[WEB ARAMASI AÇIK] Arama: “${q}”. Şu sayfaları oku:\n${webUrls(q).join('\n')}`}
 function askWebPaint(){const b=$('askWeb');if(!b)return;b.setAttribute('aria-pressed',String(!!ASK.webNext));b.classList.toggle('on',!!ASK.webNext)}
 const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 function webResHTML(m){return `<div class="wb-res">${m.res.map((x,i)=>{const d=x.url?dom(x.url):'',href=x.url||('https://www.google.com/search?q='+encodeURIComponent([x.ad,x.site].filter(Boolean).join(' ')));
   return `<a class="wb-c" href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="--i:${i}"><span class="wb-n">${i+1}</span><span class="wb-m"><b>${esc(x.ad||x.site)}</b><small>${d?`<img src="https://www.google.com/s2/favicons?domain=${esc(d)}&sz=32" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(x.site||d)}${x.not?` · ${esc(x.not)}`:''}</small></span>${x.fiyat?`<em>${esc(x.fiyat)}</em>`:''}<span class="wb-go">${x.url?'Siteye git ↗':'Google’da ara ↗'}</span></a>`}).join('')}</div>`}
-function webSrcHTML(m){const S2=(m.web.src||[]).filter(x=>x&&x.u);const q=(m.web.q||[])[0];if(!S2.length&&!q)return '';
-  return `<div class="wb-src"><span>🌐 ${q?`“${esc(q)}” arandı`:'İnternette arandı'}${S2.length?' · kaynaklar:':''}</span>${S2.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t||dom(x.u)||'kaynak')}</a>`).join('')}</div>`}
+function webSrcHTML(m){const S2=(m.web.src||[]).filter(x=>x&&x.u),U=(m.web.urls||[]).filter(x=>x&&x.u);const q=(m.web.q||[])[0];if(!S2.length&&!q&&!U.length)return '';
+  const okN=U.filter(x=>x.ok).length;
+  return `<div class="wb-src"><span>🌐 ${q?`“${esc(q)}” arandı`:'İnternette arandı'}${U.length?` · ${okN}/${U.length} sayfa okundu:`:S2.length?' · kaynaklar:':''}</span>${U.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" class="${x.ok?'':'bad'}" title="${x.ok?'okundu':'okunamadı'}">${x.ok?'✓':'✗'} ${esc(dom(x.u)||'sayfa')}</a>`).join('')}${S2.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t||dom(x.u)||'kaynak')}</a>`).join('')}</div>`}
 /* ---- Ekran görüntüsü ekleme ---- */
 function paintAtt(){const el=$('askAtt');if(!el)return;const L=ASK.att||[];el.hidden=!L.length;
   L.forEach(f=>{if(!f._u)try{f._u=URL.createObjectURL(f)}catch(e){}});
