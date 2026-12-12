@@ -1896,6 +1896,8 @@ table:has(.exb){min-width:560px}
 .du-col{--cc:#999;--cb:#eee;--ct:#555;background:var(--cb);transition:background .3s}
 .du-col.du-r{--cc:#E5484D;--cb:#FDEDED;--ct:#B42318}.du-col.du-o{--cc:#EE8A1F;--cb:#FEF3E2;--ct:#A65A00}.du-col.du-b{--cc:#2F7BEA;--cb:#E9F1FE;--ct:#1D5BB8}.du-col.du-g{--cc:#2FAE66;--cb:#E6F6EC;--ct:#1B7A44}
 :root[data-theme="dark"] .du-col.du-r{--cb:#3a2226;--ct:#ffa3a6}:root[data-theme="dark"] .du-col.du-o{--cb:#3b2e1a;--ct:#f5c27a}:root[data-theme="dark"] .du-col.du-b{--cb:#1f2c44;--ct:#9cc0ff}:root[data-theme="dark"] .du-col.du-g{--cb:#1d3527;--ct:#86e0a8}
+.du-col.obc-wait{--cc:#EE8A1F;--cb:#FEF3E2;--ct:#A65A00}.du-col.obc-prog{--cc:#6E56CF;--cb:#F1EEFC;--ct:#4B3A9E}.du-col.obc-ready{--cc:#2FAE66;--cb:#E6F6EC;--ct:#1B7A44}.du-col.obc-done{--cc:#7D8796;--cb:#EEF0F3;--ct:#4F5866}
+:root[data-theme="dark"] .du-col.obc-wait{--cb:#3b2e1a;--ct:#f5c27a}:root[data-theme="dark"] .du-col.obc-prog{--cb:#2a2442;--ct:#c4b8ff}:root[data-theme="dark"] .du-col.obc-ready{--cb:#1d3527;--ct:#86e0a8}:root[data-theme="dark"] .du-col.obc-done{--cb:#262b33;--ct:#b4bcc8}
 .du-col .ob-colh i{background:var(--cc)}.du-col .ob-colh b{color:var(--ct)}.du-col .ob-colh span{color:var(--ct);opacity:.8}
 .du-col .du-ct{color:var(--ct)}
 .du-col .ob-kempty{border-color:color-mix(in srgb,var(--cc) 35%,transparent);color:var(--ct)}
@@ -4344,14 +4346,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.26-1797072803"></script>
+<script src="shim.js?v=3.27-1797073060"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.26',VERDATE='10 Aralık 2026';
+const VERSION='3.27',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.27',['Siparişler → Pano sütunları Alacaklar gibi renkli: Baskı bekliyor turuncu, Üretimde mor, Teslime hazır yeşil, Teslim edildi gri. Kartların kenarı ve gölgesi de sütunun renginde; koyu temada da uyumlu.']],
   ['3.26',['Siparişler → Pano: kartı tutup başka sütuna sürükle ya da köşedeki ⇄ ile taşı. Teslime hazır’a taşıyınca kalan üretim tamamlanmış sayılır (Baskılar’a eklenir, filament düşer); Üretimde’ye taşırken kaç adet üretildiğini yazarsın; Baskı bekliyor’a taşımak üretim kayıtlarını siler; Teslim edildi’ye taşımak teslim eder, geri taşımak teslimi geri alır. Her taşıma onay ister ve geri alınabilir.']],
   ['3.25',['Asistanın internet araması düzeltildi: Google araması ücretsiz Gemini anahtarlarında kapalı olduğu için “kota” hatası veriyordu. Artık asistan Akakçe, Cimri, DuckDuckGo ve Bing arama sayfalarını okuyup fiyatları ve satıcıları buradan topluyor; ücretsiz anahtarla çalışır. Kartların altında hangi sayfaların okunabildiği görünür.']],
   ['3.24',['Hızlı ekle: Maliyet kartına dokununca Hesaplayıcı okunan değerlerle açılır (elektrik, aşınma, işçilik, fire, kâr oranı ayarlanır); orada kaydedince 3D model de ürüne eklenir. Vazgeçersen Hızlı ekle’ye geri dönersin.']],
@@ -9861,8 +9864,8 @@ function obKb(t,data,done){
   const card=d=>`<div class="ob-kc du-kc obk" data-oid="${d.o.id}" tabindex="0" role="button" style="--c:${d.col}"><div class="ob-kt"><b>${esc(d.name)}</b>${d.price?`<b>${tl(d.price)}</b>`:''}</div><small>${esc(Array.isArray(d.o.lines)&&d.o.lines.length>1?`${d.o.lines.length} ürün`:`${d.o.item||'Ürün'}${+d.o.qty>1?` ×${nf.format(d.o.qty)}`:''}`)}${d.q.rest>0&&d.q.hrs?` · ${hm(d.q.hrs)} baskı`:''}</small><span class="ob-kb"><i style="width:${d.ready?100:Math.max(d.pct,1)}%"></i></span><div class="ob-kf">${d.o.due?`<span class="chip ${d.n<0||d.n<=3?'late':d.n<=14?'today':''}">${d.n<0?obDd(d.n):d.n===0?'bugün':`${d.n} gün`}</span>`:'<span class="chip">tarihsiz</span>'}${d.owe>0.5?`<span class="chip today">${tl(d.owe)} alınacak</span>`:d.price?'<span class="chip ok">ödendi</span>':''}${d.ready?`<button type="button" class="btn primary ob-dl" data-obdel="${d.o.id}">✓ Teslim edildi</button>`:''}${mv(d.o.id)}</div></div>`;
   const cols=[['Baskı bekliyor','#9AA2B0',data.filter(d=>!d.started&&!d.ready),'wait'],['Üretimde','var(--accent)',data.filter(d=>d.started&&!d.ready),'prog'],['Teslime hazır','#2FAE66',data.filter(d=>d.ready),'ready']];
   const dn=done.filter(o=>o.doneAt&&diffDays(t,o.doneAt)<=21).sort((a,b)=>a.doneAt<b.doneAt?1:-1).slice(0,6);
-  return `<div class="ob-kbw">${cols.map(([h,c,L,st])=>`<div class="ob-col du-col obk-col" data-obst="${st}" style="--cc:${c}"><div class="ob-colh"><i style="background:${c}"></i><b>${h}</b><span>${L.length}</span></div>${L.length?L.map(card).join(''):'<div class="ob-kempty">Boş</div>'}</div>`).join('')}
-    <div class="ob-col dn du-col obk-col" data-obst="done" style="--cc:#8A93A3"><div class="ob-colh"><i style="background:#C2C8D2"></i><b>Teslim edildi</b><span>${dn.length}</span></div>${dn.length?dn.map(o=>`<div class="ob-kc dn du-kc obk" data-oid="${o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(o.cust||'Müşterisiz')}</b></div><small>${esc(o.item||'')}</small><div class="ob-kf"><span class="chip ok">✓ ${fmtDay(o.doneAt)}</span>${!isFree(o.cust)&&(+o.price||0)-paidOf(o)>0.5?`<span class="chip today">${tl((+o.price||0)-paidOf(o))} alınacak</span>`:''}${mv(o.id)}</div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`;
+  return `<div class="ob-kbw">${cols.map(([h,c,L,st])=>`<div class="ob-col du-col obk-col obc-${st}" data-obst="${st}"><div class="ob-colh"><i></i><b>${h}</b><span>${L.length}</span></div>${L.length?L.map(card).join(''):'<div class="ob-kempty">Boş</div>'}</div>`).join('')}
+    <div class="ob-col dn du-col obk-col obc-done" data-obst="done"><div class="ob-colh"><i></i><b>Teslim edildi</b><span>${dn.length}</span></div>${dn.length?dn.map(o=>`<div class="ob-kc dn du-kc obk" data-oid="${o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(o.cust||'Müşterisiz')}</b></div><small>${esc(o.item||'')}</small><div class="ob-kf"><span class="chip ok">✓ ${fmtDay(o.doneAt)}</span>${!isFree(o.cust)&&(+o.price||0)-paidOf(o)>0.5?`<span class="chip today">${tl((+o.price||0)-paidOf(o))} alınacak</span>`:''}${mv(o.id)}</div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`;
 }
 function obSide(t,sugg){
   const man=todoOpen(),N=OBMORE?sugg.length:Math.min(3,sugg.length);
@@ -10017,7 +10020,7 @@ function dueKb(A,B){
   return `<div class="ob-kbw">${col('Hiç ödenmedi','r',none,x=>card(x,false),'Yok')}${col('Kısmi ödendi','o',part,x=>card(x,false),'Yok')}${col('Teslimde alınacak','b',B,x=>card(x,true),'Yok')}
     <div class="ob-col du-col du-g"><div class="ob-colh"><i></i><b>Tahsil edildi</b><span>${paid.length}</span></div>${paid.length?paid.map(x=>`<div class="ob-kc du-kc" data-dueo="${x.o.id}" tabindex="0" role="button"><div class="ob-kt"><b>${esc(x.o.cust||'Müşterisiz')}</b><b>${tl(+x.o.price||0)}</b></div><small>${esc(ordTitle(x.o))}</small><div class="ob-kf"><span class="chip du-ch">✓ ödendi · ${fmtDay(x.last)}</span><button type="button" class="due-b du-mvb" data-dumenu="${x.o.id}" title="Başka sütuna taşı" aria-label="Başka sütuna taşı">⇄</button></div></div>`).join(''):'<div class="ob-kempty">Son 3 haftada yok</div>'}</div></div>`}
 /* Sipariş panosu: kartı sürükleyip başka sütuna bırak → üretim / teslim kayıtları ona göre değişir */
-const OBNM={wait:'Baskı bekliyor',prog:'Üretimde',ready:'Teslime hazır',done:'Teslim edildi'},OBCC={wait:'#9AA2B0',prog:'var(--accent)',ready:'#2FAE66',done:'#8A93A3'};
+const OBNM={wait:'Baskı bekliyor',prog:'Üretimde',ready:'Teslime hazır',done:'Teslim edildi'},OBCC={wait:'#EE8A1F',prog:'#6E56CF',ready:'#2FAE66',done:'#7D8796'};
 function obStateOf(o){if(o.status==='done')return 'done';const pg=prodProgress(o);return pg.target>0&&pg.done>=pg.target?'ready':pg.done>0?'prog':'wait'}
 function obPartRows(o){const log=(o.prod&&o.prod.log)||[];return prodPartsOf(o).map(p=>({p,done:Math.min(p.target,log.filter(l=>l.ok&&l.part===p.pid).reduce((a,l)=>a+l.n,0))}))}
 let OBDRAG=null,OBNOCLICK=0;
@@ -10049,7 +10052,7 @@ function obAsk(id,to){const o=S.orders.find(x=>x.id===id);if(!o)return;const fro
   if(to==='prog'){L.push('Her parçadan şu ana kadar kaç adet üretildiğini yaz:');body=`<div class="obmv-q">${rows.map((r,i)=>{const def=r.done===0?Math.max(1,Math.floor(r.p.target/2)):r.done>=r.p.target?Math.max(0,r.p.target-1):r.done;return `<label><span>${esc(r.p.name)}</span><span class="cf-gi"><input data-obq="${esc(r.p.pid)}" inputmode="numeric" data-nodirty value="${i===0||r.done>0?def:0}"><em>/ ${nf.format(r.p.target)}</em></span></label>`}).join('')}</div>`}
   if(to==='wait'){const log=((o.prod&&o.prod.log)||[]).filter(l=>l.ok),n=log.reduce((a,l)=>a+l.n,0);L.push(n?`<b>${log.length}</b> üretim kaydı (${nf.format(n)} adet) ve bunlara bağlı Baskılar kayıtları silinir; düşülen filament depoya geri sayılır.`:'Üretim kaydı yok.')}
   let dl=$('dObMv');if(!dl){dl=document.createElement('dialog');dl.id='dObMv';dl.className='dumv';document.body.appendChild(dl);dl.addEventListener('click',ev=>{if(ev.target===dl)dl.close()})}
-  const fl=k=>`<span class="dumv-f" style="--cb:color-mix(in srgb,${OBCC[k]} 14%,var(--surface));--ct:${OBCC[k]==='#9AA2B0'||OBCC[k]==='#8A93A3'?'var(--ink)':OBCC[k]}">${OBNM[k]}</span>`;
+  const fl=k=>`<span class="dumv-f" style="--cb:color-mix(in srgb,${OBCC[k]} 14%,var(--surface));--ct:${OBCC[k]==='#7D8796'?'var(--ink)':OBCC[k]}">${OBNM[k]}</span>`;
   dl.innerHTML=`<form method="dialog" class="dumv-b"><div class="dumv-h">${fl(from)}<span aria-hidden="true">→</span>${fl(to)}</div>
     <b class="dumv-n">${esc(o.cust||'Müşterisiz')}</b><small class="dumv-s">${esc(ordTitle(o))}${+o.price?` · ${tl(+o.price)}`:''}</small>
     ${L.map(x=>`<p>${x}</p>`).join('')}${body}${chk.map(([k,t,v])=>`<label class="dumv-c"><input type="checkbox" data-obk2="${k}"${v?' checked':''}> ${t}</label>`).join('')}
