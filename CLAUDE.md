@@ -24,6 +24,11 @@ Kullanıcıyla **her zaman Türkçe** konuş. Arayüz sade olsun, animasyonlar y
 - Hesap bağlantısı: for3D'deki müşteri adı bir hesabın adıyla eşleşirse (ACCKEY, ör. “TRİ CORE”) o hesap sayılır. TRİ CORE'da `mine('expenses')` for3D'nin o müşteriye yaptığı işleri sanal masraf (`virt:'for3d'`, id `f3o_`/`f3s_`) olarak, Baskılar listesi bağlı for3D baskılarını da gösterir (yazılmaz, salt okunur). TRİ CORE satışları (tarih ≥ XFER_FROM 2026-12-11) `xferPaySync` ile for3D siparişlerine `pays:{src:'tricore',sid}` olarak işlenir.
 - Claude artifact'taki eski defterin verisi 14 Kasım 2026'da buraya taşındı (309 kayıt, birebir doğrulandı). Artık yalnızca bu uygulama kullanılıyor.
 
+## Kütüphane modelleri ve boyama
+- Ürün kaydı: `model:{id,name,nt,t,rot?,parts?:[{n,t0,t1}]}` (çok parçalı = birden fazla STL birleşik; `parts` üçgen aralıkları), `vis:{id}` ürünün kendi boyası (blob: `{img,paint}`), `custs:[müşteri anahtarı]` müşteriden Hızlı ekle ile eklenenler (müşteri kartında “Hızlı eklenenler”).
+- Boya verisi `paint:{v:2,model,n,d,n0,pf,pal,rot}`: `d` bölünmüş ağın, `pf` orijinal üçgenlerin rengi (cihazdan bağımsız açılır). Fotoğraftan boyama `apPaint` (bölgeler → numaralı çizim + fotoğraf → Gemini).
+- `openPaint('lib:'+id,'',id)` kütüphane ürününü firmasız boyar.
+
 ## Yapay zekâ
 Gemini ücretsiz plan; anahtar her cihazda Ayarlar → Yapay zekâ'ya girilir (localStorage). Müşteri adları gönderilmeden önce “Müşteri N” takma adına çevrilir. Model sırası `AI_MODELS` (shim.js).
 Asistanın internet araması: Google Search grounding ücretsiz anahtarda yok (429). Bunun yerine `url_context` aracıyla Akakçe, Cimri, DuckDuckGo HTML ve Bing arama sayfaları okutuluyor (`webQuery`/`webUrls`/`webPrompt`, kural 22). Supabase edge function kurma yetkisi yok (MCP izin hatası).

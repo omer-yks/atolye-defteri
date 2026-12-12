@@ -2723,8 +2723,20 @@ td.c-who .exlk{display:flex;width:max-content}
 .cdp-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}.cdp-v.on .cdp-dot{background:#9FE3B4}
 .cdp-vn{display:inline-flex;gap:6px}.cdp-vn input{width:120px;border:1px solid var(--accent);background:var(--surface);border-radius:10px;padding:6px 10px;font:inherit;font-size:.83rem;color:var(--ink);outline:none}
 .cdp-rs{display:grid;gap:6px}
-#dQuick{width:min(680px,calc(100vw - 24px))}#dQuick .dlg-b>*{grid-column:1/-1}
-.qa-slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dQuick{width:min(760px,calc(100vw - 24px))}#dQuick .dlg-b>*{grid-column:1/-1}
+.qa-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.qa-slot.opt:not(.done){border-style:dashed;background:transparent}.qa-slot .qa-img{width:100%;max-width:170px}
+.pn-spin.pn-spin-s,.pn-spin-s{width:13px;height:13px;border-width:2px;display:inline-block;vertical-align:-2px;margin:0}
+.qa-parts{display:grid;gap:8px;margin-top:-2px;animation:fadeUp .3s both}.qa-pl{display:flex;flex-wrap:wrap;gap:6px}
+.qa-pc{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 4px 4px 5px;font-size:.8rem;font-weight:600}.qa-pc>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.qa-pc i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:.72rem;color:var(--mute)}
+.qa-pc button{width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:1rem;line-height:1;transition:background .2s,color .2s}.qa-pc button:hover{background:var(--late-bg);color:var(--late)}
+.qa-pc.add{cursor:pointer;color:var(--accent);padding:4px 12px;border-style:dashed}.qa-pc.add:hover{background:var(--accent-soft)}
+.qa-pt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.qa-pt .sp{flex:1}.qa-lay{display:inline-flex;background:var(--soft);border-radius:99px;padding:3px}.qa-lay button{border:0;background:transparent;font:inherit;font-size:.8rem;font-weight:650;color:var(--mute);padding:5px 12px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}.qa-lay button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(20,30,50,.12)}
+.qa-ph{color:var(--mute);font-size:.76rem;line-height:1.45}
+.cdp-add.q{color:var(--accent)}.cdp-row.solo{grid-auto-columns:minmax(170px,230px)}.cdp-es{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cdp-sa{display:flex;align-items:center;gap:4px;margin:2px -6px -4px}.cdp-sa .cdp-act{padding:5px 6px;font-size:.8rem}.cdp-sa .cdp-act+.cdp-act{margin-left:auto;color:var(--mute)}
+.lib-im{position:relative;display:grid;place-items:center;height:128px;margin:-4px -4px 6px;border-radius:12px;background:var(--soft);overflow:hidden}.lib-im img{max-width:100%;max-height:118px;object-fit:contain}.lib-im .fm-art{width:104px;display:block}.lib-im .fm-art svg{width:100%;height:auto;display:block}.lib-im .cdp-3d{position:absolute;top:8px;right:8px}
+.pn-hb.pn-ai span{transition:transform .3s}.pn-hb.pn-ai.busy{pointer-events:none;opacity:.7}.pn-hb.pn-ai.busy span{animation:spin 1.1s linear infinite;display:inline-block}
 .qa-slot{display:grid;place-items:center;text-align:center;min-height:190px;border:1.5px dashed var(--line-2);border-radius:18px;background:var(--soft);cursor:pointer;padding:14px;transition:border-color .2s,background .2s,transform .15s}
 .qa-slot:hover,.qa-slot.over{border-color:var(--accent);background:var(--accent-soft)}.qa-slot.over{transform:scale(1.01)}
 .qa-slot.done{border-style:solid;border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:var(--surface)}
@@ -2736,7 +2748,7 @@ td.c-who .exlk{display:flex;width:max-content}
 .qa-cols{display:grid;gap:6px}.qa-hint{margin:0;color:var(--mute);font-size:.86rem}
 .qa-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.qa-sum>div{background:var(--soft);border-radius:12px;padding:9px 12px;display:grid;gap:2px}.qa-sum small{color:var(--mute);font-size:.72rem}.qa-sum b{font-size:1rem;font-variant-numeric:tabular-nums}
 .qa-sum>div:first-child{background:var(--accent-soft)}.qa-sum>div:first-child b{color:var(--accent)}.qa-sum .kar b{color:var(--ok)}.qa-calc{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:grid;gap:2px;background:var(--accent-soft);border-radius:12px;padding:9px 12px;transition:box-shadow .2s,transform .15s}.qa-calc:hover{box-shadow:inset 0 0 0 1.5px var(--accent);transform:translateY(-1px)}.qa-calc span{font-size:.72rem;font-weight:700;color:var(--accent)}.qa-calc b{color:var(--accent)}.qa-sum .neg b{color:var(--late)}.qa-sum .own{box-shadow:inset 0 0 0 1.5px var(--accent)}
-@media (max-width:640px){.qa-slots{grid-template-columns:1fr}.qa-slot{min-height:140px}.qa-row{grid-template-columns:1fr 1fr}.qa-row .f:first-child,.qa-row .f:nth-child(2){grid-column:1/-1}.qa-sum{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.qa-slots{grid-template-columns:1fr}.qa-slot .qa-img{max-width:150px}.qa-slot{min-height:140px}.qa-row{grid-template-columns:1fr 1fr}.qa-row .f:first-child,.qa-row .f:nth-child(2){grid-column:1/-1}.qa-sum{grid-template-columns:1fr 1fr}}
 .cdp-dm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cdp-dm>label{width:118px;font-size:.84rem;font-weight:650}.cdp-dm>small{flex-basis:100%;padding-left:124px;color:var(--mute);font-size:.74rem;line-height:1.4}
 .cdp-dmi{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:0 10px 0 0;transition:border-color .2s}.cdp-dmi:focus-within{border-color:var(--accent);background:var(--surface)}
 .cdp-dmi input{width:62px;border:0;background:transparent;padding:7px 4px 7px 10px;font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);outline:none;font-variant-numeric:tabular-nums}.cdp-dmi i{font-style:normal;color:var(--mute);font-size:.78rem}
@@ -2819,7 +2831,7 @@ td.c-who .exlk{display:flex;width:max-content}
 .pn-cc{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.pn-cc input{width:28px;height:26px;border:0;padding:0;background:none;cursor:pointer}
 .pn-sec{padding:8px 14px 0}
 .pn-lb{color:#E6E6E9;margin-bottom:8px}
-.pn-tls{display:flex;gap:6px;flex-wrap:wrap}
+.pn-tls{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.pn-tls .pn-tl{width:auto}
 .pn-tl{width:46px;height:36px;display:grid;place-items:center;border:1px solid transparent;background:#3A3A41;color:#D9D9DE;border-radius:4px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .pn-tl:hover{background:#45454C}
 .pn-tl.on{border-color:var(--pg);background:rgba(0,174,66,.16);color:#fff}
@@ -3901,7 +3913,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       <p class="err" id="cErr" hidden></p>
     </div>
     <div class="dlg-f">
-      <div class="l" id="cEditBtns" hidden><button type="button" class="btn danger ghost" id="cDel">Sil</button></div>
+      <div class="l" id="cEditBtns" hidden><button type="button" class="btn danger ghost" id="cDel">Sil</button><button type="button" class="btn ghost" id="cPaint" hidden title="3D modeli aç, boya ya da fotoğraftan boya">🎨 3D boya</button><button type="button" class="btn ghost" id="cStl" hidden title="Modeli STL olarak indir">⤓ STL</button></div>
       <div class="r"><button type="button" class="btn" data-close>Vazgeç</button><button type="button" class="btn" id="cToBuy">Alınacaklara ekle</button><button type="button" class="btn" id="cToSale">Satışa ekle</button><button type="submit" class="btn primary">Kütüphaneye kaydet</button></div>
     </div>
   </form>
@@ -3956,12 +3968,14 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 <!-- Grup / set -->
 <dialog id="dQuick" aria-labelledby="dQuickT">
   <form method="dialog" id="fQuick" novalidate>
-    <div class="dlg-h"><div><h3 id="dQuickT">Hızlı ekle</h3><p>3D model + Bambu Studio bilgi ekranı → maliyetiyle kütüphaneye</p></div><button type="button" class="x" data-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-h"><div><h3 id="dQuickT">Hızlı ekle</h3><p id="dQuickTs">3D model + Bambu Studio bilgi ekranı (+ ürün fotoğrafı) → maliyetiyle kütüphaneye</p></div><button type="button" class="x" data-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="dlg-b">
       <div class="qa-slots">
-        <label class="qa-slot" id="qaM" tabindex="0"><input type="file" accept=".stl,.3mf" hidden id="qaMF"><span class="qa-in" id="qaMI"></span></label>
+        <label class="qa-slot" id="qaM" tabindex="0"><input type="file" accept=".stl,.3mf" hidden id="qaMF" multiple><span class="qa-in" id="qaMI"></span></label>
         <label class="qa-slot" id="qaS" tabindex="0"><input type="file" accept="image/png,image/jpeg,image/webp,.3mf,.gcode" hidden id="qaSF" multiple><span class="qa-in" id="qaSI"></span></label>
+        <label class="qa-slot opt" id="qaP" tabindex="0"><input type="file" accept="image/*" hidden id="qaPF"><span class="qa-in" id="qaPI"></span></label>
       </div>
+      <div class="qa-parts" id="qaParts" hidden></div>
       <div id="qaBody" hidden>
         <div class="qa-row"><div class="f"><label for="qaName">Ürün adı</label><input id="qaName" autocomplete="off" placeholder="ör. Kalemlik"></div>
           <div class="f"><label for="qaGrp">Grup</label><select id="qaGrp"></select><input id="qaGNew" autocomplete="off" placeholder="Yeni grubun adı, ör. Masa Seti" hidden></div>
@@ -4346,14 +4360,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.27-1797073060"></script>
+<script src="shim.js?v=3.28-1797074979"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.27',VERDATE='10 Aralık 2026';
+const VERSION='3.28',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.28',['Müşteriler → Ürünleri: “⚡ Hızlı ekle”. STL + Bambu ekran görüntüsü (+ ürün fotoğrafı) ile ürün maliyeti, 3D’si ve boyasıyla müşteriye eklenir; kütüphanede grupsuz ürün olarak da durur.','Hızlı ekle birden fazla STL / 3MF alır: çok parçalı ürünün dosyaları tek modelde birleşir (yan yana ya da dosyadaki yerinde). Birleşik STL indirilebilir; boyamada yeni “Parça” aracı bir parçayı tek tıkla boyar.','Fotoğraftan boyama: ürünün fotoğrafını ver, yapay zekâ 3D modeli fotoğraftaki renklerle boyar. Hızlı ekle’de “Ürün fotoğrafı” kutusu, boyama penceresinde “✨ Fotoğraftan boya”. Beğenmezsen ↶ ile geri alırsın.','Kütüphane ürünleri de kendi boyasıyla görünür: ürünü açıp “🎨 3D boya” (ya da “⤓ STL”). Grupsuz ürün kartlarında görsel var. Boyama artık her cihazda aynı açılır.']],
   ['3.27',['Siparişler → Pano sütunları Alacaklar gibi renkli: Baskı bekliyor turuncu, Üretimde mor, Teslime hazır yeşil, Teslim edildi gri. Kartların kenarı ve gölgesi de sütunun renginde; koyu temada da uyumlu.']],
   ['3.26',['Siparişler → Pano: kartı tutup başka sütuna sürükle ya da köşedeki ⇄ ile taşı. Teslime hazır’a taşıyınca kalan üretim tamamlanmış sayılır (Baskılar’a eklenir, filament düşer); Üretimde’ye taşırken kaç adet üretildiğini yazarsın; Baskı bekliyor’a taşımak üretim kayıtlarını siler; Teslim edildi’ye taşımak teslim eder, geri taşımak teslimi geri alır. Her taşıma onay ister ve geri alınabilir.']],
   ['3.25',['Asistanın internet araması düzeltildi: Google araması ücretsiz Gemini anahtarlarında kapalı olduğu için “kota” hatası veriyordu. Artık asistan Akakçe, Cimri, DuckDuckGo ve Bing arama sayfalarını okuyup fiyatları ve satıcıları buradan topluyor; ücretsiz anahtarla çalışır. Kartların altında hangi sayfaların okunabildiği görünür.']],
@@ -6375,7 +6390,7 @@ function fillCalc(it){
   $('cFail').value=it?it.fail:r.fail;$('cMargin').value=inStr(it?it.margin:r.margin);$('cOwn').value=it&&it.own?inStr(it.own):'';
   $('dCalcT').textContent=it?it.name:'Hesapla';
   $('dCalcTs').textContent=it?'Kütüphanedeki ürünü düzenle':'Ürünün maliyetini çıkar, kütüphanene kaydet';
-  $('cEditBtns').hidden=!it;resetDel('cDel');showErr('cErr','');
+  $('cEditBtns').hidden=!it;{const mr=it&&!it.set&&libModel(it);$('cPaint').hidden=!mr;$('cStl').hidden=!mr}resetDel('cDel');showErr('cErr','');
   const gs=groupsAll(),cur=it?gs.find(g=>(g.items||[]).some(x=>x.id===it.id)):null;
   $('cGroup').innerHTML=`<option value="">Grupsuz</option>`+gs.map(g=>`<option value="${g.id}"${cur&&cur.id===g.id?' selected':''}>${esc(g.name)}</option>`).join('');
   calcNow();
@@ -6813,7 +6828,7 @@ function saveCalc(){
   const fils=v.fils.filter(f=>f.g>0||f.c||f.want).map(f=>f.c||!f.want?{c:f.c||'',g:f.g,kg:f.kg}:{c:'',want:f.want,g:f.g,kg:f.kg});
   const c0=fils.find(f=>f.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series);
   const qm=CQMODEL&&CQMODEL.fromQuick&&!editLib?CQMODEL:null;
-  const rec={...base,...(qm&&qm.model&&!base.model?{model:qm.model}:{}),...(qm&&qm.thumb&&!base.thumb?{thumb:qm.thumb}:{}),...(qm?{src:'hizli'}:{}),name,type:ctype,brand:xx?xx.brand:'',series:xx?xx.id:'',color:c0?c0.c:'',fils,g:r2(v.g),kg:r2(v.kg),h:v.h,m:v.m,el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,fail:v.fail,margin:v.margin,own:v.own,cost:r2(v.cost),price:r2(v.price),t:Date.now()};
+  const rec={...base,...(qm&&qm.model&&!base.model?{model:qm.model}:{}),...(qm&&qm.vis&&!base.vis?{vis:qm.vis}:{}),...(qm&&qm.cust?{custs:[...new Set([...(base.custs||[]),qm.cust.key])]}:{}),...(qm&&qm.thumb&&!base.thumb?{thumb:qm.thumb}:{}),...(qm?{src:'hizli'}:{}),name,type:ctype,brand:xx?xx.brand:'',series:xx?xx.id:'',color:c0?c0.c:'',fils,g:r2(v.g),kg:r2(v.kg),h:v.h,m:v.m,el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,fail:v.fail,margin:v.margin,own:v.own,cost:r2(v.cost),price:r2(v.price),t:Date.now()};
   put('library',rec);
   const gid=$('cGroup').value;
   groupsAll().forEach(g=>{
@@ -6823,7 +6838,7 @@ function saveCalc(){
   });
   const r=rates(),nr={id:ACC,acc:ACC,el:v.el,wear:v.wear,maint:v.maint,lab:v.lab,kg:v.kg,fail:v.fail,margin:v.margin,type:ctype};
   if(['el','wear','maint','lab','kg','fail','margin','type'].some(k=>String(r[k])!==String(nr[k])))put('settings',{...(S.settings.find(x=>x.id===ACC)||{}),...nr});
-  if(qm){CQMODEL=null;try{if($('dQuick').open){QA=null;$('dQuick').close()}}catch(e){}}
+  if(qm){CQMODEL=null;try{if($('dQuick').open){QA=null;$('dQuick').close()}}catch(e){}try{cdProdsPaint()}catch(e){}}
   editLib=rec;return rec;
 }
 $('fCalc').addEventListener('submit',e=>{e.preventDefault();
@@ -9346,16 +9361,22 @@ function cdGroups(){const SEEN=new Set();return mine('library').filter(g=>{if(!A
 function cdProdsHTML(c){
   const nm=S_(c&&c.name),k=lc(nm),G=[];
   if(k)cdGroups().forEach(g=>{let f=null;try{f=grpFirms(g).find(x=>x.key===k&&(x.recs.length||(g.firms&&g.firms[k])))}catch(e){}if(f&&f.parts.length)G.push({g,f})});
-  const add=`<button type="button" class="cdp-add" data-cdpadd aria-expanded="${CDPK}">${CDPK?'✕ Kapat':'＋ Ürün ekle'}</button>`;
-  const head=`<div class="cdp-hd"><h4>Ürünleri</h4>${add}</div>${CDPK?cdPickHTML(k,G):''}`;
-  if(!G.length)return head+(CDPK?'':`<button type="button" class="cdp-empty" data-cdpadd><span class="cdp-ei" aria-hidden="true">＋</span><span><b>Bu müşteriye ürün ekle</b><small>Kütüphanedeki bir seti seç; ${esc(nm||'müşteri')} için ürün kartları, görselleri ve renkleri burada görünür.</small></span></button>`);
+  const add=`<button type="button" class="cdp-add" data-cdpadd aria-expanded="${CDPK}">${CDPK?'✕ Kapat':'＋ Ürün ekle'}</button>`,qk=`<button type="button" class="cdp-add q" data-cdpquick title="STL + Bambu ekran görüntüsü (+ ürün fotoğrafı) → maliyeti, 3D’si ve boyasıyla">⚡ Hızlı ekle</button>`;
+  const SOLO=k?prodsAll().filter(x=>Array.isArray(x.custs)&&x.custs.includes(k)):[];
+  const head=`<div class="cdp-hd"><h4>Ürünleri</h4>${qk}${add}</div>${CDPK?cdPickHTML(k,G):''}`;
+  const solo=SOLO.length?`<div class="cdp"><div class="cdp-g"><span>Hızlı eklenenler <small>${SOLO.length} ürün · kütüphanede grupsuz</small></span></div><div class="cdp-row solo">${SOLO.map((x,i)=>{const fs=(Array.isArray(x.fils)?x.fils:[]).map(f=>{const cid=f.c||wantCid(f.want),c=cid&&invGet(cid),sr=c&&invGet(c.series),n2=c?c.name:f.want&&f.want.col;return n2?`<span>${swatch(n2)}${esc(n2)}${sr?` <small>${esc(sr.name)}</small>`:''}</span>`:''}).filter(Boolean),np=x.model&&x.model.parts?x.model.parts.length:0;
+    return `<div class="cdp-c" style="--i:${i}"><button type="button" class="cdp-x" data-cdsoff="${esc(x.id)}" title="Bu müşteriden çıkar" aria-label="${esc(x.name)} ürününü bu müşteriden çıkar">−</button><button type="button" class="fm-im cdp-im" data-cdspaint="${esc(x.id)}" aria-label="${esc(x.name)}: 3D boya">${libArt(x,null)}${np>1?`<span class="cdp-3d">${np} parça</span>`:x.model||(x.vis&&!x.vis.photo)?'<span class="cdp-3d">3D</span>':''}</button>
+      <div class="cdp-t"><div class="cdp-h"><span aria-hidden="true">${partIcon(x.name)}</span><b>${esc(x.name)}</b></div><div class="cdp-cl">${fs.join('')||'<span class="mt">renk seçilmedi</span>'}</div>
+      <span class="cdp-sa"><button type="button" class="cdp-act" data-cdspaint="${esc(x.id)}">🎨 3D boya</button><button type="button" class="cdp-act" data-cdsopen="${esc(x.id)}" title="Maliyeti aç">${tl(x.cost)} ›</button></span></div></div>`}).join('')}</div></div>`:'';
+  if(!G.length&&!SOLO.length)return head+(CDPK?'':`<div class="cdp-es"><button type="button" class="cdp-empty" data-cdpadd><span class="cdp-ei" aria-hidden="true">＋</span><span><b>Bu müşteriye ürün ekle</b><small>Kütüphanedeki bir seti seç; ${esc(nm||'müşteri')} için ürün kartları, görselleri ve renkleri burada görünür.</small></span></button><button type="button" class="cdp-empty" data-cdpquick><span class="cdp-ei" aria-hidden="true">⚡</span><span><b>Hızlı ekle</b><small>STL dosyaları + Bambu ekran görüntüsü (+ ürün fotoğrafı) → maliyeti, 3D’si ve boyasıyla bu müşteriye.</small></span></button></div>`);
+  if(!G.length)return head+solo;
   const card=(g,f,p,i)=>{const selK=`${g.id}|${f.key}|${p.pid}`,sn=shortName(p,g),lib=libById(p.pid)||libById(pBase(p)),ln=(p.lines||[]).filter(l=>lineCid(l)||l.want),hexes=ln.map(l=>hexOfCid(lineCid(l),l.want)).filter(Boolean),hx=hexes[0]||'';
-    const meta=(g.firms&&g.firms[f.key])||{},vr=meta.vis&&meta.vis[p.pid],art=`<span class="fm-art">${prodArt((libById(pBase(p))||p).name,hexes,firmIni(f.name))}</span>`,is3d=(vr&&!vr.photo)||partModelRef(g.id,f.key,p.pid);
+    const meta=(g.firms&&g.firms[f.key])||{},vr=(meta.vis&&meta.vis[p.pid])||(lib&&!/logo/i.test(lib.name||'')&&lib.vis)||null,art=`<span class="fm-art">${prodArt((libById(pBase(p))||p).name,hexes,firmIni(f.name))}</span>`,is3d=(vr&&!vr.photo)||partModelRef(g.id,f.key,p.pid);
     return `<div class="cdp-c${CDPSEL===selK?' sel':''}" style="--i:${i}"><button type="button" class="cdp-x" data-cdpoff="${esc(g.id)}|${esc(f.key)}|${esc(pBase(p))}" title="Bu firmadan çıkar" aria-label="${esc(sn)} parçasını bu firmadan çıkar">−</button><button type="button" class="fm-im cdp-im" data-cdpsel="${esc(selK)}" aria-label="${esc(sn)} ayarlarını aç" aria-expanded="${CDPSEL===selK}">${vr?`<img class="vis${vr.photo?' ph':''}" data-vis="${esc(vr.id)}" alt="" hidden>`:''}${!vr&&lib&&lib.thumb?`<img data-tb="${lib.id}" data-hex="${esc(hx)}" src="${lib.thumb}" alt="">`:(()=>{const mr=!vr&&lib&&!/logo/i.test(lib.name||'')&&libModel(lib,g);if(!mr)return art;WTREF[mr.id]=mr;return `<img class="vis wt" data-wt="${esc(mr.id)}" alt="" hidden>${art}`})()}${is3d?'<span class="cdp-3d">3D</span>':''}</button>
       <div class="cdp-t"><div class="cdp-h"><span aria-hidden="true">${partIcon((libById(pBase(p))||p).name)}</span><b>${esc(sn)}</b>${+p.per>1?`<span class="fm-q">×${nf.format(+p.per)}</span>`:''}</div>
       <div class="cdp-cl">${ln.map(l=>{const cid=lineCid(l),cc=cid&&invGet(cid),x=cc&&invGet(cc.series),nm=cc?cc.name:l.want.col;return `<span>${swatch(nm)}${esc(nm)}${x?` <small>${esc(x.name)}</small>`:''}</span>`}).join('')||'<span class="mt">renk seçilmedi</span>'}</div>
       ${(()=>{const dd=((g.firms||{})[f.key]||{}).dim,t=/logo/i.test(p.name||'')&&dd&&dd[p.pid]&&dimTag(dd[p.pid])||f.tags[p.pid];return t?`<span class="fm-tg">${esc(t)}</span>`:''})()}</div></div>`};
-  return head+G.map(({g,f})=>`<div class="cdp"><div class="cdp-g"><span>${esc(g.name)} <small>${f.parts.length} ürün · ${f.last?'son sipariş '+fmtDay(f.last):'henüz sipariş yok'}</small></span><span class="cdp-ga"><button type="button" class="lnk" data-cdpparts="${esc(g.id)}|${esc(f.key)}">Parçalar ${new Set(f.parts.map(pBase)).size}/${(g.items||[]).length} ›</button><button type="button" class="lnk" data-cdpfirm="${esc(g.id)}|${esc(f.key)}">Firmada aç ›</button>${f.recs.length?'':`<button type="button" class="lnk cdp-rm" data-cdprm="${esc(g.id)}|${esc(f.key)}">Kaldır</button>`}</span></div>${CDPKS&&CDPKS.gid===g.id&&CDPKS.fk===f.key?cdPartsHTML(g):''}<div class="cdp-row">${f.parts.map((p,i)=>card(g,f,p,i)).join('')}</div>${(()=>{const p=f.parts.find(q=>CDPSEL===`${g.id}|${f.key}|${q.pid}`);return p?cdEdHTML(g,f,p):''})()}</div>`).join('')}
+  return head+solo+G.map(({g,f})=>`<div class="cdp"><div class="cdp-g"><span>${esc(g.name)} <small>${f.parts.length} ürün · ${f.last?'son sipariş '+fmtDay(f.last):'henüz sipariş yok'}</small></span><span class="cdp-ga"><button type="button" class="lnk" data-cdpparts="${esc(g.id)}|${esc(f.key)}">Parçalar ${new Set(f.parts.map(pBase)).size}/${(g.items||[]).length} ›</button><button type="button" class="lnk" data-cdpfirm="${esc(g.id)}|${esc(f.key)}">Firmada aç ›</button>${f.recs.length?'':`<button type="button" class="lnk cdp-rm" data-cdprm="${esc(g.id)}|${esc(f.key)}">Kaldır</button>`}</span></div>${CDPKS&&CDPKS.gid===g.id&&CDPKS.fk===f.key?cdPartsHTML(g):''}<div class="cdp-row">${f.parts.map((p,i)=>card(g,f,p,i)).join('')}</div>${(()=>{const p=f.parts.find(q=>CDPSEL===`${g.id}|${f.key}|${q.pid}`);return p?cdEdHTML(g,f,p):''})()}</div>`).join('')}
 let CDPSEL='',CDPV=[];
 function partVariants(g,fk,p){const b=pBase(p),M=new Map(),isLogo=/logo/i.test(p.name||''),tel=/telefon|stand/i.test(p.name||'');
   grpFirms(g).forEach(f=>{if(f.key===fk)return;const meta=(g.firms||{})[f.key]||{};f.parts.filter(q=>pBase(q)===b).forEach(q=>{const tag=S_(f.tags[q.pid]),k=lc(tag)||'_',ref=meta.models&&meta.models[q.pid]||null,cur=M.get(k);
@@ -9693,6 +9714,10 @@ $('dCust').addEventListener('change',e=>{const t=e.target;if(t.matches('[data-cd
 $('dCust').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-cdpdim],[data-cdpvnm]')){e.preventDefault();e.target.blur();return}if(e.key==='Escape'&&e.target.matches('[data-cdpvin]')){e.preventDefault();e.stopPropagation();CDPVN=false;cdProdsPaint();return}if(e.key==='Enter'&&e.target.matches('[data-cdpvin]')){e.preventDefault();$('cdProds').querySelector('[data-cdpvadd]').click();return}if(e.key==='Enter'&&e.target.matches('[data-cdprice]')){e.preventDefault();cdPriceSave(e.target);return}if(e.key==='Enter'&&e.target.matches('#cdPA,#cdPN')){e.preventDefault();($('cdPane').querySelector('[data-cdpadd].pri')||$('cdPane').querySelector('[data-cdpadd]')).click();return}if(e.key==='Enter'&&e.target.matches('.cdord')){$('dCust').close();openOrderById(e.target.dataset.cdo)}});
 $('dCust').addEventListener('close',()=>{if(SMIXT&&SMIXC)smixSave(true);smixHome()});
 $('dCust').addEventListener('click',e=>{
+  if(e.target.closest('[data-cdpquick]')){const nm=S_(CUR?CUR.name:$('cdName').value);if(!nm){payWarn($('cdName'),'Önce müşterinin adını yaz');$('cdName').focus();return}openQuick({cust:nm});return}
+  {const b=e.target.closest('[data-cdspaint]');if(b){const id=b.dataset.cdspaint;openPaint('lib:'+id,'',id);return}}
+  {const b=e.target.closest('[data-cdsopen]');if(b){const x=libById(b.dataset.cdsopen);if(x)openCalc(x);return}}
+  {const b=e.target.closest('[data-cdsoff]');if(b){const x=libById(b.dataset.cdsoff),k=lc(S_(CUR?CUR.name:$('cdName').value));if(!x||!k)return;const prev=JSON.parse(JSON.stringify(x));put('library',{...x,custs:(x.custs||[]).filter(c=>c!==k)});cdProdsPaint();toastUndo(`${x.name} bu müşteriden çıkarıldı · kütüphanede duruyor`,()=>{put('library',prev);cdProdsPaint()});return}}
   {const pi=e.target.closest('[data-cdpimg]');if(pi){const [gid,fk,pid]=pi.dataset.cdpimg.split('|');openPaint(gid,fk,pid);return}}
   {const pt=e.target.closest('[data-cdpt]');if(pt&&CDPKS){const id=pt.dataset.cdpt,S2=new Set(CDPKS.sel);S2.has(id)?S2.delete(id):S2.add(id);CDPKS.sel=[...S2];cdProdsPaint();return}}
   if(e.target.closest('[data-cdpta]')&&CDPKS){const g=libById(CDPKS.gid),all=(g.items||[]).map(x=>x.id);CDPKS.sel=CDPKS.sel.length===all.length?[]:all;cdProdsPaint();return}
@@ -10233,7 +10258,8 @@ function libUses(it,qty){
 function libParts(it,qty){return it&&it.set?(it.items||[]).map(x=>{const m=libById(x.id);return m?`${nf.format(x.q*qty)} ${m.name}`:null}).filter(Boolean).join(' · '):''}
 function prodCard(x,q){
   const p=(x.price||0)-(x.cost||0),hrs=(+x.h||0)+(+x.m||0)/60;
-  return `<button type="button" class="lib" data-lib="${x.id}">${q>1?`<span class="qtyb">sette ×${nf.format(q)}</span>`:''}
+  const im=x.vis||x.model||x.thumb?`<span class="lib-im">${libArt(x,null)}${x.model&&x.model.parts&&x.model.parts.length>1?`<span class="cdp-3d">${x.model.parts.length} parça</span>`:x.model?'<span class="cdp-3d">3D</span>':''}</span>`:'';
+  return `<button type="button" class="lib" data-lib="${x.id}">${im}${q>1?`<span class="qtyb">sette ×${nf.format(q)}</span>`:''}
       <div class="lib-h"><b>${esc(x.name)}</b><span class="chip info">${esc(x.type||'PLA')}</span></div>
       <div class="lib-m">${(()=>{const fs=(Array.isArray(x.fils)&&x.fils.length?x.fils:[{c:x.color}]).map(f=>{const cid=f.c||wantCid(f.want),c=cid&&invGet(cid);return c?{n:c.name,full:filName(cid)}:f.want?{n:f.want.col,full:f.want.b+' '+f.want.s+' '+f.want.col}:null}).filter(Boolean);if(!fs.length)return '';if(fs.length===1)return `<span class="fil">${swatch(fs[0].n)}${esc(fs[0].full)}</span>`;return `<span class="fil"><span class="fils">${fs.map(f=>swatch(f.n)).join('')}</span>${fs.length} renk</span>`})()}<span>${x.g?nf.format(x.g)+' g':''}${x.g&&hrs?' · ':''}${hrs?hm(hrs):''}${!x.g&&!hrs?'Ölçü girilmemiş':''}</span></div>
       <div class="lib-n"><div><small>Maliyet</small><b>${tl(x.cost)}</b></div><div><small>Fiyat</small><b>${tl(x.price)}</b></div><div><small>Kâr</small><b class="${p<0?'neg':'pos'}">${p<0?'−':''}${tl(Math.abs(p))}</b></div></div>
@@ -10249,6 +10275,7 @@ const LIBW='#F4F4F1',WTREF={},WTC=new Map();
 function libModel(x,g){if(x.model&&x.model.id)return x.model;let best=null;const gs=g?[g]:mine('library').filter(z=>Array.isArray(z.items)&&z.items.some(i=>i.id===x.id));
   gs.forEach(G=>Object.values(G.firms||{}).forEach(m=>Object.entries((m&&m.models)||{}).forEach(([pid,r])=>{if(!r||!r.id)return;if(pid!==x.id&&String(pid).split('~')[0]!==x.id)return;if(!best||(+r.t||0)>(+best.t||0))best=r})));return best}
 function libArt(x,g){const isLogo=/logo/i.test(x.name||''),art=prodArt(x.name,isLogo?libHexes(x):[LIBW],g?firmIni(g.name):'');
+  if(!isLogo&&x.vis&&x.vis.id)return `<img class="vis${x.vis.photo?' ph':''}" data-vis="${esc(x.vis.id)}" alt="" hidden><span class="fm-art">${art}</span>`;
   if(isLogo){if(x.thumb)return `<img data-tb="${x.id}" data-hex="${esc(libHexes(x)[0]||'')}" src="${x.thumb}" alt="">`;const v=libVis(x,g);return v?`<img class="vis${v.photo?' ph':''}" data-vis="${esc(v.id)}" alt="" hidden><span class="fm-art">${art}</span>`:art}
   const r=libModel(x,g);if(r){WTREF[r.id]=r;return `<img class="vis wt" data-wt="${esc(r.id)}" alt="" hidden><span class="fm-art">${art}</span>`}
   if(x.thumb)return `<img data-tb="${x.id}" data-hex="${LIBW}" src="${x.thumb}" alt="">`;return art}
@@ -10649,30 +10676,127 @@ async function tmfParse(buf){
   else Object.keys(objs(main)).forEach(id=>emit('/3D/3dmodel.model',id,tf(''),0));
   if(!soup.length)throw new Error('3MF içinde üçgen bulunamadı');
   return weld(new Float32Array(soup))}
+/* ---------- Çok parçalı model: birden fazla STL/3MF tek modelde (Bambu’daki birleştirme) ---------- */
+function geoBox(pos){const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=pos[i+k];if(v<mn[k])mn[k]=v;if(v>mx[k])mx[k]=v}return{mn,mx}}
+function geoJoin(L,mode){const B=L.map(x=>geoBox(x.geo.pos)),off=L.map(()=>[0,0,0]);
+  if(L.length>1&&mode!=='orj'){const dims=B.map(b=>[b.mx[0]-b.mn[0],b.mx[1]-b.mn[1]]),big=Math.max(...B.map(b=>Math.max(b.mx[0]-b.mn[0],b.mx[1]-b.mn[1],b.mx[2]-b.mn[2]))),gap=Math.max(3,big*.06);
+    const area=dims.reduce((a,d)=>a+(d[0]+gap)*(d[1]+gap),0),rowW=Math.max(Math.max(...dims.map(d=>d[0])),Math.sqrt(area)*1.3);
+    const ord=L.map((_,i)=>i).sort((a,b)=>dims[b][0]*dims[b][1]-dims[a][0]*dims[a][1]);let x=0,y=0,rh=0;
+    ord.forEach(i=>{const[w,d]=dims[i];if(x>0&&x+w>rowW){x=0;y+=rh+gap;rh=0}off[i]=[x-B[i].mn[0],y-B[i].mn[1],-B[i].mn[2]];x+=w+gap;rh=Math.max(rh,d)})}
+  let nv=0,ni=0;L.forEach(x=>{nv+=x.geo.pos.length;ni+=x.geo.idx.length});const pos=new Float32Array(nv),idx=new Uint32Array(ni),parts=[];let pv=0,pi=0;
+  L.forEach((x,j)=>{const P=x.geo.pos,I=x.geo.idx,o=off[j],b=pv/3;for(let i=0;i<P.length;i+=3){pos[pv+i]=P[i]+o[0];pos[pv+i+1]=P[i+1]+o[1];pos[pv+i+2]=P[i+2]+o[2]}for(let i=0;i<I.length;i++)idx[pi+i]=I[i]+b;parts.push({n:x.name,t0:pi/3,t1:(pi+I.length)/3});pv+=P.length;pi+=I.length});
+  const bb=geoBox(pos),cx=(bb.mn[0]+bb.mx[0])/2,cy=(bb.mn[1]+bb.mx[1])/2;for(let i=0;i<pos.length;i+=3){pos[i]-=cx;pos[i+1]-=cy;pos[i+2]-=bb.mn[2]}
+  return{pos,idx,parts}}
+let GSR=null;const gsr=T=>{if(!GSR){GSR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});GSR.setPixelRatio(1)}return GSR};
+/* Modelin görüntüsü: pf (üçgen başına renk no) ve pal verilirse boyalı, yoksa beyaz */
+async function geoShot(geo,pf,pal,rot,W,H){W=W||480;H=H||360;const{T}=await three(),nt=geo.idx.length/3,P=new Float32Array(nt*9),C=new Float32Array(nt*9),tc=new T.Color();
+  const lin=(pf&&pal&&pal.length?pal:[{hex:LIBW}]).map(c=>{tc.set(c.hex||LIBW);if(pf){tc.r=.1+.9*tc.r;tc.g=.1+.9*tc.g;tc.b=.1+.9*tc.b}return[tc.r,tc.g,tc.b]});
+  for(let t=0;t<nt;t++){const c=lin[pf?pf[t]:0]||lin[0];for(let v=0;v<3;v++){const s=geo.idx[t*3+v]*3,o=t*9+v*3;P[o]=geo.pos[s];P[o+1]=geo.pos[s+1];P[o+2]=geo.pos[s+2];C[o]=c[0];C[o+1]=c[1];C[o+2]=c[2]}}
+  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(P,3));bg.setAttribute('color',new T.BufferAttribute(C,3));bg.rotateX(-Math.PI/2);if(Array.isArray(rot)&&rot.length===4)bg.applyQuaternion(new T.Quaternion().fromArray(rot).normalize());bg.computeVertexNormals();bg.computeBoundingBox();
+  const c0=new T.Vector3();bg.boundingBox.getCenter(c0);bg.translate(-c0.x,-c0.y,-c0.z);bg.computeBoundingSphere();const R=bg.boundingSphere.radius||1,rd=gsr(T);rd.setRenderTarget(null);rd.setSize(W,H);rd.setClearColor(0x000000,0);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,R/100,R*40);sc.add(new T.HemisphereLight(0xffffff,0xc4c4cc,pf?1.7:2.1));const dl=new T.DirectionalLight(0xffffff,pf?1.45:1.35);dl.position.set(.6,1,.8);sc.add(dl);const dl2=new T.DirectionalLight(0xffffff,.35);dl2.position.set(-1,.3,-.6);sc.add(dl2);
+  const m=new T.Mesh(bg,new T.MeshLambertMaterial({vertexColors:true}));sc.add(m);const d=R/Math.sin(cam.fov*Math.PI/360)*1.08/Math.min(1,cam.aspect);cam.position.copy(new T.Vector3(1,.72,1.35).normalize().multiplyScalar(d));cam.lookAt(0,0,0);
+  rd.render(sc,cam);const u=rd.domElement.toDataURL('image/webp',.86);bg.dispose();m.material.dispose();return u}
+async function stlSave(geo,name){const b=xpStl(geo,name),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=xpSafe(name)+'.stl';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(`⤓ ${xpSafe(name)}.stl indirildi`)}
+async function stlSaveRef(ref,name){try{const raw=await modelGet(ref.id);if(!raw)throw new Error('Model bu cihaza indirilemedi (bağlantı?)');await stlSave(await geoUnpack(raw),name||ref.name||'Model')}catch(e){toast('STL hazırlanamadı: '+(e.message||e))}}
+/* ---------- Fotoğraftan boyama: model bölgelere ayrılır; numaralı çizim + ürün fotoğrafı yapay zekâya gider, her bölgeye en yakın filament seçilir ---------- */
+function geoComps(idx,nv){const P=new Int32Array(nv);for(let i=0;i<nv;i++)P[i]=i;const F=x=>{while(P[x]!==x){P[x]=P[P[x]];x=P[x]}return x};
+  for(let t=0;t<idx.length;t+=3){const a=F(idx[t]),b=F(idx[t+1]);if(a!==b)P[b]=a;const c=F(idx[t+2]),a2=F(a);if(c!==a2)P[c]=a2}
+  const nt=idx.length/3,tc=new Int32Array(nt),M=new Map();for(let t=0;t<nt;t++){const r=F(idx[t*3]);let k=M.get(r);if(k==null){k=M.size;M.set(r,k)}tc[t]=k}return{tc,n:M.size}}
+const AP_LC=i=>`hsl(${Math.round((i*0.6180339%1)*360)},78%,${i%2?42:62}%)`;
+function apRegions(geo,parts,rot,T){const nt=geo.idx.length/3,nv=geo.pos.length/3,q=new T.Quaternion();if(Array.isArray(rot)&&rot.length===4)q.fromArray(rot).normalize();
+  const Q=q.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-Math.PI/2)),D=new Float32Array(nv*3),v=new T.Vector3();
+  for(let i=0;i<nv;i++){v.set(geo.pos[i*3],geo.pos[i*3+1],geo.pos[i*3+2]).applyQuaternion(Q);D[i*3]=v.x;D[i*3+1]=v.y;D[i*3+2]=v.z}
+  const{tc,n}=geoComps(geo.idx,nv),body=new Int32Array(nt);(parts||[]).forEach((p,i)=>{for(let t=p.t0;t<p.t1&&t<nt;t++)body[t]=i});
+  const C=[];for(let i=0;i<n;i++)C.push({i,a:0,b:0,mn:[1e9,1e9,1e9],mx:[-1e9,-1e9,-1e9]});let A=0;
+  for(let t=0;t<nt;t++){const c=C[tc[t]],a=geo.idx[t*3]*3,b=geo.idx[t*3+1]*3,d=geo.idx[t*3+2]*3,ux=D[b]-D[a],uy=D[b+1]-D[a+1],uz=D[b+2]-D[a+2],wx=D[d]-D[a],wy=D[d+1]-D[a+1],wz=D[d+2]-D[a+2],ar=Math.hypot(uy*wz-uz*wy,uz*wx-ux*wz,ux*wy-uy*wx)/2;
+    c.a+=ar;A+=ar;c.b=body[t];for(const s of[a,b,d])for(let k=0;k<3;k++){const x=D[s+k];if(x<c.mn[k])c.mn[k]=x;if(x>c.mx[k])c.mx[k]=x}}
+  const byB=new Map();C.forEach(c=>{if(!byB.has(c.b))byB.set(c.b,[]);byB.get(c.b).push(c)});byB.forEach(l=>l.sort((x,y)=>y.a-x.a));
+  let K=6,R=[];const build=()=>{R=[];const m=new Int32Array(n);[...byB.keys()].sort((a,b)=>a-b).forEach(bi=>{const l=byB.get(bi),own=l.length<=K?l.length:K-1;l.forEach((c,j)=>{if(j<=own&&(j<own||l.length>K)){m[c.i]=R.length;R.push({b:bi,cs:[c],rest:j>=own})}else{m[c.i]=R.length-1;R[R.length-1].cs.push(c)}})});return m};
+  let cm=build();while(R.length>28&&K>1){K--;cm=build()}
+  const rt=new Int32Array(nt);for(let t=0;t<nt;t++)rt[t]=cm[tc[t]];
+  const G={mn:[1e9,1e9,1e9],mx:[-1e9,-1e9,-1e9]};R.forEach((r,i)=>{r.id=i+1;r.a=0;r.mn=[1e9,1e9,1e9];r.mx=[-1e9,-1e9,-1e9];r.cs.forEach(c=>{r.a+=c.a;for(let k=0;k<3;k++){r.mn[k]=Math.min(r.mn[k],c.mn[k]);r.mx[k]=Math.max(r.mx[k],c.mx[k])}});for(let k=0;k<3;k++){G.mn[k]=Math.min(G.mn[k],r.mn[k]);G.mx[k]=Math.max(G.mx[k],r.mx[k])}});
+  return{rt,R,A:A||1,G,D}}
+async function apShots(geo,reg,T){const nt=geo.idx.length/3,W=640,H=480,D=reg.D,P=new Float32Array(nt*9),C=new Float32Array(nt*9),I=new Float32Array(nt*9),tc=new T.Color(),nR=reg.R.length;
+  const LC=reg.R.map((r,i)=>{tc.set(AP_LC(i));return[tc.r,tc.g,tc.b]});
+  for(let t=0;t<nt;t++){const r=reg.rt[t],c=LC[r],id=(r+1)/255;for(let v=0;v<3;v++){const s=geo.idx[t*3+v]*3,o=t*9+v*3;P[o]=D[s];P[o+1]=D[s+1];P[o+2]=D[s+2];C[o]=c[0];C[o+1]=c[1];C[o+2]=c[2];I[o]=id}}
+  const gC=new T.BufferGeometry();gC.setAttribute('position',new T.BufferAttribute(P,3));gC.setAttribute('color',new T.BufferAttribute(C,3));gC.computeBoundingBox();const c0=new T.Vector3();gC.boundingBox.getCenter(c0);gC.translate(-c0.x,-c0.y,-c0.z);gC.computeVertexNormals();gC.computeBoundingSphere();
+  const gI=new T.BufferGeometry();gI.setAttribute('position',gC.getAttribute('position'));gI.setAttribute('color',new T.BufferAttribute(I,3));
+  const Rr=gC.boundingSphere.radius||1,rd=gsr(T);rd.setSize(W,H);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,Rr/100,Rr*40);sc.add(new T.HemisphereLight(0xffffff,0x8a8a92,1.7));const dl=new T.DirectionalLight(0xffffff,1.2);dl.position.set(.5,1,.9);sc.add(dl);
+  const mL=new T.MeshLambertMaterial({vertexColors:true}),mB=new T.MeshBasicMaterial({vertexColors:true}),mesh=new T.Mesh(gC,mL);sc.add(mesh);
+  const rtg=new T.WebGLRenderTarget(W,H),buf=new Uint8Array(W*H*4),imgs=[],vis=new Set();
+  try{for(const vv of[[1,.72,1.35],[0,.3,1]]){const d=Rr/Math.sin(cam.fov*Math.PI/360)*1.1/Math.min(1,cam.aspect);cam.position.copy(new T.Vector3(...vv).normalize().multiplyScalar(d));cam.lookAt(0,0,0);
+    mesh.geometry=gC;mesh.material=mL;rd.setRenderTarget(null);rd.setClearColor(0xffffff,1);rd.render(sc,cam);const url=rd.domElement.toDataURL('image/png');
+    mesh.geometry=gI;mesh.material=mB;rd.setRenderTarget(rtg);rd.setClearColor(0x000000,1);rd.clear();rd.render(sc,cam);rd.readRenderTargetPixels(rtg,0,0,W,H,buf);rd.setRenderTarget(null);
+    const sx=new Float64Array(nR),sy=new Float64Array(nR),cn=new Int32Array(nR);for(let p=0;p<W*H;p++){const r=buf[p*4]-1;if(r<0||r>=nR)continue;sx[r]+=p%W;sy[r]+=Math.floor(p/W);cn[r]++}
+    const bx=new Int32Array(nR).fill(-1),by=new Int32Array(nR),bd=new Float64Array(nR).fill(1e18);for(let p=0;p<W*H;p++){const r=buf[p*4]-1;if(r<0||r>=nR||cn[r]<10)continue;const x=p%W,y=Math.floor(p/W),dx=x-sx[r]/cn[r],dy=y-sy[r]/cn[r],dd=dx*dx+dy*dy;if(dd<bd[r]){bd[r]=dd;bx[r]=x;by[r]=H-1-y}}
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});g.drawImage(im,0,0);
+    g.font='700 13px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';for(let r=0;r<nR;r++){if(bx[r]<0)continue;vis.add(r+1);const x=bx[r],y=by[r];g.beginPath();g.arc(x,y,11,0,Math.PI*2);g.fillStyle='rgba(255,255,255,.93)';g.fill();g.lineWidth=1.5;g.strokeStyle='#111';g.stroke();g.fillStyle='#111';g.fillText(String(r+1),x,y+.5)}
+    imgs.push(await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9)))}}
+  finally{rd.setRenderTarget(null);rtg.dispose();gI.dispose();gC.dispose();mL.dispose();mB.dispose()}
+  return{imgs,vis}}
+function apCands(pre){const out=[],seen=new Set(),add=c=>{if(!c||!c.hex||out.length>=30)return;const k=(c.cid||'')+'|'+c.hex.toLowerCase();if(seen.has(k))return;seen.add(k);out.push({hex:c.hex,cid:c.cid||'',name:c.name||hexName(c.hex)||c.hex,sub:c.sub||''})};
+  (pre||[]).forEach(add);depotPal().forEach(c=>{const x=invGet(c.cid),sr=x&&invGet(x.series);add({hex:c.hex,cid:c.cid,name:(x&&x.name)||c.name,sub:sr?sr.name:''})});PN_MET.forEach(([n,h])=>add({hex:h,cid:'',name:n,sub:'metalik'}));return out}
+async function apPaint(geo,parts,rot,file,pre){
+  let sample=null;try{sample=window.claude&&claude.use?await claude.use('sample'):null}catch(e){}if(!sample)throw new Error('Yapay zekâ kullanılamıyor (Ayarlar → Yapay zekâ)');
+  const{T}=await three(),reg=apRegions(geo,parts,rot,T),sh=await apShots(geo,reg,T),cands=apCands(pre);
+  const pu=await imgResize(file,1024),photo=new Blob([b64d(pu.split(',')[1])],{type:(/^data:([^;]+)/.exec(pu)||[])[1]||'image/webp'});
+  const gh=Math.max(1e-6,reg.G.mx[1]-reg.G.mn[1]),multi=parts&&parts.length>1;
+  const desc=reg.R.map(r=>{const w=Math.round(r.mx[0]-r.mn[0]),dp=Math.round(r.mx[2]-r.mn[2]),h=Math.round(r.mx[1]-r.mn[1]),cy=((r.mn[1]+r.mx[1])/2-reg.G.mn[1])/gh;
+    return `${r.id}: ${multi?`“${parts[r.b]?parts[r.b].n:'parça'}” dosyası${r.rest?' (küçük ayrıntıları)':''}, `:r.rest?'küçük ayrıntılar, ':''}${w}×${dp}×${h} mm, yüzeyin %${nf.format(Math.max(.1,+(r.a/reg.A*100).toFixed(1)))}'i, ${cy<.33?'altta':cy>.66?'üstte':'ortada'}${sh.vis.has(r.id)?'':', çizimlerde görünmüyor (içeride ya da arkada)'}`}).join('\n');
+  const prompt=`Görev: Bir 3D baskı ürününün 3D modelini, ürünün gerçek FOTOĞRAFINDAKİ renklerle boyamak.
+1. resim: ürünün fotoğrafı (gerçek renkler).
+2. ve 3. resim: aynı ürünün 3D modeli iki açıdan. Model numaralı BÖLGELERE ayrılmış; bölgelerin buradaki renkleri yapaydır, sadece ayırt etmek için. Gerçek renkler fotoğraftadır.
+Bölgeler:
+${desc}
+Kullanılabilecek filamentler (ilk sıradakiler bu ürün için seçilenler, önce onlara bak):
+${cands.map((c,i)=>`F${i+1}: ${c.name}${c.sub?` (${c.sub})`:''} ${c.hex}`).join('\n')}
+Kurallar:
+- Her bölge için fotoğrafta o kısmın rengine en yakın filamenti seç ("f": filament numarası; F3 → 3).
+- Listede uyan renk yoksa "f" yerine "hex": "#RRGGBB" yaz.
+- Bir bölge fotoğrafta yatay şeritler halinde farklı renkteyse (ör. gövdesi lacivert, üst kenarı sarı) "bands" ile yükseklik aralıklarını ver: from/to 0 (bölgenin altı) ile 1 (üstü) arası.
+- Fotoğrafta görünmeyen ya da emin olmadığın bölgeye ürünün ana rengini ver.
+- Fotoğraf bu ürünle ilgisizse "ok": false yaz.
+SADECE şu JSON'u döndür:
+{"ok": true, "regions": [{"id": 1, "f": 2, "bands": [{"from": 0.85, "to": 1, "f": 3}]}], "note": "Türkçe kısa tek cümle: hangi kısmı hangi renge boyadın"}`;
+  let j;try{j=await sample.json(prompt,{images:[photo,...sh.imgs]})}catch(e){throw e&&e.code==='not_granted'?new Error('Gemini anahtarı girilmemiş (Ayarlar → Yapay zekâ)'):e&&e.code==='rate_limited'?new Error('Yapay zekâ kotası doldu; biraz sonra tekrar dene'):e}
+  if(!j||typeof j!=='object')throw new Error('Yapay zekânın cevabı okunamadı');if(j.ok===false)throw new Error('Fotoğraf bu ürüne benzemiyor; ürünün kendi fotoğrafını dene');
+  const pick=x=>{if(x&&+x.f>=1&&+x.f<=cands.length)return cands[Math.round(+x.f)-1];const h=safeHex(x&&x.hex||'');return h?{hex:h,cid:'',name:hexName(h)||h}:null};
+  const ans=new Map();(Array.isArray(j.regions)?j.regions:[]).forEach(x=>{const id=Math.round(+x.id);if(!id)return;const bands=(Array.isArray(x.bands)?x.bands:[]).map(z=>({f:+z.from||0,t:z.to==null?1:+z.to,c:pick(z)})).filter(z=>z.c&&z.t>z.f);ans.set(id,{c:pick(x),bands})});
+  if(!ans.size)throw new Error('Yapay zekâ bölgelere renk veremedi; daha net bir fotoğraf dene');
+  const cnt=new Map();ans.forEach(a=>{if(a.c)cnt.set(a.c,(cnt.get(a.c)||0)+1)});let main=null,mx=-1;cnt.forEach((n,c)=>{if(n>mx){mx=n;main=c}});main=main||cands[0];
+  const nt=geo.idx.length/3,E=new Map(),te=new Array(nt),D=reg.D,use=c=>{const k=(c.cid||'')+'|'+c.hex.toLowerCase();let e=E.get(k);if(!e){e={c,n:0,i:0};E.set(k,e)}e.n++;return e};
+  for(let t=0;t<nt;t++){const r=reg.R[reg.rt[t]],a=ans.get(r.id);let c=(a&&a.c)||main;if(a&&a.bands.length){const y=(D[geo.idx[t*3]*3+1]+D[geo.idx[t*3+1]*3+1]+D[geo.idx[t*3+2]*3+1])/3,u=(y-r.mn[1])/Math.max(1e-6,r.mx[1]-r.mn[1]),bd=a.bands.find(z=>u>=z.f-1e-3&&u<=z.t+1e-3);if(bd)c=bd.c}te[t]=use(c)}
+  const L=[...E.values()].sort((a,b)=>b.n-a.n).slice(0,PN_MAXF);L.forEach((e,i)=>e.i=i);const pf=new Uint8Array(nt);for(let t=0;t<nt;t++)pf[t]=Math.min(te[t].i,L.length-1);
+  return{pf,pal:L.map(e=>({hex:e.c.hex,cid:e.c.cid||'',name:e.c.name||hexName(e.c.hex)||e.c.hex})),note:String(j.note||'').slice(0,160)}}
 /* ---------- Boyama penceresi (Bambu Studio renk boyama mantığı) ---------- */
 let PNT=null;
 async function three(){const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');let B=null,TC=null;try{B=await import('three-mesh-bvh')}catch(e){console.warn('bvh',e)}try{TC=(await import('three/addons/controls/TransformControls.js')).TransformControls}catch(e){console.warn('tc',e)}return{T,OrbitControls,B,TC}}
-function paintCtx(gid,fk,pid){const g=libById(gid),f=g&&grpFirms(g).find(x=>x.key===fk),p=f&&f.parts.find(x=>x.pid===pid),m=(g&&g.firms&&g.firms[fk])||{},lib=libById(p?pBase(p):pid);return{g,f,p,m,lib}}
-function partModelRef(gid,fk,pid){const{m,lib}=paintCtx(gid,fk,pid);return (m.models&&m.models[pid])||(lib&&lib.model)||null}
+function paintCtx(gid,fk,pid){if(String(gid).startsWith('lib:')){const lib=libById(String(gid).slice(4));if(!lib)return{};const p={pid:lib.id,name:lib.name,per:1,lines:partFils(lib).map(z=>({c:z.c,want:z.want,g:z.g}))};return{g:{id:gid,name:'',firms:{}},f:{key:'',name:'Kütüphane',parts:[p],tags:{}},p,m:{models:{},vis:lib.vis?{[lib.id]:lib.vis}:{}},lib,isLib:true}}
+  const g=libById(gid),f=g&&grpFirms(g).find(x=>x.key===fk),p=f&&f.parts.find(x=>x.pid===pid),m=(g&&g.firms&&g.firms[fk])||{},lib=libById(p?pBase(p):pid);return{g,f,p,m,lib}}
+function partModelRef(gid,fk,pid){const{m,lib,isLib}=paintCtx(gid,fk,pid);if(isLib)return lib?libModel(lib):null;return (m.models&&m.models[pid])||(lib&&lib.model)||null}
 const PN_MET=[['Altın','#EBC64E'],['Gümüş','#C8CCD2'],['Bronz','#B0803A'],['Bakır','#C46A3E']];
 function pnMetal(c){const n=lc((c&&c.name)||''),cc=c&&c.cid&&invGet(c.cid),x=cc&&invGet(cc.series),sn=lc([x&&x.name,cc&&cc.name].filter(Boolean).join(' '));if(/altın|altin|gold|gümüş|gumus|silver|bronz|bakır|bakir|copper|metal/.test(n+' '+sn))return 1;if(/silk|ipek|parlak/.test(sn+' '+n))return .45;return 0}
 function partPal(p){const ln=(p&&p.lines||[]).filter(l=>lineCid(l)||l.want);return ln.map(l=>{const cid=lineCid(l),c=cid&&invGet(cid);return{hex:hexOfCid(cid,l.want)||'#C9C2FF',cid:cid||'',name:c?c.name:l.want.col}})}
 function depotPal(){const st=stockMap(),seen=new Set();return invOf('color').map(c=>({c,g:st[c.id]||0,hex:nameHex(c.name)})).filter(x=>x.hex).sort((a,b)=>b.g-a.g).filter(x=>{const k=x.hex.toLowerCase()+lc(x.c.name);if(seen.has(k))return false;seen.add(k);return true}).map(x=>({hex:x.hex,cid:x.c.id,name:filName(x.c.id)||x.c.name,g:x.g}))}
 const PN_MAXF=16,PN_COARSE=matchMedia('(pointer:coarse)').matches,PN_MAC=/Mac|iP(hone|ad)/.test(navigator.platform||navigator.userAgent);
-const PN_TOOLS=[['circle','Daire','Görünen yüzeye daire fırçayla boyar'],['sphere','Küre','Kürenin içinde kalan her yeri boyar (arkadakiler dahil)'],['tri','Üçgen','Modelin tek bir üçgenini boyar'],['height','Yükseklik aralığı','İmlecin hizasındaki yatay şeridi boyar'],['fill','Doldur','Tıkladığın bölgeyi kenarına kadar doldurur'],['gap','Boşluk doldurma','Küçük boyanmamış boşlukları komşu renkle doldurur']];
-const PN_IC={circle:'<circle cx="12" cy="12" r="7.5"/>',sphere:'<circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="7.5" ry="2.6"/>',tri:'<path d="M12 4.5 19.5 18.5h-15z"/>',height:'<path d="M12 5 20 9.2 12 13.4 4 9.2z"/><path d="M4 13.2l8 4.2 8-4.2"/>',fill:'<path d="M6 11.5 11.5 6l6.5 6.5-5.5 5.5z"/><path d="M9 8.5 5.5 5"/><path d="M19.5 15.5c.9 1.3 1.4 2.2 1.4 2.8a1.4 1.4 0 0 1-2.8 0c0-.6.5-1.5 1.4-2.8z"/>',gap:'<rect x="7.5" y="7.5" width="9" height="9" rx="1"/><path d="M10 4v3.5M14 4v3.5M10 16.5V20M14 16.5V20M4 10h3.5M4 14h3.5M16.5 10H20M16.5 14H20"/>'};
+const PN_TOOLS=[['circle','Daire','Görünen yüzeye daire fırçayla boyar'],['sphere','Küre','Kürenin içinde kalan her yeri boyar (arkadakiler dahil)'],['tri','Üçgen','Modelin tek bir üçgenini boyar'],['height','Yükseklik aralığı','İmlecin hizasındaki yatay şeridi boyar'],['fill','Doldur','Tıkladığın bölgeyi kenarına kadar doldurur'],['gap','Boşluk doldurma','Küçük boyanmamış boşlukları komşu renkle doldurur'],['part','Parça','Tıkladığın parçanın (ayrı gövdenin) tamamını boyar; çok parçalı modellerde bir parçayı tek tıkla boyarsın']];
+const PN_IC={circle:'<circle cx="12" cy="12" r="7.5"/>',sphere:'<circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="7.5" ry="2.6"/>',tri:'<path d="M12 4.5 19.5 18.5h-15z"/>',height:'<path d="M12 5 20 9.2 12 13.4 4 9.2z"/><path d="M4 13.2l8 4.2 8-4.2"/>',fill:'<path d="M6 11.5 11.5 6l6.5 6.5-5.5 5.5z"/><path d="M9 8.5 5.5 5"/><path d="M19.5 15.5c.9 1.3 1.4 2.2 1.4 2.8a1.4 1.4 0 0 1-2.8 0c0-.6.5-1.5 1.4-2.8z"/>',part:'<path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9"/>',gap:'<rect x="7.5" y="7.5" width="9" height="9" rx="1"/><path d="M10 4v3.5M14 4v3.5M10 16.5V20M14 16.5V20M4 10h3.5M4 14h3.5M16.5 10H20M16.5 14H20"/>'};
 const pnFmt=(v,d=2)=>Number(v).toFixed(d).replace('.',',');
 const pnInk=h=>{const[r,g,b]=hexRgb(h)||[128,128,128];return (0.299*r+0.587*g+0.114*b)>150?'#1A1A1E':'#fff'};
 const PN_SL={size:['Kalem boyutu',.25,30,.25,2],hgt:['Yükseklik aralığı',.2,60,.2,2],ang:['Akıllı doldurma açısı',0,90,1,0],gapA:['Boşluk alanı (mm²)',0,30,.1,1],sec:['Bölüm görünümü',0,1,.01,2],spin:['Yatay olarak döndür',0,90,1,0]};
 async function openPaint(gid,fk,pid){
-  const{g,f,p,m,lib}=paintCtx(gid,fk,pid);if(!p)return;
+  const ctx=paintCtx(gid,fk,pid),{g,f,p,m,lib}=ctx;if(!p)return;
   let pal=partPal(p);if(!pal.length)pal=[{hex:'#8E97A8',cid:'',name:'Filament 1'}];
-  PNT={gid,fk,pid,tool:'circle',ci:0,size:2,hgt:2,ang:30,edge:true,gapA:1,sec:0,lockV:false,lockH:false,hview:false,spin:0,erase:false,add:null,keys:false,pal,undo:[],scope:'firm',dirty:false};
+  PNT={gid,fk,pid,isLib:!!ctx.isLib,tool:'circle',ci:0,size:2,hgt:2,ang:30,edge:true,gapA:1,sec:0,lockV:false,lockH:false,hview:false,spin:0,erase:false,add:null,keys:false,pal,undo:[],scope:'firm',dirty:false};
   let sp=null;const vr=m.vis&&m.vis[pid];if(vr&&!vr.photo){try{const b=await modelGet(vr.id);sp=b&&b.paint||null}catch(e){}}
+  if(!sp&&!ctx.isLib&&lib&&lib.vis&&!lib.vis.photo){try{const b=await modelGet(lib.vis.id);sp=b&&b.paint||null}catch(e){}}
   if(sp&&sp.pal){let a=sp.pal.map(x=>({...x}));if(sp.v!==2&&a[0]&&!a[0].cid&&a[0].name==='Boyanmamış')a=a.slice(1);if(a.length)PNT.pal=a.slice(0,PN_MAXF)}
   $('pnBody').innerHTML=`<div class="pn-h"><button type="button" class="pn-ib" data-pnclose aria-label="Kapat" title="Kapat">‹</button><div class="pn-tt"><b>${esc(shortName(p,g))}</b><small>${esc(f.name)} · Renk boyama</small></div><span class="sp"></span>
     <label class="pn-hb" title="3MF ya da STL yükle"><input type="file" id="pnFile" accept=".stl,.3mf" hidden><span>⤒</span><em>Model yükle</em></label>
-    <label class="pn-hb" title="Bunun yerine fotoğraf koy"><input type="file" id="pnPhoto" accept="image/*" hidden><span>📷</span><em>Fotoğraf</em></label>
+    <label class="pn-hb pn-ai" title="Ürünün fotoğrafını seç; yapay zekâ modeli fotoğraftaki renklerle boyar"><input type="file" id="pnAuto" accept="image/*" hidden><span>✨</span><em>Fotoğraftan boya</em></label>
+    <label class="pn-hb" title="3D yerine fotoğraf göster"><input type="file" id="pnPhoto" accept="image/*" hidden><span>📷</span><em>Fotoğraf koy</em></label>
     ${m.vis&&m.vis[pid]?'<button type="button" class="pn-hb" data-pimgdel title="Görseli kaldır"><span>🗑</span><em>Kaldır</em></button>':''}
     <span class="pn-as" id="pnAs" title="Boyama kendiliğinden kaydedilir"></span><button type="button" class="pn-hb" data-pndiscard><em>Vazgeç</em><span class="pn-xm">✕</span></button><button type="button" class="pn-ok" data-psave>Kaydet</button></div>
   <div class="pn-m"><div class="pn-vw"><div class="pn-c" id="pnCanvas"><div class="pn-load" id="pnLoad"><div><i class="pn-spin"></i>Yükleniyor…</div></div></div>
@@ -10695,7 +10819,7 @@ function pnPanel(){
     el.innerHTML=`<div class="pn-sec pn-rh"><div class="pn-lb">${P.mode==='rot'?'Döndür':'Yüzeye yasla'}</div><div class="pn-tn">${P.mode==='rot'?'Halkaları sürükle ya da açı yaz. Model her döndürmeden sonra plakaya oturur.':'Modelin alta gelmesini istediğin düz yüzeye tıkla; o yüzey plakaya yatar.'}</div></div>
     ${P.mode==='rot'?`<div class="pn-rot">${ax.map(([k,l,c])=>`<div class="pn-ra"><b style="color:${c}">${l}</b><button type="button" class="pn-bt" data-prot="${k}:-90" title="${l} ekseninde -90°">↺ 90°</button><label class="pn-rdeg"><input class="pn-num" data-pdeg="${k}" inputmode="decimal" placeholder="0" aria-label="${l} ekseninde açı"><span>°</span></label><button type="button" class="pn-bt" data-papply="${k}">Uygula</button><button type="button" class="pn-bt" data-prot="${k}:90" title="${l} ekseninde +90°">↻ 90°</button></div>`).join('')}</div><div class="pn-tn pn-rl" id="pnRotLive">Duruş: X ${d[0]}° · Y ${d[1]}° · Z ${d[2]}°</div>`:''}
     <div class="pn-ft"><button type="button" class="pn-bt" data-preset-rot>Döndürmeyi sıfırla</button>${P.mode==='rot'?'<button type="button" class="pn-bt" data-pmode="lay">Yüzeye yasla (F)</button>':'<button type="button" class="pn-bt" data-pmode="rot">Döndür (R)</button>'}<span class="sp"></span><button type="button" class="pn-ok" data-pmode="paint">Boyamaya dön</button></div>`;
-    el.hidden=false;const sc0=$('pnScope');if(sc0)sc0.hidden=!P.newRef;return}
+    el.hidden=false;const sc0=$('pnScope');if(sc0)sc0.hidden=!P.newRef||P.isLib;return}
   const t=P.tool,ck=(k,l)=>`<label><input type="checkbox" data-pc="${k}"${P[k]?' checked':''}>${l}</label>`;
   const add=P.add?`<div class="pn-add"><small>${P.add.mode==='edit'?`${P.add.i+1}. filamentin rengini değiştir`:'Depodan filament ekle'}</small><div class="pn-dep">${depotPal().slice(0,30).map(c=>`<button type="button" class="pn-dc" data-pdep="${esc(c.cid)}" title="${esc(c.name)}${c.g?` · ${fmtG(c.g)}`:''}" style="background:${c.hex}"></button>`).join('')||'<small>Depoda renkli filament yok.</small>'}</div><small>Metalik</small><div class="pn-dep">${PN_MET.map(([n,h])=>`<button type="button" class="pn-dc" data-pmet="${n}" title="${n} (metalik)" style="background:${METG[lc(n)]||h}"></button>`).join('')}</div><label class="pn-cc"><input type="color" id="pnCustom" value="${P.add.mode==='edit'?P.pal[P.add.i].hex:'#7B6CF6'}">Özel renk</label></div>`:'';
   el.innerHTML=`<div class="pn-fl"><div class="pn-flh"><span>Filamentler</span><button type="button" data-padd title="Filament ekle" aria-label="Filament ekle"${P.pal.length>=PN_MAXF?' disabled':''}>+</button><button type="button" data-pdel title="Seçili filamenti kaldır" aria-label="Seçili filamenti kaldır"${P.pal.length<2?' disabled':''}>−</button></div>
@@ -10707,7 +10831,7 @@ function pnPanel(){
   <div class="pn-ft"><button type="button" class="pn-kb" data-pkeys title="Kısayollar" aria-label="Kısayollar" aria-expanded="${P.keys}"><svg viewBox="0 0 26 20"><rect x="1" y="3" width="24" height="14" rx="2"/><path d="M5 7h1M9 7h1M13 7h1M17 7h1M21 7h0M5 10.5h1M9 10.5h1M13 10.5h1M17 10.5h1M21 10.5h0M8 14h10"/></svg></button><button type="button" class="pn-bt pn-fa" data-pall title="Modelin tamamını seçili filamentle boya" style="--c:${(P.pal[P.ci]||P.pal[0]).hex}"><i></i>Tümünü boya</button><button type="button" class="pn-bt" data-pclear>Tüm boyamayı sil</button></div>
   ${P.keys?`<div class="pn-keys"><kbd>Sol tık</kbd><span>Boya</span><kbd>Shift + sol tık</kbd><span>Boyamayı sil</span><kbd>Boşlukta sürükle</kbd><span>Döndür</span><kbd>Sağ tık sürükle</kbd><span>Kaydır</span><kbd>Tekerlek</kbd><span>Yakınlaştır</span><kbd>1 – 9</kbd><span>Filament seç</span><kbd>${PN_MAC?'⌥':'Alt'} + tekerlek</kbd><span>Kalem boyutu</span>${PN_MAC?'':'<kbd>Ctrl + tekerlek</kbd><span>Bölüm görünümü</span>'}<kbd>${PN_MAC?'⌘':'Ctrl'} + Z</kbd><span>Geri al</span><kbd>0</kbd><span>Görünümü sıfırla</span></div>`:''}`;
   el.hidden=!P.view;
-  const sc=$('pnScope');if(sc){sc.hidden=!P.newRef;sc.querySelectorAll('[data-pscope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pscope===P.scope))}
+  const sc=$('pnScope');if(sc){sc.hidden=!P.newRef||P.isLib;sc.querySelectorAll('[data-pscope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pscope===P.scope))}
 }
 function rleEnc(u8){const out=[];for(let i=0;i<u8.length;){const v=u8[i];let n=1;while(i+n<u8.length&&u8[i+n]===v&&n<65535)n++;out.push(v,n&255,n>>8);i+=n}return b64e(new Uint8Array(out))}
 function rleDec(s,n){const a=b64d(s),u=new Uint8Array(n);let j=0;for(let i=0;i<a.length;i+=3){const v=a[i],c=a[i+1]|(a[i+2]<<8);u.fill(v,j,Math.min(n,j+c));j+=c}return u}
@@ -10763,7 +10887,7 @@ async function pnShow(geo0,ref,sp){
   const Q=new T.Quaternion(),r0=(sp&&sp.model===ref.id&&sp.rot)||ref.rot;if(Array.isArray(r0)&&r0.length===4){Q.fromArray(r0).normalize();bg.applyQuaternion(Q)}
   const bb=new T.Box3(),C0=new T.Vector3();let hy=1,R=1;bg.computeBoundingSphere();R=bg.boundingSphere.radius||1;
   const col=new Float32Array(nt*9);bg.setAttribute('color',new T.BufferAttribute(col,3));const met=new Float32Array(nt*3);bg.setAttribute('metal',new T.BufferAttribute(met,1));
-  let face=new Uint8Array(nt);if(sp&&sp.model===ref.id&&sp.n===nt&&sp.v===2)face=rleDec(sp.d,nt);
+  let face=new Uint8Array(nt);if(sp&&sp.model===ref.id&&sp.v===2){if(sp.n===nt&&sp.d)face=rleDec(sp.d,nt);else if(sp.pf&&sp.n0===geo0.idx.length/3){const pf=rleDec(sp.pf,sp.n0);for(let t=0;t<nt;t++)face[t]=pf[geo.par[t]]}}
   const W=host.clientWidth||800,H=host.clientHeight||600,rd=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});rd.setPixelRatio(Math.min(2,devicePixelRatio));rd.setSize(W,H);rd.localClippingEnabled=true;host.appendChild(rd.domElement);rd.domElement.tabIndex=0;
   const BGC=new T.Color('#4E4E54'),sc=new T.Scene();sc.background=BGC;const cam=new T.PerspectiveCamera(32,W/H,R/200,R*60);sc.add(cam);
   sc.add(new T.HemisphereLight(0xffffff,0x3a3a40,1.25));const hl=new T.DirectionalLight(0xffffff,1.55);hl.position.set(.35,.5,1);cam.add(hl);hl.target.position.set(0,0,-1);cam.add(hl.target);
@@ -10805,6 +10929,7 @@ async function pnShow(geo0,ref,sp){
     tcx.addEventListener('objectChange',()=>{const e=new T.Euler().setFromQuaternion(piv.quaternion,'XYZ'),o=document.getElementById('pnRotLive');if(o)o.textContent=['X','Y','Z'].map((a,i)=>`${a} ${Math.round([e.x,e.y,e.z][i]*180/Math.PI)}°`).join(' · ')})}catch(e){console.warn(e);tcx=null}}
   const setMode=m=>{const P=PNT;P.mode=m;if(tcx){tcx.enabled=m==='rot';tch.visible=m==='rot'}ring.visible=sph.visible=band.visible=false;if(typeof pvClear==='function')pvClear();hovKey=-1;pnPanel()};
   let adj=null;const ADJ=()=>{if(adj)return adj;adj=new Int32Array(nt*3).fill(-1);const em=new Map(),K=4194304;for(let t=0;t<nt;t++)for(let e=0;e<3;e++){const a=geo.idx[t*3+e],b=geo.idx[t*3+(e+1)%3],k=a<b?a*K+b:b*K+a,o=em.get(k);if(o==null)em.set(k,t);else{for(let j=0;j<3;j++)if(adj[t*3+j]<0){adj[t*3+j]=o;break}for(let j=0;j<3;j++)if(adj[o*3+j]<0){adj[o*3+j]=t;break}}}return adj};
+  let comp=null;const COMP=()=>{if(comp)return comp;const A=ADJ(),lab=new Int32Array(nt).fill(-1),L=[];for(let s0=0;s0<nt;s0++){if(lab[s0]>=0)continue;const k=L.length,l=[],st=[s0];lab[s0]=k;while(st.length){const t=st.pop();l.push(t);for(let j=0;j<3;j++){const o=A[t*3+j];if(o>=0&&lab[o]<0){lab[o]=k;st.push(o)}}}L.push(l)}return comp={lab,L}};
   let grp=null;const GRP=()=>{if(grp)return grp;const m=new Map();for(let t=0;t<nt;t++){const p=geo.par[t],l=m.get(p);if(l)l.push(t);else m.set(p,[t])}return grp=m};
   // Renkler
   let lin=[],metA=[];const tc=new T.Color(),mkLin=()=>{metA=PNT.pal.map(pnMetal);lin=PNT.pal.map(c=>{tc.set(c.hex);tc.r=.13+.87*tc.r;tc.g=.13+.87*tc.g;tc.b=.13+.87*tc.b;tc.convertSRGBToLinear();return[tc.r,tc.g,tc.b]})};mkLin();
@@ -10821,6 +10946,7 @@ async function pnShow(geo0,ref,sp){
     if(TL==='sphere'){const r2=P.size*P.size;for(let t=0;t<nt;t++){const dx=cen[t*3]-p.x,dy=cen[t*3+1]-p.y,dz=cen[t*3+2]-p.z;if(dx*dx+dy*dy+dz*dz<=r2&&!clipped(t))out.push(t)}if(!out.length)out.push(t0);return out}
     if(TL==='height'){const h2=P.hgt/2;for(let t=0;t<nt;t++)if(Math.abs(cen[t*3+1]-p.y)<=h2&&!clipped(t))out.push(t);return out}
     if(TL==='tri')return GRP().get(geo.par[t0]).slice();
+    if(TL==='part'){const c=COMP();return c.L[c.lab[t0]].slice()}
     const A=ADJ(),seen=new Uint8Array(nt),st=[t0];seen[t0]=1;
     if(TL==='circle'){const d=ray.ray.direction,r2=P.size*P.size;
       while(st.length){const t=st.pop();out.push(t);for(let j=0;j<3;j++){const o=A[t*3+j];if(o<0||seen[o])continue;seen[o]=1;if(clipped(o))continue;const dx=cen[o*3]-p.x,dy=cen[o*3+1]-p.y,dz=cen[o*3+2]-p.z,pr=dx*d.x+dy*d.y+dz*d.z,qx=dx-pr*d.x,qy=dy-pr*d.y,qz=dz-pr*d.z;if(qx*qx+qy*qy+qz*qz>r2)continue;if(nrm[o*3]*d.x+nrm[o*3+1]*d.y+nrm[o*3+2]*d.z>.08)continue;st.push(o)}}return out}
@@ -10840,7 +10966,7 @@ async function pnShow(geo0,ref,sp){
     if(P.tool==='circle'){ring.position.copy(h.point);ring.lookAt(cam.position);ring.scale.setScalar(P.size);ring.visible=true}
     else if(P.tool==='sphere'){sph.position.copy(h.point);sph.scale.setScalar(P.size);sph.visible=true}
     else if(P.tool==='height'){const rr=Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2*1.08;band.position.set(0,h.point.y,0);band.scale.set(rr,P.hgt,rr);band.visible=true}
-    if(P.tool==='tri'||P.tool==='fill'){const k=P.tool==='tri'?geo.par[h.tri]:h.tri;if(k!==hovKey){hovKey=k;pvSet(region(h))}}else if(pv){pvClear();hovKey=-1}};
+    if(P.tool==='tri'||P.tool==='fill'||P.tool==='part'){const k=P.tool==='tri'?geo.par[h.tri]:P.tool==='part'?'p'+COMP().lab[h.tri]:h.tri;if(k!==hovKey){hovKey=k;pvSet(region(h))}}else if(pv){pvClear();hovKey=-1}};
   // Fare / dokunma
   const el=rd.domElement;let stroke=null,touches=new Set();
   el.addEventListener('pointerdown',e=>{touches.add(e.pointerId);const P=PNT;if(!P||e.button!==0)return;if(touches.size>1){if(stroke){stroke=null}return}
@@ -10875,7 +11001,9 @@ async function pnShow(geo0,ref,sp){
     snap(){const w=480,h=360,ow=host.clientWidth,oh=host.clientHeight,pc=cam.position.clone(),pt=ctl.target.clone(),s0=PNT.sec,hv=PNT.hview;PNT.sec=0;PNT.hview=false;setView();pvClear();
       home();rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();updClip();plate.visible=ring.visible=sph.visible=band.visible=false;const tv=tch&&tch.visible;if(tch)tch.visible=false;sc.background=null;rd.setClearColor(0x000000,0);rd.render(sc,cam);const u=rd.domElement.toDataURL('image/webp',.86);
       sc.background=BGC;plate.visible=true;if(tch)tch.visible=tv;PNT.sec=s0;PNT.hview=hv;rd.setSize(ow,oh);cam.aspect=ow/oh;cam.updateProjectionMatrix();cam.position.copy(pc);ctl.target.copy(pt);setView();return u},
-    data(){return{v:2,model:ref.id,n:nt,rot:Q.toArray().map(x=>+x.toFixed(6)),d:rleEnc(face),pal:PNT.pal.map(c=>({hex:c.hex,cid:c.cid,name:c.name}))}},
+    data(){const n0=geo0.idx.length/3,pf=new Uint8Array(n0);for(let t=0;t<nt;t++)pf[geo.par[t]]=face[t];return{v:2,model:ref.id,n:nt,rot:Q.toArray().map(x=>+x.toFixed(6)),d:rleEnc(face),n0,pf:rleEnc(pf),pal:PNT.pal.map(c=>({hex:c.hex,cid:c.cid,name:c.name}))}},
+    geo0,ref,rotQ(){return Q.toArray()},
+    applyParent(pf,pal){pushU();PNT.pal=pal.slice(0,PN_MAXF).map(c=>({...c}));PNT.ci=0;PNT.erase=false;mkLin();for(let t=0;t<nt;t++)face[t]=Math.min(pf[geo.par[t]]||0,PNT.pal.length-1);pvClear();all();PNT.dirty=true;PNT.lastEdit=Date.now();pnAsMark('');pnPanel()},
     dispose(){alive=false;ro.disconnect();ctl.dispose();try{tcx&&tcx.detach();tcx&&tcx.dispose()}catch(e){}try{bg.disposeBoundsTree&&bg.disposeBoundsTree()}catch(e){}bg.dispose();mat.dispose();rd.dispose();rd.domElement.remove()}};
   $('pnInfo').innerHTML=`<span class="pn-hn">${PN_COARSE?'modele dokun: boya · boşlukta kaydır: döndür':'sol tık: boya · Shift: sil · boşlukta sürükle: döndür'}</span>`;
   PNT.mode='paint';pnPanel();setView();PNT.ready=true;
@@ -10902,19 +11030,24 @@ function pnAfter(){try{if($('dFirm').open)renderFirm()}catch(e){}
   try{if(PAGE==='library')renderLibrary()}catch(e){}}
 async function pnSave(keep){
   const P=PNT;if(!P)return;if(P.saving){if(keep)return;await P.saving;if(!PNT)return}
-  const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);
+  const g=P.isLib?null:libById(P.gid),f=g?grpFirms(g).find(x=>x.key===P.fk):null;
   let res;P.saving=new Promise(r=>res=r);if(keep)pnAsMark('Kaydediliyor…');
   try{
   let vis=null,d=null;if(P.view){const id=P.visId||('v'+uid());P.visId=id;d=P.view.data();P.dirty=false;await modelPut(id,{img:P.view.snap(),paint:d});vis={id,t:Date.now()}}
   const rot=d&&d.rot,lib=libById(String(P.pid).split('~')[0]),fm=(g&&g.firms&&g.firms[P.fk])||{},own=fm.models&&fm.models[P.pid];if(P.newRef&&rot)P.newRef.rot=rot;
-  if(P.newRef&&P.scope==='all'){if(lib)put('library',{...lib,model:P.newRef,t:Date.now()})}
+  if(P.isLib){const L=libById(P.pid);if(L){const mr=P.newRef?{...P.newRef}:L.model?{...L.model,...(rot?{rot}:{})}:null;put('library',{...L,...(vis?{vis}:{}),...(mr?{model:mr}:{}),t:Date.now()})}}
+  else{if(P.newRef&&P.scope==='all'){if(lib)put('library',{...lib,model:P.newRef,t:Date.now()})}
   else if(!P.newRef&&rot&&!own&&lib&&lib.model&&d&&lib.model.id===d.model&&JSON.stringify(lib.model.rot||null)!==JSON.stringify(rot))put('library',{...lib,model:{...lib.model,rot},t:Date.now()});
-  const g2=libById(P.gid);saveFirm(g2,P.fk,m=>{m.models=m.models||{};m.vis=m.vis||{};if(P.newRef&&P.scope==='firm')m.models[P.pid]=P.newRef;if(P.newRef&&P.scope==='all')delete m.models[P.pid];if(!P.newRef&&rot&&m.models[P.pid])m.models[P.pid]={...m.models[P.pid],rot};if(vis)m.vis[P.pid]=vis},f&&f.name);
+  const g2=libById(P.gid);saveFirm(g2,P.fk,m=>{m.models=m.models||{};m.vis=m.vis||{};if(P.newRef&&P.scope==='firm')m.models[P.pid]=P.newRef;if(P.newRef&&P.scope==='all')delete m.models[P.pid];if(!P.newRef&&rot&&m.models[P.pid])m.models[P.pid]={...m.models[P.pid],rot};if(vis)m.vis[P.pid]=vis},f&&f.name)}
   }catch(e){console.error(e);P.dirty=true;if(keep){pnAsMark('Kaydedilemedi');return}toast('Kaydedilemedi: '+(e.message||e));return}finally{P.saving=null;res()}
   if(keep){if(PNT===P)pnAsMark(P.dirty?'':'✓ Kaydedildi');return}
   pnClose();toast('Boyama kaydedildi');pnAfter();
 }
-async function pnPhoto(file){if(!file||!PNT)return;try{const u=await imgResize(file,720),id='v'+uid();await modelPut(id,{img:u,photo:true});const P=PNT,g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{m.vis=m.vis||{};m.vis[P.pid]={id,photo:true,t:Date.now()}},f&&f.name);pnClose();toast('Fotoğraf eklendi');pnAfter()}catch(e){toast('Fotoğraf okunamadı')}}
+async function pnPhoto(file){if(!file||!PNT)return;try{const u=await imgResize(file,720),id='v'+uid();await modelPut(id,{img:u,photo:true});const P=PNT;if(P.isLib){const L=libById(P.pid);if(L)put('library',{...L,vis:{id,photo:true,t:Date.now()},t:Date.now()})}else{const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{m.vis=m.vis||{};m.vis[P.pid]={id,photo:true,t:Date.now()}},f&&f.name)}pnClose();toast('Fotoğraf eklendi');pnAfter()}catch(e){toast('Fotoğraf okunamadı')}}
+async function pnAuto(file){const P=PNT;if(!file||!P)return;if(!P.view){toast('Önce 3D modeli yükle; sonra fotoğraftan boyanır');return}if(P.auto)return;P.auto=true;const inf=$('pnInfo'),old=inf?inf.innerHTML:'',ai=document.querySelector('#pnBody .pn-ai');if(ai)ai.classList.add('busy');
+  if(inf)inf.innerHTML='<span class="pn-hn"><i class="pn-spin pn-spin-s"></i> Fotoğraf inceleniyor, model boyanıyor…</span>';
+  try{const v=P.view,pre=P.pal.filter(c=>c.hex&&(c.cid||!/^Filament \d+$/.test(c.name||''))),r=await apPaint(v.geo0,v.ref.parts,v.rotQ(),file,pre);if(PNT!==P||!P.view)return;P.view.applyParent(r.pf,r.pal);toast(`✨ ${r.note||'Fotoğraftaki gibi boyandı'} · ${r.pal.length} renk · beğenmezsen ↶ ile geri al`)}
+  catch(e){console.warn(e);toast('Boyanamadı: '+(e&&e.message||e))}finally{P.auto=false;if(ai)ai.classList.remove('busy');if(inf&&PNT===P)inf.innerHTML=old}}
 async function loadVis(root){(root||document).querySelectorAll('img[data-vis]').forEach(async im=>{const b=await modelGet(im.dataset.vis);if(b&&b.img){im.src=b.img;im.hidden=false;const ph=im.nextElementSibling;if(ph&&ph.classList.contains('fm-art'))ph.hidden=true}})}
 function pnPick(hex,cid,name){const P=PNT;if(!P||!P.add)return;if(P.add.mode==='edit'){const i=P.add.i;P.view&&P.view.pushU();P.pal[i]={hex,cid,name};P.ci=i}else{if(P.pal.length>=PN_MAXF){toast(`En fazla ${PN_MAXF} filament`);return}P.view&&P.view.pushU();P.pal.push({hex,cid,name});P.ci=P.pal.length-1}P.erase=false;P.add=null;P.dirty=true;P.view&&P.view.palChanged();pnPanel()}
 $('dPaint').addEventListener('close',()=>{if(PNT&&PNT.view)PNT.view.dispose();PNT=null});
@@ -10941,11 +11074,11 @@ $('dPaint').addEventListener('click',e=>{const P=PNT;if(!P)return;
   if(e.target.closest('[data-pundo]')){P.view&&P.view.undo();return}
   if(e.target.closest('[data-preset]')){P.view&&P.view.home();return}
   if(e.target.closest('[data-psave]')){pnSave();return}
-  if(e.target.closest('[data-pimgdel]')){const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{if(m.vis)delete m.vis[P.pid]},f&&f.name);pnClose();toast('Görsel kaldırıldı');pnAfter();return}
+  if(e.target.closest('[data-pimgdel]')){if(P.isLib){const L=libById(P.pid);if(L){const n={...L};delete n.vis;put('library',n)}}else{const g=libById(P.gid),f=grpFirms(g).find(x=>x.key===P.fk);saveFirm(g,P.fk,m=>{if(m.vis)delete m.vis[P.pid]},f&&f.name)}pnClose();toast('Görsel kaldırıldı');pnAfter();return}
 });
 function confirmDirty(){return confirm('Değişiklikler kaydedilmedi. Kapatılsın mı?')}
 $('dPaint').addEventListener('cancel',e=>{if(PNT&&PNT.view&&PNT.mode&&PNT.mode!=='paint'){e.preventDefault();PNT.view.setMode('paint');return}if(PNT&&PNT.add){e.preventDefault();PNT.add=null;pnPanel();return}if(PNT&&(PNT.dirty||PNT.newRef)){e.preventDefault();pnSave()}});
-$('dPaint').addEventListener('change',e=>{const t=e.target,P=PNT;if(!P)return;if(t.id==='pnFile'||t.matches('[data-pfile2]'))pnLoadFile(t.files[0]);else if(t.id==='pnPhoto')pnPhoto(t.files[0]);else if(t.id==='pnCustom')pnPick(t.value,'','Özel '+t.value.toUpperCase());
+$('dPaint').addEventListener('change',e=>{const t=e.target,P=PNT;if(!P)return;if(t.id==='pnFile'||t.matches('[data-pfile2]'))pnLoadFile(t.files[0]);else if(t.id==='pnPhoto')pnPhoto(t.files[0]);else if(t.id==='pnAuto'){const f=t.files[0];t.value='';pnAuto(f)}else if(t.id==='pnCustom')pnPick(t.value,'','Özel '+t.value.toUpperCase());
   else if(t.matches('[data-pc]')){const k=t.dataset.pc;P[k]=t.checked;if(k==='lockV'&&t.checked)P.lockH=false;if(k==='lockH'&&t.checked)P.lockV=false;if(k==='hview'&&P.view){P.view.setView();P.view.home()}pnPanel()}
   else if(t.matches('[data-pn]')){const k=t.dataset.pn,[,mn,mx]=PN_SL[k],v=parseFloat(String(t.value).replace(',','.'));if(isFinite(v))P[k]=Math.min(mx,Math.max(mn,v));pnSync(k);if(k==='spin'&&P.view)P.view.setView()}});
 $('dPaint').addEventListener('input',e=>{const t=e.target,P=PNT;if(!P||!t.matches('[data-pk]'))return;const k=t.dataset.pk;P[k]=+t.value;pnSync(k);if(k==='spin'&&P.view)P.view.setView();if(k==='ang'&&P.view)P.view.preview()});
@@ -12506,22 +12639,31 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 
 $('addOrder').addEventListener('click',()=>openOrder());
+$('cPaint').addEventListener('click',()=>{if(editLib&&editLib.id)openPaint('lib:'+editLib.id,'',editLib.id)});
+$('cStl').addEventListener('click',()=>{const L=editLib&&libById(editLib.id),r=L&&libModel(L);if(r)stlSaveRef(r,L.name)});
 $('addCalc').addEventListener('click',()=>openCalc());
 $('libNew').addEventListener('click',()=>openCalc());
 /* ---------- Hızlı ekle: 3D model + dilimleyici bilgisi → kütüphane ---------- */
 let QA=null;
-const QA_IC={m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>'};
-function openQuick(){QA={model:null,shot:null,n:1,busyM:false,busyS:false,grp:'',name:'',touched:false};$('qaName').value='';$('qaErr').hidden=true;
+const QA_IC={p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>'};
+function openQuick(o){o=o&&o.cust?o:{};QA={models:[],lay:'yan',model:null,shot:null,photo:null,paint:null,n:1,busyM:false,busyS:false,busyP:false,grp:'',name:'',touched:false,cust:o.cust?{name:o.cust,key:lc(o.cust)}:null};$('qaName').value='';$('qaErr').hidden=true;
+  $('qaGrp').closest('.f').hidden=!!QA.cust;$('dQuickT').textContent=QA.cust?`Hızlı ekle · ${QA.cust.name}`:'Hızlı ekle';
+  $('dQuickTs').textContent=QA.cust?'3D model + Bambu bilgi ekranı (+ ürün fotoğrafı) → maliyetiyle bu müşteriye; kütüphanede de grupsuz ürün olarak durur':'3D model + Bambu Studio bilgi ekranı (+ ürün fotoğrafı) → maliyetiyle kütüphaneye';
   $('qaGrp').innerHTML=`<option value="">Grup yok</option>`+groupsAll().map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')+`<option value="__new">＋ Yeni grup oluştur…</option>`;$('qaGNew').hidden=true;$('qaGNew').value='';$('qaOwn').value='';qaPaint();$('dQuick').showModal()}
 function qaSlotHTML(k){const Q=QA;
-  if(k==='m'){if(Q.busyM)return `<i class="pn-spin"></i><b>Model okunuyor…</b>`;if(Q.model)return `<span class="qa-img">${Q.model.img?`<img src="${Q.model.img}" alt="">`:QA_IC.m}</span><b>${esc(Q.model.ref.name)}</b><small>${nf.format(Q.model.ref.nt)} üçgen · değiştirmek için dokun</small>`;
-    return `<span class="qa-ic">${QA_IC.m}</span><b>3D model</b><small>STL ya da 3MF · bırak ya da dokun</small>`}
+  if(k==='m'){if(Q.busyM)return `<i class="pn-spin"></i><b>Model okunuyor…</b>`;if(Q.model){const im=Q.paint&&Q.paint.mid===Q.model.ref.id?Q.paint.img:Q.model.img,np=Q.models.length;return `<span class="qa-img">${im?`<img src="${im}" alt="">`:'<i class="pn-spin"></i>'}</span><b>${np>1?`${np} parça · tek model`:esc(Q.model.ref.name)}</b><small>${nf.format(Q.model.ref.nt)} üçgen · parça eklemek için dokun</small>`}
+    return `<span class="qa-ic">${QA_IC.m}</span><b>3D model</b><small>STL ya da 3MF · çok parçalıysa hepsini birlikte seç</small>`}
+  if(k==='p'){if(Q.busyP)return `${Q.photo?`<span class="qa-img"><img src="${Q.photo.url}" alt=""></span>`:''}<b><i class="pn-spin pn-spin-s"></i> Boyanıyor…</b><small>yapay zekâ fotoğrafa bakıp parçalara renk veriyor</small>`;
+    if(Q.photo){const ok=Q.paint&&Q.model&&Q.paint.mid===Q.model.ref.id;return `<span class="qa-img"><img src="${Q.photo.url}" alt=""></span><b>${ok?`✨ Boyandı · ${Q.paint.pal.length} renk`:Q.model?'Boyanmadı':'Fotoğraf hazır'}</b><small>${ok?esc(Q.paint.note||'3D model fotoğraftaki gibi')+' · başka fotoğraf için dokun':Q.model?'tekrar denemek için dokun':'3D modeli ekleyince boyanır'}</small>`}
+    return `<span class="qa-ic">${QA_IC.p}</span><b>Ürün fotoğrafı</b><small>İsteğe bağlı · 3D model fotoğraftaki renklerle kendiliğinden boyanır</small>`}
   if(Q.busyS)return `<i class="pn-spin"></i><b>Bilgi okunuyor…</b><small>ekran görüntüsünü yapay zekâ okuyor</small>`;
   if(Q.shot){const S0=Q.shot,th=S0.ps.find(p=>p.thumb);return `<span class="qa-img">${th?`<img src="${th.thumb}" alt="">`:QA_IC.s}</span><b>${S0.sec?hm(S0.sec/3600):'süre yok'} · ${fmtG(S0.grams)}</b><small>${S0.list.length} renk${S0.ps.length>1?` · ${S0.ps.length} tabla`:''} · değiştirmek için dokun</small>`}
   return `<span class="qa-ic">${QA_IC.s}</span><b>Dilimleyici bilgisi</b><small>Bambu Studio bilgi ekranının görüntüsü ya da .gcode.3mf · ⌘V ile yapıştırabilirsin</small>`}
 function qaFils(){const n=Math.max(1,QA.n||1),r=rates();return QA.shot.list.map(m=>{const cid=m.cid||'',w=!cid&&m.want?m.want:null,k=cid||w?calcKg(cid,cid?null:w):0;return cid?{c:cid,g:r2(m.g/n),kg:r2(k||+r.kg||0)}:{c:'',want:w||{b:'',s:'',t:(m.x.type||'PLA').toUpperCase(),col:m.x.cname||hexName(m.x.hex)||'Renk'},g:r2(m.g/n),kg:r2(k||+r.kg||0),hex:m.x.hex||''}})}
 function qaCalc(){if(!QA||!QA.shot)return null;const n=Math.max(1,QA.n||1),sec=QA.shot.sec/n,fils=qaFils();return{fils,h:Math.floor(sec/3600),m:Math.round(sec%3600/60),pc:partCost({h:Math.floor(sec/3600),m:Math.round(sec%3600/60)},fils)}}
-function qaPaint(){if(!QA)return;$('qaMI').innerHTML=qaSlotHTML('m');$('qaSI').innerHTML=qaSlotHTML('s');$('qaM').classList.toggle('done',!!QA.model);$('qaS').classList.toggle('done',!!QA.shot);
+function qaPaint(){if(!QA)return;$('qaMI').innerHTML=qaSlotHTML('m');$('qaSI').innerHTML=qaSlotHTML('s');$('qaPI').innerHTML=qaSlotHTML('p');$('qaM').classList.toggle('done',!!QA.model);$('qaS').classList.toggle('done',!!QA.shot);$('qaP').classList.toggle('done',!!(QA.paint&&QA.model&&QA.paint.mid===QA.model.ref.id));
+  {const L=QA.models,el=$('qaParts');el.hidden=!L.length;el.innerHTML=L.length?`<div class="qa-pl">${L.map((m,i)=>`<span class="qa-pc"><i aria-hidden="true">${i+1}</i><span>${esc(m.name)}</span><button type="button" data-qapx="${m.id}" aria-label="${esc(m.name)} parçasını çıkar" title="Çıkar">×</button></span>`).join('')}<label class="qa-pc add" title="Parça ekle (STL / 3MF)"><input type="file" accept=".stl,.3mf" multiple hidden data-qapadd data-nodirty>＋ Parça</label></div>
+    ${L.length>1?`<div class="qa-pt"><span class="qa-lay" role="group" aria-label="Parçaların yerleşimi"><button type="button" data-qalay="yan" aria-pressed="${QA.lay==='yan'}">Yan yana</button><button type="button" data-qalay="orj" aria-pressed="${QA.lay==='orj'}">Dosyadaki yerinde</button></span><span class="sp"></span><button type="button" class="lnk" data-qastl>⤓ Birleşik STL</button></div><small class="qa-ph">${L.length} dosya tek modelde birleşir: 3D’de ve boyamada bir arada görünür, her parça ayrı renge boyanabilir (boyamada “Parça” aracı).</small>`:''}`:''}
   const ready=!!QA.shot;$('qaBody').hidden=!ready&&!QA.model;$('qaN').textContent=QA.n;
   const C=qaCalc();
   $('qaCols').innerHTML=C?C.fils.map((f,i)=>{const c=f.c&&invGet(f.c),x=c&&invGet(c.series),b=x&&invGet(x.brand);const nm=c?c.name:f.want.col,sub=c?[b&&b.name,x&&x.name].filter(Boolean).join(' '):(f.want.b?[f.want.b,f.want.s].filter(Boolean).join(' ')+' · alınacak':'depoda eşleşmedi · seç');
@@ -12529,16 +12671,31 @@ function qaPaint(){if(!QA)return;$('qaMI').innerHTML=qaSlotHTML('m');$('qaSI').i
   const own=num($('qaOwn').value),pr=own>0?own:C?C.pc.price:0,kr=C?pr-C.pc.cost:0;
   if(C)$('qaOwn').placeholder=`Önerilen ${tl(C.pc.price)}`;
   $('qaSum').innerHTML=C?`<button type="button" class="qa-calc" data-qacalc title="Hesaplayıcıda aç: elektrik, aşınma, işçilik, fire ve kâr oranını ayarla"><small>Maliyet · 1 adet</small><b>${tl(C.pc.cost)}</b><span>Hesaplayıcıda aç ›</span></button><div class="${own>0?'own':''}"><small>${own>0?'Satış fiyatı':'Önerilen fiyat'}</small><b>${tl(pr)}</b></div><div class="${kr<0?'neg':'kar'}"><small>Kâr · %${C.pc.cost>0?nf.format(Math.round(kr/C.pc.cost*100)):'—'}</small><b>${tl(kr)}</b></div><div><small>Süre · filament</small><b>${hm(C.pc.hrs)} · ${fmtG(C.pc.g)}</b></div>`:'';
-  const same=S_($('qaName').value)&&libFind(S_($('qaName').value));$('qaSave').disabled=!ready||QA.busyM;$('qaMore').hidden=!ready;
-  $('qaSave').lastChild.textContent=same&&!same.set?'Kütüphanede güncelle':'Kütüphaneye ekle'}
-async function qaModel(file){if(!file)return;if(file.size>150*1024*1024){toast('Dosya çok büyük (en fazla 150 MB)');return}QA.busyM=true;qaPaint();
-  try{const buf=await file.arrayBuffer(),geo=/\.3mf$/i.test(file.name)?await tmfParse(buf):stlParse(buf),nt=geo.idx.length/3;
-    if(nt>2000000)throw new Error(`Model çok ayrıntılı (${nf.format(nt)} üçgen). Bambu Studio’da “Basitleştir” ile azaltıp tekrar dene.`);
-    const pack=await geoPack(geo.pos,geo.idx),id='m'+uid(),ref={id,name:file.name.replace(/(\.gcode)?\.(stl|3mf)$/i,'').replace(/_/g,' '),nt,t:Date.now()};
-    const ok=await modelPut(id,pack);if(!ok)toast('Model bu cihaza kaydedildi; buluta yüklenemedi (bağlantı?)');
-    QA.model={ref,img:'',pack};if(!S_($('qaName').value))$('qaName').value=ref.name;QA.busyM=false;qaPaint();
-    const u=await whiteShot(ref);if(u&&QA&&QA.model&&QA.model.ref.id===id){QA.model.img=u;qaPaint()}}
-  catch(e){console.warn(e);QA.busyM=false;qaPaint();showErr('qaErr',e&&e.message||'Model açılamadı')}}
+  const same=S_($('qaName').value)&&libFind(S_($('qaName').value));$('qaSave').disabled=!ready||QA.busyM||QA.busyP||!!QA.saving;$('qaMore').hidden=!ready;
+  $('qaSave').lastChild.textContent=QA.cust?'Müşteriye ekle':same&&!same.set?'Kütüphanede güncelle':'Kütüphaneye ekle'}
+async function qaAddModels(files){if(!QA)return;const Q=QA;Q.busyM=true;$('qaErr').hidden=true;qaPaint();const errs=[];let tot=Q.models.reduce((a,x)=>a+x.nt,0);
+  for(const file of files){if(file.size>150*1024*1024){errs.push(`${file.name}: dosya çok büyük (en fazla 150 MB)`);continue}
+    try{const buf=await file.arrayBuffer(),geo=/\.3mf$/i.test(file.name)?await tmfParse(buf):stlParse(buf),nt=geo.idx.length/3;if(!nt)throw new Error('üçgen yok');
+      if(tot+nt>2000000){errs.push(`${file.name}: model çok ayrıntılı (toplam ${nf.format(tot+nt)} üçgen); Bambu Studio’da “Basitleştir” ile azalt`);continue}tot+=nt;
+      Q.models.push({id:uid(),name:file.name.replace(/(\.gcode)?\.(stl|3mf)$/i,'').replace(/_/g,' ').trim()||'Parça',geo,nt})}catch(e){errs.push(`${file.name}: ${e&&e.message||'açılamadı'}`)}}
+  Q.busyM=false;if(QA!==Q)return;if(errs.length)showErr('qaErr',errs.join(' · '));await qaMerge()}
+async function qaMerge(){const Q=QA;if(!Q)return;const L=Q.models;if(!L.length){Q.model=null;qaPaint();return}
+  const geo=L.length>1?geoJoin(L,Q.lay):{pos:L[0].geo.pos,idx:L[0].geo.idx,parts:null},nm=L.length>1?(S_($('qaName').value)||L[0].name):L[0].name;
+  const ref={id:'m'+uid(),name:nm,nt:geo.idx.length/3,t:Date.now(),...(geo.parts?{parts:geo.parts}:{})};
+  Q.model={ref,geo,pack:null,img:'',saved:false};if(!S_($('qaName').value))$('qaName').value=L[0].name;qaPaint();
+  try{const u=await geoShot(geo,null,null,null);if(QA===Q&&Q.model&&Q.model.ref.id===ref.id){Q.model.img=u;qaPaint()}}catch(e){console.warn(e)}
+  if(QA===Q&&Q.photo&&Q.model&&Q.model.ref.id===ref.id)qaAutoPaint()}
+function qaCandPre(){if(!QA||!QA.shot)return[];return QA.shot.list.map(m=>{const cid=m.cid||'';if(cid){const c=invGet(cid),x=c&&invGet(c.series);return{hex:hexOfCid(cid)||safeHex(m.x&&m.x.hex||''),cid,name:c?c.name:'',sub:x?x.name:''}}
+  const h=safeHex(m.x&&m.x.hex||'')||nameHex(m.want&&m.want.col||'');return h?{hex:h,cid:'',name:(m.want&&m.want.col)||(m.x&&m.x.cname)||hexName(h)||h,sub:'bu ürünün rengi'}:null}).filter(c=>c&&c.hex)}
+async function qaPhoto(file){const Q=QA;if(!Q||!file)return;try{Q.photo={file,url:await imgResize(file,320)};Q.paint=null}catch(e){showErr('qaErr','Fotoğraf okunamadı');return}qaPaint();if(Q.model)qaAutoPaint();else toast('Fotoğraf hazır; 3D modeli ekleyince fotoğraftaki gibi boyanacak')}
+async function qaAutoPaint(){const Q=QA;if(!Q||!Q.model||!Q.photo||Q.busyP)return;const mid=Q.model.ref.id,ph=Q.photo;Q.busyP=true;$('qaErr').hidden=true;qaPaint();
+  try{const r=await apPaint(Q.model.geo,Q.model.ref.parts,null,ph.file,qaCandPre());if(QA!==Q||!Q.model||Q.model.ref.id!==mid||Q.photo!==ph)return;const img=await geoShot(Q.model.geo,r.pf,r.pal,null);Q.paint={...r,img,mid,visId:null}}
+  catch(e){console.warn(e);if(QA===Q)showErr('qaErr','Fotoğraftan boyanamadı: '+(e&&e.message||e))}
+  finally{Q.busyP=false;if(QA===Q){qaPaint();if(Q.model&&Q.photo&&!(Q.paint&&Q.paint.mid===Q.model.ref.id)&&(Q.model.ref.id!==mid||Q.photo!==ph))qaAutoPaint()}}}
+async function qaPersist(){const Q=QA;if(!Q||!Q.model)return;
+  if(!Q.model.saved){Q.model.pack=Q.model.pack||await geoPack(Q.model.geo.pos,Q.model.geo.idx);const ok=await modelPut(Q.model.ref.id,Q.model.pack);if(!ok)toast('Model bu cihaza kaydedildi; buluta yüklenemedi (bağlantı?)');Q.model.saved=true}
+  if(Q.paint&&Q.paint.mid===Q.model.ref.id&&!Q.paint.visId){const id='v'+uid();await modelPut(id,{img:Q.paint.img,paint:{v:2,model:Q.model.ref.id,n:-1,n0:Q.model.ref.nt,pf:rleEnc(Q.paint.pf),pal:Q.paint.pal.map(c=>({hex:c.hex,cid:c.cid||'',name:c.name||''}))}});Q.paint.visId=id}}
+const qaRef=()=>{const r=QA.model.ref;return{id:r.id,name:r.name,nt:r.nt,t:r.t,...(r.parts?{parts:r.parts}:{})}};
 async function qaShot(files){files=[...files];if(!files.length)return;QA.busyS=true;$('qaErr').hidden=true;qaPaint();const got=[],errs=[];
   for(const f of files){const img=/^image\//.test(f.type);try{const ps=img?await readShot(f):/\.3mf$/i.test(f.name)?await read3mf(f):await readGcode(f);ps.forEach(p=>got.push(p))}catch(e){errs.push(e&&e.code==='not_granted'?'Gemini anahtarı girilmemiş (Ayarlar → Yapay zekâ)':e&&e.message||'okunamadı')}}
   QA.busyS=false;if(!got.length){qaPaint();showErr('qaErr',errs[0]||'Okunamadı');return}
@@ -12549,50 +12706,61 @@ async function qaShot(files){files=[...files];if(!files.length)return;QA.busyS=t
 async function qaFiles(fs){fs=[...fs];const mods=fs.filter(f=>/\.stl$/i.test(f.name)||(/\.3mf$/i.test(f.name)&&!/\.gcode\.3mf$/i.test(f.name))),info=fs.filter(f=>/^image\//.test(f.type)||/\.gcode(\.3mf)?$/i.test(f.name));
   // Dilimlenmiş .gcode.3mf: önce bilgi; içinde model varsa onu da dene
   const g3=fs.filter(f=>/\.gcode\.3mf$/i.test(f.name));
-  if(mods.length)qaModel(mods[0]);
+  if(mods.length)qaAddModels(mods);
   if(info.length)await qaShot(info);
-  if(!mods.length&&g3.length&&!QA.model){try{const buf=await g3[0].arrayBuffer();const geo=await tmfParse(buf);if(geo&&geo.idx&&geo.idx.length)qaModel(new File([buf],g3[0].name.replace(/\.gcode\.3mf$/i,'.3mf')))}catch(e){}}
+  if(!mods.length&&g3.length&&!QA.model&&!QA.models.length){try{const buf=await g3[0].arrayBuffer();const geo=await tmfParse(buf);if(geo&&geo.idx&&geo.idx.length)qaAddModels([new File([buf],g3[0].name.replace(/\.gcode\.3mf$/i,'.3mf'))])}catch(e){}}
   if(!mods.length&&!info.length)toast('STL / 3MF modeli ya da bilgi ekranı görüntüsü seç')}
-function qaSave(){if(!QA||!QA.shot){showErr('qaErr','Dilimleyici bilgisini (ekran görüntüsü ya da .gcode.3mf) ekle.');return null}
+async function qaSave(){if(!QA||!QA.shot){showErr('qaErr','Dilimleyici bilgisini (ekran görüntüsü ya da .gcode.3mf) ekle.');return null}
   const name=S_($('qaName').value);if(!name){showErr('qaErr','Ürün adını yaz.');$('qaName').focus();return null}
   const same=libFind(name);if(same&&same.set){showErr('qaErr',`“${name}” bir grubun adı; ürüne farklı bir ad ver.`);return null}
   const own=num($('qaOwn').value);if(S_($('qaOwn').value)&&(isNaN(own)||own<0)){showErr('qaErr','Satış fiyatına yalnızca sayı yaz, ör. 250 ya da 249,90.');$('qaOwn').focus();return null}
   let gid=$('qaGrp').value,gNew='';if(gid==='__new'){gNew=S_($('qaGNew').value);if(!gNew){showErr('qaErr','Yeni grubun adını yaz.');$('qaGNew').focus();return null}
     const ex=libFind(gNew);if(ex&&!ex.set){showErr('qaErr',`Kütüphanede “${gNew}” adında bir ürün var; gruba farklı bir ad ver.`);return null}if(ex&&ex.set){gid=ex.id;gNew=''}
     if(gNew&&lc(gNew)===lc(name)){showErr('qaErr','Grubun adı ürünün adıyla aynı olamaz.');return null}}
+  if(QA.busyM||QA.busyP){showErr('qaErr','Model hazırlanıyor, biraz bekle.');return null}
+  try{await qaPersist()}catch(e){console.error(e);showErr('qaErr','Model kaydedilemedi: '+(e&&e.message||e));return null}if(!QA)return null;
   const C=qaCalc(),r=rates(),fils=C.fils.map(f=>f.c?{c:f.c,g:f.g,kg:f.kg}:{c:'',want:f.want,g:f.g,kg:f.kg}),c0=fils.find(f=>f.c),cc=c0&&invGet(c0.c),xx=cc&&invGet(cc.series);
   const base=same||{id:uid(),acc:ACC},type=(xx&&xx.type)||((QA.shot.list[0]&&QA.shot.list[0].x.type)||r.type||'PLA').toUpperCase();
   const rec={...base,name,type:FTYPES.includes(type)?type:(base.type||'PLA'),brand:xx?xx.brand:'',series:xx?xx.id:'',color:c0?c0.c:'',fils,g:r2(C.pc.g),kg:C.pc.g?r2(C.pc.fil/C.pc.g*1000):(fils[0]?fils[0].kg:0),h:C.h,m:C.m,
     el:r.el,wear:r.wear,maint:r.maint,lab:r.lab,fail:r.fail,margin:r.margin,own:own>0?r2(own):(+base.own||0),cost:r2(C.pc.cost),price:r2(own>0?own:+base.own>0?+base.own:C.pc.price),src:'hizli',t:Date.now()};
-  if(QA.model){rec.model={id:QA.model.ref.id,name:QA.model.ref.name,nt:QA.model.ref.nt,t:QA.model.ref.t}}
-  const th=QA.model&&QA.model.img||(QA.shot.ps.find(p=>p.thumb)||{}).thumb;if(th&&!base.thumb)rec.thumb=th;
+  if(QA.model){rec.model=qaRef()}
+  if(QA.paint&&QA.paint.visId)rec.vis={id:QA.paint.visId,t:Date.now()};
+  const th=QA.paint&&QA.paint.visId&&QA.paint.img||QA.model&&QA.model.img||(QA.shot.ps.find(p=>p.thumb)||{}).thumb;if(th&&!base.thumb)rec.thumb=th;
+  if(QA.cust){rec.custs=[...new Set([...(base.custs||[]),QA.cust.key])];put('library',rec);return rec}
   put('library',rec);
   if(gNew){const g={id:uid(),acc:ACC,set:true,t0:Date.now(),name:gNew,items:[{id:rec.id,q:1}],own:0};const cp=libCostPrice(g);g.cost=r2(cp.cost);g.price=r2(cp.price);put('library',g);rec._grp=gNew}
   else if(gid){const g=libById(gid);if(g&&!(g.items||[]).some(x=>x.id===rec.id)){const g2={...g,items:[...(g.items||[]),{id:rec.id,q:1}]};const cp=libCostPrice(g2);put('library',{...g2,cost:r2(cp.cost),price:r2(cp.price)})}}
   return rec}
-$('libQuick').addEventListener('click',openQuick);
-['qaM','qaS'].forEach(id=>{const el=$(id);
+$('libQuick').addEventListener('click',()=>openQuick());
+['qaM','qaS','qaP'].forEach(id=>{const el=$(id);
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.querySelector('input').click()}});
   ['dragenter','dragover'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add('over')}));
   ['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove('over')}));
-  el.addEventListener('drop',e=>{if(e.dataTransfer.files.length)qaFiles(e.dataTransfer.files)})});
-$('qaMF').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)qaFiles([f])});
+  el.addEventListener('drop',e=>{const fs=e.dataTransfer.files;if(!fs.length)return;if(id==='qaP'){const f=[...fs].find(x=>/^image\//.test(x.type));if(f)qaPhoto(f);else toast('Ürünün fotoğrafını bırak (JPG / PNG)');return}qaFiles(fs)})});
+$('qaPF').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)qaPhoto(f)});
+$('qaParts').addEventListener('change',e=>{const t=e.target;if(t.matches('[data-qapadd]')){const fs=[...t.files];t.value='';if(fs.length&&QA)qaAddModels(fs)}});
+$('qaMF').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)qaFiles(fs)});
 $('qaSF').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)qaFiles(fs)});
 let CQMODEL=null;
-function qaToCalc(){if(!QA||!QA.shot)return;const name=S_($('qaName').value),C=qaCalc(),r=rates(),own=num($('qaOwn').value);
+async function qaToCalc(){if(!QA||!QA.shot)return;if(QA.busyM||QA.busyP){toast('Model hazırlanıyor, biraz bekle');return}try{await qaPersist()}catch(e){showErr('qaErr','Model kaydedilemedi: '+(e&&e.message||e));return}if(!QA)return;const name=S_($('qaName').value),C=qaCalc(),r=rates(),own=num($('qaOwn').value);
   const it={name,type:((QA.shot.list[0]&&QA.shot.list[0].x.type)||r.type||'PLA').toUpperCase(),fils:C.fils.map(f=>f.c?{c:f.c,g:f.g,kg:f.kg}:{c:'',want:f.want,g:f.g,kg:f.kg}),h:C.h,m:C.m,el:r.el,wear:r.wear,maint:r.maint,lab:r.lab,fail:r.fail,margin:r.margin,own:own>0?own:0};
   if(!FTYPES.includes(it.type))it.type=r.type||'PLA';
-  CQMODEL=QA.model?{model:{id:QA.model.ref.id,name:QA.model.ref.name,nt:QA.model.ref.nt,t:QA.model.ref.t},thumb:QA.model.img||''}:{model:null,thumb:(QA.shot.ps.find(p=>p.thumb)||{}).thumb||''};CQMODEL.fromQuick=true;
+  CQMODEL=QA.model?{model:qaRef(),thumb:(QA.paint&&QA.paint.visId&&QA.paint.img)||QA.model.img||''}:{model:null,thumb:(QA.shot.ps.find(p=>p.thumb)||{}).thumb||''};CQMODEL.fromQuick=true;
+  if(QA.paint&&QA.paint.visId)CQMODEL.vis={id:QA.paint.visId,t:Date.now()};if(QA.cust)CQMODEL.cust=QA.cust;
   openCalc(null);fillCalc(it);editLib=null;$('cEditBtns').hidden=true;$('dCalcT').textContent=name||'Hesapla';$('dCalcTs').textContent='Hızlı ekleden geldi · kaydedince '+(QA.model?'3D model de ':'')+'kütüphaneye eklenir';
-  const gid=$('qaGrp').value;if(gid&&gid!=='__new')$('cGroup').value=gid;calcNow();setTimeout(()=>{try{$('cName').blur();document.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true}))}catch(e){}},0)}
-$('dQuick').addEventListener('click',e=>{if(e.target.closest('[data-qacalc]')){qaToCalc();return}const nb=e.target.closest('[data-qan]');if(nb&&QA){QA.n=Math.max(1,QA.n+(+nb.dataset.qan));qaPaint();return}
+  const gid=QA.cust?'':$('qaGrp').value;if(gid&&gid!=='__new')$('cGroup').value=gid;calcNow();setTimeout(()=>{try{$('cName').blur();document.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true}))}catch(e){}},0)}
+$('dQuick').addEventListener('click',e=>{if(e.target.closest('[data-qacalc]')){qaToCalc();return}
+  {const x=e.target.closest('[data-qapx]');if(x&&QA){e.preventDefault();QA.models=QA.models.filter(m=>m.id!==x.dataset.qapx);qaMerge();return}}
+  {const l=e.target.closest('[data-qalay]');if(l&&QA){if(QA.lay!==l.dataset.qalay){QA.lay=l.dataset.qalay;qaMerge()}return}}
+  if(e.target.closest('[data-qastl]')&&QA&&QA.model){stlSave(QA.model.geo,S_($('qaName').value)||QA.model.ref.name||'Model');return}const nb=e.target.closest('[data-qan]');if(nb&&QA){QA.n=Math.max(1,QA.n+(+nb.dataset.qan));qaPaint();return}
   const cb=e.target.closest('[data-qac]');if(cb&&QA&&QA.shot){const i=+cb.dataset.qac,m=QA.shot.list[i];if(!m)return;openPickAll(`${S_($('qaName').value)||'Ürün'} · ${QA.shot.list.length>1?(i+1)+'. renk':'renk'}`,m.cid||'',m.want||null,r=>{if(!r)return;if(r.c){m.cid=r.c;delete m.want}else if(r.want){m.cid='';m.want=r.want}qaPaint()});return}});
 $('qaName').addEventListener('input',()=>{if(QA)qaPaint()});
 $('qaOwn').addEventListener('input',()=>{if(QA)qaPaint()});
 $('qaGrp').addEventListener('change',e=>{const nw=e.target.value==='__new';$('qaGNew').hidden=!nw;if(nw)$('qaGNew').focus()});
 $('qaGNew').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('qaGrp').value='';$('qaGNew').hidden=true}});
-$('fQuick').addEventListener('submit',e=>{e.preventDefault();const rec=qaSave();if(!rec)return;$('dQuick').close();toast(`⚡ ${rec.name} kütüphaneye eklendi${rec._grp?` · “${rec._grp}” grubu oluşturuldu`:''} · maliyet ${tl(rec.cost)}`);try{if(PAGE==='library')renderLib()}catch(er){}});
-$('qaMore').addEventListener('click',()=>{const rec=qaSave();if(!rec)return;$('dQuick').close();openCalc(libById(rec.id)||rec)});
+async function qaSaveRun(){if(!QA||QA.saving)return null;QA.saving=true;qaPaint();let rec=null;try{rec=await qaSave()}finally{if(QA){QA.saving=false;qaPaint()}}return rec}
+$('fQuick').addEventListener('submit',async e=>{e.preventDefault();const cu=QA&&QA.cust,rec=await qaSaveRun();if(!rec)return;$('dQuick').close();QA=null;toast(cu?`⚡ ${rec.name} · ${cu.name} müşterisine eklendi · maliyet ${tl(rec.cost)}`:`⚡ ${rec.name} kütüphaneye eklendi${rec._grp?` · “${rec._grp}” grubu oluşturuldu`:''} · maliyet ${tl(rec.cost)}`);try{if(PAGE==='library')renderLibrary()}catch(er){}try{cdProdsPaint()}catch(er){}});
+$('qaMore').addEventListener('click',async()=>{const rec=await qaSaveRun();if(!rec)return;$('dQuick').close();QA=null;try{cdProdsPaint()}catch(er){}openCalc(libById(rec.id)||rec)});
 $('addSale').addEventListener('click',()=>openSale());
 $('addExp').addEventListener('click',()=>openExp());
 function openOrderById(id){const o=S.orders.find(x=>x.id===id);if(o)openOrder(o)}
