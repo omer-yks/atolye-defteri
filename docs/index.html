@@ -985,10 +985,17 @@ details.pk-sub .pk-ptile{background:var(--soft)}
 .lbx-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
 .lbx-g div{background:var(--surface);border-radius:10px;padding:7px 10px}
 .lbx-g small{display:block;font-size:.72rem;color:var(--mute)}.lbx-g b{font-size:.98rem;font-weight:700}.lbx-g b.pos{color:var(--ok)}
-.otl{grid-column:1 / -1;position:relative;display:grid;gap:12px;padding-left:30px;--tl1:var(--accent);--tl2:#E8865B;--tl3:#2F80ED;--tl4:var(--ok)}
+.otl{grid-column:1 / -1;position:relative;display:grid;gap:12px;padding-left:30px;--tl1:var(--accent);--tl2:#E8865B;--tl3:#2F80ED;--tl4:var(--ok);--tl5:#8B5CF6}
 .otl:before{content:'';position:absolute;left:10px;top:18px;bottom:18px;width:2px;border-radius:2px;background:linear-gradient(var(--tl1),var(--tl2),var(--tl3),var(--tl4));opacity:.35}
 .tls{position:relative;display:grid;gap:10px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 26%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 8%,transparent);animation:fadeUp .35s both}
-.tls:nth-child(2){animation-delay:50ms}.tls:nth-child(3){animation-delay:100ms}.tls:nth-child(4){animation-delay:150ms}
+.tls:nth-child(2){animation-delay:50ms}.tls:nth-child(3){animation-delay:100ms}.tls:nth-child(4){animation-delay:150ms}.tls:nth-child(5){animation-delay:200ms}
+.tls-h .tlf-ed{margin-left:auto;font-size:.84rem}.tlf-l{display:grid;gap:6px}
+.tlf-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid color-mix(in srgb,var(--c) 14%,var(--line));border-radius:12px;padding:9px 12px;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;animation:fadeUp .3s both;animation-delay:calc(var(--i,0)*45ms)}
+.tlf-r:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 12%,transparent);transform:translateY(-1px)}
+.tlf-r .swt{width:24px;height:24px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.tlf-r .swt.none{background:transparent;border:2px dashed var(--line)}
+.tlf-t{display:grid;gap:1px;min-width:0}.tlf-t b{font-size:.93rem;font-weight:700}.tlf-t small{font-size:.78rem;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tlf-t small i{font-style:normal;color:color-mix(in srgb,var(--c) 60%,var(--ink))}
+.tlf-g{display:grid;justify-items:end;gap:1px;white-space:nowrap}.tlf-g b{font-size:.92rem;font-variant-numeric:tabular-nums}.tlf-g small{font-size:.74rem;font-weight:650}.tlf-g .ok{color:var(--ok)}.tlf-g .no{color:var(--late)}.tlf-g .mt{color:var(--mute);font-weight:500}
+.tlf-r.empty{grid-template-columns:auto minmax(0,1fr) auto;border-style:dashed;background:transparent}.tlf-r.empty .tlf-go{color:var(--accent);font-weight:650;font-size:.84rem}
 .tls:before{content:'';position:absolute;left:-26px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 16%,transparent)}
 .tls-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tls-h b{font-size:.95rem;color:color-mix(in srgb,var(--c) 55%,var(--ink))}.tls-h small{font-size:.78rem;color:var(--mute)}
 .tls-h .o-urg,.tls-h .chip{margin-left:auto}.tls-h .o-urg{margin-top:0!important;font-size:.82rem}
@@ -3748,6 +3755,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
         <button type="button" class="oadd" id="oAddItem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ürün ekle<span style="font-weight:500;color:var(--mute);font-size:.8rem">aynı siparişe başka ürün</span></button>
       </div>
         </section>
+        <section class="tls tlfil" id="oTlFil" style="--c:var(--tl5)" hidden><div class="tls-h"><b>Filamentler</b><small id="oTlFilS"></small><button type="button" class="lnk tlf-ed" data-gocost>Düzenle ›</button></div><div class="tlf-l" id="oTlFilL"></div></section>
         <section class="tls" style="--c:var(--tl3)"><div class="tls-h"><b>Teslim</b><small id="oTlDue"></small><label class="o-urg" title="Baskı planında öne alınır"><input type="checkbox" id="oUrgent"> <span>Acil</span></label></div>
           <div class="tl-2"><div class="f"><label for="oStart">Başlangıç <small>üretime başladığın gün</small></label><input id="oStart" type="date"></div>
           <div class="f"><label for="oDue">Teslim <small>müşteriye verdiğin gün</small></label><input id="oDue" type="date"></div></div>
@@ -4360,14 +4368,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.28-1797074979"></script>
+<script src="shim.js?v=3.29-1797189956"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.28',VERDATE='10 Aralık 2026';
+const VERSION='3.29',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.29',['Sipariş → Bilgiler: “Ne yapılacak”ın altında yeni “Filamentler” kartı. Bu işte hangi marka, seri ve rengin kullanılacağı; her renkten toplam kaç gram gideceği, hangi parçada kullanıldığı ve depoda olup olmadığı tek bakışta görünür. Dokununca Maliyet sekmesinde renkleri düzenlersin.']],
   ['3.28',['Müşteriler → Ürünleri: “⚡ Hızlı ekle”. STL + Bambu ekran görüntüsü (+ ürün fotoğrafı) ile ürün maliyeti, 3D’si ve boyasıyla müşteriye eklenir; kütüphanede grupsuz ürün olarak da durur.','Hızlı ekle birden fazla STL / 3MF alır: çok parçalı ürünün dosyaları tek modelde birleşir (yan yana ya da dosyadaki yerinde). Birleşik STL indirilebilir; boyamada yeni “Parça” aracı bir parçayı tek tıkla boyar.','Fotoğraftan boyama: ürünün fotoğrafını ver, yapay zekâ 3D modeli fotoğraftaki renklerle boyar. Hızlı ekle’de “Ürün fotoğrafı” kutusu, boyama penceresinde “✨ Fotoğraftan boya”. Beğenmezsen ↶ ile geri alırsın.','Kütüphane ürünleri de kendi boyasıyla görünür: ürünü açıp “🎨 3D boya” (ya da “⤓ STL”). Grupsuz ürün kartlarında görsel var. Boyama artık her cihazda aynı açılır.']],
   ['3.27',['Siparişler → Pano sütunları Alacaklar gibi renkli: Baskı bekliyor turuncu, Üretimde mor, Teslime hazır yeşil, Teslim edildi gri. Kartların kenarı ve gölgesi de sütunun renginde; koyu temada da uyumlu.']],
   ['3.26',['Siparişler → Pano: kartı tutup başka sütuna sürükle ya da köşedeki ⇄ ile taşı. Teslime hazır’a taşıyınca kalan üretim tamamlanmış sayılır (Baskılar’a eklenir, filament düşer); Üretimde’ye taşırken kaç adet üretildiğini yazarsın; Baskı bekliyor’a taşımak üretim kayıtlarını siler; Teslim edildi’ye taşımak teslim eder, geri taşımak teslimi geri alır. Her taşıma onay ister ve geri alınabilir.']],
@@ -5247,6 +5256,7 @@ function paintOLines(){
     <button type="button" class="ldel" data-odelline="${i}" aria-label="Bu ürünü çıkar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
   $('oLines').classList.toggle('multi',OLINES.length>0);
 }
+$('oTlFil').addEventListener('click',e=>{if(e.target.closest('[data-gocost]')){OTAB='cost';paintOTab()}});
 $('oAddItem').addEventListener('click',()=>{OLINES.push({item:'',qty:'1'});paintOLines();const ins=$('oMore').querySelectorAll('[data-ol="item"]');ins[ins.length-1].focus()});
 $('oMore').addEventListener('input',e=>{const t=e.target,k=t.dataset.ol;if(!k)return;OLINES[+t.dataset.oi][k]=t.value;orderLib()});
 $('oMore').addEventListener('click',e=>{const d=e.target.closest('[data-odelline]');if(!d)return;OLINES.splice(+d.dataset.odelline,1);paintOLines();orderLib()});
@@ -6053,7 +6063,7 @@ function mixCardHTML(setRows,q,plog,recNow,k){
 }
 function renderMix(k){
   const box=$(k+'Mix'),M=MIX[k];
-  if(!M||!M.parts.length){box.hidden=true;box.innerHTML='';return}
+  if(!M||!M.parts.length){box.hidden=true;box.innerHTML='';if(k==='o')paintOFil();return}
   M.parts.forEach(pt=>pt.lines.forEach(l=>{if(!l.c&&l.want){const c=wantCid(l.want);if(c){l.c=c;delete l.want}}}));
   if(MQE[k]>=M.parts.length)MQE[k]=-1;
   const noDepot=!brands().length,full=fullParts(k);
@@ -6111,8 +6121,23 @@ function mixLineStock(k,q,plog,prev,recNow){
   });
   return out;
 }
+/* Sipariş → Bilgiler: bu işte kullanılacak filamentler (marka · seri · renk, toplam gram, depo) */
+function paintOFil(){const sec=$('oTlFil');if(!sec)return;const M=MIX.o;if(!M||!M.parts||!M.parts.length){sec.hidden=true;return}
+  const q=mixQty('o'),st=stockMap(),G=new Map(),multi=M.parts.length>1,done=editOrder&&editOrder.status==='done',it=lc(S_($('oItem').value));
+  M.parts.forEach(pt=>{const cnt=(+pt.per||1)*q,n0=String(pt.vn||pt.name||''),pn=it&&lc(n0).startsWith(it+' ')?n0.slice(it.length+1):n0;pt.lines.forEach(l=>{const w=!l.c&&l.want&&l.want.col?l.want:null,key=l.c?'c:'+l.c:w?'w:'+lc([w.b||'',w.s||'',w.col].join('|')):'none';
+    let e=G.get(key);if(!e){e={key,c:l.c||'',w,g:0,parts:[]};G.set(key,e)}e.g+=(+l.g||0)*cnt;if(pn&&!e.parts.includes(pn))e.parts.push(pn)})});
+  const L=[...G.values()].sort((a,b)=>(a.key==='none')-(b.key==='none')||b.g-a.g),U=L.filter(e=>e.key!=='none'),tot=U.reduce((a,e)=>a+e.g,0);
+  sec.hidden=false;$('oTlFilS').textContent=U.length?`${nf.format(U.length)} renk · ${fmtG(tot)}`:'';
+  const pp=e=>multi&&e.parts.length?` · <i>${esc(e.parts.join(', '))}</i>`:'';
+  $('oTlFilL').innerHTML=!U.length?`<button type="button" class="tlf-r empty" data-gocost><i class="swt none" aria-hidden="true"></i><span class="tlf-t"><b>Filament seçilmedi</b><small>Bu işte hangi marka ve renklerin kullanılacağını seç</small></span><span class="tlf-go">Renkleri seç ›</span></button>`
+    :L.map((e,i)=>{let nm,sub,stat='',cls='mt';
+      if(e.c){const c=invGet(e.c),x=c&&invGet(c.series),b=x&&invGet(x.brand);nm=c?c.name:'Silinmiş renk';sub=[b&&b.name,x&&x.name].filter(Boolean).map(esc).join(' · ');
+        if(!done&&e.g>0.5){const have=groupStock(gkeyCid(e.c),st);if(have+0.5>=e.g){cls='ok';stat=`depoda ${fmtG(have)} var`}else{cls='no';stat=have>0.5?`${fmtG(e.g-have)} eksik`:'depoda yok'}}}
+      else if(e.w){nm=e.w.col;sub=[e.w.b||'marka seçilmedi',e.w.s].filter(Boolean).map(esc).join(' · ');stat='alınacak';cls='no'}
+      else{nm='Filament seçilmedi';sub='';stat='renk seç';cls='mt'}
+      return `<button type="button" class="tlf-r" data-gocost style="--i:${i}" title="Maliyet sekmesinde düzenle">${e.key==='none'?'<i class="swt none" aria-hidden="true"></i>':swatch(nm)}<span class="tlf-t"><b>${esc(nm)}</b><small>${sub||''}${pp(e)}</small></span><span class="tlf-g"><b>${e.g>0?fmtG(e.g):'—'}</b>${stat?`<small class="${cls}">${stat}</small>`:''}</span></button>`}).join('')}
 function mixTotals(k){
-  const box=$(k+'Mix'),M=MIX[k];if(!M||box.hidden)return;
+  const box=$(k+'Mix'),M=MIX[k];if(k==='o')paintOFil();if(!M||box.hidden)return;
   if(k==='o')oLibCost();
   try{if(k==='o'&&OTAB==='cost'&&!$('oCost').hidden&&$('oCostBody'))setTimeout(()=>{if(OTAB==='cost')renderCost()},0)}catch(e){}
   const q=mixQty(k);
