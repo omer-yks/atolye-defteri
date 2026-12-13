@@ -1643,6 +1643,17 @@ table:has(.exb){min-width:560px}
 .cdstats small{display:block;font-size:.72rem;color:var(--mute)}
 .cdstats b{font-weight:700;overflow-wrap:anywhere}.cdstats em{display:block;font-style:normal;font-size:.7rem;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdsec{grid-column:1 / -1;display:grid;gap:6px}
+.cdmore{gap:8px}.cdm-h{display:flex;align-items:center;gap:10px}.cdm-h .lnk{margin-left:auto;font-size:.86rem}
+.cdm-sum{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cdm-sum[hidden]{display:none}
+.cdm-i{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:9px 12px;border-radius:12px;background:var(--soft);font-size:.88rem;animation:fadeUp .3s both;animation-delay:calc(var(--i,0)*40ms)}
+.cdm-i>i{font-style:normal;width:20px;text-align:center;flex:none;opacity:.8}.cdm-i>span{display:grid;gap:1px;min-width:0;flex:1}.cdm-i small{font-size:.72rem;color:var(--mute)}.cdm-i b{font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+.cdm-i a{color:var(--accent);text-decoration:none;font-weight:600;overflow-wrap:anywhere}.cdm-i a:hover{text-decoration:underline}.cdm-i .cdm-cp{flex:none;align-self:center;border:0;background:transparent;color:var(--accent);font:inherit;font-size:.8rem;font-weight:650;cursor:pointer;padding:4px 6px;border-radius:8px}.cdm-i .cdm-cp:hover{background:var(--accent-soft)}
+.cdm-i.w{grid-column:1 / -1}.cdm-i.fr{background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.cdm-e{border:1px dashed var(--line);background:transparent;border-radius:12px;padding:12px;font:inherit;font-size:.88rem;color:var(--mute);text-align:left;cursor:pointer;transition:border-color .2s,color .2s}.cdm-e:hover{border-color:var(--accent);color:var(--accent)}
+.cdm-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}.cdm-w.open{grid-template-rows:1fr}.cdm-w>div{overflow:hidden;min-height:0}
+.cdm-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 5px 6px;margin:0 -5px}.cdm-f .w{grid-column:1 / -1}
+.cdm-f textarea{width:100%;min-height:62px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:11px 14px;line-height:1.45}
+@media (max-width:560px){.cdm-f,.cdm-sum{grid-template-columns:1fr}}
 .cdsec h4{margin:0;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .cdrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft);cursor:pointer}
 .cdrow:hover{background:var(--line)}
@@ -4212,8 +4223,19 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
       <div class="f cdinfo"><label for="cdName">Ad</label><input id="cdName" autocomplete="off" placeholder="ör. Ömer Abi"></div>
       <div class="f cdinfo"><label for="cdPhone">Telefon</label><div class="phone"><input id="cdPhone" inputmode="tel" autocomplete="off" placeholder="05xx xxx xx xx"><button type="button" class="btn" id="cdCopy" title="Numarayı kopyala">Kopyala</button></div></div>
       <div class="cdsec cdinfo" id="cdOpen"></div>
-      <div class="f w cdinfo cdnew"><label for="cdNote">Not</label><input id="cdNote" autocomplete="off" placeholder="Adres, Instagram, sevdiği renkler…"></div>
-      <label class="cd-free w cdinfo cdnew"><input type="checkbox" id="cdFree"><span><b>Ücret almıyorum (aile, yakın)</b><small>Bu kişinin işlerinde sadece maliyet görünür; kazanç, satış tablosu ve grafiklere girmez.</small></span></label>
+      <div class="cdsec cdinfo cdmore" id="cdMore">
+        <div class="cdm-h"><h4>İletişim ve fatura bilgileri</h4><button type="button" class="lnk" id="cdMoreBtn" aria-expanded="false" aria-controls="cdMoreW">✎ Düzenle</button></div>
+        <div class="cdm-sum" id="cdMoreSum"></div>
+        <div class="cdm-w" id="cdMoreW"><div><div class="cdm-f">
+          <div class="f"><label for="cdMail">E-posta</label><input id="cdMail" type="email" inputmode="email" autocomplete="off" placeholder="ornek@firma.com"></div>
+          <div class="f"><label for="cdWho">Yetkili kişi</label><input id="cdWho" autocomplete="off" placeholder="Firmadaysa görüştüğün kişi"></div>
+          <div class="f w"><label for="cdAddr">Adres</label><textarea id="cdAddr" rows="2" placeholder="Teslimat ya da fatura adresi"></textarea></div>
+          <div class="f"><label for="cdWeb">Instagram / web</label><input id="cdWeb" autocomplete="off" placeholder="@kullanici ya da site adresi"></div>
+          <div class="f"><label for="cdTax">Vergi dairesi · no</label><input id="cdTax" autocomplete="off" placeholder="ör. Sakarya VD · 1234567890"></div>
+          <div class="f w"><label for="cdNote">Not</label><input id="cdNote" autocomplete="off" placeholder="Sevdiği renkler, kargo tercihi…"></div>
+          <label class="cd-free w"><input type="checkbox" id="cdFree"><span><b>Ücret almıyorum (aile, yakın)</b><small>Bu kişinin işlerinde sadece maliyet görünür; kazanç, satış tablosu ve grafiklere girmez.</small></span></label>
+        </div></div></div>
+      </div>
       <div class="cdsec cdinfo" id="cdFav"></div>
       <div class="cdsec cdinfo" id="cdProds"></div>
       <div class="cdsec cdinfo" id="cdHist"></div>
@@ -4368,14 +4390,15 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="shim.js?v=3.29-1797189956"></script>
+<script src="shim.js?v=3.30-1797202540"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.29',VERDATE='10 Aralık 2026';
+const VERSION='3.30',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.30',['Müşteri → Bilgiler: “İletişim ve fatura bilgileri” kartı. Kayıtlı müşteride de düzenlenebilir: e-posta, yetkili kişi, adres, Instagram / web, vergi dairesi · no, not ve “Ücret almıyorum”. Kapalıyken dolu bilgiler özet olarak görünür; e-postaya dokununca posta açılır, adresi tek dokunuşla kopyalarsın.']],
   ['3.29',['Sipariş → Bilgiler: “Ne yapılacak”ın altında yeni “Filamentler” kartı. Bu işte hangi marka, seri ve rengin kullanılacağı; her renkten toplam kaç gram gideceği, hangi parçada kullanıldığı ve depoda olup olmadığı tek bakışta görünür. Dokununca Maliyet sekmesinde renkleri düzenlersin.']],
   ['3.28',['Müşteriler → Ürünleri: “⚡ Hızlı ekle”. STL + Bambu ekran görüntüsü (+ ürün fotoğrafı) ile ürün maliyeti, 3D’si ve boyasıyla müşteriye eklenir; kütüphanede grupsuz ürün olarak da durur.','Hızlı ekle birden fazla STL / 3MF alır: çok parçalı ürünün dosyaları tek modelde birleşir (yan yana ya da dosyadaki yerinde). Birleşik STL indirilebilir; boyamada yeni “Parça” aracı bir parçayı tek tıkla boyar.','Fotoğraftan boyama: ürünün fotoğrafını ver, yapay zekâ 3D modeli fotoğraftaki renklerle boyar. Hızlı ekle’de “Ürün fotoğrafı” kutusu, boyama penceresinde “✨ Fotoğraftan boya”. Beğenmezsen ↶ ile geri alırsın.','Kütüphane ürünleri de kendi boyasıyla görünür: ürünü açıp “🎨 3D boya” (ya da “⤓ STL”). Grupsuz ürün kartlarında görsel var. Boyama artık her cihazda aynı açılır.']],
   ['3.27',['Siparişler → Pano sütunları Alacaklar gibi renkli: Baskı bekliyor turuncu, Üretimde mor, Teslime hazır yeşil, Teslim edildi gri. Kartların kenarı ve gölgesi de sütunun renginde; koyu temada da uyumlu.']],
@@ -8946,7 +8969,7 @@ function backupSheets(){
   const stock=invOf('color').map(c=>{const x=invGet(c.series),b=x&&invGet(x.brand);return{'Marka':b?b.name:'','Seri':x?x.name:'','Tür':x&&x.type||'','Renk':c.name,'Stok (g)':r2(st[c.id]||0)}});
   const moves=invOf('move').map(m=>({'Tarih':m.date,'Filament':col(m.color),'Gram':+m.g||0,'Tutar (₺)':+m.price||0,'Neden':({buy:'Alındı',gift:'Hediye',adjust:'Düzeltme'})[m.reason]||m.reason||'','Not':m.note||''}));
   const lib=mine('library').map(l=>({'Ürün':l.name,'Grup':l.set?'Evet':'','Parçalar':l.set?(l.items||[]).map(x=>{const m=libById(x.id);return m?`${m.name} ×${x.q}`:''}).filter(Boolean).join(', '):'','1 adet süre (saat)':l.set?'':r2((+l.h||0)+(+l.m||0)/60),'Gram':l.set?'':+l.g||0,'Maliyet (₺)':r2(libCostPrice(l).cost),'Fiyat (₺)':r2(libCostPrice(l).price)}));
-  const cust=custAll().map(c=>({'Müşteri':c.name,'Telefon':c.phone||'','Not':c.note||'','Ücretsiz':c.free?'Evet':'','Harcama (₺)':c.spent,'Alışveriş':c.n}));
+  const cust=custAll().map(c=>({'Müşteri':c.name,'Telefon':c.phone||'','E-posta':c.prof&&c.prof.mail||'','Yetkili':c.prof&&c.prof.who||'','Adres':c.prof&&c.prof.addr||'','Vergi':c.prof&&c.prof.tax||'','Not':c.note||'','Ücretsiz':c.free?'Evet':'','Harcama (₺)':c.spent,'Alışveriş':c.n}));
   const notes=mine('notes').filter(x=>!x.kind&&S_(x.text)).map(x=>({'Tarih':x.d,'Not':x.text}));
   const tds=todos().map(x=>({'Yapılacak':x.text,'Tarih':x.due||'','Durum':x.done?'Yapıldı':'Açık'}));
   return[['Siparişler',orders],['Ödemeler',pays],['Satışlar',sales],['Baskılar',prints],['Masraflar',exps],['Depo stok',stock],['Depo hareketleri',moves],['Kütüphane',lib],['Müşteriler',cust],['Notlar',notes],['Yapılacaklar',tds]];
@@ -9267,7 +9290,7 @@ function custAll(){
     const dates=[...c.sales.map(x=>x.date),...c.orders.map(o=>o.doneAt||o.created),...c.orders.flatMap(o=>(o.pays||[]).map(p=>p.d))].filter(Boolean).sort();
     const owed=free?0:c.orders.reduce((a,o)=>a+Math.max(0,(+o.price||0)-paidOf(o)),0);
     const mk=t.slice(0,7),thisMonth=[...c.sales.map(x=>x.date),...done.map(o=>o.doneAt),...c.orders.flatMap(o=>(o.pays||[]).map(p=>p.d))].some(d=>d&&d.slice(0,7)===mk);
-    return{...c,free,billed,fcost,done,open,spent,n,first:dates[0]||'',last:dates[dates.length-1]||'',owed,thisMonth,phone:c.prof&&c.prof.phone||'',note:c.prof&&c.prof.note||''};
+    return{...c,free,billed,fcost,done,open,spent,n,first:dates[0]||'',last:dates[dates.length-1]||'',owed,thisMonth,phone:c.prof&&c.prof.phone||'',note:c.prof&&c.prof.note||'',mail:c.prof&&c.prof.mail||'',who:c.prof&&c.prof.who||''};
   });
 }
 function renderCustomers(){
@@ -9281,7 +9304,7 @@ function renderCustomers(){
     <div class="dstat ${owed?'warn':''}"><small>Alacak</small><b>${tl(owed)}</b><span>${owed?`${cs.filter(c=>c.owed>0.009).length} kişiden`:'kimseden alacak yok'}</span></div>`;
   $('cuSort').querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cs===CUSORT));placeInd($('cuSort'));
   const q=lc($('cuQ').value);
-  let list=cs.filter(c=>!q||lc(c.name+' '+c.phone+' '+c.note).includes(q));
+  let list=cs.filter(c=>!q||lc(c.name+' '+c.phone+' '+c.note+' '+c.mail+' '+c.who).includes(q));
   list.sort(CUSORT==='az'?(a,b)=>a.name.localeCompare(b.name,'tr'):CUSORT==='recent'?(a,b)=>(a.last<b.last?1:a.last>b.last?-1:0):(a,b)=>b.spent-a.spent);
   const payPct=c=>c.billed>0?Math.min(100,c.spent/c.billed*100):0;
   $('cuGrid').className='cugrid'+(anim?' anim':'');
@@ -9586,7 +9609,7 @@ function openCust(key){
   const t=todayISO(),c=key?custAll().find(x=>x.key===key):null;CUR=c;CDPK=false;CDPKQ='';CDPSEL='';CDPKS=null;CDPVN=false;
   $('dCustT').textContent=c?c.name:'Yeni müşteri';
   $('dCustTs').textContent=c?(c.first?`İlk alışveriş ${fmtDay(c.first)} · son ${ago(c.last,t)}`:'Henüz alışveriş yok'):'Ad, telefon ve not ekle';
-  $('cdName').value=c?c.name:'';$('cdPhone').value=c?c.phone:'';$('cdNote').value=c?c.note:'';$('cdFree').checked=!!(c&&c.free);showErr('cdErr','');$('dCust').querySelectorAll('.cdnew').forEach(el=>{if(c)el.hidden=true});
+  $('cdName').value=c?c.name:'';$('cdPhone').value=c?c.phone:'';$('cdNote').value=c?c.note:'';$('cdFree').checked=!!(c&&c.free);{const pf=c&&c.prof||{};$('cdMail').value=pf.mail||'';$('cdWho').value=pf.who||'';$('cdAddr').value=pf.addr||'';$('cdWeb').value=pf.web||'';$('cdTax').value=pf.tax||''}cdMoreSet(!c,true);showErr('cdErr','');$('dCust').querySelectorAll('.cdnew').forEach(el=>{if(c)el.hidden=true});
   $('cdTop').innerHTML=c?`<span class="av big" style="background:${avColor(c.name)}">${esc(initials(c.name))}</span><span class="cu-n"><b>${esc(c.name)}${ACC==='for3d'&&linkAccOf(c.name)?` <span class="chip xf" title="Bu müşterinin işleri ${esc((ACCS.find(a=>a.id===linkAccOf(c.name))||{}).name)} hesabında masraf ve baskı olarak görünür; o hesabın satışları buraya ödeme olarak gelir">🔗 ${esc((ACCS.find(a=>a.id===linkAccOf(c.name))||{}).name)} hesabı</span>`:''}</b><small>${c.free?`${c.n} iş · maliyet ${tl(c.fcost)} · ücretsiz`:`${c.orders.length+c.sales.length} kayıt · satış ${tl(custMoney(c).sold)}`}</small></span>`:'';
   $('cdTop').hidden=!c;
   $('cdStats').hidden=!c;
@@ -9622,10 +9645,31 @@ $('fCust').addEventListener('submit',e=>{
     mine('orders').filter(o=>lc(o.cust)===lc(old)).forEach(o=>put('orders',{...o,cust:nn}));
   }
   const prof=(CUR&&CUR.prof)||(other&&other.prof)||null;
-  put('customers',{...(prof||{id:uid(),acc:ACC,t:Date.now()}),name:nn,phone:ph,note,free});
+  const ex={mail:$('cdMail').value.trim(),who:$('cdWho').value.trim(),addr:$('cdAddr').value.trim(),web:$('cdWeb').value.trim(),tax:$('cdTax').value.trim()};
+  if(ex.mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ex.mail)){cdMoreSet(true);$('cdMail').focus();return showErr('cdErr','E-posta adresi eksik görünüyor (ör. ornek@firma.com).')}
+  const rec0={...(prof||{id:uid(),acc:ACC,t:Date.now()}),name:nn,phone:ph,note,free};Object.entries(ex).forEach(([k,v])=>{if(v)rec0[k]=v;else delete rec0[k]});
+  put('customers',rec0);
   if(CUR&&other&&other.prof&&CUR.prof&&other.prof.id!==CUR.prof.id)remove('customers',CUR.prof.id);
   $('dCust').close();toast(CUR?(lc(nn)!==lc(old)?`Ad değişti; ${old} kayıtları ${nn} oldu`:'Müşteri güncellendi'):`${nn} eklendi`);
 });
+/* Müşteri: iletişim ve fatura bilgileri (kapalıyken özet, açıkken alanlar) */
+function cdMorePaint(){const v=id=>$(id).value.trim(),cp=(t,l)=>`<button type="button" class="cdm-cp" data-cdcp="${esc(t)}" title="${l} kopyala">Kopyala</button>`;
+  const web=v('cdWeb'),wurl=!web?'':/^https?:\/\//i.test(web)?web:web.startsWith('@')?'https://instagram.com/'+encodeURIComponent(web.slice(1)):/\.[a-z]{2,}/i.test(web)?'https://'+web:'https://instagram.com/'+encodeURIComponent(web);
+  const R=[v('cdMail')&&`<div class="cdm-i"><i aria-hidden="true">✉️</i><span><small>E-posta</small><a href="mailto:${esc(v('cdMail'))}">${esc(v('cdMail'))}</a></span>${cp(v('cdMail'),'E-postayı')}</div>`,
+    v('cdWho')&&`<div class="cdm-i"><i aria-hidden="true">👤</i><span><small>Yetkili kişi</small><b>${esc(v('cdWho'))}</b></span></div>`,
+    web&&`<div class="cdm-i"><i aria-hidden="true">🔗</i><span><small>Instagram / web</small><a href="${esc(wurl)}" target="_blank" rel="noopener">${esc(web)}</a></span></div>`,
+    v('cdTax')&&`<div class="cdm-i"><i aria-hidden="true">🧾</i><span><small>Vergi dairesi · no</small><b>${esc(v('cdTax'))}</b></span>${cp(v('cdTax'),'Vergi bilgisini')}</div>`,
+    v('cdAddr')&&`<div class="cdm-i w"><i aria-hidden="true">📍</i><span><small>Adres</small><b>${esc(v('cdAddr'))}</b></span>${cp(v('cdAddr'),'Adresi')}</div>`,
+    v('cdNote')&&`<div class="cdm-i w"><i aria-hidden="true">📝</i><span><small>Not</small><b>${esc(v('cdNote'))}</b></span></div>`,
+    $('cdFree').checked&&`<div class="cdm-i w fr"><i aria-hidden="true">🤝</i><span><b>Ücret almıyorum</b><small>işlerinde sadece maliyet görünür</small></span></div>`].filter(Boolean);
+  $('cdMoreSum').innerHTML=R.length?R.map((x,i)=>x.replace('class="cdm-i',`style="--i:${i}" class="cdm-i`)).join(''):`<button type="button" class="cdm-e" data-cdmore>Henüz e-posta, adres ya da fatura bilgisi yok · <b>＋ Ekle</b></button>`}
+function cdMoreSet(open,instant){const w=$('cdMoreW'),b=$('cdMoreBtn'),isNew=!CUR;open=!!open||isNew;
+  if(instant){w.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.transition=''))}
+  w.classList.toggle('open',open);w.inert=!open;b.hidden=isNew;b.setAttribute('aria-expanded',open);b.textContent=open?'✓ Tamam':'✎ Düzenle';
+  if(!open)cdMorePaint();$('cdMoreSum').hidden=open}
+$('cdMore').addEventListener('click',e=>{
+  if(e.target.closest('#cdMoreBtn')||e.target.closest('[data-cdmore]')){const op=!$('cdMoreW').classList.contains('open');cdMoreSet(op);if(op)setTimeout(()=>{const f=[...$('cdMoreW').querySelectorAll('input:not([type=checkbox]),textarea')].find(x=>!x.value)||$('cdMail');f.focus({preventScroll:true})},200);return}
+  const c=e.target.closest('[data-cdcp]');if(c){const t=c.dataset.cdcp;try{navigator.clipboard.writeText(t).then(()=>toast('Kopyalandı'),()=>toast('Kopyalanamadı'))}catch(er){toast('Kopyalanamadı')}}});
 $('cdCopy').addEventListener('click',()=>{const v=$('cdPhone').value.trim();if(!v)return;try{navigator.clipboard.writeText(v).then(()=>toast('Numara kopyalandı'),()=>{$('cdPhone').select();toast('Numara seçildi, kopyalayabilirsin')})}catch(e){$('cdPhone').select()}});
 $('cdDel').addEventListener('click',e=>armDelete(e.currentTarget,()=>{if(CUR&&CUR.prof)remove('customers',CUR.prof.id);$('dCust').close();toast('Müşteri kartı silindi; satış ve siparişler duruyor')}));
 /* ---------- Müşteri dışa aktarma: klasör (ya da .zip) içinde PDF rapor + ürünlerin STL dosyaları ---------- */
@@ -9703,7 +9747,7 @@ async function xpPdf(c,P,imgs){
   const pays=[];c.orders.forEach(o0=>{const o=S.orders.find(x=>x.id===o0.id)||o0;(o.pays||[]).forEach(p=>pays.push({d:p.d,a:+p.a||0,t:ordTitle(o),m:p.m||''}))});c.sales.forEach(x=>pays.push({d:x.date,a:+x.amt||0,t:`${nf.format(+x.qty||1)} × ${x.item||'Satış'}`,m:'satış'}));pays.sort((a,b)=>(a.d||'')<(b.d||'')?-1:1);
   const F=xpFilRows(c),fT=F.reduce((a,x)=>a+x.g,0),fC=F.reduce((a,x)=>a+(x.cost||0),0);
   const p1=[`<div class="kp"><div><small>Toplam satış</small><b>${tl(M.sold)}</b></div><div><small>Toplam maliyet</small><b>${tl(M.cost)}</b></div><div class="g"><small>Toplam kazanç</small><b>${tl(M.profit)}</b></div><div class="${owe>0.009?'r':''}"><small>Kalan alacak</small><b>${tl(owe)}</b></div></div>`+
-      `<div class="ct">${[c.phone?`Telefon: ${esc(c.phone)}`:'',c.first?`İlk alışveriş: ${fmtDay(c.first)}`:'',c.last?`Son: ${fmtDay(c.last)}`:'',c.note?`Not: ${esc(c.note)}`:''].filter(Boolean).join(' · ')}</div>`,
+      `<div class="ct">${[c.phone?`Telefon: ${esc(c.phone)}`:'',c.prof&&c.prof.mail?`E-posta: ${esc(c.prof.mail)}`:'',c.prof&&c.prof.who?`Yetkili: ${esc(c.prof.who)}`:'',c.prof&&c.prof.addr?`Adres: ${esc(c.prof.addr)}`:'',c.prof&&c.prof.tax?`Vergi: ${esc(c.prof.tax)}`:'',c.first?`İlk alışveriş: ${fmtDay(c.first)}`:'',c.last?`Son: ${fmtDay(c.last)}`:'',c.note?`Not: ${esc(c.note)}`:''].filter(Boolean).join(' · ')}</div>`,
     P.length?`<h2><i></i>Ürünler</h2><div class="gal">${P.map((p,i)=>`<div class="gi"><div class="im"><img src="${imgs[i]}"></div><div class="t"><b>${esc(p.name)}${p.per>1?` ×${p.per}`:''}</b>${p.lines.map(l=>{const cc=invGet(lineCid(l)),x=cc&&invGet(cc.series),n=cc?cc.name:l.want?l.want.col:'';return `<div>${sw(n)}${esc(n)} <span class="mu">${esc(x?x.name:(l.want&&l.want.s)||'')}</span></div>`}).join('')}${p.tag?`<div class="mu">${esc(p.tag)}</div>`:''}</div></div>`).join('')}</div>`:'',
     {tbl:`<h2><i></i>Siparişler ve satışlar</h2>`,th:'<tr><th>Tür</th><th>Ürün</th><th>Sipariş</th><th>İstenen teslim</th><th>Teslim</th><th>Durum</th><th class="n">Tutar</th><th class="n">Ödenen</th><th class="n">Kalan</th></tr>',rows:R.map(r=>`<tr><td>${r.k}</td><td>${esc(r.t)}</td><td>${r.cr?fmtDay(r.cr):'—'}</td><td>${r.due?fmtDay(r.due):'—'}</td><td>${r.done?fmtDay(r.done):'—'}</td><td class="${r.done?'ok':''}">${r.st}</td><td class="n">${tl(r.pr)}</td><td class="n">${tl(r.pd)}</td><td class="n ${r.rest>0.009?'no':''}">${tl(r.rest)}</td></tr>`),tt:`<tr class="tt"><td colspan="6">Toplam</td><td class="n">${tl(R.reduce((a,r)=>a+r.pr,0))}</td><td class="n">${tl(R.reduce((a,r)=>a+r.pd,0))}</td><td class="n">${tl(R.reduce((a,r)=>a+r.rest,0))}</td></tr>`},
     {tbl:`<h2><i></i>Ödemeler</h2>`,th:'<tr><th>Tarih</th><th>Kayıt</th><th>Not</th><th class="n">Tutar</th></tr>',rows:pays.length?pays.map(p=>`<tr><td>${p.d?fmtDay(p.d):'—'}</td><td>${esc(p.t)}</td><td class="mu">${esc(p.m||'')}</td><td class="n">${tl(p.a)}</td></tr>`):['<tr><td colspan="4" class="mu">Henüz ödeme yok.</td></tr>'],tt:pays.length?`<tr class="tt"><td colspan="3">Toplam alınan</td><td class="n">${tl(pays.reduce((a,p)=>a+p.a,0))}</td></tr>`:''},
