@@ -30,6 +30,10 @@ Kullanıcıyla **her zaman Türkçe** konuş. Arayüz sade olsun, animasyonlar y
 - `openPaint('lib:'+id,'',id)` kütüphane ürününü firmasız boyar.
 - Hızlı ekle çok parçalı: `QA.models/shots/photos` sırayla eşleşir (i. model + i. bilgi + i. fotoğraf = Parça i+1; bilgi ya da fotoğraf tekse bütün ürüne ait). Kayıtta `qparts:[{n,vis,ph,h,m,g,cost,fils,nt}]` (Hesapla penceresinde “Parçalar”, ad değiştirilebilir). Anlamsız dosya adlarına `apName` ile yapay zekâ ad verir.
 
+## Tabla (3.33)
+- Ürün → “▦ Tabla” (`openPlate`, `TB`): parçalar (`model.parts` ya da tek model) yazıcı tablasında ayrı nesneler; taşı/döndür/90°/yatır/kopya/sil, + / − kopya, otomatik diz, dışarı taşma ve çakışma uyarısı. Yazıcılar `PRINTERS` (A1 mini 180×180, Creality K1 220×220…), seçim `localStorage ad-printer` (ileride “Yazıcılarım”).
+- Kayıt `lib.tabla:{pr,w,d,items:[{p,x,y,q}],N,g,sec,src}`; N çok parçalıda hacme göre takım eşdeğeri. `tabRatio(lib,n)`: 1 adet tek baskı (lib.g/h/m), N adet dolu tabla, arası doğrusal; üretim kaydı (`tabUses`) gram ve süreyi buna göre düşer, `l.tab` ve not “Dolu tabla · N”.
+
 ## Yapay zekâ
 Gemini ücretsiz plan; anahtar her cihazda Ayarlar → Yapay zekâ'ya girilir (localStorage). Müşteri adları gönderilmeden önce “Müşteri N” takma adına çevrilir. Model sırası `AI_MODELS` (shim.js).
 Asistanın internet araması: Google Search grounding ücretsiz anahtarda yok (429). Bunun yerine `url_context` aracıyla Akakçe, Cimri, DuckDuckGo HTML ve Bing arama sayfaları okutuluyor (`webQuery`/`webUrls`/`webPrompt`, kural 22). Supabase edge function kurma yetkisi yok (MCP izin hatası).
