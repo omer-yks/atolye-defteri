@@ -28,6 +28,7 @@ Kullanıcıyla **her zaman Türkçe** konuş. Arayüz sade olsun, animasyonlar y
 - Ürün kaydı: `model:{id,name,nt,t,rot?,parts?:[{n,t0,t1}]}` (çok parçalı = birden fazla STL birleşik; `parts` üçgen aralıkları), `vis:{id}` ürünün kendi boyası (blob: `{img,paint}`), `custs:[müşteri anahtarı]` müşteriden Hızlı ekle ile eklenenler (müşteri kartında “Hızlı eklenenler”).
 - Boya verisi `paint:{v:2,model,n,d,n0,pf,pal,rot}`: `d` bölünmüş ağın, `pf` orijinal üçgenlerin rengi (cihazdan bağımsız açılır). Fotoğraftan boyama `apPaint` (bölgeler → numaralı çizim + fotoğraf → Gemini).
 - `openPaint('lib:'+id,'',id)` kütüphane ürününü firmasız boyar.
+- Hızlı ekle çok parçalı: `QA.models/shots/photos` sırayla eşleşir (i. model + i. bilgi + i. fotoğraf = Parça i+1; bilgi ya da fotoğraf tekse bütün ürüne ait). Kayıtta `qparts:[{n,vis,ph,h,m,g,cost,fils,nt}]` (Hesapla penceresinde “Parçalar”, ad değiştirilebilir). Anlamsız dosya adlarına `apName` ile yapay zekâ ad verir.
 
 ## Yapay zekâ
 Gemini ücretsiz plan; anahtar her cihazda Ayarlar → Yapay zekâ'ya girilir (localStorage). Müşteri adları gönderilmeden önce “Müşteri N” takma adına çevrilir. Model sırası `AI_MODELS` (shim.js).
