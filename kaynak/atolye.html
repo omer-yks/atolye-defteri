@@ -2774,6 +2774,8 @@ td.c-who .exlk{display:flex;width:max-content}
 .pn-hb.pn-ai span{transition:transform .3s}.pn-hb.pn-ai.busy{pointer-events:none;opacity:.7}.pn-hb.pn-ai.busy span{animation:spin 1.1s linear infinite;display:inline-block}
 .qa-slot{display:grid;place-items:center;text-align:center;min-height:190px;border:1.5px dashed var(--line-2);border-radius:18px;background:var(--soft);cursor:pointer;padding:14px;transition:border-color .2s,background .2s,transform .15s}
 .qa-slot:hover,.qa-slot.over{border-color:var(--accent);background:var(--accent-soft)}.qa-slot.over{transform:scale(1.01)}
+.qa-slot{position:relative}.qa-slot::after{content:attr(data-kbd);position:absolute;right:8px;top:8px;transform:translateY(-3px);font-size:.7rem;font-weight:650;color:var(--accent);background:var(--surface);border-radius:99px;padding:2px 9px;box-shadow:0 1px 4px rgba(20,30,60,.1);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+@media (hover:hover){.qa-slot:hover::after,.qa-slot:focus-visible::after{opacity:1;transform:none}}
 .qa-slot.done{border-style:solid;border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:var(--surface)}
 .qa-in{display:grid;justify-items:center;gap:4px;animation:fadeUp .3s both}.qa-in b{font-size:.92rem}.qa-in small{color:var(--mute);font-size:.76rem;line-height:1.4;max-width:220px}
 .qa-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--surface);color:var(--accent);margin-bottom:4px}.qa-ic svg{width:28px;height:28px}
@@ -4412,8 +4414,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.31',VERDATE='10 Aralık 2026';
+const VERSION='3.32',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.32',['Hızlı ekle: ⌘V artık imlecin üstünde durduğu kutuya yapıştırır. Fotoğraf kutusunun üstündeyken ürün fotoğrafı, bilgi kutusunun üstündeyken dilimleyici bilgisi, model kutusunun üstündeyken (Finder’dan kopyalanmış) STL / 3MF olarak alınır. Kutunun üstüne gelince “⌘V ile buraya yapıştır” yazar; yapıştırınca kutu kısa bir an parlar.']],
   ['3.31',['Hızlı ekle çok parçalı ürünlerde sırayla eşleştirir: 1. attığın model + 1. dilimleyici bilgisi + 1. fotoğraf = Parça 1, ikinciler Parça 2… Parçalar listesinde her parçanın görseli, süresi, gramı, maliyeti ve fotoğrafı görünür; yanlış eşleşen hücreyi tutup başka satıra bırakınca yer değiştirir. Her fotoğraf kendi parçasını boyar; birleşik 3D modelde hepsi bir arada.','Parça adları: dosya adı anlamsızsa (Body, Part_3…) yapay zekâ görüntüye bakıp ad verir; ✨ ile istediğin zaman yeniden adlandırır. Adına dokunup kendin de yazabilirsin.','Kayıtlı üründe (Hesapla penceresi) “Parçalar” bölümü: her parçanın görseli, fotoğrafı, süresi, gramı, renkleri ve maliyeti; parça adını sonradan da değiştirebilirsin.']],
   ['3.30',['Müşteri → Bilgiler: “İletişim ve fatura bilgileri” kartı. Kayıtlı müşteride de düzenlenebilir: e-posta, yetkili kişi, adres, Instagram / web, vergi dairesi · no, not ve “Ücret almıyorum”. Kapalıyken dolu bilgiler özet olarak görünür; e-postaya dokununca posta açılır, adresi tek dokunuşla kopyalarsın.']],
   ['3.29',['Sipariş → Bilgiler: “Ne yapılacak”ın altında yeni “Filamentler” kartı. Bu işte hangi marka, seri ve rengin kullanılacağı; her renkten toplam kaç gram gideceği, hangi parçada kullanıldığı ve depoda olup olmadığı tek bakışta görünür. Dokununca Maliyet sekmesinde renkleri düzenlersin.']],
@@ -12745,7 +12748,7 @@ $('libNew').addEventListener('click',()=>openCalc());
 /* ---------- Hızlı ekle: 3D model + dilimleyici bilgisi → kütüphane ---------- */
 let QA=null;
 const QA_IC={p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>'};
-function openQuick(o){o=o&&o.cust?o:{};QA={models:[],shots:[],photos:[],pp:{},lay:'yan',model:null,shot:null,paint:null,n:1,busyM:false,busyS:false,busyP:false,busyN:0,grp:'',name:'',touched:false,cust:o.cust?{name:o.cust,key:lc(o.cust)}:null};$('qaName').value='';$('qaErr').hidden=true;
+function openQuick(o){o=o&&o.cust?o:{};QAHOV=null;QA={models:[],shots:[],photos:[],pp:{},lay:'yan',model:null,shot:null,paint:null,n:1,busyM:false,busyS:false,busyP:false,busyN:0,grp:'',name:'',touched:false,cust:o.cust?{name:o.cust,key:lc(o.cust)}:null};$('qaName').value='';$('qaErr').hidden=true;
   $('qaGrp').closest('.f').hidden=!!QA.cust;$('dQuickT').textContent=QA.cust?`Hızlı ekle · ${QA.cust.name}`:'Hızlı ekle';
   $('dQuickTs').textContent=(QA.cust?'3D model + Bambu bilgi ekranı (+ ürün fotoğrafı) → maliyetiyle bu müşteriye; kütüphanede de grupsuz ürün olarak durur':'3D model + Bambu Studio bilgi ekranı (+ ürün fotoğrafı) → maliyetiyle kütüphaneye')+'. Çok parçalıysa her parçayı sırayla at: 1. model + 1. bilgi + 1. fotoğraf = Parça 1.';
   $('qaGrp').innerHTML=`<option value="">Grup yok</option>`+groupsAll().map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')+`<option value="__new">＋ Yeni grup oluştur…</option>`;$('qaGNew').hidden=true;$('qaGNew').value='';$('qaOwn').value='';qaPaint();$('dQuick').showModal()}
@@ -12894,7 +12897,18 @@ async function qaSave(){if(!QA||!QA.shot){showErr('qaErr','Dilimleyici bilgisini
   else if(gid){const g=libById(gid);if(g&&!(g.items||[]).some(x=>x.id===rec.id)){const g2={...g,items:[...(g.items||[]),{id:rec.id,q:1}]};const cp=libCostPrice(g2);put('library',{...g2,cost:r2(cp.cost),price:r2(cp.price)})}}
   return rec}
 $('libQuick').addEventListener('click',()=>openQuick());
+/* ⌘V: imlecin üstünde durduğu (ya da odaktaki) kutuya yapıştır */
+let QAHOV=null;
+function qaPasteTo(fs){if(!QA)return;const ae=document.activeElement,foc=ae&&['qaM','qaS','qaP'].includes(ae.id)?ae.id:null,tg=QAHOV||foc;
+  const isM=f=>/\.(stl|3mf)$/i.test(f.name)&&!/\.gcode\.3mf$/i.test(f.name),isI=f=>/^image\//.test(f.type),isS=f=>isI(f)||/\.gcode(\.3mf)?$/i.test(f.name);
+  const flash=id=>{const el=$(id);if(el&&!REDUCE())el.animate([{boxShadow:'0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)'},{boxShadow:'0 0 0 10px transparent'}],{duration:650,easing:'ease-out'})};
+  if(tg==='qaP'){const im=fs.filter(isI);if(!im.length){toast('Bu kutu ürün fotoğrafı için; panoda görüntü yok');return}flash('qaP');qaPhoto(im);return}
+  if(tg==='qaS'){const sh=fs.filter(isS);if(!sh.length){toast('Bu kutu dilimleyici bilgisi için: ekran görüntüsü ya da .gcode.3mf yapıştır');return}flash('qaS');qaShot(sh);return}
+  if(tg==='qaM'){const md=fs.filter(isM);if(!md.length){toast(fs.some(isI)?'Bu kutu 3D model için; görüntüyü bilgi ya da fotoğraf kutusunun üstündeyken yapıştır':'Bu kutu 3D model için: STL ya da 3MF yapıştır');return}flash('qaM');qaAddModels(md);return}
+  const md=fs.filter(isM);if(md.length)flash('qaM');if(fs.some(isS))flash('qaS');qaFiles(fs)}
 ['qaM','qaS','qaP'].forEach(id=>{const el=$(id);
+  el.dataset.kbd=(/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)?'⌘V':'Ctrl+V')+' ile buraya yapıştır';
+  el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')QAHOV=id});el.addEventListener('pointerleave',()=>{if(QAHOV===id)QAHOV=null});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.querySelector('input').click()}});
   ['dragenter','dragover'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add('over')}));
   ['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove('over')}));
@@ -13057,6 +13071,7 @@ function topDialog(){const ds=[...document.querySelectorAll('dialog[open]')];ret
 document.addEventListener('paste',e=>{
   const d=topDialog();
   if(!d&&(PAGE==='home'||PAGE==='prints')){const fs=pastedImages(e.clipboardData);if(fs.length){e.preventDefault();openBambu(fs)}return}
+  if(d&&d.id==='dQuick'){const cd=e.clipboardData;let fs=[...((cd&&cd.files)||[])];if(!fs.length)fs=pastedImages(cd);else fs=fs.map((f,i)=>/^image\//.test(f.type)&&(!f.name||f.name==='image.png')?new File([f],`ekran-goruntusu-${i+1}.png`,{type:f.type}):f);if(!fs.length)return;e.preventDefault();qaPasteTo(fs);return}
   if(!d||!PASTE[d.id])return;
   const fs=pastedImages(e.clipboardData);if(!fs.length)return;
   e.preventDefault();PASTE[d.id](fs);
