@@ -30,6 +30,10 @@ Kullanıcıyla **her zaman Türkçe** konuş. Arayüz sade olsun, animasyonlar y
 - `openPaint('lib:'+id,'',id)` kütüphane ürününü firmasız boyar.
 - Hızlı ekle çok parçalı: `QA.models/shots/photos` sırayla eşleşir (i. model + i. bilgi + i. fotoğraf = Parça i+1; bilgi ya da fotoğraf tekse bütün ürüne ait). Kayıtta `qparts:[{n,vis,ph,h,m,g,cost,fils,nt}]` (Hesapla penceresinde “Parçalar”, ad değiştirilebilir). Anlamsız dosya adlarına `apName` ile yapay zekâ ad verir.
 
+## Model kaydı (3.36)
+- `modelSave` / `modelPut`: önce IndexedDB (`MDB`), buluta (`__atlBlob.set`) arka planda; `modelPut` en fazla 6 sn bekler. Bitmeyen yüklemeler `localStorage atl-blobpend`, `blobRetry` 20 sn sonra ve 5 dk'da bir dener.
+- `__atlBlob` (shim): 600 bin karakterden büyük model `id~p0…` satırlarına bölünür (ana satır `{…,d:null,chunks:n}`); her istek 60 sn sınırlı. Gemini isteği 90 sn sınırlı (`gem`, `fast` = kısa düşünme).
+
 ## Tabla (3.33)
 - Ürün → “▦ Tabla” (`openPlate`, `TB`): parçalar (`model.parts` ya da tek model) yazıcı tablasında ayrı nesneler; taşı/döndür/90°/yatır/kopya/sil, + / − kopya, otomatik diz, dışarı taşma ve çakışma uyarısı. Yazıcılar `PRINTERS` (A1 mini 180×180, Creality K1 220×220…), seçim `localStorage ad-printer` (ileride “Yazıcılarım”).
 - Kayıt `lib.tabla:{pr,w,d,items:[{p,x,y,q}],N,g,sec,src}`; N çok parçalıda hacme göre takım eşdeğeri. `tabRatio(lib,n)`: 1 adet tek baskı (lib.g/h/m), N adet dolu tabla, arası doğrusal; üretim kaydı (`tabUses`) gram ve süreyi buna göre düşer, `l.tab` ve not “Dolu tabla · N”.

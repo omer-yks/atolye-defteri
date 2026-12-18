@@ -4447,8 +4447,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.35',VERDATE='10 Aralık 2026';
+const VERSION='3.36',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.36',['Düzeltme: büyük 3D modelli (ör. 500 bin üçgenli kartal) ürünlerde “Kütüphaneye ekle” ve “Hesaplayıcıda aç” takılıyordu; model buluta yüklenmeden kayıt yapılmıyordu. Artık önce bu cihaza kaydedilir, buluta yükleme arka planda sürer. Büyük modeller parçalanarak yüklenir; yarıda kalan yükleme sonra kendiliğinden tekrar denenir.']],
   ['3.35',['Hızlı ekle artık sessizce bekletmiyor: parçalar okunurken ya da boyanırken “Kütüphaneye ekle”, “Ayrıntılı düzenle” ya da “Hesaplayıcıda aç”a basınca ne beklendiği ve geçen süre görünür; bitince kendiliğinden devam eder. “Boyamayı bekleme” ile boyamayı durdurup hemen kaydedersin. Rozetlerde de geçen süre yazar.','Yapay zekâ isteğine 90 sn sınır: cevap gelmezse beklemez, hata gösterir (↻ tekrar).']],
   ['3.34',['Hızlı ekle çok parçalı ürünlerde her parçanın satırında durum rozetleri: “✓ 3D hazır”, “Bilgi okunuyor… / ✓ Bilgi okundu”, “Boyanıyor… / ✓ Boyandı”. Rozetteki × ile o parçanın dilimleyici bilgisini ya da boyamasını iptal edersin; boşalan yere sıradaki eklediğin gelir. Boyanamayan parçada “↻ tekrar”.','Daha hızlı: bilgi ekranları aynı anda (3’e kadar), parçalar ikişer ikişer boyanıyor; yapay zekâ okuma işlerinde kısa düşünme modunda, büyük ekran görüntüleri gönderilmeden küçültülüyor. Parça parça eklerken aynı fotoğraf artık iki kez boyatılmıyor.']],
   ['3.33',['Yeni: Tabla. Ürünü aç → “▦ Tabla”. Yazıcını seç (A1 mini 180×180, Creality K1 220×220…); parçalar tablada ayrı ayrı durur: tutup sürükle, döndür (R, 15° adımlarla), 90° çevir, yatır, kopyala (⌘D), sil. Her parçanın yanındaki + / − ile kopya çoğalt, “Otomatik diz” (A) hepsini tablaya yerleştirir. Tablanın dışına taşan nesne kırmızı, üst üste binen turuncu görünür.','Tablanın maliyeti: dolu tablayı Bambu’da dilimle, bilgi ekranını yapıştır (⌘V) ya da gramı ve süreyi elle yaz. Tek baskı ile dolu tablanın adet başı maliyeti yan yana görünür.','Üretimde: “Bu tablada kaç adet?” kısmında “▦ Dolu tabla” düğmesi. 1 adet tek baskı, tablanın adedi dolu tabla sayılır; aradaki adetler orantılı hesaplanır (renk değişimi atığı tablaya bir kez yazılır). Filament ve süre buna göre düşer; üretim kaydında “Dolu tabla · 20” yazar.']],
@@ -10766,7 +10767,16 @@ const MDB=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((ok,no)=>{try{
   const tx=async(mode,f)=>{const db=await open();return new Promise((ok,no)=>{const t=db.transaction('m',mode),st=t.objectStore('m'),r=f(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})};
   return{async get(id){try{return await tx('readonly',s=>s.get(id))}catch(e){return null}},async put(id,v){try{await tx('readwrite',s=>s.put(v,id))}catch(e){}}}})();
 async function modelGet(id){let v=await MDB.get(id);if(v)return v;if(window.__atlBlob){try{v=await window.__atlBlob.get(id)}catch(e){v=null}if(v){MDB.put(id,v);return v}}return null}
-async function modelPut(id,v){await MDB.put(id,v);if(window.__atlBlob){try{await window.__atlBlob.set(id,v);return true}catch(e){console.warn(e);return false}}return true}
+/* Modeller önce bu cihaza yazılır; buluta yükleme arka planda sürer (büyük modeller parçalanarak). Bitmeyen yüklemeler listede tutulur, sonra tekrar denenir. Kaydetme hiçbir zaman yüklemeyi beklemez (en fazla 6 sn). */
+const BLOBQ=new Map(),BPK='atl-blobpend',bpGet=()=>{try{return JSON.parse(localStorage.getItem(BPK)||'[]')}catch(e){return[]}},bpSet=a=>{try{localStorage.setItem(BPK,JSON.stringify([...new Set(a)].slice(-200)))}catch(e){}};
+function blobUp(id,v){if(!window.__atlBlob)return Promise.resolve(true);if(BLOBQ.has(id))return BLOBQ.get(id);bpSet([...bpGet(),id]);
+  const p=window.__atlBlob.set(id,v).then(()=>{bpSet(bpGet().filter(x=>x!==id));return true},e=>{console.warn('bulut yükleme',id,e);return false}).finally(()=>{BLOBQ.delete(id);blobBadge()});BLOBQ.set(id,p);blobBadge();return p}
+function blobBadge(){const n=BLOBQ.size;document.documentElement.toggleAttribute('data-uploading',n>0)}
+async function blobRetry(){if(!window.__atlBlob)return;for(const id of bpGet()){if(BLOBQ.has(id))continue;const v=await MDB.get(id);if(!v){bpSet(bpGet().filter(x=>x!==id));continue}await blobUp(id,v)}}
+setTimeout(blobRetry,20000);setInterval(blobRetry,300000);
+window.addEventListener('beforeunload',e=>{if(BLOBQ.size){e.preventDefault();e.returnValue=''}});
+async function modelSave(id,v){await MDB.put(id,v);blobUp(id,v)}
+async function modelPut(id,v){await MDB.put(id,v);if(!window.__atlBlob)return true;const p=blobUp(id,v);return await Promise.race([p,new Promise(z=>setTimeout(()=>z('bg'),6000))])}
 const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
 const b64d=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 async function gz(u8,dec){if(typeof CompressionStream==='undefined')return null;const cs=dec?new DecompressionStream('gzip'):new CompressionStream('gzip');const r=new Response(new Blob([u8]).stream().pipeThrough(cs));return new Uint8Array(await r.arrayBuffer())}
@@ -12999,7 +13009,7 @@ function qaPaint(){if(!QA)return;const MS=qaMS();$('qaMI').innerHTML=qaSlotHTML(
   $('qaSum').innerHTML=C?`<button type="button" class="qa-calc" data-qacalc title="Hesaplayıcıda aç: elektrik, aşınma, işçilik, fire ve kâr oranını ayarla"><small>Maliyet · 1 adet${MS?` · ${qaShotsOk().length} parça`:''}</small><b>${tl(C.pc.cost)}</b><span>Hesaplayıcıda aç ›</span></button><div class="${own>0?'own':''}"><small>${own>0?'Satış fiyatı':'Önerilen fiyat'}</small><b>${tl(pr)}</b></div><div class="${kr<0?'neg':'kar'}"><small>Kâr · %${C.pc.cost>0?nf.format(Math.round(kr/C.pc.cost*100)):'—'}</small><b>${tl(kr)}</b></div><div><small>Süre · filament</small><b>${hm(C.pc.hrs)} · ${fmtG(C.pc.g)}</b></div>`:'';
   const same=S_($('qaName').value)&&libFind(S_($('qaName').value));$('qaSave').disabled=(!ready&&!QA.shots.some(x=>x&&x.busy))||!!QA.saving;
   {const w=$('qaWait'),h=qaWaitHTML();w.hidden=!h;if(w.innerHTML!==h)w.innerHTML=h;if(QA.pend&&!qaBusyInfo().any){const k=QA.pend;QA.pend=null;setTimeout(()=>qaGo(k),0)}}$('qaMore').hidden=!ready&&!QA.shots.some(x=>x&&x.busy);
-  $('qaSave').lastChild.textContent=QA.cust?'Müşteriye ekle':same&&!same.set?'Kütüphanede güncelle':'Kütüphaneye ekle'}
+  $('qaSave').lastChild.textContent=QA.saving?'Kaydediliyor…':QA.cust?'Müşteriye ekle':same&&!same.set?'Kütüphanede güncelle':'Kütüphaneye ekle'}
 async function qaAddModels(files){if(!QA)return;const Q=QA;Q.busyM=true;$('qaErr').hidden=true;qaPaint();const errs=[];let tot=Q.models.reduce((a,x)=>a+x.nt,0);
   for(const file of files){if(file.size>150*1024*1024){errs.push(`${file.name}: dosya çok büyük (en fazla 150 MB)`);continue}
     try{const buf=await file.arrayBuffer(),geo=/\.3mf$/i.test(file.name)?await tmfParse(buf):stlParse(buf),nt=geo.idx.length/3;if(!nt)throw new Error('üçgen yok');
@@ -13055,10 +13065,10 @@ function qaCancel(t,i){const Q=QA;if(!Q)return;
     if(Q.acW&&qaWhole())try{Q.acW.abort()}catch(er){}
     Q.photos[i]=null;if(!Q.photos.some(Boolean))Q.photos=[];Q.paint=null;qaPaint();if(Q.model){qaCompose(Q).then(()=>{if(QA===Q)qaPaint()})}toast(`${i+1}. parçanın boyaması kaldırıldı · sıradaki fotoğraf bu parçaya gelir`)}}
 async function qaPersist(){const Q=QA;if(!Q)return;
-  if(Q.model&&!Q.model.saved){Q.model.pack=Q.model.pack||await geoPack(Q.model.geo.pos,Q.model.geo.idx);const ok=await modelPut(Q.model.ref.id,Q.model.pack);if(!ok)toast('Model bu cihaza kaydedildi; buluta yüklenemedi (bağlantı?)');Q.model.saved=true}
-  if(Q.model&&Q.paint&&Q.paint.mid===Q.model.ref.id&&!Q.paint.visId){const id='v'+uid();await modelPut(id,{img:Q.paint.img,paint:{v:2,model:Q.model.ref.id,n:-1,n0:Q.model.ref.nt,pf:rleEnc(Q.paint.pf),pal:Q.paint.pal.map(c=>({hex:c.hex,cid:c.cid||'',name:c.name||''}))}});Q.paint.visId=id}
+  if(Q.model&&!Q.model.saved){Q.model.pack=Q.model.pack||await geoPack(Q.model.geo.pos,Q.model.geo.idx);await modelSave(Q.model.ref.id,Q.model.pack);Q.model.saved=true}
+  if(Q.model&&Q.paint&&Q.paint.mid===Q.model.ref.id&&!Q.paint.visId){const id='v'+uid();await modelSave(id,{img:Q.paint.img,paint:{v:2,model:Q.model.ref.id,n:-1,n0:Q.model.ref.nt,pf:rleEnc(Q.paint.pf),pal:Q.paint.pal.map(c=>({hex:c.hex,cid:c.cid||'',name:c.name||''}))}});Q.paint.visId=id}
   Q.qparts=null;const K=qaK();if(K>=2){const out=[];for(let i=0;i<K;i++){const{m,s,p}=qaRow(i),pp=qaPP(i),img=(pp&&pp.img)||(m&&m.img)||(s&&(s.S0.ps.find(x=>x.thumb)||{}).thumb)||'';let vis=null,ph=null;
-    if(img){const id='v'+uid();await modelPut(id,{img});vis={id}}if(p){const id='v'+uid();await modelPut(id,{img:p.url,photo:true});ph={id}}
+    if(img){const id='v'+uid();await modelSave(id,{img});vis={id}}if(p){const id='v'+uid();await modelSave(id,{img:p.url,photo:true});ph={id}}
     const pc=s&&!s.busy?qaPartCalc(s):null;out.push({n:qaPartName(i),...(vis?{vis}:{}),...(ph?{ph}:{}),...(m?{nt:m.nt}:{}),...(pc?{h:pc.h,m:pc.m,g:r2(pc.pc.g),cost:r2(pc.pc.cost),fils:pc.fils.map(f=>f.c?{c:f.c,g:f.g}:{c:'',want:f.want,g:f.g})}:{})})}Q.qparts=out}}
 const qaRef=()=>{const r=QA.model.ref;return{id:r.id,name:r.name,nt:r.nt,t:r.t,...(r.parts?{parts:r.parts.map((p,j)=>({...p,n:qaPartName(j)}))}:{})}};
 function qaShotSync(){const Q=QA,R=qaShotsOk();if(!R.length){Q.shot=null;return}if(!qaMS()){Q.shot=R[0].S0;return}
@@ -13160,8 +13170,9 @@ $('qaGNew').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault
 function qaBusyInfo(){const Q=QA;if(!Q)return{any:false};const s=Q.shots.filter(x=>x&&x.busy).length,p=Object.values(Q.pst||{}).filter(v=>v==='busy'||v==='wait').length+(Q.busyW?1:0),m=Q.busyM?1:0;return{s,p,m,any:s+p+m>0}}
 function qaWaitHTML(){const Q=QA,B=qaBusyInfo();if(!Q||!Q.pend||!B.any)return '';const L=[B.m?'3D model hazırlanıyor':'',B.s?`${B.s} dilimleyici bilgisi okunuyor`:'',B.p?`${B.p} parça boyanıyor`:''].filter(Boolean).join(' · '),c=Q.pend==='calc';
   return `<i class="pn-spin pn-spin-s"></i><span><b>Bitince ${c?'Hesaplayıcı kendiliğinden açılacak':Q.pend==='more'?'kaydedilip ayrıntılı düzenleme açılacak':'kendiliğinden kaydedilecek'}</b><small>${L} · <em class="qp-el" data-t0="${Q.pendT0}">${elS(Q.pendT0)}</em></small></span>${B.p&&!B.s&&!B.m?`<button type="button" class="btn sm" data-qanow title="Süren boyamaları durdurur; boyanmış parçalar kalır">Boyamayı bekleme</button>`:''}<button type="button" class="lnk" data-qapend0>Vazgeç</button>`}
-async function qaGo(kind){const Q=QA;if(!Q)return;if(qaBusyInfo().any){if(Q.pend!==kind){Q.pend=kind;Q.pendT0=Date.now()}$('qaErr').hidden=true;qaPaint();return}Q.pend=null;
-  if(kind==='calc'){qaToCalc();return}
+async function qaGo(kind){try{await qaGo0(kind)}catch(e){console.error(e);if(QA){QA.saving=false;qaPaint()}showErr('qaErr','Kaydedilemedi: '+(e&&e.message||e))}}
+async function qaGo0(kind){const Q=QA;if(!Q)return;if(qaBusyInfo().any){if(Q.pend!==kind){Q.pend=kind;Q.pendT0=Date.now()}$('qaErr').hidden=true;qaPaint();return}Q.pend=null;
+  if(kind==='calc'){await qaToCalc();return}
   const cu=Q.cust,rec=await qaSaveRun();if(!rec)return;$('dQuick').close();QA=null;
   if(kind==='more'){try{cdProdsPaint()}catch(er){}openCalc(libById(rec.id)||rec);return}
   toast(cu?`⚡ ${rec.name} · ${cu.name} müşterisine eklendi · maliyet ${tl(rec.cost)}`:`⚡ ${rec.name} kütüphaneye eklendi${rec._grp?` · “${rec._grp}” grubu oluşturuldu`:''} · maliyet ${tl(rec.cost)}`);try{if(PAGE==='library')renderLibrary()}catch(er){}try{cdProdsPaint()}catch(er){}}

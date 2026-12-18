@@ -77,11 +77,16 @@ function realtime(){
 }
 /* 3D modeller gibi büyük dosyalar: açılışta yüklenmez, gerektiğinde tek tek çekilir */
 window.__atlBlob={
-  async get(id){await auth();const{data,error}=await sb.from('docs').select('data').eq('owner',USER.id).eq('col','models').eq('id',id).maybeSingle();if(error)throw error;return data?data.data:null},
-  async set(id,data){await auth();const{error}=await sb.from('docs').upsert({owner:USER.id,col:'models',id,data,updated_at:new Date().toISOString()},{onConflict:'owner,col,id'});if(error)throw error},
-  async del(id){await auth();const{error}=await sb.from('docs').delete().match({owner:USER.id,col:'models',id});if(error)throw error}
+  /* büyük model (≥ 600 bin karakter) satırlara bölünür: ana satırda {…,d:null,chunks:n}, parçalar id~p0, id~p1 …; her istek en fazla 60 sn */
+  async get(id){await auth();const{data,error}=await TO(sb.from('docs').select('data').eq('owner',USER.id).eq('col','models').eq('id',id).maybeSingle());if(error)throw error;const v=data?data.data:null;
+    if(v&&v.chunks){const{data:rows,error:e2}=await TO(sb.from('docs').select('id,data').eq('owner',USER.id).eq('col','models').like('id',id+'~p%'));if(e2)throw e2;const L=(rows||[]).map(r=>r.data).sort((a,b)=>a.p-b.p);if(L.length!==v.chunks)throw err('partial','Model buluta tam yüklenmemiş');const o={...v,d:L.map(x=>x.d).join('')};delete o.chunks;return o}return v},
+  async set(id,data){await auth();const now=new Date().toISOString(),up=(i,d)=>TO(sb.from('docs').upsert({owner:USER.id,col:'models',id:i,data:d,updated_at:now},{onConflict:'owner,col,id'})).then(({error})=>{if(error)throw error});
+    const d=data&&typeof data.d==='string'?data.d:null,CH=600000;if(!d||d.length<=CH){await up(id,data);return}
+    const n=Math.ceil(d.length/CH);for(let i=0;i<n;i++)await up(`${id}~p${i}`,{p:i,d:d.slice(i*CH,(i+1)*CH)});await up(id,{...data,d:null,chunks:n})},
+  async del(id){await auth();const{error}=await sb.from('docs').delete().match({owner:USER.id,col:'models',id});if(error)throw error;await sb.from('docs').delete().eq('owner',USER.id).eq('col','models').like('id',id+'~p%')}
 };
 const err=(code,message)=>Object.assign(new Error(message||code),{code});
+const TO=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(err('timeout','Bulut 60 sn içinde cevap vermedi')),ms||60000))]);
 const DB={
   doc(){return{collection(c){return{
     doc(id){return{
