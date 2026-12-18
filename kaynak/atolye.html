@@ -2764,6 +2764,8 @@ td.c-who .exlk{display:flex;width:max-content}
 .qp-ch .pn-spin-s{width:10px;height:10px;border-width:1.5px}.qp-cx{border:0;background:transparent;color:inherit;opacity:.55;cursor:pointer;font-size:.9rem;line-height:1;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;margin-right:-4px;transition:opacity .2s,background .2s}.qp-cx:hover{opacity:1;background:color-mix(in srgb,currentColor 14%,transparent)}
 .qp-rt{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0 2px}
 .qa-slot.busy{border-color:var(--accent)}
+.qp-el{font-style:normal;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
+.qa-wait{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);color:var(--ink);animation:fadeUp .25s both}.qa-wait[hidden]{display:none}.qa-wait>span{flex:1;display:grid;gap:1px;min-width:0}.qa-wait b{font-size:.88rem}.qa-wait small{font-size:.78rem;color:var(--mute)}.qa-wait .btn.sm{height:32px;padding:0 12px;font-size:.8rem}
 .qp-b{width:30px;height:30px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:.9rem;display:grid;place-items:center;transition:background .2s,color .2s}.qp-b:hover{background:var(--soft)}.qp-b.x{color:var(--mute);font-size:1.1rem}.qp-b.x:hover{background:var(--late-bg);color:var(--late)}
 @media (max-width:640px){.qp-t.s .qp-r,.qp-t.s.p .qp-r{grid-template-columns:22px 52px minmax(0,1fr) 30px 30px}.qp-t.s .qp-s,.qp-t.s.p .qp-s,.qp-t.p .qp-p{grid-column:2 / -1}.qp-t.p .qp-r{grid-template-columns:22px 52px minmax(0,1fr) 30px 30px}}
 .tbdlg{width:min(1180px,calc(100vw - 24px));height:min(780px,calc(100vh - 24px));max-height:none;padding:0;border-radius:22px;overflow:hidden}
@@ -4049,6 +4051,7 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
         <div class="qa-sum" id="qaSum"></div>
       </div>
       <p class="err" id="qaErr" hidden></p>
+      <div class="qa-wait" id="qaWait" hidden role="status" aria-live="polite"></div>
     </div>
     <div class="dlg-f">
       <div class="l"><button type="button" class="btn ghost" id="qaMore" hidden>Ayrıntılı düzenle</button></div>
@@ -4444,8 +4447,9 @@ ul.colors{list-style:none;margin:0;padding:0 18px 12px 74px;display:grid;gap:2px
 const $=id=>document.getElementById(id);
 const MAXF=16;
 document.documentElement.lang='tr';
-const VERSION='3.34',VERDATE='10 Aralık 2026';
+const VERSION='3.35',VERDATE='10 Aralık 2026';
 const CHANGES=[
+  ['3.35',['Hızlı ekle artık sessizce bekletmiyor: parçalar okunurken ya da boyanırken “Kütüphaneye ekle”, “Ayrıntılı düzenle” ya da “Hesaplayıcıda aç”a basınca ne beklendiği ve geçen süre görünür; bitince kendiliğinden devam eder. “Boyamayı bekleme” ile boyamayı durdurup hemen kaydedersin. Rozetlerde de geçen süre yazar.','Yapay zekâ isteğine 90 sn sınır: cevap gelmezse beklemez, hata gösterir (↻ tekrar).']],
   ['3.34',['Hızlı ekle çok parçalı ürünlerde her parçanın satırında durum rozetleri: “✓ 3D hazır”, “Bilgi okunuyor… / ✓ Bilgi okundu”, “Boyanıyor… / ✓ Boyandı”. Rozetteki × ile o parçanın dilimleyici bilgisini ya da boyamasını iptal edersin; boşalan yere sıradaki eklediğin gelir. Boyanamayan parçada “↻ tekrar”.','Daha hızlı: bilgi ekranları aynı anda (3’e kadar), parçalar ikişer ikişer boyanıyor; yapay zekâ okuma işlerinde kısa düşünme modunda, büyük ekran görüntüleri gönderilmeden küçültülüyor. Parça parça eklerken aynı fotoğraf artık iki kez boyatılmıyor.']],
   ['3.33',['Yeni: Tabla. Ürünü aç → “▦ Tabla”. Yazıcını seç (A1 mini 180×180, Creality K1 220×220…); parçalar tablada ayrı ayrı durur: tutup sürükle, döndür (R, 15° adımlarla), 90° çevir, yatır, kopyala (⌘D), sil. Her parçanın yanındaki + / − ile kopya çoğalt, “Otomatik diz” (A) hepsini tablaya yerleştirir. Tablanın dışına taşan nesne kırmızı, üst üste binen turuncu görünür.','Tablanın maliyeti: dolu tablayı Bambu’da dilimle, bilgi ekranını yapıştır (⌘V) ya da gramı ve süreyi elle yaz. Tek baskı ile dolu tablanın adet başı maliyeti yan yana görünür.','Üretimde: “Bu tablada kaç adet?” kısmında “▦ Dolu tabla” düğmesi. 1 adet tek baskı, tablanın adedi dolu tabla sayılır; aradaki adetler orantılı hesaplanır (renk değişimi atığı tablaya bir kez yazılır). Filament ve süre buna göre düşer; üretim kaydında “Dolu tabla · 20” yazar.']],
   ['3.32',['Hızlı ekle: ⌘V artık imlecin üstünde durduğu kutuya yapıştırır. Fotoğraf kutusunun üstündeyken ürün fotoğrafı, bilgi kutusunun üstündeyken dilimleyici bilgisi, model kutusunun üstündeyken (Finder’dan kopyalanmış) STL / 3MF olarak alınır. Kutunun üstüne gelince “⌘V ile buraya yapıştır” yazar; yapıştırınca kutu kısa bir an parlar.']],
@@ -12925,7 +12929,7 @@ $('libNew').addEventListener('click',()=>openCalc());
 /* ---------- Hızlı ekle: 3D model + dilimleyici bilgisi → kütüphane ---------- */
 let QA=null;
 const QA_IC={p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>'};
-function openQuick(o){o=o&&o.cust?o:{};QAHOV=null;QA={models:[],shots:[],photos:[],pp:{},pst:{},perr:{},ac:{},lay:'yan',model:null,shot:null,paint:null,n:1,busyM:false,busyW:false,grp:'',name:'',touched:false,cust:o.cust?{name:o.cust,key:lc(o.cust)}:null};$('qaName').value='';$('qaErr').hidden=true;
+function openQuick(o){o=o&&o.cust?o:{};QAHOV=null;QA={models:[],shots:[],photos:[],pp:{},pst:{},pt0:{},perr:{},ac:{},pend:null,skipPaint:false,lay:'yan',model:null,shot:null,paint:null,n:1,busyM:false,busyW:false,grp:'',name:'',touched:false,cust:o.cust?{name:o.cust,key:lc(o.cust)}:null};$('qaName').value='';$('qaErr').hidden=true;
   $('qaGrp').closest('.f').hidden=!!QA.cust;$('dQuickT').textContent=QA.cust?`Hızlı ekle · ${QA.cust.name}`:'Hızlı ekle';
   $('dQuickTs').textContent=(QA.cust?'3D model + Bambu bilgi ekranı (+ ürün fotoğrafı) → maliyetiyle bu müşteriye; kütüphanede de grupsuz ürün olarak durur':'3D model + Bambu Studio bilgi ekranı (+ ürün fotoğrafı) → maliyetiyle kütüphaneye')+'. Çok parçalıysa her parçayı sırayla at: 1. model + 1. bilgi + 1. fotoğraf = Parça 1.';
   $('qaGrp').innerHTML=`<option value="">Grup yok</option>`+groupsAll().map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')+`<option value="__new">＋ Yeni grup oluştur…</option>`;$('qaGNew').hidden=true;$('qaGNew').value='';$('qaOwn').value='';qaPaint();$('dQuick').showModal()}
@@ -12968,8 +12972,8 @@ function qaColGroups(){const G=new Map(),add=(m,n)=>{const k=m.cid?'c:'+m.cid:m.
 /* Parça satırındaki durum rozetleri: 3D · bilgi · boya; bilgi ve boyanın yanında iptal (×) */
 function qaChips(i){const Q=QA,{m,s,p}=qaRow(i),MS=qaMS(),MP=qaMP(),k=m&&p?m.id+'|'+p.id:'',pp=qaPP(i),st=k?Q.pst[k]:null,x=(t,l)=>`<button type="button" class="qp-cx" data-qpcx="${t}:${i}" title="${l}" aria-label="${l}">×</button>`,C=[];
   C.push(m?(m.img?'<span class="qp-ch ok">✓ 3D hazır</span>':'<span class="qp-ch bz"><i class="pn-spin pn-spin-s"></i> 3D hazırlanıyor</span>'):'<span class="qp-ch no">3D yok</span>');
-  if(MS)C.push(s?(s.busy?`<span class="qp-ch bz"><i class="pn-spin pn-spin-s"></i> Bilgi okunuyor${x('s','Okumayı iptal et')}</span>`:`<span class="qp-ch ok">✓ Bilgi okundu${x('s','Bu parçanın dilimleyici bilgisini kaldır')}</span>`):'<span class="qp-ch no">Bilgi yok</span>');
-  if(MP)C.push(p?(pp?`<span class="qp-ch ok">✓ Boyandı${x('p','Boyamayı ve fotoğrafı kaldır')}</span>`:st==='busy'?`<span class="qp-ch bz"><i class="pn-spin pn-spin-s"></i> Boyanıyor${x('p','Boyamayı iptal et')}</span>`:st==='err'?`<span class="qp-ch er" title="${esc(Q.perr[k]||'')}">Boyanamadı <button type="button" class="qp-rt" data-qpretry="${i}">↻ tekrar</button>${x('p','Fotoğrafı kaldır')}</span>`:!m?`<span class="qp-ch no">Model bekliyor${x('p','Fotoğrafı kaldır')}</span>`:`<span class="qp-ch bz">Sırada${x('p','Fotoğrafı kaldır')}</span>`):'<span class="qp-ch no">Fotoğraf yok</span>');
+  if(MS)C.push(s?(s.busy?`<span class="qp-ch bz"><i class="pn-spin pn-spin-s"></i> Bilgi okunuyor <em class="qp-el" data-t0="${s.t0||Date.now()}">${elS(s.t0)}</em>${x('s','Okumayı iptal et')}</span>`:`<span class="qp-ch ok">✓ Bilgi okundu${x('s','Bu parçanın dilimleyici bilgisini kaldır')}</span>`):'<span class="qp-ch no">Bilgi yok</span>');
+  if(MP)C.push(p?(pp?`<span class="qp-ch ok">✓ Boyandı${x('p','Boyamayı ve fotoğrafı kaldır')}</span>`:st==='busy'?`<span class="qp-ch bz"><i class="pn-spin pn-spin-s"></i> Boyanıyor <em class="qp-el" data-t0="${Q.pt0[k]||Date.now()}">${elS(Q.pt0[k])}</em>${x('p','Boyamayı iptal et')}</span>`:st==='err'?`<span class="qp-ch er" title="${esc(Q.perr[k]||'')}">Boyanamadı <button type="button" class="qp-rt" data-qpretry="${i}">↻ tekrar</button>${x('p','Fotoğrafı kaldır')}</span>`:!m?`<span class="qp-ch no">Model bekliyor${x('p','Fotoğrafı kaldır')}</span>`:`<span class="qp-ch bz">Sırada${x('p','Fotoğrafı kaldır')}</span>`):'<span class="qp-ch no">Fotoğraf yok</span>');
   if(m&&m.ai&&!m.nm)C.push('<span class="qp-ch ai">ad: yapay zekâ</span>');return C.join('')}
 function qaPartsHTML(){const Q=QA,K=qaK(),MS=qaMS(),MP=qaMP();if(!K||(!Q.models.length&&!MS&&!MP))return '';
   const rows=[...Array(K)].map((_,i)=>{const{m,s,p}=qaRow(i),pp=qaPP(i),pc=s&&!s.busy?qaPartCalc(s):null,img=(pp&&pp.img)||(m&&m.img)||'';
@@ -12993,7 +12997,8 @@ function qaPaint(){if(!QA)return;const MS=qaMS();$('qaMI').innerHTML=qaSlotHTML(
   const own=num($('qaOwn').value),pr=own>0?own:C?C.pc.price:0,kr=C?pr-C.pc.cost:0;
   if(C)$('qaOwn').placeholder=`Önerilen ${tl(C.pc.price)}`;
   $('qaSum').innerHTML=C?`<button type="button" class="qa-calc" data-qacalc title="Hesaplayıcıda aç: elektrik, aşınma, işçilik, fire ve kâr oranını ayarla"><small>Maliyet · 1 adet${MS?` · ${qaShotsOk().length} parça`:''}</small><b>${tl(C.pc.cost)}</b><span>Hesaplayıcıda aç ›</span></button><div class="${own>0?'own':''}"><small>${own>0?'Satış fiyatı':'Önerilen fiyat'}</small><b>${tl(pr)}</b></div><div class="${kr<0?'neg':'kar'}"><small>Kâr · %${C.pc.cost>0?nf.format(Math.round(kr/C.pc.cost*100)):'—'}</small><b>${tl(kr)}</b></div><div><small>Süre · filament</small><b>${hm(C.pc.hrs)} · ${fmtG(C.pc.g)}</b></div>`:'';
-  const same=S_($('qaName').value)&&libFind(S_($('qaName').value));$('qaSave').disabled=!ready||QA.busyM||qaBusyP()||QA.shots.some(x=>x&&x.busy)||!!QA.saving;$('qaMore').hidden=!ready;
+  const same=S_($('qaName').value)&&libFind(S_($('qaName').value));$('qaSave').disabled=(!ready&&!QA.shots.some(x=>x&&x.busy))||!!QA.saving;
+  {const w=$('qaWait'),h=qaWaitHTML();w.hidden=!h;if(w.innerHTML!==h)w.innerHTML=h;if(QA.pend&&!qaBusyInfo().any){const k=QA.pend;QA.pend=null;setTimeout(()=>qaGo(k),0)}}$('qaMore').hidden=!ready&&!QA.shots.some(x=>x&&x.busy);
   $('qaSave').lastChild.textContent=QA.cust?'Müşteriye ekle':same&&!same.set?'Kütüphanede güncelle':'Kütüphaneye ekle'}
 async function qaAddModels(files){if(!QA)return;const Q=QA;Q.busyM=true;$('qaErr').hidden=true;qaPaint();const errs=[];let tot=Q.models.reduce((a,x)=>a+x.nt,0);
   for(const file of files){if(file.size>150*1024*1024){errs.push(`${file.name}: dosya çok büyük (en fazla 150 MB)`);continue}
@@ -13020,12 +13025,12 @@ async function qaMerge(){const Q=QA;if(!Q)return;const L=Q.models;Q.paint=null;i
 function qaCandPre(i){if(!QA)return[];const sh=i!=null&&qaMS()?QA.shots[i]:null,list=sh&&!sh.busy?sh.S0.list:QA.shot?QA.shot.list:[];return list.map(m=>{const cid=m.cid||'';if(cid){const c=invGet(cid),x=c&&invGet(c.series);return{hex:hexOfCid(cid)||safeHex(m.x&&m.x.hex||''),cid,name:c?c.name:'',sub:x?x.name:''}}
   const h=safeHex(m.x&&m.x.hex||'')||nameHex(m.want&&m.want.col||'');return h?{hex:h,cid:'',name:(m.want&&m.want.col)||(m.x&&m.x.cname)||hexName(h)||h,sub:'bu ürünün rengi'}:null}).filter(c=>c&&c.hex)}
 /* Fotoğraf eklenince: model tek ya da yoksa sıradaki parçanın fotoğrafı; birden fazla model varken ilk fotoğraf bütün ürünündür (ikinci gelince parçalara dağılır) */
-async function qaPhoto(files){const Q=QA;files=[...(files||[])].filter(f=>/^image\//.test(f.type));if(!Q||!files.length)return;
+async function qaPhoto(files){const Q=QA;files=[...(files||[])].filter(f=>/^image\//.test(f.type));if(!Q||!files.length)return;Q.skipPaint=false;
   for(const file of files){let url;try{url=await imgResize(file,320)}catch(e){showErr('qaErr','Fotoğraf okunamadı');continue}if(QA!==Q)return;
     const real=qaReal(Q.photos);if(real.length===1&&real[0].whole){real[0].whole=false;Q.paint=null}
     const ph={id:uid(),file,url,whole:!real.length&&Q.models.length>1&&files.length===1};const i=qaFirstFree(Q.photos);Q.photos[i]=ph}
   qaPaint();if(Q.model)qaAutoPaint();else toast('Fotoğraf hazır; 3D modeli ekleyince fotoğraftaki gibi boyanacak')}
-async function qaAutoPaint(){const Q=QA;if(!Q||!Q.model)return;
+async function qaAutoPaint(){const Q=QA;if(!Q||!Q.model||Q.skipPaint)return;
   if(qaWhole()){if(Q.busyW){Q.againW=true;return}const ph=Q.photos[0],mid=Q.model.ref.id;if(Q.paint&&Q.paint.mid===mid&&Q.paint.ph===ph.id)return;Q.busyW=true;Q.againW=false;$('qaErr').hidden=true;qaPaint();const ac=new AbortController();Q.acW=ac;
     try{const r=await apPaint(Q.model.geo,Q.model.ref.parts,null,ph.file,qaCandPre(),{signal:ac.signal});if(QA===Q&&Q.model&&Q.model.ref.id===mid&&Q.photos[0]===ph&&qaWhole()){const img=await geoShot(Q.model.geo,r.pf,r.pal,null);Q.paint={...r,img,mid,ph:ph.id,visId:null}}else Q.againW=true}
     catch(e){if(QA===Q&&!(e&&(e.code==='cancelled'||e.name==='AbortError')))showErr('qaErr','Fotoğraftan boyanamadı: '+(e&&e.message||e))}
@@ -13033,7 +13038,7 @@ async function qaAutoPaint(){const Q=QA;if(!Q||!Q.model)return;
   const jobs=[];Q.models.forEach((m,i)=>{const p=Q.photos[i];if(!m||!p)return;const k=m.id+'|'+p.id;if(Q.pp[k]||Q.pst[k])return;jobs.push({i,m,p,k})});
   if(!jobs.length){await qaCompose(Q);if(QA===Q)qaPaint();return}
   jobs.forEach(j=>{Q.pst[j.k]='wait'});qaPaint();
-  await pool(jobs,2,async j=>{if(QA!==Q||Q.photos[j.i]!==j.p||Q.models[j.i]!==j.m){delete Q.pst[j.k];return}Q.pst[j.k]='busy';qaPaint();const ac=new AbortController();Q.ac[j.k]=ac;
+  await pool(jobs,2,async j=>{if(QA!==Q||Q.photos[j.i]!==j.p||Q.models[j.i]!==j.m){delete Q.pst[j.k];return}Q.pst[j.k]='busy';Q.pt0[j.k]=Date.now();qaPaint();const ac=new AbortController();Q.ac[j.k]=ac;
     try{const r=await apPaint(j.m.geo,null,null,j.p.file,qaCandPre(j.i),{signal:ac.signal});if(QA!==Q)return;const img=await geoShot(j.m.geo,r.pf,r.pal,null,240,180);Q.pp[j.k]={...r,img};delete Q.pst[j.k];if(r.name&&!j.m.nm&&!j.m.ai&&qaGeneric(j.m.name))j.m.ai=r.name}
     catch(e){if(QA!==Q)return;if(e&&(e.code==='cancelled'||e.name==='AbortError'))delete Q.pst[j.k];else{Q.pst[j.k]='err';Q.perr[j.k]=String(e&&e.message||e)}}
     finally{delete Q.ac[j.k];if(QA===Q){await qaCompose(Q);if(QA===Q)qaPaint()}}});
@@ -13060,7 +13065,7 @@ function qaShotSync(){const Q=QA,R=qaShotsOk();if(!R.length){Q.shot=null;return}
   const all=R.flatMap(x=>x.ps),prev=CIMP;CIMP={plates:all,sel:new Set(all.map((_,i)=>i)),n:1};const S0=cImpSum();CIMP=prev;Q.shot={...S0,list:R.flatMap(x=>x.S0.list)}}
 /* Bilgi ekranları aynı anda (en fazla 3) okunur; her biri attığın sıradaki yerini hemen alır */
 async function qaShot(files){files=[...files];if(!files.length)return;const Q=QA;$('qaErr').hidden=true;const first=!Q.shots.some(Boolean),errs=[];
-  const slots=files.map(f=>{const e={id:uid(),file:f,busy:true,ac:new AbortController()};Q.shots[qaFirstFree(Q.shots)]=e;return e});qaPaint();
+  const slots=files.map(f=>{const e={id:uid(),file:f,busy:true,ac:new AbortController(),t0:Date.now()};Q.shots[qaFirstFree(Q.shots)]=e;return e});qaPaint();
   await pool(slots,3,async e=>{const f=e.file;try{const img=/^image\//.test(f.type),ps=img?await readShot(f,{signal:e.ac.signal}):/\.3mf$/i.test(f.name)?await read3mf(f):await readGcode(f);if(!ps||!ps.length)throw new Error('okunamadı');
       if(QA!==Q||!Q.shots.includes(e))return;const prev=CIMP;CIMP={plates:ps,sel:new Set(ps.map((_,i)=>i)),n:1};const S0=cImpSum();CIMP=prev;const P0=ps[0];
       Object.assign(e,{S0,ps,n:ps.length===1?Math.max(1,(P0.objects||[]).length||1):1,pname:qaClean(P0.name||(P0.objects||[])[0]||''),busy:false});delete e.ac;delete e.file}
@@ -13120,6 +13125,7 @@ function qaPasteTo(fs){if(!QA)return;const ae=document.activeElement,foc=ae&&['q
   ['dragenter','dragover'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add('over')}));
   ['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove('over')}));
   el.addEventListener('drop',e=>{const fs=e.dataTransfer.files;if(!fs.length)return;if(id==='qaP'){const f=[...fs].filter(x=>/^image\//.test(x.type));if(f.length)qaPhoto(f);else toast('Ürünün fotoğrafını bırak (JPG / PNG)');return}qaFiles(fs)})});
+$('dQuick').addEventListener('close',()=>{const Q=QA;if(!Q)return;Q.pend=null;Object.values(Q.ac||{}).forEach(a=>{try{a.abort()}catch(e){}});if(Q.acW)try{Q.acW.abort()}catch(e){}Q.shots.forEach(x=>{if(x&&x.ac)try{x.ac.abort()}catch(e){}})});
 $('qaPF').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)qaPhoto(f)});
 $('qaParts').addEventListener('input',e=>{const t=e.target.closest('[data-qpn]');if(!t||!QA)return;qaSetName(+t.dataset.qpn,S_(t.value))});
 $('qaParts').addEventListener('dragstart',e=>{const c=e.target.closest('[data-qcell]');if(!c)return;e.dataTransfer.setData('text/x-qcell',c.dataset.qcell);e.dataTransfer.effectAllowed='move';QA&&(QA.dragT=c.dataset.qcell.split(':')[0]);c.classList.add('drag')});
@@ -13137,7 +13143,8 @@ async function qaToCalc(){if(!QA||!QA.shot)return;if(QA.busyM||qaBusyP()||QA.sho
   if(QA.paint&&QA.paint.visId)CQMODEL.vis={id:QA.paint.visId,t:Date.now()};if(QA.cust)CQMODEL.cust=QA.cust;if(QA.qparts)CQMODEL.qparts=QA.qparts;
   openCalc(null);fillCalc(it);editLib=null;$('cEditBtns').hidden=true;$('dCalcT').textContent=name||'Hesapla';$('dCalcTs').textContent='Hızlı ekleden geldi · kaydedince '+(QA.model?'3D model de ':'')+'kütüphaneye eklenir';
   const gid=QA.cust?'':$('qaGrp').value;if(gid&&gid!=='__new')$('cGroup').value=gid;calcNow();setTimeout(()=>{try{$('cName').blur();document.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true}))}catch(e){}},0)}
-$('dQuick').addEventListener('click',e=>{if(e.target.closest('[data-qacalc]')){qaToCalc();return}
+$('dQuick').addEventListener('click',e=>{if(e.target.closest('[data-qacalc]')){qaGo('calc');return}
+  if(e.target.closest('[data-qanow]')){qaSkipPaint();return}if(e.target.closest('[data-qapend0]')&&QA){QA.pend=null;qaPaint();return}
   {const x=e.target.closest('[data-qpx]');if(x&&QA){e.preventDefault();qaDelRow(+x.dataset.qpx);return}}
   {const x=e.target.closest('[data-qpai]');if(x&&QA){e.preventDefault();qaNameAI(+x.dataset.qpai,true);return}}
   {const x=e.target.closest('[data-qpcx]');if(x&&QA){e.preventDefault();const[t,i]=x.dataset.qpcx.split(':');qaCancel(t,+i);return}}
@@ -13149,9 +13156,22 @@ $('qaName').addEventListener('input',()=>{if(QA)qaPaint()});
 $('qaOwn').addEventListener('input',()=>{if(QA)qaPaint()});
 $('qaGrp').addEventListener('change',e=>{const nw=e.target.value==='__new';$('qaGNew').hidden=!nw;if(nw)$('qaGNew').focus()});
 $('qaGNew').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('qaGrp').value='';$('qaGNew').hidden=true}});
+/* Meşgulken kaydet / hesaplayıcı: sessizce bekletme yok. Ne beklendiği ve süresi görünür; bitince kendiliğinden devam eder; boyama beklenmeden de kaydedilebilir. */
+function qaBusyInfo(){const Q=QA;if(!Q)return{any:false};const s=Q.shots.filter(x=>x&&x.busy).length,p=Object.values(Q.pst||{}).filter(v=>v==='busy'||v==='wait').length+(Q.busyW?1:0),m=Q.busyM?1:0;return{s,p,m,any:s+p+m>0}}
+function qaWaitHTML(){const Q=QA,B=qaBusyInfo();if(!Q||!Q.pend||!B.any)return '';const L=[B.m?'3D model hazırlanıyor':'',B.s?`${B.s} dilimleyici bilgisi okunuyor`:'',B.p?`${B.p} parça boyanıyor`:''].filter(Boolean).join(' · '),c=Q.pend==='calc';
+  return `<i class="pn-spin pn-spin-s"></i><span><b>Bitince ${c?'Hesaplayıcı kendiliğinden açılacak':Q.pend==='more'?'kaydedilip ayrıntılı düzenleme açılacak':'kendiliğinden kaydedilecek'}</b><small>${L} · <em class="qp-el" data-t0="${Q.pendT0}">${elS(Q.pendT0)}</em></small></span>${B.p&&!B.s&&!B.m?`<button type="button" class="btn sm" data-qanow title="Süren boyamaları durdurur; boyanmış parçalar kalır">Boyamayı bekleme</button>`:''}<button type="button" class="lnk" data-qapend0>Vazgeç</button>`}
+async function qaGo(kind){const Q=QA;if(!Q)return;if(qaBusyInfo().any){if(Q.pend!==kind){Q.pend=kind;Q.pendT0=Date.now()}$('qaErr').hidden=true;qaPaint();return}Q.pend=null;
+  if(kind==='calc'){qaToCalc();return}
+  const cu=Q.cust,rec=await qaSaveRun();if(!rec)return;$('dQuick').close();QA=null;
+  if(kind==='more'){try{cdProdsPaint()}catch(er){}openCalc(libById(rec.id)||rec);return}
+  toast(cu?`⚡ ${rec.name} · ${cu.name} müşterisine eklendi · maliyet ${tl(rec.cost)}`:`⚡ ${rec.name} kütüphaneye eklendi${rec._grp?` · “${rec._grp}” grubu oluşturuldu`:''} · maliyet ${tl(rec.cost)}`);try{if(PAGE==='library')renderLibrary()}catch(er){}try{cdProdsPaint()}catch(er){}}
+function qaSkipPaint(){const Q=QA;if(!Q)return;Q.skipPaint=true;Object.values(Q.ac||{}).forEach(a=>{try{a.abort()}catch(e){}});if(Q.acW)try{Q.acW.abort()}catch(e){}Object.keys(Q.pst).forEach(k=>{if(Q.pst[k]==='busy'||Q.pst[k]==='wait')delete Q.pst[k]});Q.busyW=false;
+  qaCompose(Q).then(()=>{if(QA===Q)qaPaint()});qaPaint();toast('Boyama durduruldu; boyanan parçalar kaldı')}
+const elS=t0=>{const t=Math.max(0,Math.round((Date.now()-(+t0||Date.now()))/1000));return t<60?`${t} sn`:`${Math.floor(t/60)} dk ${t%60} sn`};
+setInterval(()=>{const d=$('dQuick');if(!d||!d.open)return;d.querySelectorAll('.qp-el[data-t0]').forEach(e=>{const x=elS(e.dataset.t0);if(e.textContent!==x)e.textContent=x})},1000);
 async function qaSaveRun(){if(!QA||QA.saving)return null;QA.saving=true;qaPaint();let rec=null;try{rec=await qaSave()}finally{if(QA){QA.saving=false;qaPaint()}}return rec}
-$('fQuick').addEventListener('submit',async e=>{e.preventDefault();const cu=QA&&QA.cust,rec=await qaSaveRun();if(!rec)return;$('dQuick').close();QA=null;toast(cu?`⚡ ${rec.name} · ${cu.name} müşterisine eklendi · maliyet ${tl(rec.cost)}`:`⚡ ${rec.name} kütüphaneye eklendi${rec._grp?` · “${rec._grp}” grubu oluşturuldu`:''} · maliyet ${tl(rec.cost)}`);try{if(PAGE==='library')renderLibrary()}catch(er){}try{cdProdsPaint()}catch(er){}});
-$('qaMore').addEventListener('click',async()=>{const rec=await qaSaveRun();if(!rec)return;$('dQuick').close();QA=null;try{cdProdsPaint()}catch(er){}openCalc(libById(rec.id)||rec)});
+$('fQuick').addEventListener('submit',e=>{e.preventDefault();qaGo('save')});
+$('qaMore').addEventListener('click',()=>qaGo('more'));
 $('addSale').addEventListener('click',()=>openSale());
 $('addExp').addEventListener('click',()=>openExp());
 function openOrderById(id){const o=S.orders.find(x=>x.id===id);if(o)openOrder(o)}

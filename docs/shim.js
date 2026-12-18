@@ -155,8 +155,10 @@ async function gem(contents,{stream,json,signal,onText,A,temp,web,quick,search,m
   if(quick)models=[...models.filter(m=>/lite/.test(m)),...models.filter(m=>!/lite/.test(m))];
   for(let mi=0;mi<models.length;mi++){const model=models[mi];
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:${stream?'streamGenerateContent?alt=sse':'generateContent'}`;
-    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(search||web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web||search?16384:quick?2048:8192,...(json&&!web?{responseMimeType:'application/json'}:{}),...(fast?thinkCfg(model):{})}})})}
-    catch(e){if(e&&e.name==='AbortError')throw err('cancelled');throw err('upstream_error','İnternet bağlantısı yok gibi görünüyor.')}
+    const tc=new AbortController(),onAb=()=>tc.abort();if(signal){if(signal.aborted)throw err('cancelled');signal.addEventListener('abort',onAb,{once:true})}const tm=stream?null:setTimeout(()=>{tc.timedOut=true;tc.abort()},90000);
+    let r;try{r=await fetch(url,{method:'POST',signal:tc.signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(search||web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web||search?16384:quick?2048:8192,...(json&&!web?{responseMimeType:'application/json'}:{}),...(fast?thinkCfg(model):{})}})})}
+    catch(e){clearTimeout(tm);if(signal)signal.removeEventListener('abort',onAb);if(e&&e.name==='AbortError'){if(tc.timedOut)throw err('timeout','Yapay zekâ 90 sn içinde cevap vermedi; biraz sonra tekrar dene.');throw err('cancelled')}throw err('upstream_error','İnternet bağlantısı yok gibi görünüyor.')}
+    clearTimeout(tm);if(signal)signal.removeEventListener('abort',onAb);
     if(!r.ok){const t=await r.text().catch(()=>''),msg=gErr(r.status,t);
       if(fast&&r.status===400&&/think/i.test(t)&&!NOTHINK.has(model)){NOTHINK.add(model);mi--;continue}
       if((r.status===400||r.status===401||r.status===403)&&/API key|API_KEY|PERMISSION_DENIED.*key|unregistered callers/i.test(t))throw err('not_granted','Gemini anahtarı geçersiz: '+msg);
