@@ -145,16 +145,20 @@ async function aiModels(key){
     LS('atl-gemini-models',JSON.stringify({k:key.slice(-6),t:Date.now(),m:L.slice(0,8)}));return L.slice(0,8)}catch(e){return[]}
 }
 function gErr(status,t){let m='';try{m=JSON.parse(t).error.message||''}catch(e){m=t||''}return String(m).replace(/\s+/g,' ').slice(0,220)}
-async function gem(contents,{stream,json,signal,onText,A,temp,web,quick,search,meta}){
+/* Hızlı mod: okuma/sınıflama işlerinde modelin “düşünme” adımını kısar (çok daha hızlı cevap). Model desteklemezse bir kez onsuz dener. */
+const NOTHINK=new Set();
+const thinkCfg=m=>NOTHINK.has(m)?{}:/gemini-3/.test(m)?{thinkingConfig:{thinkingLevel:'low'}}:/gemini-2\.5-flash/.test(m)?{thinkingConfig:{thinkingBudget:0}}:{};
+async function gem(contents,{stream,json,signal,onText,A,temp,web,quick,search,meta,fast}){
   const key=aiKey();if(!key)throw err('not_granted','Gemini anahtarı girilmemiş');
   const found=await aiModels(key);
   let models=[MODEL_OK,...found,...AI_MODELS].filter((m,i,a)=>m&&a.indexOf(m)===i);let last=null,rate=null;
   if(quick)models=[...models.filter(m=>/lite/.test(m)),...models.filter(m=>!/lite/.test(m))];
-  for(const model of models){
+  for(let mi=0;mi<models.length;mi++){const model=models[mi];
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:${stream?'streamGenerateContent?alt=sse':'generateContent'}`;
-    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(search||web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web||search?16384:quick?2048:8192,...(json&&!web?{responseMimeType:'application/json'}:{})}})})}
+    let r;try{r=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,...(search||web?{tools:[{url_context:{}}]}:{}),generationConfig:{temperature:temp!=null?temp:json?0.2:0.5,maxOutputTokens:web||search?16384:quick?2048:8192,...(json&&!web?{responseMimeType:'application/json'}:{}),...(fast?thinkCfg(model):{})}})})}
     catch(e){if(e&&e.name==='AbortError')throw err('cancelled');throw err('upstream_error','İnternet bağlantısı yok gibi görünüyor.')}
     if(!r.ok){const t=await r.text().catch(()=>''),msg=gErr(r.status,t);
+      if(fast&&r.status===400&&/think/i.test(t)&&!NOTHINK.has(model)){NOTHINK.add(model);mi--;continue}
       if((r.status===400||r.status===401||r.status===403)&&/API key|API_KEY|PERMISSION_DENIED.*key|unregistered callers/i.test(t))throw err('not_granted','Gemini anahtarı geçersiz: '+msg);
       if(r.status===429){rate=err('rate_limited',`${model}: ${msg}`);if(MODEL_OK===model){MODEL_OK='';LS('atl-gemini-model',null)}continue}
       last=err(r.status===404?'model_unavailable':'upstream_error',`Gemini ${r.status} (${model}): ${msg}`);if(MODEL_OK===model){MODEL_OK='';LS('atl-gemini-model',null)}continue}
@@ -179,7 +183,7 @@ function sample(input,opts){opts=opts||{};const A=aliasMap();return(async()=>{co
     return{text:unmask(t,A),truncated:false,searched,sources:(meta.sources||[]).map(x=>({...x,t:unmask(x.t,A)})),queries:meta.queries||[],urls:meta.urls||[]}}
   catch(e){if(e&&e.text)e.text=unmask(e.text,A);throw e}})()}
 sample.json=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await toContents(input,opts.images,A);
-  const t=unmask(await gem(C,{stream:false,json:true,signal:opts.signal,A}),A);
+  const t=unmask(await gem(C,{stream:false,json:true,signal:opts.signal,A,fast:!!opts.fast}),A);
   try{return JSON.parse(t)}catch(e){const m=/[\[{][\s\S]*[\]}]/.exec(t);if(m)return JSON.parse(m[0]);throw err('bad_json','Yapay zekânın cevabı okunamadı')}};
 /* Link okuma: Gemini sayfayı kendi tarafında açar (url_context); cevap JSON olarak ayrıştırılır */
 sample.web=async(input,opts)=>{opts=opts||{};const A=aliasMap();const C=await toContents(input,null,A);
